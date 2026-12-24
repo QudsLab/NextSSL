@@ -1,0 +1,35 @@
+id        = "pake-aucpace-spec"
+kind      = "pake"
+category  = "pake"
+family    = "aucpace"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+# AuCPace over ristretto255 with SHA-512 and PBKDF2-HMAC-SHA-512. Arithmetic: the crate above; the scheme steps follow
+# RustCrypto/PAKEs, aucpace, commit 0985565667cf689cfd2a5b23e0515b33c259bdf4. Spec: https://eprint.iacr.org/2018/286.
+# Hash inputs as in the reference crate; the context is the channel identifier. The password hash is PBKDF2 (the
+# reference leaves it open). The responder makes its long-term data at the start, because the interface has no
+# registration; a real server stores them.
+
+[params.username]
+type     = "bytes"
+min      = 0
+max      = 65535
+required = false
+
+[params.iterations]
+type    = "u32"
+min     = 1
+max     = 10000000
+default = 210000
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 1, max = 1024 }
+ss = 64

@@ -1,0 +1,40 @@
+{
+ "algorithm": "ecdh-wtls9",
+ "source": "outputs of a separate Python implementation (affine formulas) for fixed inputs",
+ "independence": "reference-*: Python integers and affine addition, separate from ark-ec",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "seed_hex": "9e5d00ebf52e07d84e3e13f1e14030844c7f36d0768ef8ff5054d14ae2d8649868a42f02bf",
+   "sk_hex": "00223d0b242a9db2ab85db23183758837feb54f7cc",
+   "pk_hex": "0438777e31181ae8246de5d0cfd7fcc56c13fb6b1d6b4d0dd1d1ea0756bb9c35ac79a9c33718aab36f",
+   "peer_pk_hex": "04734913d25fb3e4260675a3859563cc4a51671b5f947e658915f164020eea154bc4714e0208fd2d24",
+   "ss_hex": "fcea4a393299ee082760efac9f40e54d362fe50a"
+  },
+  {
+   "id": "reference-1",
+   "seed_hex": "4ec8ea3361ad26f7a69a233fcad0d104c559143c590d1be289c21b2f0f17a3f17bff82a3ed",
+   "sk_hex": "00c2f8f80e0acc28e22dd5d17eb2c059bdf2e826b2",
+   "pk_hex": "04a747f9f5ff1d24b22c174af592b9007741c00f00f30232cf8eb47cf14ac6214aaeb88ee6592a10cc",
+   "peer_pk_hex": "04cd6f8515fc51156c47421289db7802ab234d31f6ea82696f462fabf40012cd35ea96ed1ab3b91e13",
+   "ss_hex": "4a5859bd3aefcf576c0157c8e0bd0bc118a69ab9"
+  },
+  {
+   "id": "reference-2",
+   "seed_hex": "b92f93ece0627fda25c51c3d8394f7d061ad9e0b24848a0278c72321981316fd2db26c8c8d",
+   "sk_hex": "00e353cf3b60bd7c6d371ec2156c4b6ed06a4b4ab9",
+   "pk_hex": "045fc424ea4b865bdc826af8c0cf9d92a765ac1a8a43bea18bdc01c84995b71f4eb3694c8dfff22dbd",
+   "peer_pk_hex": "044f21e51628344cad141242914a4b04ae9f658c86477732590c7223c7a3809b445782a0dc0e65bd62",
+   "ss_hex": "dbd68d88bb8d85dda2c8acbb52a9b71cefebd35f"
+  },
+  {
+   "id": "reference-3",
+   "seed_hex": "000000000000000000000000000000000100000000000000000001cdc98ae0e2de574abf32",
+   "sk_hex": "0100000000000000000001cdc98ae0e2de574abf32",
+   "pk_hex": "040000000000000000000000000000000000000001fffffffffffffffffffffffffffffffffffc808d",
+   "peer_pk_hex": "04b85b7b8c2de2e5a46c581b8340bdea14dba80c5ad4f099d7079ea20a9cd927b7052432a73e659f6d",
+   "ss_hex": "b85b7b8c2de2e5a46c581b8340bdea14dba80c5a"
+  }
+ ]
+}

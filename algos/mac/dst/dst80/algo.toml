@@ -1,0 +1,19 @@
+id        = "dst80"
+kind      = "mac"
+category  = "mac"
+family    = "dst"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/stonervpn-design/valkyrie-apk-", commit = "f77fb18ed63dc2ccfa6bb1883c3f695b3c492f94", license = "NOASSERTION", files = ["dst80.c", "LICENSE"] }
+# DST80 (Texas Instruments Digital Signature Transponder), 80-bit key, 40-bit challenge to 24-bit response. Spec: Wouters et al.: Dismantling DST80-based Immobiliser Systems (TCHES 2020); app/src/main/cpp/dst80.c of stonervpn-design/valkyrie-apk-
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 10
+tag = 3

@@ -1,0 +1,19 @@
+id        = "sap-codvn-b"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "sap"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/openwall/john", commit = "669fa387858837261ec03187f99ac087f5c8ea45", license = "GPL-2.0-or-later", files = ["sapB_fmt_plug.c", "LICENSE"] }
+# SAP CODVN B (BCODE) password hash (two MD5 calls with a data-dependent mix). Rust glue over published primitives; the string format follows the upstream named above.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+salt = { min = 1, max = 12 }
+out = { min = 18, max = 29 }

@@ -1,0 +1,19 @@
+id        = "zk-crypt"
+kind      = "streamcipher"
+category  = "stream"
+family    = "zk-crypt"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://www.ecrypt.eu.org/stream/p2ciphers/zkcrypt/zkcrypt_p2source.zip", sha256 = "9ffbc4a5b675eacb578998350b25854cf7396672ada1ea460d7d3a7e003c6d5f", license = "NOASSERTION", files = ["ZKengine.c", "ZKengine.h", "ZKdef.h", "ecrypt-sync.h", "ecrypt-portable.h", "ecrypt-config.h", "ecrypt-machine.h"] }
+# ZK-Crypt (eSTREAM phase 2), 160-bit key, 160-bit IV. Spec: https://www.ecrypt.eu.org/stream/zkcrypt.html
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 20
+nonce = 20

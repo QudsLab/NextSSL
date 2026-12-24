@@ -1,0 +1,21 @@
+id        = "csidh-512"
+kind      = "kex"
+category  = "kex"
+family    = "csidh"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csidh.isogeny.org/csidh-20261201.tar.xz", sha256 = "be77b2b8c1e644415e3602b45c50b3948de6cd10a01e6152fa9669ea08c367d9", license = "LicenseRef-Public-Domain", files = ["csidh.c", "csidh.h", "fp.c", "fp.h", "mont.c", "mont.h", "uint.c", "uint.h", "rng.h", "constants.h", "params/params.h", "params/constants.c", "README", "LICENSE"] }
+# CSIDH-512 (Castryck, Lange, Martindale, Panny, Renes). Reference code in variable time; the peer key is validated with random points, so the agreement needs randomness. Spec: https://eprint.iacr.org/2018/383
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk   = 64
+sk   = 74
+ss   = 64
+seed = 0

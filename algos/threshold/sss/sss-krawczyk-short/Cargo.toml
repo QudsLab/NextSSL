@@ -1,0 +1,22 @@
+[package]
+name = "nextssl-algo-sss-krawczyk-short"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+secret-sharing-rs = { version = "=0.6.0", default-features = false }
+aes = { version = "=0.9.4", default-features = false }
+ctr = { version = "=0.10.1", default-features = false }
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

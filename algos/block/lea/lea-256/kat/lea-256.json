@@ -1,5 +1,68 @@
 {
  "algorithm": "lea-256",
- "vectors": [],
- "note": "no published vectors matched; never invented."
+ "source": "LEA reference test vectors (lea_vs.c) from Crypto++ TestVectors/lea.txt, first ECB block of each entry (weidai11/cryptopp@a0156e22fa567099de09778cc7a0a16019db0941)",
+ "independence": "KISA reference vectors",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "lea-vs-0",
+   "key_hex": "4f6779e2bd1e9319c63015acffefd7a791f0ed59df1b700769fe82e2f0668c35",
+   "pt_hex": "dc31cae3da5e0a11c966b020d7cffede",
+   "ct_hex": "eda2042098f667e857a02db8caa7dff2"
+  },
+  {
+   "id": "lea-vs-1",
+   "key_hex": "e7fe92fd374d30c43f5dc204dcae9d4ead6c0663bd8cf5ec6318196b67c71b72",
+   "pt_hex": "66d127137801a9970f0c547223216977",
+   "ct_hex": "16bff149dfa234bf7fbe2c59ae88a1e9"
+  },
+  {
+   "id": "lea-vs-2",
+   "key_hex": "d612b382eb6161e9a3b23f150de977193fd8617df65548eb7c8f712acfa25951",
+   "pt_hex": "ff683f34d892e223c1f88cd4e42e4f9d",
+   "ct_hex": "7bc5e4e4d9c4b5c4694f5580896671b5"
+  },
+  {
+   "id": "lea-vs-3",
+   "key_hex": "44eac86ea5b7cd5650d45f2a76bed1849bf674fe3f0e5debbe03694575cd7fe7",
+   "pt_hex": "263515fc9de7f6b894c84246d589b601",
+   "ct_hex": "ab395086e9238a16012db04844028340"
+  },
+  {
+   "id": "lea-vs-4",
+   "key_hex": "909809cb3809bcddb99a083d12617bcaf7530645735abc04d2a8d7eabe4afc96",
+   "pt_hex": "a800c0db6a4c6a702ac9fae981be6be6",
+   "ct_hex": "2a50fa90ed00ebfa1188cc9113dd4337"
+  },
+  {
+   "id": "lea-vs-5",
+   "key_hex": "02e342cd207dd62df858607b8298451fdef13890f2bcfd0d554a738e6b78d1fa",
+   "pt_hex": "d283309afd1e4ace1fc281fe4b4623d4",
+   "ct_hex": "247f64e04d91eca484be9d60f678efe6"
+  },
+  {
+   "id": "lea-vs-6",
+   "key_hex": "97e6f48c70f0571bd7be2a302c3a783978631c360958836d5db2b35f42178cfa",
+   "pt_hex": "3a0d4e10240b5c0819d640d4950bee23",
+   "ct_hex": "beabf62347c9ddc68d33015757f5309c"
+  },
+  {
+   "id": "lea-vs-7",
+   "key_hex": "60eeb5bd7edd4effd3d4c8b19540adcc30ef62a8e822f4b4c0e3136a9b985f82",
+   "pt_hex": "a2d9e366e57fdfe745fdcb2e91f498f5",
+   "ct_hex": "b97e56c7bed6b27cad1f79eefb1b4c04"
+  },
+  {
+   "id": "lea-vs-8",
+   "key_hex": "3a53ae571eb790c5d3d6baf19017c79c6563cf07d63330adc9ed8e31a2701896",
+   "pt_hex": "aced0daebbfa7fd50fe158df7c3e9a4e",
+   "ct_hex": "d0f21340b914957e0e5c180376f4a2b3"
+  },
+  {
+   "id": "lea-vs-9",
+   "key_hex": "de4923f261ac74cf97e481ce674a0b3c3ea98255b150cbff646641b92a7eface",
+   "pt_hex": "6d6b4bced1568e3e140e228f399eb44d",
+   "ct_hex": "b73a0064a429ebe6a7cf35d7adb94f24"
+  }
+ ]
 }

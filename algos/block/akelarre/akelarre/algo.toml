@@ -1,0 +1,18 @@
+id        = "akelarre"
+kind      = "blockcipher"
+category  = "block"
+family    = "akelarre"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/JustSlavic/akelarre_cipher", commit = "87a9f599168b8a49ef2c07f67c1faa08cd127291", license = "NOASSERTION", files = ["akelarre.c", "akelarre.h", "keygen.c", "keygen.h"] }
+# Akelarre (SAC 1996), 128-bit block, 128-bit key, 4 rounds. Spec: https://doi.org/10.1007/BFb0052359
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+block = 16

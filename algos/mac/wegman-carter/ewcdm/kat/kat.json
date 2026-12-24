@@ -1,0 +1,80 @@
+{
+ "algorithm": "ewcdm",
+ "source": "outputs of a Python version over the cryptography package with a bitwise GHASH for fixed inputs",
+ "independence": "reference-*: a Python version over the cryptography package with a bitwise GHASH, separate from the code under test",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "key_hex": "03101d2a3744515e6b7885929facb9c6d3e0edfa0714212e3b4855626f7c8996a3b0bdcad7e4f1fe0b1825323f4c5966",
+   "msg_hex": "05223f5c7996b3d0ed0a2744617e9bb8",
+   "tag_hex": "6c4863b0a1da30b99c05117e5842c574"
+  },
+  {
+   "id": "reference-1",
+   "key_hex": "0a192837465564738291a0afbecddcebfa091827364554637281909faebdccdbeaf90817263544536271808f9eadbccb",
+   "msg_hex": "1031527394b5d6f718395a7b9cbddeff20",
+   "tag_hex": "42bcef7bac68db302c61ab3947406335"
+  },
+  {
+   "id": "reference-2",
+   "key_hex": "112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30",
+   "msg_hex": "1b40658aafd4f91e43688db2d7fc21466b90b5daff24496e93b8dd02274c7196",
+   "tag_hex": "77d568fb28732d80014adc620bedfd8d"
+  },
+  {
+   "id": "reference-3",
+   "key_hex": "182b3e5164778a9db0c3d6e9fc0f2235485b6e8194a7bacde0f306192c3f5265788b9eb1c4d7eafd102336495c6f8295",
+   "msg_hex": "264f78a1caf31c456e97c0e9123b648db6df08315a83acd5fe275079a2cbf41d46",
+   "tag_hex": "cf850fe720b1246b990e9194dffdb600"
+  },
+  {
+   "id": "reference-4",
+   "key_hex": "1f34495e73889db2c7dcf1061b30455a6f8499aec3d8ed02172c41566b8095aabfd4e9fe13283d52677c91a6bbd0e5fa",
+   "msg_hex": "315e8bb8e5123f6c99c6f3204d7aa7d4012e5b88b5e20f3c6996c3f01d4a77a4d1fe2b5885b2df0c396693c0ed1a4774a1cefb285582afdc09366390bdea1744",
+   "tag_hex": "7f552b569211c4588d10695c9cfcabde"
+  },
+  {
+   "id": "reference-5",
+   "key_hex": "263d546b8299b0c7def50c233a51687f96adc4dbf20920374e657c93aac1d8ef061d344b627990a7bed5ec031a31485f",
+   "msg_hex": "3c6d9ecf00316293c4f5265788b9ea1b4c7daedf104172a3d405366798c9fa2b5c8dbeef205182b3e4154677a8d90a3b6c9dceff306192c3f4255687b8e91a4b7c",
+   "tag_hex": "6d8c98411eafd48f36a47edb6b8a69d3"
+  },
+  {
+   "id": "reference-6",
+   "key_hex": "2d465f7891aac3dcf50e274059728ba4bdd6ef08213a536c859eb7d0e9021b344d667f98b1cae3fc152e47607992abc4",
+   "msg_hex": "477cb1e61b5085baef24598ec3f82d6297cc01366ba0d50a3f74a9de13487db2e71c5186bbf0255a8fc4f92e6398cd02376ca1d60b4075aadf14497eb3e81d5287bcf1265b90c5fa2f6499ce03386da2d70c4176abe0154a7fb4e91e5388bdf2275c91c6fb30659acf04396ea3d80d4277ace1164b80b5ea1f5489bef3285d92c7fc31669bd0053a6fa4d90e4378ade2174c81b6eb20558abff4295e93c8fd32679cd1063b70a5da0f4479aee3184d82b7ec21568bc0f52a5f94c9fe33689dd2073c71a6db10457a",
+   "tag_hex": "7d90712a29793b222aae6a8a97f945a1"
+  },
+  {
+   "id": "reference-7",
+   "key_hex": "344f6a85a0bbd6f10c27425d7893aec9e4ff1a35506b86a1bcd7f20d28435e7994afcae5001b36516c87a2bdd8f30e29",
+   "msg_hex": "528bc4fd366fa8e11a538cc5fe3770a9",
+   "tag_hex": "a143c1950803d502fc7186f131a41842"
+  },
+  {
+   "id": "reference-8",
+   "key_hex": "3b587592afcce90623405d7a97b4d1ee0b2845627f9cb9d6f3102d4a6784a1bedbf815324f6c89a6c3e0fd1a3754718e",
+   "msg_hex": "5d9ad714518ecb084582bffc3976b3f02d",
+   "tag_hex": "150fb2a1ee6bfb8ee5e66f4f760ac014"
+  },
+  {
+   "id": "reference-9",
+   "key_hex": "4261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a496887a6c5e4032241607f9ebddcfb1a39587796b5d4f3",
+   "msg_hex": "68a9ea2b6cadee2f70b1f23374b5f63778b9fa3b7cbdfe3f80c1024384c50647",
+   "tag_hex": "ee54640d7062255eb02a811f4ec2e800"
+  },
+  {
+   "id": "reference-10",
+   "key_hex": "496a8baccdee0f30517293b4d5f61738597a9bbcddfe1f406182a3c4e5062748698aabcced0e2f507192b3d4f5163758",
+   "msg_hex": "73b8fd4287cc11569be0256aaff4397ec3084d92d71c61a6eb3075baff4489ce13",
+   "tag_hex": "cc111ab70c546534c998f75ec27bb6ed"
+  },
+  {
+   "id": "reference-11",
+   "key_hex": "507396b9dcff2245688baed1f4173a5d80a3c6e90c2f527598bbde0124476a8db0d3f6193c5f82a5c8eb0e3154779abd",
+   "msg_hex": "7ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a539ce52e77c009529be42d76bf08519ae32c75",
+   "tag_hex": "d55d8635d26d475bf592aaeeae231213"
+  }
+ ]
+}

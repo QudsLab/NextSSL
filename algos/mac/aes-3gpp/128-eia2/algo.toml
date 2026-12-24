@@ -1,0 +1,20 @@
+id        = "128-eia2"
+kind      = "mac"
+category  = "mac"
+family    = "aes-3gpp"
+aliases   = ["eia2"]
+tier      = "standard"
+status    = "active"
+standards = ["3GPP TS 33.401 B.2.3 (128-EIA2)", "3GPP TS 33.401 Annex C (test data)"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "cmac", version = "=0.8.0", license = "MIT OR Apache-2.0" }
+# Also depends on RustCrypto aes 0.9.4. Glue builds the TS 33.401 COUNT/BEARER/DIRECTION block only. Whole bytes only.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key   = 16
+tag   = 4
+block = 6

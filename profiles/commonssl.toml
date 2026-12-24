@@ -28,17 +28,25 @@ version = 2
 hash = ["sha384", "sha512", "sha3-384", "sha3-512", "blake2b-512", "blake2bp", "parallelhash256",
         "tuplehash256", "streebog512"]
 # XOF output length is the caller's: 64 bytes or more gives category 5
-xof = ["shake256", "cshake256", "kmacxof256", "kt256"]
+xof = ["shake256", "cshake256", "kmacxof256", "kt256",
+    "turboshake256"]
 mac = ["hmac-sha256", "hmac-sha512", "hmac-sha3-256", "hmac-sha3-384", "hmac-sha3-512", "kmac256",
-       "blake2b-mac", "blake3-mac"]
-kdf = ["hkdf-sha256", "pbkdf2-hmac-sha512", "kbkdf-kmac256"]
+       "blake2b-mac", "blake3-mac",
+    "aes-256-cmac", "aria-256-cmac", "camellia-256-cmac", "aes-256-gmac", "hmac-sha384"]
+kdf = ["hkdf-sha256", "pbkdf2-hmac-sha512", "kbkdf-kmac256",
+    "hkdf-sha384", "hkdf-sha512"]
 password = ["argon2id", "scrypt", "argon2i", "yescrypt"]
 block = ["aes-256", "camellia-256", "aria-256", "serpent-256", "kuznyechik", "kalyna-256-256",
-         "threefish-512", "threefish-1024"]
-mode = ["aes-256-cbc", "aes-256-ctr", "aes-256-cfb", "aes-256-cfb8", "aes-256-ofb", "aes-256-xts"]
-stream = ["chacha20", "xchacha20", "xsalsa20", "salsa20", "camellia-256-ctr"]
+         "threefish-512", "threefish-1024",
+    "lea-256"]
+mode = ["aes-256-cbc", "aes-256-ctr", "aes-256-cfb", "aes-256-cfb8", "aes-256-ofb", "aes-256-xts",
+    "aes-256-kw", "aes-256-kwp", "aria-256-kw", "aria-256-kwp", "camellia-256-kw", "aria-256-cbc",
+    "aria-256-cfb", "aria-256-cfb8", "camellia-256-cbc", "camellia-256-cfb", "camellia-256-cfb8"]
+stream = ["chacha20", "xchacha20", "xsalsa20", "salsa20", "camellia-256-ctr",
+    "aria-256-ctr", "aria-256-ofb", "camellia-256-ofb"]
 aead = ["aes-256-gcm", "aes-256-ccm", "aes-256-gcm-siv", "aes-256-eax", "aes-siv-cmac-512",
-        "chacha20-poly1305", "xchacha20-poly1305", "aegis256", "xaes-256-gcm", "aegis256x4"]
+        "chacha20-poly1305", "xchacha20-poly1305", "aegis256", "xaes-256-gcm", "aegis256x4",
+    "aria-256-ccm", "aria-256-gcm", "camellia-256-ccm", "mgm-kuznyechik"]
 kem = ["ml-kem-768", "ml-kem-1024"]
 sign = ["ml-dsa-65", "ml-dsa-87",
         "slh-dsa-sha2-192s", "slh-dsa-sha2-192f", "slh-dsa-sha2-256s", "slh-dsa-sha2-256f",
@@ -46,6 +54,21 @@ sign = ["ml-dsa-65", "ml-dsa-87",
 rng = ["os-entropy", "hmac-drbg-sha256", "ctr-drbg-aes256", "hash-drbg-sha512"]
 encoding = ["base16", "base32", "base32hex", "base64", "base64url", "hex", "base58", "base58check",
             "base64-nopad", "base64-mime", "base85", "z85", "bech32", "bech32m", "base45", "base91"]
+hybrid_sign = [
+    "composite-sig-mldsa65-ecdsa-brainpoolp256r1-sha512", "composite-sig-mldsa65-ecdsa-p256-sha512",
+    "composite-sig-mldsa65-ecdsa-p384-sha512", "composite-sig-mldsa65-ed25519-sha512",
+    "composite-sig-mldsa65-rsa3072-pkcs15-sha512", "composite-sig-mldsa65-rsa3072-pss-sha512",
+    "composite-sig-mldsa65-rsa4096-pkcs15-sha512", "composite-sig-mldsa65-rsa4096-pss-sha512",
+    "composite-sig-mldsa87-ecdsa-brainpoolp384r1-sha512", "composite-sig-mldsa87-ecdsa-p384-sha512",
+    "composite-sig-mldsa87-ecdsa-p521-sha512", "composite-sig-mldsa87-ed448-shake256",
+    "composite-sig-mldsa87-rsa3072-pss-sha512", "composite-sig-mldsa87-rsa4096-pss-sha512",
+]
+stateful = [
+    "xmss-sha2-10-256", "xmss-sha2-10-512", "xmss-sha2-16-256", "xmss-sha2-16-512", "xmss-sha2-20-256",
+    "xmss-sha2-20-512", "xmss-shake-10-256", "xmss-shake-10-512", "xmss-shake-16-256", "xmss-shake-16-512",
+    "xmss-shake-20-256", "xmss-shake-20-512", "xmss-shake256-10-256", "xmss-shake256-16-256",
+    "xmss-shake256-20-256",
+]
 
 [compat]
 # Owner decision 2026-12-15: classical and category 1/2 algorithms (and the other standard ciphers with
@@ -53,18 +76,31 @@ encoding = ["base16", "base32", "base32hex", "base64", "base64url", "hex", "base
 # checks tier and evidence, not the quantum rule. Strict users pick from [core] minus levels.not_strict.
 hash = ["ascon-hash256", "bash256", "bash384", "bash512", "blake2s", "blake2sp", "blake3", "lesamnta-lw",
     "lsh-256-224", "lsh-512-256", "lsh-512-384", "parallelhash128", "sha224", "sha256", "sha3-224", "sha3-256",
-    "sha512-224", "sha512-256", "sm3", "streebog256", "tuplehash128"]
-xof = ["ascon-cxof128", "cshake128", "kangarootwelve", "shake128"]
+    "sha512-224", "sha512-256", "sm3", "streebog256", "tuplehash128",
+    "belt-hash", "kupyna"]
+xof = ["ascon-cxof128", "cshake128", "kangarootwelve", "shake128",
+    "turboshake128"]
 mac = ["aegis128l-mac", "aes-cmac-prf-128", "ascon-mac", "ascon-prf", "belt-hmac", "belt-mac", "blake2s-mac",
-    "chaskey", "kmac128", "kmacxof128", "poly1305", "siphash-2-4", "siphash-4-8"]
+    "chaskey", "kmac128", "kmacxof128", "poly1305", "siphash-2-4", "siphash-4-8",
+    "128-eia2", "aes-128-cmac", "aes-128-gmac", "aes-192-cmac", "aes-192-gmac", "aria-128-cmac",
+    "aria-192-cmac", "camellia-128-cmac", "camellia-192-cmac", "hmac-gostr3411-2012-256",
+    "hmac-gostr3411-2012-512", "hmac-sha224", "hmac-sha3-224", "hmac-sha512-224", "hmac-sha512-256", "hmac-sm3"]
 password = ["argon2d", "pbkdf2-hmac-sha256"]
 block = ["aes-128", "aes-192", "aria-128", "aria-192", "belt", "camellia-128", "camellia-192", "hight", "kalyna",
     "kalyna-128-256", "kalyna-256-512", "kalyna-512-512", "magma", "serpent-128", "serpent-192", "sm4",
-    "threefish-256", "twofish"]
+    "threefish-256", "twofish",
+    "lea-128", "lea-192", "seed"]
 mode = ["aes-128-cbc", "aes-128-cbc-cs1", "aes-128-cbc-cs2", "aes-128-cbc-cs3", "aes-128-cfb", "aes-128-cfb8",
-    "aes-128-xts", "aes-192-cbc", "aes-192-cfb", "aes-192-cfb8", "belt-kwp", "sm4-xts", "sm4-xts-gb"]
+    "aes-128-xts", "aes-192-cbc", "aes-192-cfb", "aes-192-cfb8", "belt-kwp", "sm4-xts", "sm4-xts-gb",
+    "aes-128-kw", "aes-128-kwp", "aes-192-kw", "aes-192-kwp", "aes-cfb1", "aria-128-cbc", "aria-128-cfb",
+    "aria-128-cfb8", "aria-128-kw", "aria-128-kwp", "aria-192-cbc", "aria-192-cfb", "aria-192-cfb8",
+    "aria-192-kw", "aria-192-kwp", "camellia-128-cbc", "camellia-128-cfb", "camellia-128-cfb8",
+    "camellia-128-kw", "camellia-192-cbc", "camellia-192-cfb", "camellia-192-cfb8", "camellia-192-kw",
+    "camellia-key-wrap", "sm4-cbc", "sm4-cfb"]
 stream = ["aes-128-ctr", "aes-128-ofb", "aes-192-ctr", "aes-192-ofb", "camellia-128-ctr", "camellia-192-ctr",
-    "chacha12", "rabbit", "salsa20-12"]
+    "chacha12", "rabbit", "salsa20-12",
+    "128-eea2", "aria-128-ctr", "aria-128-ofb", "aria-192-ctr", "aria-192-ofb", "camellia-128-ofb",
+    "camellia-192-ofb", "sm4-ctr", "sm4-ofb", "srtp-aes-cm", "srtp-aes-f8"]
 # snow-3g and trivium left on 2026-12-17: no upstream with a recorded license grant was found (the 3GPP/ETSI
 # reference code and the eSTREAM submission state none). Both stay in NextSSL; they return when a licensed,
 # trustworthy upstream exists.
@@ -72,13 +108,50 @@ aead = ["aeadaes128ocbtaglen64v1", "aeadaes128ocbtaglen96v1", "aeadaes192ocbtagl
     "aeadaes256ocbtaglen64v1", "aeadaes256ocbtaglen96v1", "aegis128l", "aegis128x4", "aes-128-ccm",
     "aes-128-ccm-8", "aes-128-eax", "aes-128-gcm", "aes-128-gcm-siv", "aes-192-ccm", "aes-192-eax", "aes-192-gcm",
     "aes-siv-cmac-256", "aria-128-gcm", "ascon-aead128", "belt-che", "belt-dwp", "camellia-ccm", "sm4-ccm",
-    "sm4-gcm"]
+    "sm4-gcm",
+    "aes-cbc-hmac-sha256", "aes-cbc-hmac-sha512", "aria-128-ccm", "aria-192-ccm", "aria-192-gcm",
+    "camellia-128-ccm", "camellia-192-ccm", "mgm-magma"]
 kem = ["ml-kem-512"]
-kex = ["ecdh-brainpoolp224r1", "ecdh-brainpoolp256r1", "ecdh-p256", "ecdh-p384", "ecdh-p521", "x25519", "x448"]
+kex = ["ecdh-brainpoolp224r1", "ecdh-brainpoolp256r1", "ecdh-p256", "ecdh-p384", "ecdh-p521", "x25519", "x448",
+    "dh-ffdhe3072", "ecdh-brainpoolp320r1", "ecdh-brainpoolp384r1", "ecdh-brainpoolp512r1", "ecdh-decaf448",
+    "ecdh-ristretto255"]
 sign = ["ecdsa-p256", "ecdsa-p384", "ecdsa-p521", "ecdsa-secp256k1", "ed25519", "ed448", "ml-dsa-44",
-    "schnorr-bip340", "slh-dsa-sha2-128f", "slh-dsa-sha2-128s", "slh-dsa-shake-128f", "slh-dsa-shake-128s"]
-stateful = ["lms-sha256-m24-h5-w8", "lms-shake256-m24-h5-w8", "lms-shake256-m32-h5-w8"]
-encoding = ["ff70"]
+    "schnorr-bip340", "slh-dsa-sha2-128f", "slh-dsa-sha2-128s", "slh-dsa-shake-128f", "slh-dsa-shake-128s",
+    "ecvrf-edwards25519-sha512-ell2", "ecvrf-edwards25519-sha512-tai", "ecvrf-p256-sha256-sswu",
+    "ecvrf-p256-sha256-tai", "ed448ph", "libecc-ecdsa-brainpoolp256r1-sha256",
+    "libecc-ecdsa-brainpoolp320r1-sha384", "libecc-ecdsa-brainpoolp384r1-sha384",
+    "libecc-ecdsa-brainpoolp512r1-sha512", "libecc-ecdsa-frp256v1-sha256", "libecc-ecdsa-secp224r1-sha256"]
+stateful = ["lms-sha256-m24-h5-w8", "lms-shake256-m24-h5-w8", "lms-shake256-m32-h5-w8",
+    "xmss-sha2-10-192", "xmss-sha2-16-192", "xmss-sha2-20-192", "xmss-shake256-10-192", "xmss-shake256-16-192",
+    "xmss-shake256-20-192"]
+encoding = ["ff70",
+    "base64url-nopad"]
+checksum = [
+    "adler32", "crc-16-modbus", "crc-16-xmodem", "crc-24-openpgp", "crc-32-bzip2", "crc-32-mpeg-2",
+    "crc-64-nvme", "damm", "fletcher16", "fletcher32", "internet-checksum", "luhn", "verhoeff", "xxh128",
+    "xxh3", "xxhash32", "xxhash64",
+]
+kdf = [
+    "bake-kdf", "eap-fast-tprf", "erp-kdf-sha256", "erp-kdf-sha384", "erp-kdf-sha512", "expand-message-xmd",
+    "ieee80211-kdf-sha256", "ieee80211-kdf-sha384", "ieee80211-kdf-sha512", "ieee80211-prf", "kbkdf-counter",
+    "kbkdf-double-pipeline", "kbkdf-feedback", "kbkdf-kmac128", "kdf-gostr3411-2012-256", "kdf1-iso18033",
+    "kdf2", "krb5kdf-hmac-sha2", "tls12-prf",
+]
+rng = [
+    "brng-ctr", "brng-hmac", "hash-drbg-sha256",
+]
+hybrid_sign = [
+    "composite-sig-mldsa44-ecdsa-p256-sha256", "composite-sig-mldsa44-ed25519-sha512",
+    "composite-sig-mldsa44-rsa2048-pkcs15-sha256", "composite-sig-mldsa44-rsa2048-pss-sha256",
+]
+h2c = [
+    "h2c-bls12381g1-sha256-sswu", "h2c-bls12381g2-sha256-sswu", "h2c-edwards25519-sha512-ell2",
+    "h2c-edwards448-shake256-ell2", "h2c-p256-sha256-sswu", "h2c-p384-sha384-sswu", "h2c-p521-sha512-sswu",
+    "h2c-secp256k1-sha256-sswu",
+]
+oprf = [
+    "oprf-p256-sha256", "oprf-p384-sha384", "oprf-p521-sha512", "oprf-ristretto255-sha512",
+]
 
 [levels]
 # core ids that are NOT in the strict level, with the reason
@@ -93,16 +166,19 @@ not_strict = [
     "chacha20", "xchacha20",
     "camellia-256", "aria-256", "serpent-256", "kuznyechik", "kalyna-256-256", "threefish-512", "threefish-1024",
     "xsalsa20", "salsa20", "camellia-256-ctr",
-]
+    "lea-256", "aria-256-cbc", "aria-256-cfb", "aria-256-cfb8", "camellia-256-cbc", "camellia-256-cfb",
+    "camellia-256-cfb8", "aria-256-ctr", "aria-256-ofb", "camellia-256-ofb",
+    "composite-sig-mldsa65-ecdsa-brainpoolp256r1-sha512", "composite-sig-mldsa65-ecdsa-p256-sha512",
+    "composite-sig-mldsa65-ecdsa-p384-sha512", "composite-sig-mldsa65-ed25519-sha512",
+    "composite-sig-mldsa65-rsa3072-pkcs15-sha512", "composite-sig-mldsa65-rsa3072-pss-sha512",
+    "composite-sig-mldsa65-rsa4096-pkcs15-sha512", "composite-sig-mldsa65-rsa4096-pss-sha512"]
 
 [pending]
 # in the library or planned, gate not passed yet (reason in tools/profile_check.py output)
 kem = ["hqc-192", "hqc-256"]
-sign = ["fn-dsa-1024", "lms-sha256-h10-w8", "xmss-sha2-10-256"]
+sign = ["fn-dsa-1024", "lms-sha256-h10-w8", ]
 # hybrids: classical + post-quantum, secure while either half holds
 hybrid_kem = ["x25519-mlkem768", "secp384r1-mlkem1024"]
-hybrid_sign = ["composite-sig-mldsa65-ecdsa-p384-sha512", "composite-sig-mldsa87-ecdsa-p384-sha512",
-               "composite-sig-mldsa87-ed448-shake256"]
 
 [impl]
 # Faster implementation of the same id (same encodings, same KATs, differential test against the

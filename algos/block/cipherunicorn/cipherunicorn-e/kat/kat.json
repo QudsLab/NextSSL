@@ -1,0 +1,122 @@
+{
+ "algorithm": "cipherunicorn-e",
+ "source": "the first vector is the test data of ISO/IEC 9979 register entry 0019; the others are computed with a separate Python version; outputs of the pinned upstream code (http://www.chrismitchell.net/ISO-register/0019.pdf@5f05acdf39d4) for fixed inputs. big-endian 32-bit words",
+ "independence": "published-*: the first vector is the test data of ISO/IEC 9979 register entry 0019; the others are computed with a separate Python version; upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "key_hex": "00000000000000000000000000000000",
+   "pt_hex": "123456789abcdef0",
+   "ct_hex": "b5005b8010830d37"
+  },
+  {
+   "id": "published-1",
+   "key_hex": "00000000000000000000000000000000",
+   "pt_hex": "0000000000000000",
+   "ct_hex": "d79267c208b91327"
+  },
+  {
+   "id": "published-2",
+   "key_hex": "00000000000000000000000000000000",
+   "pt_hex": "0001020304050607",
+   "ct_hex": "dab90cc07a117578"
+  },
+  {
+   "id": "published-3",
+   "key_hex": "000102030405060708090a0b0c0d0e0f",
+   "pt_hex": "0000000000000000",
+   "ct_hex": "751d5a109aeec94a"
+  },
+  {
+   "id": "published-4",
+   "key_hex": "000102030405060708090a0b0c0d0e0f",
+   "pt_hex": "0001020304050607",
+   "ct_hex": "6ce99ca41cbd747d"
+  },
+  {
+   "id": "published-5",
+   "key_hex": "c8c9cacbcccdcecfd0d1d2d3d4d5d6d7",
+   "pt_hex": "0000000000000000",
+   "ct_hex": "9141c13b72174877"
+  },
+  {
+   "id": "published-6",
+   "key_hex": "c8c9cacbcccdcecfd0d1d2d3d4d5d6d7",
+   "pt_hex": "0001020304050607",
+   "ct_hex": "1aa57c4acccc2434"
+  },
+  {
+   "id": "upstream-0",
+   "key_hex": "00000000000000000000000000000000",
+   "pt_hex": "0000000000000000",
+   "ct_hex": "d79267c208b91327"
+  },
+  {
+   "id": "upstream-1",
+   "key_hex": "ffffffffffffffffffffffffffffffff",
+   "pt_hex": "ffffffffffffffff",
+   "ct_hex": "006a0f44798b17d9"
+  },
+  {
+   "id": "upstream-2",
+   "key_hex": "000102030405060708090a0b0c0d0e0f",
+   "pt_hex": "0001020304050607",
+   "ct_hex": "6ce99ca41cbd747d"
+  },
+  {
+   "id": "upstream-3",
+   "key_hex": "0112233445566778899aabbccddeef00",
+   "pt_hex": "1122334455667788",
+   "ct_hex": "9ac483c9b1398c1a"
+  },
+  {
+   "id": "upstream-4",
+   "key_hex": "03101d2a3744515e6b7885929facb9c6",
+   "pt_hex": "05223f5c7996b3d0",
+   "ct_hex": "2f9dadda90a4f8ab"
+  },
+  {
+   "id": "upstream-5",
+   "key_hex": "0a192837465564738291a0afbecddceb",
+   "pt_hex": "1031527394b5d6f7",
+   "ct_hex": "f612bed53d825e0e"
+  },
+  {
+   "id": "upstream-6",
+   "key_hex": "112233445566778899aabbccddeeff10",
+   "pt_hex": "1b40658aafd4f91e",
+   "ct_hex": "42a6b5ab0e249eb9"
+  },
+  {
+   "id": "upstream-7",
+   "key_hex": "182b3e5164778a9db0c3d6e9fc0f2235",
+   "pt_hex": "264f78a1caf31c45",
+   "ct_hex": "579e9c1f5850822b"
+  },
+  {
+   "id": "upstream-8",
+   "key_hex": "1f34495e73889db2c7dcf1061b30455a",
+   "pt_hex": "315e8bb8e5123f6c",
+   "ct_hex": "a9a9664c5a8f820d"
+  },
+  {
+   "id": "upstream-9",
+   "key_hex": "263d546b8299b0c7def50c233a51687f",
+   "pt_hex": "3c6d9ecf00316293",
+   "ct_hex": "017eb2467aae5502"
+  },
+  {
+   "id": "upstream-10",
+   "key_hex": "2d465f7891aac3dcf50e274059728ba4",
+   "pt_hex": "477cb1e61b5085ba",
+   "ct_hex": "e5da43404af1cc16"
+  },
+  {
+   "id": "upstream-11",
+   "key_hex": "344f6a85a0bbd6f10c27425d7893aec9",
+   "pt_hex": "528bc4fd366fa8e1",
+   "ct_hex": "4630c9ce5060ca1a"
+  }
+ ]
+}

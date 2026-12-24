@@ -1,0 +1,29 @@
+{
+ "algorithm": "zk-sigma-schnorr",
+ "source": "separate Python arithmetic (reference-*)",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "setup_hex": "",
+   "statement_hex": "f6774fb5880eef9dec62448d0a89b95307c145d5ae005aeb5f33fa453691832d",
+   "witness_hex": "3d136f1a20e6f71971941c1ea7b9d02a69e941f97833928d7b3196a623d4c308",
+   "proof_hex": "f08c57b9b2ab0b6de1780e8f6a7e14bca63a93cc4eb42572fbb86d7702a0e425bf2fad76fd703d4072cee9b40d4c9fd6fd653acf1ccc59981905cc41d4340107"
+  },
+  {
+   "id": "reference-1",
+   "setup_hex": "",
+   "statement_hex": "844aa4ef8889f71fe22fa4f9ca3224e0e2278f615a093afe1cfee1c5d38ddc4e",
+   "witness_hex": "f8bf091345ffddb645e3a3bbebb3822d5ff19c400f0ee0ae6c5d426c600edb09",
+   "proof_hex": "cea59a258b25b5f3e222d4aea4f0d422a9c64be1361d5da1138582cdf184ea647f87677c72ab96a03a38aaa79a046ed55ed77ed4af8177415e8fd74eef039400"
+  },
+  {
+   "id": "reference-2",
+   "setup_hex": "",
+   "statement_hex": "068407a9a7bbab347ceb806661e1b902c2cf6da7ddb5e18257c4c87133ce4031",
+   "witness_hex": "2fa761f88af2653653ae6993395fe95b475658a50f00896b6419a1cc519b7209",
+   "proof_hex": "fa8185de7fa6b52769ceffeb8ef62e0ef767ab61c36e018e283c23a976286542e11fc10b2f12c8f97bbb1b63c7299cb668fd5e3a7ce6026170d47e7ae0afa609"
+  }
+ ]
+}

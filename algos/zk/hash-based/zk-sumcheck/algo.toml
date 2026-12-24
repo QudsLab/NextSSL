@@ -1,0 +1,21 @@
+id        = "zk-sumcheck"
+kind      = "zk"
+category  = "zk"
+family    = "hash-based"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# Sumcheck protocol for a product of multilinear polynomials. Arithmetic: the crate above; the scheme steps follow
+# microsoft/Spartan commit d62b961f9497, src/sumcheck.rs, over the scalar field of BLS12-381, with the claims in the
+# clear. Spec: https://doi.org/10.1145/146585.146605. Statement: the tables of up to eight factors over the cube and the
+# claimed sum of their product. There is no witness: the verifier reads the tables once instead of adding up the
+# products.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

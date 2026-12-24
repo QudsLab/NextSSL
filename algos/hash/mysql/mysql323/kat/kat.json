@@ -1,0 +1,88 @@
+{
+ "algorithm": "mysql323",
+ "replay": "registry",
+ "source": "differential against passlib 1.7.4 passlib.hash.mysql323 (independent Python implementation, BSD); fixed and seeded-random passwords; generator D:/Dev/kat_work/import/mysql323_gen.py",
+ "independence": "independent implementation (passlib)",
+ "vectors": [
+  {
+   "id": "passlib-0",
+   "msg_hex": "6d7970617373",
+   "out_hex": "6f8c114b58f2ce9e"
+  },
+  {
+   "id": "passlib-1",
+   "msg_hex": "70617373776f7264",
+   "out_hex": "5d2e19393cc5ef67"
+  },
+  {
+   "id": "passlib-2",
+   "msg_hex": "",
+   "out_hex": "5030573512345671"
+  },
+  {
+   "id": "passlib-3",
+   "msg_hex": "61",
+   "out_hex": "60671c896665c3fa"
+  },
+  {
+   "id": "passlib-4",
+   "msg_hex": "7769746820737061636509616e6420746162",
+   "out_hex": "6e60dd6c34740b6f"
+  },
+  {
+   "id": "passlib-5",
+   "msg_hex": "55c3bc6265722de282ac",
+   "out_hex": "075ebf2c7ab58330"
+  },
+  {
+   "id": "passlib-6",
+   "msg_hex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+   "out_hex": "5592fcdd3aa426a9"
+  },
+  {
+   "id": "passlib-7",
+   "msg_hex": "23a04f0e8cf7abd5e672f7515378cd",
+   "out_hex": "390182d131977cff"
+  },
+  {
+   "id": "passlib-8",
+   "msg_hex": "5b357d09d0429bbd5d11846bcb471e277406132c92896d99693227c0e9aefea11bc3469e16c3c8637531cc64885cbb5dc82133fb7e8e",
+   "out_hex": "0fe5c30230bc744a"
+  },
+  {
+   "id": "passlib-9",
+   "msg_hex": "2a713893f292dc4236675c210303e58c44591e5293168e72997d57d55f22ee1967eb9ef9c9f8402e3fa313f34e46ac54fa8fac7a283d65924b925e8d9ea1",
+   "out_hex": "7031350535a2f2b1"
+  },
+  {
+   "id": "passlib-10",
+   "msg_hex": "621a01757924f7",
+   "out_hex": "2639d7e8379a0182"
+  },
+  {
+   "id": "passlib-11",
+   "msg_hex": "2ddd6f9505e0355dc74ff922f705c71df0799a278b4acd3c4a2687f62d3d66073cf890cbd5b91836e0ac428f9228bbf1249f2e25c9778365989e261a",
+   "out_hex": "4d45487e6e3e291d"
+  },
+  {
+   "id": "passlib-12",
+   "msg_hex": "2a4ce59e96dc5c2019f433f240bb2e",
+   "out_hex": "2258f7647f15c165"
+  },
+  {
+   "id": "passlib-13",
+   "msg_hex": "34045eea660edddf9d7608fa4f45d9548c8e2edd7ba152cd8a4122",
+   "out_hex": "3355da2d1888b178"
+  },
+  {
+   "id": "passlib-14",
+   "msg_hex": "b1ada71ad239aa39452a5ac86bb09d399080399777f21459388932ae79420c44516fddce42dab38a9c2bf9924c3929615f34eb1347fa",
+   "out_hex": "001a114262bf1cdb"
+  },
+  {
+   "id": "passlib-15",
+   "msg_hex": "2223310abec7c53aaf075d22c88ee2",
+   "out_hex": "2fe8504f7efe8234"
+  }
+ ]
+}

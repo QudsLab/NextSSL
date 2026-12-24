@@ -1,0 +1,21 @@
+id        = "commit-pedersen-secp256k1"
+kind      = "zk"
+category  = "zk"
+family    = "commitment"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "k256", version = "=0.14.0", license = "MIT OR Apache-2.0" }
+# Pedersen commitment over secp256k1 with the generator H of libsecp256k1-zkp. Arithmetic: the crate above; the scheme
+# steps follow BlockstreamResearch/secp256k1-zkp commit a2c9ab39ce61, src/modules/generator. Spec: T. P. Pedersen
+# (CRYPTO 1991); G. Maxwell: Confidential transactions. Interface: the statement is the message, the witness is empty,
+# `prove` returns the commitment followed by the opening, and `verify` opens it. Perfectly hiding, computationally
+# binding.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

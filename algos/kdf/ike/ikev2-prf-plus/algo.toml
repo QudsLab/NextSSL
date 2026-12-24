@@ -1,0 +1,22 @@
+id        = "ikev2-prf-plus"
+kind      = "kdf"
+category  = "kdf"
+family    = "ike"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = ["RFC 7296"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "sha2", version = "=0.11.1", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://www.rfc-editor.org/rfc/rfc7296 (spec, MIT OR Apache-2.0); no code taken from it.
+# IKEv2 prf+ (RFC 7296 section 2.13) with HMAC-SHA-256. Spec: https://www.rfc-editor.org/rfc/rfc7296
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 1, max = 1024 }
+salt = 0
+info = { min = 0, max = 65535 }
+out = { min = 1, max = 8160 }

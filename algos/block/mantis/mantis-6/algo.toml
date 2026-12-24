@@ -1,0 +1,24 @@
+id        = "mantis-6"
+kind      = "blockcipher"
+category  = "block"
+family    = "mantis"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/rweather/skinny-c", commit = "99b80702071ee6417e81c4bcfcc07cfc5f1426ba", license = "MIT", files = ["mantis-cipher.c", "mantis-cipher.h", "skinny-internal.h", "LICENSE"] }
+# MANTIS-6 (CRYPTO 2016), 64-bit block, 128-bit key, 64-bit tweak. Spec: https://eprint.iacr.org/2016/660
+
+[params.tweak]
+type = "bytes"
+min = 8
+max = 8
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+block = 8

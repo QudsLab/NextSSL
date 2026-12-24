@@ -1,0 +1,35 @@
+{
+ "algorithm": "psec-kem",
+ "source": "separate Python implementation (reference-*), which gives the P-192 vectors of annex C of the draft of ISO/IEC 18033-2",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "seed_hex": "6c214a33593c90e4a871917f21cf9ec1dfde8c6c3513c33d7b1f2550060cebe65a91836539ea38c8f1fdf0693ecf3bcf",
+   "coins_hex": "084b2b63147a4ddb903e453ca7f7a2ef75ab0c57cfcf7774a8acd4353a3d89eb",
+   "pk_hex": "04a860c141edeed4e342540c995bbe62f29e1ad55a24fad12dbde245d4a9dce1f15430788f945f1abea66c0f18f4c9bb03d11046673788a8ff2920b2b82c669c50",
+   "sk_hex": "58a79801115413fbd74e2422e7829258afd2df78a2c3f50f0bc04db9177090b2",
+   "ct_hex": "04b2d2841b6566e690965286a34ec644fe7889050884375f923037dd5a5046829fcd4f77cc79c255da29c9292508a80eb6e5cae06344c14653a03d402286adf0bdbefe8201c8c73d8fe1f0b119388fe4db9fdb390cdc7b4b5415d240e682f09e91",
+   "ss_hex": "f3a8a05e79b54c2a75fa4cec40d18c6958975000d8ff6f00cce6c6254c3c1cff"
+  },
+  {
+   "id": "reference-1",
+   "seed_hex": "78f5843ee96a445a439ae9cb4d12bb98a389e52abd319efd4e42a1493ce140e879b3ca17e84b0e73cecb65efaf5732de",
+   "coins_hex": "b06db2c2f88dbed27707af5aaad467fb759f1de5bfea708f7513c621e7962bea",
+   "pk_hex": "04fe8c7b5a4e4672fabc0d00697f9f7cc097c02fb6d6a1ba2573e5b9ef9f196cb4c02ba87b157cec73c94933e1cbd56a25f047291386302f9506ba7f2b9fa90ab7",
+   "sk_hex": "adf0ec43daa4f5f22bbaf1c9c51f47abe229a2e97c27792512177da9505e827a",
+   "ct_hex": "04f6235b03857dcc9e6a10e5c878abb9565a25cc5d9508fc48a26708c916ddf9290afc456451685af34a8cdb44d5248bc7d3ccc8510723a5d4388054bea0f2e834aef90cf64387aaf8efe0592aca4a7f4324be7759643111ebad19563586ab4fa4",
+   "ss_hex": "b8e7c263be5b544fd4f2bee1b478579ed131879a2ca44f71d9417f869e857082"
+  },
+  {
+   "id": "reference-2",
+   "seed_hex": "a181e96e6cc5a3a897968e9b8a3571e07d0ac294a94f35dcaa941c0c66616cfcae070c92498b4050101277a8cd87f2e0",
+   "coins_hex": "6bdf3cc8fedb1a8265c527797a5de40c103de7e33155697b2e9b100db1c6e1c2",
+   "pk_hex": "0484e6acef6e6582a21d836024fb9cd9260e806d36e9b6df877063489a21055441bad20de10e9a0509ad77302b79a686e4ef4d508f63b9971486cf6a937b2199b9",
+   "sk_hex": "234d708182dd720d04ce76d457db45631d48ba2154a38ac2cb848990cabac6c3",
+   "ct_hex": "0497c142bcc343f9cd49e336120d044ea704784eaa2b234a1b960fdde528466cb16eafbbecfed9125f8b890bc69ff2c15a95eacefb4e0a1aaaf44c6f40748ed1623b1c94111524d194c178603e518542b8be36f18f149e5b1881ae0e177706405b",
+   "ss_hex": "37cd84c1748611df20b91f96a2b02d2fa68691afbcf9672e77857f54db42d2fc"
+  }
+ ]
+}

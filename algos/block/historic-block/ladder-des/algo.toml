@@ -1,0 +1,18 @@
+id        = "ladder-des"
+kind      = "blockcipher"
+category  = "block"
+family    = "historic-block"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://ftp.nic.funet.fi/pub/crypt/cryptography/symmetric/des/gladman/des.c", sha256 = "c40c742a981d80539acce31c05caf87c9ca724b0d594c527fcbd2bb00056793f", license = "NOASSERTION", files = ["des/des.c", "des/des.h", "des/key.c", "LICENSE"] }
+# Ladder-DES (Ritter 1994): 128-bit block, four-round Feistel network with DES as the round function, four DES keys. Spec: https://en.wikipedia.org/wiki/Ladder-DES
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32
+block = 16

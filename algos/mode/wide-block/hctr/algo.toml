@@ -1,0 +1,21 @@
+id        = "hctr"
+kind      = "blockmode"
+category  = "mode"
+family    = "wide-block"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "aes", version = "=0.9.4", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://doi.org/10.1007/11599548_15 (spec, MIT OR Apache-2.0); no code taken from it.
+# HCTR (Wang, Feng, Wu 2005) with AES-128 and the GHASH field, as in github.com/xurz97/TES. Spec: https://doi.org/10.1007/11599548_15
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32
+nonce = 16
+block = 16

@@ -1,0 +1,20 @@
+id        = "cryptopro-key-wrap"
+kind      = "aead"
+category  = "aead"
+family    = "cryptopro-key-wrap"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/gost-engine/engine", commit = "5b44bcafed9bce7e5468cd1df0754aef38beb7e0", license = "Apache-2.0", files = ["gost89.c", "gost89.h", "gost_keywrap.c", "gost_keywrap.h", "gost_visibility.h", "gost_value_barrier.h", "gost_simd_wipe.h", "gost89_hw.h", "LICENSE"] }
+# CryptoPro key wrap with GOST 28147-89 (TC26 S-box Z). Spec: RFC 4357 section 6.3 and 6.4; RFC 7836 section 4.6
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32
+nonce = 8
+tag = 4

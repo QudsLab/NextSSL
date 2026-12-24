@@ -1,0 +1,20 @@
+id        = "zipcrypto"
+kind      = "blockmode"
+category  = "stream"
+family    = "zipcrypto"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/madler/zlib", commit = "3a4e51569cbdf19726935cd308e69d395d051935", license = "Zlib", files = ["crypt.h", "LICENSE"] }
+# ZipCrypto (traditional PKWARE encryption), password 1 to 256 bytes; the 12-byte header is part of the data. Spec: https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 1, max = 256 }
+nonce = 0
+block = 1

@@ -1,0 +1,24 @@
+[package]
+name = "nextssl-algo-x25519kyber768-draft00"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+# the Kyber768 (round 3) half: the pin named in algo.toml, its `kyber` feature
+libcrux-ml-kem = { version = "=0.0.13", default-features = false, features = ["mlkem768", "kyber"] }
+# the X25519 half: the existing adapter
+nextssl-algo-x25519-s2n = { path = "../../../kex/ecdh/x25519-s2n" }
+
+[dev-dependencies]
+nextssl-core = { workspace = true, features = ["testing"] }
+serde_json.workspace = true
+
+[lints]
+workspace = true

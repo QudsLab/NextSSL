@@ -1,5 +1,15 @@
 {
  "algorithm": "hpke-x25519-sha256-aes256gcm",
- "vectors": [],
- "note": "no vector for this suite published in RFC 9180; never invented"
+ "source": "RFC 9180 test vectors (cfrg/draft-irtf-cfrg-hpke test-vectors.json, via cloudflare/circl@db2e483979aa7c9861462a632d94f7a5da6a38c9), base mode",
+ "independence": "RFC test vectors",
+ "vectors": [
+  {
+   "id": "rfc9180-4",
+   "sk_hex": "497b4502664cfea5d5af0b39934dac72242a74f8480451e1aee7d6a53320333d",
+   "ct_hex": "6c93e09869df3402d7bf231bf540fadd35cd56be14f97178f0954db94b7fc256e5d84cd531cfb583096e7cfa9641bd3079cf3a91cda813c52deb5f512be9931980a41de125a925cdad859d5b7a",
+   "label_hex": "4f6465206f6e2061204772656369616e2055726e",
+   "aad_hex": "436f756e742d30",
+   "msg_hex": "4265617574792069732074727574682c20747275746820626561757479"
+  }
+ ]
 }

@@ -1,0 +1,25 @@
+id        = "sign-boneh-boyen-sdh"
+kind      = "sign"
+category  = "sign"
+family    = "boneh-boyen"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# Boneh-Boyen short signature without random oracles (EUROCRYPT 2004). Arithmetic: the crate above; the scheme steps
+# follow JHUISI/charm commit bf613cc70f9d, charm/schemes/pksig/pksig_boyen.py. Spec: D. Boneh, X. Boyen: Short
+# signatures without random oracles and the SDH assumption in bilinear groups. Groups: BLS12-381, hash to curve: RFC
+# 9380, hash: SHA-512.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 192
+sk = 64
+sig = 80
+seed = 0
+ctx = 0

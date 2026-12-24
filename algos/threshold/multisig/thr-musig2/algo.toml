@@ -1,0 +1,24 @@
+id        = "thr-musig2"
+kind      = "threshold"
+category  = "threshold"
+family    = "multisig"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "k256", version = "=0.14.0", license = "MIT OR Apache-2.0" }
+# MuSig2 two-round multi-signature for BIP 340 keys (BIP 327). Arithmetic: the crate above; the scheme steps follow the
+# reference implementation of BIP 327 (bitcoin/bips, bip-0327/reference.py). Spec: BIP 327; J. Nick, T. Ruffing, Y.
+# Seurin: MuSig2: simple two-round Schnorr multi-signatures (CRYPTO 2021). All n parties sign (t = n). Operation Dkg:
+# everybody makes a key pair and learns all public keys (check them over an authenticated channel). Operation Sign:
+# input `u32be(share_len) || share || message`, two rounds, output a BIP 340 signature under `group_key`.
+
+smoke = "skip"
+smoke_reason = "all parties sign (t = n); the glue test replays the BIP 327 vectors and runs the protocol"
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

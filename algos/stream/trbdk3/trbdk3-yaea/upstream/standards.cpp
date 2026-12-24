@@ -1,0 +1,2 @@
+#define NETSIZE 512
+#define SHOWSIZE NETSIZE/2

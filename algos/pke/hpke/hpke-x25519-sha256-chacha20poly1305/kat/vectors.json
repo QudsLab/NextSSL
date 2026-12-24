@@ -1,5 +1,15 @@
 {
  "algorithm": "hpke-x25519-sha256-chacha20poly1305",
- "vectors": [],
- "note": "no independent vectors imported yet; see algo.toml notes"
+ "source": "RFC 9180 test vectors (cfrg/draft-irtf-cfrg-hpke test-vectors.json, via cloudflare/circl@db2e483979aa7c9861462a632d94f7a5da6a38c9), base mode",
+ "independence": "RFC test vectors",
+ "vectors": [
+  {
+   "id": "rfc9180-8",
+   "sk_hex": "8057991eef8f1f1af18f4a9491d16a1ce333f695d4db8e38da75975c4478e0fb",
+   "ct_hex": "1afa08d3dec047a643885163f1180476fa7ddb54c6a8029ea33f95796bf2ac4a1c5250d8034ec2b784ba2cfd69dbdb8af406cfe3ff938e131f0def8c8b60b4db21993c62ce81883d2dd1b51a28",
+   "label_hex": "4f6465206f6e2061204772656369616e2055726e",
+   "aad_hex": "436f756e742d30",
+   "msg_hex": "4265617574792069732074727574682c20747275746820626561757479"
+  }
+ ]
 }

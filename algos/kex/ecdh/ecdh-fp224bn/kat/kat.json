@@ -1,0 +1,40 @@
+{
+ "algorithm": "ecdh-fp224bn",
+ "source": "outputs of a separate Python implementation (affine formulas) for fixed inputs",
+ "independence": "reference-*: Python integers and affine addition, separate from ark-ec",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "seed_hex": "0ecfdbdaf67125ddeb1d0f4c260c7c01229d7906bcd8819f00aa434d8f6da4b0f035067c88ec4659761db222",
+   "sk_hex": "0af03df8fb39534ebbd9b71eed27ea07867291d7a55238dd73b077a4",
+   "pk_hex": "0477a205a83d115ea03d59f632571d066a27d384bd1e31bb5d66fdb7914d2689a0114b9a436f019dcb63ab348ef385b3e707f362a43752d128",
+   "peer_pk_hex": "04ac01867aab89172d4d158d9a09572a97a1f2b2c7d2ee04ebaa88c7c8c2a1211dadc89d2104fb07300fa2ebd295d64242fc0c33402da54ffb",
+   "ss_hex": "138a1fb771a2e2dd41743b91903023e174973b69d12eb5cf3c012177"
+  },
+  {
+   "id": "reference-1",
+   "seed_hex": "f0bb22908b9118251cedc89ada6672026f61f4e105ac363c2ac1624a0073af14e96055203ef0e3e4fe25acbf",
+   "sk_hex": "c679565d280e610788b3095bf4e24e0ab2a51359ba854ca94f1fefa3",
+   "pk_hex": "04ddb7a370997c85b06e50ac01232cb4a60107bbbd9a180124c1f8fa8156f11d29e11b534a2cb420fafc6871ab511c79f147815775ff18f46f",
+   "peer_pk_hex": "046b116fa4121e5d81347bdf8d424ec362462b4d8f07b3c04f63674cdbebf5c86a2c22d7ace40a4217356f1a38141d5131b189ab3f0556ced3",
+   "ss_hex": "80e73fb49735b08956033dae8bc991fe6938aef936d45549394753cc"
+  },
+  {
+   "id": "reference-2",
+   "seed_hex": "ca4ce3483aa8f40b57caac60a6ca8253425b9d30a92e835b630ffd68301562485c3598e84a8ac3a418c2d896",
+   "sk_hex": "90eb58859d90063e7d886419a00914bce0d3f256644cfbd2a9f0b092",
+   "pk_hex": "04c66d1bfa0f6cd407b40d12450ff2a91aaa5cd4ed903e12a0799bc829f215626e0279fad7c4f6edd2e3c11fee334f930696058edbe9b8d246",
+   "peer_pk_hex": "04064fbe36cdb7abe816795be05faf5bba1ed344f6dd2073eb91222b1629e31485044b46f7f1097358442118404aa89d01eeb1fdd077e78bb5",
+   "ss_hex": "613277e72afff39e72adffa387ab7fad887d39097bf4d4a9daabc550"
+  },
+  {
+   "id": "reference-3",
+   "seed_hex": "00000000000000000000000000000000fffffffffff107288ec29e602c4420db4218082b36c2accff76c58ec",
+   "sk_hex": "fffffffffff107288ec29e602c4420db4218082b36c2accff76c58ec",
+   "pk_hex": "0400000000000000000000000000000000000000000000000000000001fffffffffff107288ec29e602c4520db42180823bb907d1287127831",
+   "peer_pk_hex": "049b3ffcf8689cee0334ed672beb8ccce709ed0461a0fbbd7bea275604077e046c7c1aa09011b170010a730544e18a1c63198e5663d60c7461",
+   "ss_hex": "9b3ffcf8689cee0334ed672beb8ccce709ed0461a0fbbd7bea275604"
+  }
+ ]
+}

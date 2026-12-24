@@ -1,0 +1,34 @@
+id        = "kex-pqxdh"
+kind      = "kem"
+category  = "kem"
+family    = "signal"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "x25519-dalek", version = "=3.0.0", license = "BSD-3-Clause" }
+# PQXDH key agreement (X25519, SHA-512, ML-KEM-1024). Arithmetic: the crate above; the scheme steps follow the
+# specification, revision 3. Spec: https://signal.org/docs/specifications/pqxdh/. Key pair of the responder: identity
+# key, signed prekey, one-time prekey and ML-KEM-1024 prekey (private: 64-byte seed). Ciphertext: identity key and
+# ephemeral key of the initiator, then the KEM ciphertext. The interface of the registry makes a new identity key for
+# every call, so the sender is anonymous there; `initiate` takes the identity key. The signatures of the prekeys are not
+# part of this crate and must be checked by the caller.
+
+[params.info]
+type     = "bytes"
+min      = 0
+max      = 65535
+required = false
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1664
+sk = 160
+ct = 1632
+ss = 32
+seed = 160
+coins = 96

@@ -1,0 +1,20 @@
+id        = "sss-benaloh-leichter"
+kind      = "threshold"
+category  = "threshold"
+family    = "access-structure"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "secret-sharing-rs", version = "=0.6.0", license = "BSD-2-Clause" }
+# Benaloh-Leichter secret sharing by monotone formulas (CRYPTO 1988), threshold formula. Arithmetic: the crate above;
+# the scheme steps follow secret-sharing-rs. Spec: J. Benaloh, J. Leichter: Generalized secret sharing and monotone
+# functions. The formula has one clause per set of t parties, so n is limited to 10. Secrets up to 64 bytes. Test: every
+# subset of the shares for (2,3), (3,5) and (4,4).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

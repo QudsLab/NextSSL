@@ -1,0 +1,22 @@
+id        = "sss-pedersen-vss"
+kind      = "threshold"
+category  = "threshold"
+family    = "vss"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+# Pedersen verifiable secret sharing (CRYPTO 1991), information-theoretically hiding. Arithmetic: the crate above; the
+# scheme steps follow dedis/kyber commit 3194be036a90, share/vss/pedersen. Spec: T. P. Pedersen: Non-interactive and
+# information-theoretic secure verifiable secret sharing. Group: ristretto255, hash: SHA-512. The secret is a scalar: 32
+# bytes little-endian below the group order. Every share carries the public commitments, and `combine` checks each share
+# against them.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32

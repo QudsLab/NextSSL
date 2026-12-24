@@ -1,0 +1,19 @@
+id        = "sss-sskr"
+kind      = "threshold"
+category  = "threshold"
+family    = "sss"
+aliases   = ["sss-bip39-sss"]
+tier      = "candidate"
+status    = "active"
+standards = ["BCR-2020-011"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/BlockchainCommons/bc-sskr", commit = "a6d036c11f9b2ac3c80d39bf607cb3119b065f84", license = "BSD-2-Clause-Patent", files = ["encoding.c", "LICENSE"] }
+# SSKR, Sharded Secret Key Reconstruction (BCR-2020-011). The scheme steps follow
+# src/encoding.c of bc-sskr. Spec:
+# https://github.com/BlockchainCommons/Research/blob/master/papers/bcr-2020-011-sskr.md.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

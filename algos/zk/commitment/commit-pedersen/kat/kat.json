@@ -1,0 +1,29 @@
+{
+ "algorithm": "commit-pedersen",
+ "source": "separate Python arithmetic (reference-*)",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "setup_hex": "",
+   "statement_hex": "8d",
+   "witness_hex": "",
+   "proof_hex": "2e74234fc913901b19cbafb9ca841fe643232b42b97aada037b1834577f083402ecdc96b4e9c81ad3bea1ab291844ee057a9546170e54beb840054ad2916dd0b"
+  },
+  {
+   "id": "reference-1",
+   "setup_hex": "",
+   "statement_hex": "b5cc857b5a20a9dc48f34dbeeb4408b4b81a87048d3ee4f9e037309c8c4d23a9",
+   "witness_hex": "",
+   "proof_hex": "0633bcf4934cfe875ec0af73325dfb9f3b6357c1fa5d037ff388341c0ebace0b4ea7ac1549585329ab36b4a8d831b0eb9319f340c7054fbdb6d5f7de5081000e"
+  },
+  {
+   "id": "reference-2",
+   "setup_hex": "",
+   "statement_hex": "ed23f9f7414accafb2887c5c151813fa8beacda9e267ed16173dc30160ee6b2aed247676d903fd1b62092c022101ed7c4172c0699b94da634e7d5e734dc25361c6542a02dd704c4f62cc430cf5d03ea8264edb3b579709305f39bbc555e03a7c4a2a64aae2ff14a44c32c130ff0c6bdbeab8ad0f1e8365c52e86e3b7e45532b585ad3718df8d61f110c0d904fbe3477d51218c4091f37ac70b412dcbd11661d4bf2b6f432c31a19f33fa9d392785ab926d02daf89d9701982b578809e6d5d3624decae91fba96661",
+   "witness_hex": "",
+   "proof_hex": "142cc88561d601c14a94132900a910c063a31856863be371f6e8025df9738c369d3c32b6cbab00324a4a5f9ae81f915e390ffa0848cdbfd9be4b64cacbe54f03"
+  }
+ ]
+}

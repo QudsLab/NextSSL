@@ -1,0 +1,20 @@
+id        = "aes-128-kw"
+kind      = "blockmode"
+category  = "mode"
+family    = "aes-kw"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["RFC 3394", "NIST SP 800-38F", "FIPS 197"]
+fips      = true
+copyleft  = false
+upstream  = { crate = "aes-kw", version = "=0.3.1", license = "MIT OR Apache-2.0" }
+# encrypt = wrap, decrypt = unwrap, no nonce. A failed integrity check is AuthenticationFailed and no key bytes are released.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 0
+block = 16

@@ -1,0 +1,22 @@
+id        = "rsa-multi-prime"
+kind      = "pke"
+category  = "pke"
+family    = "rsa-oaep"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = ["RFC 8017 multi-prime RSA"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# RSAES-OAEP with a modulus of three primes. Arithmetic: the crate above; the scheme steps follow RFC 8017. Spec: RFC 8017.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 384
+sk = 384
+ct = 384
+out = { min = 0, max = 318 }
+ctx = { min = 0, max = 65536 }

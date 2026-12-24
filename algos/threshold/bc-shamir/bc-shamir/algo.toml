@@ -1,0 +1,20 @@
+id        = "bc-shamir"
+kind      = "threshold"
+category  = "threshold"
+family    = "bc-shamir"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = ["SLIP-0039 (raw Shamir layer)"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/BlockchainCommons/bc-shamir", commit = "5ef667f556a7df3214157448ceb4f9a51406e0ce", license = "BSD-2-Clause-Patent", files = ["src/shamir.c", "src/interpolate.c", "src/hazmat.c", "LICENSE"] }
+# Blockchain Commons bc-shamir verbatim (C). Its HMAC-SHA-256 and memzero come from compat/ (RustCrypto hmac 0.12.1 + sha2 0.10.9).
+# Secret 16..=32 bytes and even, 1 <= t <= n <= 16 (the upstream limits). A share is t || x || y; the 4-byte digest share inside the
+# scheme detects a wrong or corrupted share set. Not the SSKR row (sss-bip39-sss): SSKR wraps this scheme in a share header.
+# Evidence: 15 split/combine vectors, differential against python-shamir-mnemonic 0.3.0 (kat/kat.json).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

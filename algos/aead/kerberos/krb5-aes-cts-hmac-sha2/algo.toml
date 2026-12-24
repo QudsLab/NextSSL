@@ -1,0 +1,22 @@
+id        = "krb5-aes-cts-hmac-sha2"
+kind      = "aead"
+category  = "aead"
+family    = "kerberos"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = ["RFC 8009"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "aes", version = "=0.9.4", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://www.rfc-editor.org/rfc/rfc8009 (spec, MIT OR Apache-2.0); no code taken from it.
+# Kerberos 5 encryption type aes128-cts-hmac-sha256-128 (RFC 8009). Spec: https://www.rfc-editor.org/rfc/rfc8009
+# Nonce: the random confounder that Kerberos encrypts in front of the message (it is not sent; a different one on open fails). AAD: the key usage number, 4 bytes big-endian
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 16
+tag = 32

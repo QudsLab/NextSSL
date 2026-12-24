@@ -1,0 +1,158 @@
+{
+ "algorithm": "fe1-fpe",
+ "source": "published-*: Botan src/tests/data/fpe_fe1.vec (moduli below 2^63); reference-*: Python version written from the specification (reproduces the published vectors)",
+ "independence": "published-*: from the named source; reference-*: second implementation",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "params": {
+    "modulus": 100000
+   },
+   "key_hex": "aabb",
+   "nonce_hex": "ccdd",
+   "pt_hex": "000000000000029a",
+   "ct_hex": "000000000000bc26"
+  },
+  {
+   "id": "published-1",
+   "params": {
+    "modulus": 100000
+   },
+   "key_hex": "aabb",
+   "nonce_hex": "ccdd",
+   "pt_hex": "000000000000bc26",
+   "ct_hex": "0000000000010fc7"
+  },
+  {
+   "id": "published-2",
+   "params": {
+    "modulus": 1000000000
+   },
+   "key_hex": "00112233445566778899aabbccddeeff",
+   "nonce_hex": "0123456789",
+   "pt_hex": "000000000085bf7d",
+   "ct_hex": "0000000037c53d7e"
+  },
+  {
+   "id": "published-3",
+   "params": {
+    "modulus": 1000000000
+   },
+   "key_hex": "00112233445566778899aabbccddeeff",
+   "nonce_hex": "0123456789",
+   "pt_hex": "000000000085bf7e",
+   "ct_hex": "000000000f6e7b35"
+  },
+  {
+   "id": "published-4",
+   "params": {
+    "modulus": 100000000000
+   },
+   "key_hex": "00112233445566778899aabbccddeeff",
+   "nonce_hex": "0123456789",
+   "pt_hex": "000000000085bf7d",
+   "ct_hex": "00000000407f492c"
+  },
+  {
+   "id": "reference-0",
+   "params": {
+    "modulus": 6
+   },
+   "key_hex": "f7043f2c6c5546e5ef",
+   "nonce_hex": "",
+   "pt_hex": "0000000000000004",
+   "ct_hex": "0000000000000002"
+  },
+  {
+   "id": "reference-1",
+   "params": {
+    "modulus": 100
+   },
+   "key_hex": "e7baa7f69f28a5f192649c52",
+   "nonce_hex": "64",
+   "pt_hex": "0000000000000023",
+   "ct_hex": "000000000000001a"
+  },
+  {
+   "id": "reference-2",
+   "params": {
+    "modulus": 1000000
+   },
+   "key_hex": "63f959d9917d3c57567aa92ea27b99",
+   "nonce_hex": "48a3",
+   "pt_hex": "00000000000d3a73",
+   "ct_hex": "000000000008a87a"
+  },
+  {
+   "id": "reference-3",
+   "params": {
+    "modulus": 1000000000
+   },
+   "key_hex": "bdcff268b15fec76c68a99fc6dbd6baa511b",
+   "nonce_hex": "b0306c",
+   "pt_hex": "0000000007132623",
+   "ct_hex": "000000001dce166b"
+  },
+  {
+   "id": "reference-4",
+   "params": {
+    "modulus": 999999999
+   },
+   "key_hex": "1705512047e6259a89c062fdc5692fc9c06150b983",
+   "nonce_hex": "a0c8b825",
+   "pt_hex": "0000000008c6de18",
+   "ct_hex": "000000000a4d7573"
+  },
+  {
+   "id": "reference-5",
+   "params": {
+    "modulus": 1099511627776
+   },
+   "key_hex": "48612256072695a014f42fd37702ce90dc7a2158b29606c4",
+   "nonce_hex": "70993a4346",
+   "pt_hex": "000000a7305fbc12",
+   "ct_hex": "00000004175158a5"
+  },
+  {
+   "id": "reference-6",
+   "params": {
+    "modulus": 10000000000000000
+   },
+   "key_hex": "0604228d251b084ac226167065dca88a4e3b5c50cf2e7556fff441",
+   "nonce_hex": "472f641cd36e",
+   "pt_hex": "002148207ca530e2",
+   "ct_hex": "00171a4c4111f020"
+  },
+  {
+   "id": "reference-7",
+   "params": {
+    "modulus": 1000000000000000000
+   },
+   "key_hex": "49186e300fcaa13efd567c7373f7d89a485e11065221126cb325828bba84",
+   "nonce_hex": "b05c7b45f0d243",
+   "pt_hex": "0a93dc15f63ff718",
+   "ct_hex": "026a30be27d16456"
+  },
+  {
+   "id": "reference-8",
+   "params": {
+    "modulus": 2592007776
+   },
+   "key_hex": "0c1b427a57e969a7021c2876c73cce25fc27c04d880d797f898d7802c6ad6c566e",
+   "nonce_hex": "229c6ddf4fbd9f83",
+   "pt_hex": "00000000636d3798",
+   "ct_hex": "0000000067a9d608"
+  },
+  {
+   "id": "reference-9",
+   "params": {
+    "modulus": 208827064576
+   },
+   "key_hex": "8875de34d41f6eeb1c3080bc41416141048167a4cd86357e6bd569352fb31ba070cd3d21",
+   "nonce_hex": "a102e57ad679d8b4c7",
+   "pt_hex": "00000009523050c3",
+   "ct_hex": "0000001aecab30c9"
+  }
+ ]
+}

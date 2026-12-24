@@ -1,0 +1,19 @@
+id        = "sss-brickell"
+kind      = "threshold"
+category  = "threshold"
+family    = "linear"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "secret-sharing-rs", version = "=0.6.0", license = "BSD-2-Clause" }
+# Brickell vector-space secret sharing (1989), threshold access structure. Arithmetic: the crate above; the scheme steps
+# follow secret-sharing-rs. Spec: E. Brickell: Some ideal secret sharing schemes. The player vectors are (1, x, x^2,
+# ...). Secrets up to 64 bytes. Test: every subset of the shares for (2,3), (3,5) and (4,4).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

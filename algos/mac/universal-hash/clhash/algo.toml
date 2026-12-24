@@ -1,0 +1,19 @@
+id        = "clhash"
+kind      = "mac"
+category  = "mac"
+family    = "universal-hash"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/lemire/clhash", commit = "c35030af08df1503e7b880435a804431f7ac73ca", license = "Apache-2.0", files = ["src/clhash.c", "include/clhash.h", "LICENSE"] }
+# CLHASH (Lemire, Kaser): 64-bit almost-universal hash over GF(2^64). Spec: https://doi.org/10.1007/s13389-015-0110-5
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 1064
+tag = 8

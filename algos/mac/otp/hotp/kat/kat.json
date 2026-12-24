@@ -1,0 +1,140 @@
+{
+ "algorithm": "hotp",
+ "source": "RFC 4226 appendix D; outputs of a Python version over hashlib/hmac and the cryptography package for fixed inputs",
+ "independence": "published-*: RFC 4226 appendix D; reference-*: a Python version over hashlib/hmac and the cryptography package, separate from the code under test",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "key_hex": "3132333435363738393031323334353637383930",
+   "msg_hex": "0000000000000000",
+   "tag_hex": "373535323234"
+  },
+  {
+   "id": "published-1",
+   "key_hex": "3132333435363738393031323334353637383930",
+   "msg_hex": "0000000000000001",
+   "tag_hex": "323837303832"
+  },
+  {
+   "id": "published-2",
+   "key_hex": "3132333435363738393031323334353637383930",
+   "msg_hex": "0000000000000002",
+   "tag_hex": "333539313532"
+  },
+  {
+   "id": "published-3",
+   "key_hex": "3132333435363738393031323334353637383930",
+   "msg_hex": "0000000000000003",
+   "tag_hex": "393639343239"
+  },
+  {
+   "id": "published-4",
+   "key_hex": "3132333435363738393031323334353637383930",
+   "msg_hex": "0000000000000004",
+   "tag_hex": "333338333134"
+  },
+  {
+   "id": "published-5",
+   "key_hex": "3132333435363738393031323334353637383930",
+   "msg_hex": "0000000000000005",
+   "tag_hex": "323534363736"
+  },
+  {
+   "id": "published-6",
+   "key_hex": "3132333435363738393031323334353637383930",
+   "msg_hex": "0000000000000006",
+   "tag_hex": "323837393232"
+  },
+  {
+   "id": "published-7",
+   "key_hex": "3132333435363738393031323334353637383930",
+   "msg_hex": "0000000000000007",
+   "tag_hex": "313632353833"
+  },
+  {
+   "id": "published-8",
+   "key_hex": "3132333435363738393031323334353637383930",
+   "msg_hex": "0000000000000008",
+   "tag_hex": "333939383731"
+  },
+  {
+   "id": "published-9",
+   "key_hex": "3132333435363738393031323334353637383930",
+   "msg_hex": "0000000000000009",
+   "tag_hex": "353230343839"
+  },
+  {
+   "id": "reference-0",
+   "key_hex": "03",
+   "msg_hex": "05223f5c7996b3d0",
+   "tag_hex": "303734333539"
+  },
+  {
+   "id": "reference-1",
+   "key_hex": "0a1928374655",
+   "msg_hex": "1031527394b5d6f7",
+   "tag_hex": "373439353630"
+  },
+  {
+   "id": "reference-2",
+   "key_hex": "112233445566778899aabb",
+   "msg_hex": "1b40658aafd4f91e",
+   "tag_hex": "353835303839"
+  },
+  {
+   "id": "reference-3",
+   "key_hex": "182b3e5164778a9db0c3d6e9fc0f2235",
+   "msg_hex": "264f78a1caf31c45",
+   "tag_hex": "353733363032"
+  },
+  {
+   "id": "reference-4",
+   "key_hex": "1f34495e73889db2c7dcf1061b30455a6f8499aec3",
+   "msg_hex": "315e8bb8e5123f6c",
+   "tag_hex": "313632343734"
+  },
+  {
+   "id": "reference-5",
+   "key_hex": "263d546b8299b0c7def50c233a51687f96adc4dbf20920374e65",
+   "msg_hex": "3c6d9ecf00316293",
+   "tag_hex": "303338393534"
+  },
+  {
+   "id": "reference-6",
+   "key_hex": "2d465f7891aac3dcf50e274059728ba4bdd6ef08213a536c859eb7d0e9021b",
+   "msg_hex": "477cb1e61b5085ba",
+   "tag_hex": "343539323934"
+  },
+  {
+   "id": "reference-7",
+   "key_hex": "344f6a",
+   "msg_hex": "528bc4fd366fa8e1",
+   "tag_hex": "363935313336"
+  },
+  {
+   "id": "reference-8",
+   "key_hex": "3b587592afcce906",
+   "msg_hex": "5d9ad714518ecb08",
+   "tag_hex": "383532363035"
+  },
+  {
+   "id": "reference-9",
+   "key_hex": "4261809fbeddfc1b3a597897b6",
+   "msg_hex": "68a9ea2b6cadee2f",
+   "tag_hex": "393534373437"
+  },
+  {
+   "id": "reference-10",
+   "key_hex": "496a8baccdee0f30517293b4d5f61738597a",
+   "msg_hex": "73b8fd4287cc1156",
+   "tag_hex": "323431393031"
+  },
+  {
+   "id": "reference-11",
+   "key_hex": "507396b9dcff2245688baed1f4173a5d80a3c6e90c2f52",
+   "msg_hex": "7ec71059a2eb347d",
+   "tag_hex": "363635313439"
+  }
+ ]
+}

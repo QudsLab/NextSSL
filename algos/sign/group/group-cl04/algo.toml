@@ -1,0 +1,26 @@
+id        = "group-cl04"
+kind      = "sign"
+category  = "sign"
+family    = "group"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# Camenisch-Lysyanskaya pairing-based signature, scheme A (CRYPTO 2004). Arithmetic: the crate above; the scheme steps
+# follow JHUISI/charm commit bf613cc70f9d, charm/schemes/pksig/pksig_cl04.py. Spec: J. Camenisch, A. Lysyanskaya:
+# Signature schemes and anonymous credentials from bilinear maps. Groups: BLS12-381, hash to curve: RFC 9380, hash:
+# SHA-512. A signature can be randomized by multiplying its three points with one number: the building block of
+# anonymous credentials.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 96
+sk = 64
+sig = 288
+seed = 0
+ctx = 0

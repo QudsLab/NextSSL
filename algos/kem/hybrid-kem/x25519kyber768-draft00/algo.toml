@@ -1,0 +1,27 @@
+id        = "x25519kyber768-draft00"
+kind      = "kem"
+category  = "kem"
+family    = "hybrid-kem"
+aliases   = ["kem-x25519kyber768-draft00", "X25519Kyber768Draft00"]
+tier      = "legacy"
+status    = "active"
+standards = ["draft-tls-westerbaan-xyber768d00 (TLS group 0x6399)"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "libcrux-ml-kem", version = "=0.0.13", license = "Apache-2.0" }
+# Kyber768 round 3 from libcrux-ml-kem 0.0.13 (feature kyber), X25519 from the x25519-s2n adapter; our code: split and
+# concatenation only. Tier legacy:
+# superseded by X25519MLKEM768 (0x11EC) and no longer offered by browsers; kept for interop with older peers.
+# Evidence: registry replay of 3 vectors built from the official NIST round-3 Kyber768 KAT (seeds rebuilt from the KAT
+# AES-256 CTR-DRBG, so keygen is checked too) and OpenSSL 4.0.3 X25519.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1216
+sk = 2432
+ct = 1120
+ss = 64
+seed = 96
+coins = 64

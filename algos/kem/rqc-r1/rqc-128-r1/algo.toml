@@ -1,0 +1,23 @@
+id        = "rqc-128-r1"
+kind      = "kem"
+category  = "kem"
+family    = "rqc-r1"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://csrc.nist.gov/CSRC/media/Projects/Post-Quantum-Cryptography/documents/round-1/submissions/RQC.zip", sha256 = "8ae564f81a032b78d553abe59cfa163be659262d19e6194fff4401918c75280b", license = "NOASSERTION", files = ["src/api.h", "src/gabidulin.c", "src/gabidulin.h", "src/kem.c", "src/parameters.h", "src/parsing.c", "src/parsing.h", "src/q_polynomial.c", "src/q_polynomial.h", "src/rqc.c", "src/rqc.h", "src/ffi/ffi.h", "src/ffi/ffi_elt.c", "src/ffi/ffi_elt.h", "src/ffi/ffi_field.c", "src/ffi/ffi_field.h", "src/ffi/ffi_vec.c", "src/ffi/ffi_vec.h", "lib/hash/hash.c", "lib/hash/hash.h", "lib/rng/rng.c", "lib/rng/rng.h", "LICENSE"] }
+# RQC-128, NIST round 1 submission of 2017. The package needs the x86 code of mpfq; a portable field layer (compat/) replaces it and is checked with the answer file of the package. Spec: https://pqc-rqc.org/
+
+[kat]
+files = ["kat/nist.json", "kat/kat.json"]
+
+[sizes]
+pk    = 786
+sk    = 826
+ct    = 1556
+ss    = 64
+seed  = 0
+coins = 0

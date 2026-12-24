@@ -1,0 +1,20 @@
+id        = "bigcrypt"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "crypt"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "pwhash", version = "=1.0.0", license = "MIT" }
+# Reference for the construction or string format: https://foss.heptapod.net/python-libs/passlib (1.7.4, BSD-3-Clause); no code taken from it.
+# HP-UX/Digital Unix `bigcrypt` (chained DES crypt, 8 characters per block). Rust glue over published primitives; the string format follows the upstream named above.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+salt = 2
+out = { min = 13, max = 178 }

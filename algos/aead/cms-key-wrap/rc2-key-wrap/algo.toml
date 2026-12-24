@@ -1,0 +1,22 @@
+id        = "rc2-key-wrap"
+kind      = "aead"
+category  = "aead"
+family    = "cms-key-wrap"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = ["RFC 3217"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "rc2", version = "=0.9.0", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://www.rfc-editor.org/rfc/rfc3217 (spec, MIT OR Apache-2.0); no code taken from it.
+# CMS RC2 key wrap (RFC 3217 section 4): one 128-bit RC2 key. Spec: https://www.rfc-editor.org/rfc/rfc3217
+# Effective key length 128 bits. Only 16-byte content keys: the output length then is fixed
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 15
+tag = 24

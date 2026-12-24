@@ -1,0 +1,22 @@
+id        = "neptune"
+kind      = "blockcipher"
+category  = "permutation"
+family    = "neptune"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint", version = "=0.4.8", license = "MIT OR Apache-2.0" }
+# Neptune permutation over the BN254 scalar field, t = 4, 6 external and 68 internal rounds.
+# Specification / source: https://eprint.iacr.org/2021/1695; https://github.com/Al-Kindi-0/mono plain_impls/src/neptune
+# A public permutation in the block cipher interface: empty key, block = the whole state; the inverse is not offered (Unsupported).
+# Constants: SHAKE128("Neptune" || p) with rejection, as in neptune_params.rs.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 0
+block = 128

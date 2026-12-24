@@ -1,0 +1,21 @@
+id        = "xex"
+kind      = "blockmode"
+category  = "mode"
+family    = "xts"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "aes", version = "=0.9.4", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://doi.org/10.1007/978-3-540-30539-2_2 (spec, MIT OR Apache-2.0); no code taken from it.
+# XEX (Rogaway 2004) with AES-128: tweak 2^i E_K(N), i = 1, 2, .... Spec: https://doi.org/10.1007/978-3-540-30539-2_2
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 16
+block = 16

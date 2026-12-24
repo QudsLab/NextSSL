@@ -1,0 +1,27 @@
+id        = "ibe-waters09-dual"
+kind      = "pke"
+category  = "pke"
+family    = "ibe"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# Waters dual system identity-based encryption (CRYPTO 2009). Arithmetic: the crate above; the scheme steps follow
+# JHUISI/charm commit bf613cc70f9d, charm/schemes/ibenc/ibenc_waters09.py. Spec: B. Waters: Dual system encryption:
+# realizing fully secure IBE and HIBE under simple assumptions. The label is the identity. The private key is the master
+# key of the key authority; `extract` makes the key of one user, and `decrypt` accepts either. The scheme encapsulates a
+# random element of the target group; the data part is a SHA-512 stream with a tag over header and data. Groups:
+# BLS12-381 (the paper uses a symmetric pairing), hash to curve: RFC 9380.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = { min = 1, max = 1048576 }
+sk = { min = 1, max = 1048576 }
+ct = { min = 1, max = 1048576 }
+out = { min = 0, max = 65536 }
+ctx = { min = 1, max = 255 }

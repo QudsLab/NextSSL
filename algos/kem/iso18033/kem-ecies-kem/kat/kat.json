@@ -1,0 +1,35 @@
+{
+ "algorithm": "kem-ecies-kem",
+ "source": "separate Python implementation (reference-*), which gives the P-192 vectors of annex C of the draft of ISO/IEC 18033-2",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "seed_hex": "d221fd653d0ede2a800c38a5d03e40d414c514cea8f258e27bac7f5f666d8f28c8a83cbc85f3ffaeae14357fbe89f997",
+   "coins_hex": "c82bc18144b5d522da057dd26b8fc25bc4c4ddaa86fdec6e14c837a93fa857140ef7cc0203da87f10b475ba31499ed40",
+   "pk_hex": "0482956cb42dd9d41381f9beaac2bdc7ef5223b9909d479ab2ff7e5a3ce29735573bda03d16c7a84a62d59480657376247e43329777208906e6e20f0d7bfbaa9c3",
+   "sk_hex": "0ce5e914e18bb8f3f84665236ce994eb2ab936e7e68c06cea8be8da94e0fd343",
+   "ct_hex": "0476ae0c9790a1ccb52c384a7c8ed274b2026b253de921450196f732c3c73cce4cd508faf6340c236f4adef74c9da6815e9e04ea36c989ad0dff578446368f5ad5",
+   "ss_hex": "b8964bd90ceb2188fe54ce76d51869cd9e4f11b9541d8b31407fb8a01ed06b84"
+  },
+  {
+   "id": "reference-1",
+   "seed_hex": "8f2595d2bf96380abc85415c854c161919a84e5dd024c89ebd5067a825dffc4e781bda71c7eebe28da004e3268f6c1ab",
+   "coins_hex": "0ad03c1e78334a4449dd207fa8987cff18e15f933b4b86aae237f1907481fe9a31440a927dafd5180ef64f43706225f5",
+   "pk_hex": "04d36b4cf9787a083f21d05197d2515aee7333753dcab807c8a345da1c4a8d576605a4e3ed65a57f5117140b917baa2741f5b750c836ea235aa8e475ac304731ef",
+   "sk_hex": "75bd6a74d464d88028daf6dfa1ebf4cead21ea9defe28ac0f1265115b3fc1369",
+   "ct_hex": "042b61feb5149e325a02b4be75bc278ddb2cb6166f8acbb9812a2bf5f96533a34a05f5aa72cfd0915025da49a15082600166c874b722160a253f736ad47ea1ada6",
+   "ss_hex": "ad5cf6fb03caffbf33189bd10d58d5cd113e376844a2a999996b1c993c5296e7"
+  },
+  {
+   "id": "reference-2",
+   "seed_hex": "08217ff52e9dcf340dfa7b878608c36a6bfb185e3118901ed0df83e58d5cd560933c3d06d807a608f5d99a7ff007c146",
+   "coins_hex": "76cc9d4610e7e2aaff844ce2039ec11719c4b6b574d5e8cf8f345e931a8f55ee2f461328b758a6401df49c14db45aa73",
+   "pk_hex": "04b83cfe7fc1ce5bbef96b978ffb293705938dacccb5406198053a2de8aada41962492d0492242a95a80a27bad55a6d8cb68cf547832a57ee86aea99be84823a22",
+   "sk_hex": "bd661c8c968ae797779905b761d8ab559271ab5c8bdc4ce8e8c1f6ac218be78a",
+   "ct_hex": "04b4be4bdf98de4c59e84ea0758b112020c3f5f5da5429bd747832d4c34752eb290f59c816de84254a05bbcfa6e002bad50b37701c41d457a6c42111937951f37a",
+   "ss_hex": "bf1ece7ec0d86d078c0a02a59c02c1abd758fde942803734a7f854d4f02bc945"
+  }
+ ]
+}

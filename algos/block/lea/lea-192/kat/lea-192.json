@@ -1,5 +1,68 @@
 {
  "algorithm": "lea-192",
- "vectors": [],
- "note": "no published vectors matched; never invented."
+ "source": "LEA reference test vectors (lea_vs.c) from Crypto++ TestVectors/lea.txt, first ECB block of each entry (weidai11/cryptopp@a0156e22fa567099de09778cc7a0a16019db0941)",
+ "independence": "KISA reference vectors",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "lea-vs-0",
+   "key_hex": "1437af533069bd7525c1560c78bad2a1e534671c007ef27c",
+   "pt_hex": "1cb4f4cb6c4bdb5168ea8409727bfd51",
+   "ct_hex": "69725c6df912f8b70eb511e6663c5870"
+  },
+  {
+   "id": "lea-vs-1",
+   "key_hex": "ba838fe55faefc0ed7af051790462f01d7a2c778faea2405",
+   "pt_hex": "a9172c84a2041ad98ec87edf254384a1",
+   "ct_hex": "c6c5f98e4c633e7463518815bf9087c0"
+  },
+  {
+   "id": "lea-vs-2",
+   "key_hex": "9f65b0ae082b9a73683929e014a0f3c1f5b5ce242e1f9310",
+   "pt_hex": "fe2e2174e86fa45e127d176dec190789",
+   "ct_hex": "b465597f4dd76e342f8fca5d0d095ca9"
+  },
+  {
+   "id": "lea-vs-3",
+   "key_hex": "523dd99b8854a4479632355a5262b7dcf1589f012705ed5b",
+   "pt_hex": "8ea9ae4f4ce9c6c6f121ec249efbf67e",
+   "ct_hex": "104d15c2618a9da9af8c563a4cb1e14e"
+  },
+  {
+   "id": "lea-vs-4",
+   "key_hex": "5edc346904b296cf6bf3b418e9ab35db0a47a11133a924ca",
+   "pt_hex": "857c8f1f04c5a068f9bb83af95d99864",
+   "ct_hex": "72223a93942f7359fe5e516a05c8e841"
+  },
+  {
+   "id": "lea-vs-5",
+   "key_hex": "f2a1e6cde17e8e540eee986c6c282c280b0c7b8a3cb700ae",
+   "pt_hex": "f754054579346a453122a2dfddf0feb2",
+   "ct_hex": "3ed82167994a687b8b4f5ff8dbcb0f15"
+  },
+  {
+   "id": "lea-vs-6",
+   "key_hex": "a02a0e8a923392621aaa4445c2fab3182e502c81b7aa809d",
+   "pt_hex": "553107f6c2c8e5afdce58c024c9f83ed",
+   "ct_hex": "5277cf7e992f5bdc4eaeba7dc00bfe36"
+  },
+  {
+   "id": "lea-vs-7",
+   "key_hex": "2fecf7bea180bd2c5b8b35371ed5d904ccce29a38423f042",
+   "pt_hex": "0f8fc8a07bf4e0c505aafdf13d16bfd2",
+   "ct_hex": "1eab3c4e6b81f928d93389d808eaab91"
+  },
+  {
+   "id": "lea-vs-8",
+   "key_hex": "8f52b920073183cf13036a3ba8f7b71bf1999289f5ecc4b3",
+   "pt_hex": "74b9c1d31126e561b78afe8635800bd5",
+   "ct_hex": "a466c6a0e7d3e3a3756b591c8f5302e2"
+  },
+  {
+   "id": "lea-vs-9",
+   "key_hex": "514b8bf141f560412413ed1e40e34ec23a89e99036a4ac4a",
+   "pt_hex": "3e259684e86179593365fe5cb389e9d1",
+   "ct_hex": "6239867f34d57b91729410f93797c69e"
+  }
+ ]
 }

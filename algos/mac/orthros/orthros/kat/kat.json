@@ -1,0 +1,80 @@
+{
+ "algorithm": "orthros",
+ "source": "outputs of the pinned upstream code (https://github.com/hadipourh/universalattacks@1ca03e3e3c41) for fixed inputs. first nibble = high half of the first byte",
+ "independence": "upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "upstream-0",
+   "key_hex": "03101d2a3744515e6b7885929facb9c6",
+   "msg_hex": "05223f5c7996b3d0ed0a2744617e9bb8",
+   "tag_hex": "8cf4d139ad30043e062d01ba75dad03d"
+  },
+  {
+   "id": "upstream-1",
+   "key_hex": "0a192837465564738291a0afbecddceb",
+   "msg_hex": "1031527394b5d6f718395a7b9cbddeff",
+   "tag_hex": "5476d9c773317d4018f5f4cf7f93e001"
+  },
+  {
+   "id": "upstream-2",
+   "key_hex": "112233445566778899aabbccddeeff10",
+   "msg_hex": "1b40658aafd4f91e43688db2d7fc2146",
+   "tag_hex": "1a523880fbbbc907587d097acb435516"
+  },
+  {
+   "id": "upstream-3",
+   "key_hex": "182b3e5164778a9db0c3d6e9fc0f2235",
+   "msg_hex": "264f78a1caf31c456e97c0e9123b648d",
+   "tag_hex": "9ceda638725ee8cdd49f2edb3028d0d4"
+  },
+  {
+   "id": "upstream-4",
+   "key_hex": "1f34495e73889db2c7dcf1061b30455a",
+   "msg_hex": "315e8bb8e5123f6c99c6f3204d7aa7d4",
+   "tag_hex": "f957402ee90ca154fbb8f600eaad396a"
+  },
+  {
+   "id": "upstream-5",
+   "key_hex": "263d546b8299b0c7def50c233a51687f",
+   "msg_hex": "3c6d9ecf00316293c4f5265788b9ea1b",
+   "tag_hex": "8aebedca63277394d902ce497fc1e1ca"
+  },
+  {
+   "id": "upstream-6",
+   "key_hex": "2d465f7891aac3dcf50e274059728ba4",
+   "msg_hex": "477cb1e61b5085baef24598ec3f82d62",
+   "tag_hex": "a9e319fac59bbdceb00c507b30e649d8"
+  },
+  {
+   "id": "upstream-7",
+   "key_hex": "344f6a85a0bbd6f10c27425d7893aec9",
+   "msg_hex": "528bc4fd366fa8e11a538cc5fe3770a9",
+   "tag_hex": "b80c85eebb6aee78a75eaaa70824cb84"
+  },
+  {
+   "id": "upstream-8",
+   "key_hex": "3b587592afcce90623405d7a97b4d1ee",
+   "msg_hex": "5d9ad714518ecb084582bffc3976b3f0",
+   "tag_hex": "a7453872e18949784f6931461fc805bd"
+  },
+  {
+   "id": "upstream-9",
+   "key_hex": "4261809fbeddfc1b3a597897b6d5f413",
+   "msg_hex": "68a9ea2b6cadee2f70b1f23374b5f637",
+   "tag_hex": "15217749ef98c2b11d1725caa24f7290"
+  },
+  {
+   "id": "upstream-10",
+   "key_hex": "496a8baccdee0f30517293b4d5f61738",
+   "msg_hex": "73b8fd4287cc11569be0256aaff4397e",
+   "tag_hex": "6f976befb361a31b9b6f9b77b4e5634e"
+  },
+  {
+   "id": "upstream-11",
+   "key_hex": "507396b9dcff2245688baed1f4173a5d",
+   "msg_hex": "7ec71059a2eb347dc60f58a1ea337cc5",
+   "tag_hex": "9f51fa04f5392412f566703e9b345be0"
+  }
+ ]
+}

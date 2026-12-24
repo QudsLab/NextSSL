@@ -1,0 +1,37 @@
+id        = "slip39"
+kind      = "threshold"
+category  = "threshold"
+family    = "slip39"
+aliases   = ["sss-shamir-gf256", "slip-0039"]
+tier      = "research"
+status    = "active"
+standards = ["SLIP-0039"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "slip39-core", version = "=0.1.5", license = "Apache-2.0" }
+# SLIP-0039 (Shamir secret sharing for mnemonic codes) through slip39-core 0.1.5, planned row sss-shamir-gf256.
+# A share is the mnemonic as UTF-8 text (20 words for a 16-byte secret, 33 for 32 bytes). split makes one group of t-of-n
+# (n <= 16, t = 1 only with n = 1, as SLIP-0039 requires); combine also accepts multi-group sets (all groups and members the
+# set needs, no more, no fewer). Passphrase and iteration exponent are parameters. 45 official vectors (kat/kat.json).
+
+[params.passphrase]
+type = "bytes"
+min  = 0
+max  = 255
+
+[params.iteration_exponent]
+type    = "u32"
+min     = 0
+max     = 15
+default = 1
+
+[params.max_iteration_exponent]
+type    = "u32"
+min     = 0
+max     = 15
+default = 6
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

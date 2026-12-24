@@ -1,0 +1,116 @@
+{
+ "algorithm": "grain-128a-mac",
+ "source": "the first two are tag(m0) of Table 3 of the Grain-128a paper; the others are computed with a separate Python version that also gives these; outputs of the pinned upstream code (https://github.com/rweather/lightweight-crypto@x) for fixed inputs. key = K (16) || IV (12, first bit 1)",
+ "independence": "published-or-reference-*: the first two are tag(m0) of Table 3 of the Grain-128a paper; the others are computed with a separate Python version that also gives these; upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-or-reference-0",
+   "key_hex": "00000000000000000000000000000000800000000000000000000000",
+   "msg_hex": "",
+   "tag_hex": "4ff6a6c1"
+  },
+  {
+   "id": "published-or-reference-1",
+   "key_hex": "0123456789abcdef123456789abcdef08123456789abcdef12345678",
+   "msg_hex": "",
+   "tag_hex": "d2d1bda8"
+  },
+  {
+   "id": "published-or-reference-2",
+   "key_hex": "0102030405060708090a0b0c0d0e0f10810102030405060708090a0b",
+   "msg_hex": "00010203040506",
+   "tag_hex": "0e969fcc"
+  },
+  {
+   "id": "published-or-reference-3",
+   "key_hex": "02030405060708090a0b0c0d0e0f10118102030405060708090a0b0c",
+   "msg_hex": "000102030405060708090a0b0c0d",
+   "tag_hex": "b07e1aa9"
+  },
+  {
+   "id": "published-or-reference-4",
+   "key_hex": "05060708090a0b0c0d0e0f10111213148105060708090a0b0c0d0e0f",
+   "msg_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122",
+   "tag_hex": "16e8a8b2"
+  },
+  {
+   "id": "published-or-reference-5",
+   "key_hex": "0c0d0e0f101112131415161718191a1b810c0d0e0f10111213141516",
+   "msg_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f50515253",
+   "tag_hex": "5fa6e298"
+  },
+  {
+   "id": "upstream-0",
+   "key_hex": "03101d2a3744515e6b7885929facb9c6d3e0edfa0714212e3b485562",
+   "msg_hex": "",
+   "tag_hex": "c6ef1570"
+  },
+  {
+   "id": "upstream-1",
+   "key_hex": "0a192837465564738291a0afbecddcebfa091827364554637281909f",
+   "msg_hex": "10",
+   "tag_hex": "83496ee6"
+  },
+  {
+   "id": "upstream-2",
+   "key_hex": "112233445566778899aabbccddeeff10a132435465768798a9bacbdc",
+   "msg_hex": "1b40658aafd4f9",
+   "tag_hex": "4d7d9c90"
+  },
+  {
+   "id": "upstream-3",
+   "key_hex": "182b3e5164778a9db0c3d6e9fc0f2235c85b6e8194a7bacde0f30619",
+   "msg_hex": "264f78a1caf31c45",
+   "tag_hex": "d46bf58a"
+  },
+  {
+   "id": "upstream-4",
+   "key_hex": "1f34495e73889db2c7dcf1061b30455aef8499aec3d8ed02172c4156",
+   "msg_hex": "315e8bb8e5123f6c99c6f3204d7aa7",
+   "tag_hex": "6de59a02"
+  },
+  {
+   "id": "upstream-5",
+   "key_hex": "263d546b8299b0c7def50c233a51687f96adc4dbf20920374e657c93",
+   "msg_hex": "3c6d9ecf00316293c4f5265788b9ea1b",
+   "tag_hex": "9b85e9a6"
+  },
+  {
+   "id": "upstream-6",
+   "key_hex": "2d465f7891aac3dcf50e274059728ba4bdd6ef08213a536c859eb7d0",
+   "msg_hex": "477cb1e61b5085baef24598ec3f82d6297",
+   "tag_hex": "03310c60"
+  },
+  {
+   "id": "upstream-7",
+   "key_hex": "344f6a85a0bbd6f10c27425d7893aec9e4ff1a35506b86a1bcd7f20d",
+   "msg_hex": "528bc4fd366fa8e11a538cc5fe3770a9e21b548dc6ff3871aae31c558ec70039",
+   "tag_hex": "54b9f8e3"
+  },
+  {
+   "id": "upstream-8",
+   "key_hex": "3b587592afcce90623405d7a97b4d1ee8b2845627f9cb9d6f3102d4a",
+   "msg_hex": "5d9ad714518ecb084582bffc3976b3f02d6aa7e4215e9bd815528fcc094683c0fd",
+   "tag_hex": "bc47cf4f"
+  },
+  {
+   "id": "upstream-9",
+   "key_hex": "4261809fbeddfc1b3a597897b6d5f413b251708faecdec0b2a496887",
+   "msg_hex": "68a9ea2b6cadee2f70b1f23374b5f63778b9fa3b7cbdfe3f80c1024384c5064788c90a4b8ccd0e4f90d1125394d5165798d91a5b9cdd1e5fa0e12263a4e52667",
+   "tag_hex": "c46484fb"
+  },
+  {
+   "id": "upstream-10",
+   "key_hex": "496a8baccdee0f30517293b4d5f61738d97a9bbcddfe1f406182a3c4",
+   "msg_hex": "73b8fd4287cc11569be0256aaff4397ec3084d92d71c61a6eb3075baff4489ce13589de2276cb1f63b80c50a4f94d91e63a8ed3277bc01468bd0155a9fe4296eb3",
+   "tag_hex": "d3e41d1e"
+  },
+  {
+   "id": "upstream-11",
+   "key_hex": "507396b9dcff2245688baed1f4173a5d80a3c6e90c2f527598bbde01",
+   "msg_hex": "7ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a539ce52e77c009529be42d76bf08519ae32c75be075099e22b74bd064f98e12a73bc054e97e02972bb044d96df2871ba034c95de2770b9024b94dd266fb8014a93dc256eb7004992db246db6ff4891da236cb5fe4790d9226bb4fd468fd8216ab3fc458ed72069b2fb448dd61f68b1fa438cd51e67b0f9428bd41d66aff8418ad31c65aef74089d21b64adf63f88d11a63acf53e87d01962abf43d",
+   "tag_hex": "36a97941"
+  }
+ ]
+}

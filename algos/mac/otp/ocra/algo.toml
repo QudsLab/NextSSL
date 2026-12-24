@@ -1,0 +1,20 @@
+id        = "ocra"
+kind      = "mac"
+category  = "mac"
+family    = "otp"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = ["RFC 6287"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "sha2", version = "=0.11.1", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://www.rfc-editor.org/rfc/rfc6287 (spec, MIT OR Apache-2.0); no code taken from it.
+# OCRA (RFC 6287) challenge-response codes. Spec: https://www.rfc-editor.org/rfc/rfc6287
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 1, max = 128 }
+tag = { min = 4, max = 10 }

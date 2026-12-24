@@ -1,0 +1,21 @@
+id        = "zk-hyrax"
+kind      = "zk"
+category  = "zk"
+family    = "commitment"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# Hyrax multilinear polynomial commitment over BLS12-381 G1. Arithmetic: the crate above; the scheme steps follow
+# hadasz/plonkish_basefold commit c29f08653121, plonkish_backend/src/pcs/multilinear/hyrax.rs and ipa.rs. Spec:
+# https://eprint.iacr.org/2017/1132. No trusted setup. The commitment has one point for each row of 4 values. Statement:
+# commitment, point (2 to 4 coordinates) and value. Witness: the values of the polynomial on the corners of the cube;
+# bit k of the index belongs to coordinate k. The opening does not hide the polynomial.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

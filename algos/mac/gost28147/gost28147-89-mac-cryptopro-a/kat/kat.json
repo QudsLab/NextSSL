@@ -1,5 +1,39 @@
 {
  "algorithm": "gost28147-89-mac-cryptopro-a",
- "vectors": [],
- "note": "not extracted yet"
+ "source": "gost-engine test_gost2814789.c at af2b7e69e855572202420ffc36bae06ccd70796b",
+ "independence": "independent (vectors computed by CryptoPro CSP and other implementations, per the comment on each test case)",
+ "gen": "gost_kat_gen.py",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "tcs[6] testimit1 (Calculated by libcapi10, CryptoPro CSP 3.6R2, Mac OSX): 32-bit MAC, zero IV",
+   "key_hex": "9d05b79e90cad00a2cdad22ef4e86f5cf5dc37681985b3bfaa18c1c3050a91a2",
+   "msg_hex": "b5a1f0e3ce2f021d676194345c41e36e",
+   "tag_hex": "f81f08a3"
+  },
+  {
+   "id": "tcs[12] testimit3 (Calculated by libcapi10, CryptoPro CSP 3.6R2, Mac OSX): 32-bit MAC, zero IV",
+   "key_hex": "a9b637cc6d9b2f25b0df47045068b0274127586abd0a6e502fc6fcc03e2942a5",
+   "msg_hex": "1debe6790a5900e68e5c",
+   "tag_hex": "317c16e4"
+  },
+  {
+   "id": "tcs[13] testimit4 (Calculated by libcapi10, CryptoPro CSP 3.6R2, Mac OSX): 32-bit MAC, zero IV",
+   "key_hex": "b06c48230a6ef4ec27980123a7d8bf6089efade88f79148c185c9adaef0bdda0",
+   "msg_hex": "ef068f14c904",
+   "tag_hex": "e972aebf"
+  },
+  {
+   "id": "tcs[15] testimit6 (Calculated by libcapi10, CryptoPro CSP 3.6R2, Mac OSX): 32-bit MAC, zero IV",
+   "key_hex": "423581910ba999ffd943f8c619551f2f2d4540201e1d327ab1076b4f4590d980",
+   "msg_hex": "f3b229d27a370312",
+   "tag_hex": "6e15fae8"
+  },
+  {
+   "id": "tcs[16] testimit7 (Calculated by libcapi10, CryptoPro CSP 3.6R2, Mac OSX): 32-bit MAC, zero IV",
+   "key_hex": "26cbb9f00c629faa4a1db6300901568966d4e40efef6106b6ce8043ae3614b19",
+   "msg_hex": "",
+   "tag_hex": "00000000"
+  }
+ ]
 }

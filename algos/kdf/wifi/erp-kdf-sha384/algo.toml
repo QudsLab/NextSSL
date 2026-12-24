@@ -1,0 +1,22 @@
+id        = "erp-kdf-sha384"
+kind      = "kdf"
+category  = "kdf"
+family    = "wifi"
+aliases   = ["rfc5295-kdf-sha384"]
+tier      = "standard"
+status    = "active"
+standards = ["RFC 5295 section 3.1.2 (EAP key derivation, HMAC-SHA-384 PRF+)"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://w1.fi/cgit/hostap", commit = "0c4d1511cd249a69b014b09d231fd88449dd6a27", license = "BSD-3-Clause", files = ["src/utils/build_config.h", "src/utils/common.h", "src/utils/os.h", "src/utils/wpa_debug.h", "src/utils/wpabuf.h", "src/crypto/crypto.h", "src/crypto/md5.h", "src/crypto/sha384-kdf.c", "src/crypto/sha384.c", "src/crypto/sha384-internal.c", "src/crypto/sha512-internal.c", "src/crypto/sha384.h", "src/crypto/sha384_i.h", "src/crypto/sha512_i.h", "COPYING", "README", "LICENSE"] }
+# hostap hmac_sha384_kdf() compiled verbatim; shim.c and compat/ are ours (calls and headers only, see upstream/ORIGIN.md).
+# RFC 5295 key derivation with HMAC-SHA-384 (hostap hmac_sha384_kdf). Key = K, salt = data, info = label (no NUL bytes).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 1, max = 4096 }
+salt = { min = 0, max = 65536 }
+info = { min = 0, max = 1024 }
+out = { min = 1, max = 12240 }

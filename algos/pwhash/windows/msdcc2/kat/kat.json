@@ -1,0 +1,272 @@
+{
+ "algorithm": "msdcc2",
+ "source": "published vectors: known_correct_hashes of the passlib 1.7.4 test suite; reference: passlib 1.7.4 with random input",
+ "independence": "published-*: from the named source; reference-*: independent implementation",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "op": "pw_verify",
+   "password_hex": "7465737431",
+   "salt_hex": "7465737431",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "$DCC2$10240#test1#607bbe89611e37446e736f7856515bf8"
+  },
+  {
+   "id": "published-1",
+   "op": "pw_verify",
+   "password_hex": "7165727774",
+   "salt_hex": "4a6f65",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "$DCC2$10240#Joe#e09b38f84ab0be586b730baf61781e30"
+  },
+  {
+   "id": "published-2",
+   "op": "pw_verify",
+   "password_hex": "3132333435",
+   "salt_hex": "4a6f65",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "$DCC2$10240#Joe#6432f517a900b3fc34ffe57f0f346e16"
+  },
+  {
+   "id": "published-3",
+   "op": "pw_verify",
+   "password_hex": "",
+   "salt_hex": "62696e",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "$DCC2$10240#bin#c0cbe0313a861062e29f92ede58f9b36"
+  },
+  {
+   "id": "published-4",
+   "op": "pw_verify",
+   "password_hex": "77303074",
+   "salt_hex": "6e696e657465656e5f63686172616374657273",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "$DCC2$10240#nineteen_characters#87136ae0a18b2dafe4a41d555425b2ed"
+  },
+  {
+   "id": "published-5",
+   "op": "pw_verify",
+   "password_hex": "77303074",
+   "salt_hex": "656967687465656e63686172616374657273",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "$DCC2$10240#eighteencharacters#fc5df74eca97afd7cd5abb0032496223"
+  },
+  {
+   "id": "published-6",
+   "op": "pw_verify",
+   "password_hex": "6c6f6e6770617373776f7264",
+   "salt_hex": "7477656e74795858585f63686172616374657273",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "$DCC2$10240#twentyXXX_characters#cfc6a1e33eb36c3d4f84e4c2606623d2"
+  },
+  {
+   "id": "published-7",
+   "op": "pw_verify",
+   "password_hex": "6c6f6e6770617373776f7264",
+   "salt_hex": "7477656e74796f6e65585f63686172616374657273",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "$DCC2$10240#twentyoneX_characters#99ff74cea552799da8769d30b2684bee"
+  },
+  {
+   "id": "published-8",
+   "op": "pw_verify",
+   "password_hex": "6c6f6e6770617373776f7264",
+   "salt_hex": "7477656e747974776f58585f63686172616374657273",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "$DCC2$10240#twentytwoXX_characters#0a721bdc92f27d7fb23b87a445ec562f"
+  },
+  {
+   "id": "published-9",
+   "op": "pw_verify",
+   "password_hex": "7465737432",
+   "salt_hex": "5445535432",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "$DCC2$10240#TEST2#c6758e5be7fc943d00b97972a8a97620"
+  },
+  {
+   "id": "published-10",
+   "op": "pw_verify",
+   "password_hex": "7465737433",
+   "salt_hex": "7465737433",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "$DCC2$10240#test3#360e51304a2d383ea33467ab0b639cc4"
+  },
+  {
+   "id": "published-11",
+   "op": "pw_verify",
+   "password_hex": "7465737434",
+   "salt_hex": "7465737434",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "$DCC2$10240#test4#6f79ee93518306f071c47185998566ae"
+  },
+  {
+   "id": "published-12",
+   "op": "pw_verify",
+   "password_hex": "c3bc",
+   "salt_hex": "6a6f65",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "$DCC2$10240#joe#bdb80f2c4656a8b8591bd27d39064a54"
+  },
+  {
+   "id": "published-13",
+   "op": "pw_verify",
+   "password_hex": "e282ace282ac",
+   "salt_hex": "6a6f65",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "$DCC2$10240#joe#1e1e20f482ff748038e47d801d0d1bda"
+  },
+  {
+   "id": "published-14",
+   "op": "pw_verify",
+   "password_hex": "c3bcc3bc",
+   "salt_hex": "61646d696e",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "$DCC2$10240#admin#0839e4a07c00f18a8c65cf5b985b9e73"
+  },
+  {
+   "id": "published-15",
+   "op": "pw_verify",
+   "password_hex": "74c3a1d091e28493c999",
+   "salt_hex": "626f62",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "$DCC2$10240#bob#cad511dc9edefcf69201da72efb6bb55"
+  },
+  {
+   "id": "reference-0",
+   "op": "pw_verify",
+   "password_hex": "785961386974",
+   "salt_hex": "37",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "$DCC2$10240#7#5aa1b167a197cd2fcf73a830f860be3a"
+  },
+  {
+   "id": "reference-1",
+   "op": "pw_verify",
+   "password_hex": "2464746e4679416f62547559",
+   "salt_hex": "43753a6f74794f2b5131",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "$DCC2$10240#Cu:otyO+Q1#13867d041b0e77265f49a00e2c19ea3c"
+  },
+  {
+   "id": "reference-2",
+   "op": "pw_verify",
+   "password_hex": "475953624b3439476e712b6c722b6a6578",
+   "salt_hex": "4c4a432e",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "$DCC2$10240#LJC.#fa059617caa0ec63fe28973a57de06b3"
+  },
+  {
+   "id": "reference-3",
+   "op": "pw_verify",
+   "password_hex": "2d36732669264a736c3b6371",
+   "salt_hex": "6d5a2b6a366246",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "$DCC2$10240#mZ+j6bF#8b6e6d7ab65cf3f4898cc9733ef595a1"
+  },
+  {
+   "id": "reference-4",
+   "op": "pw_verify",
+   "password_hex": "3d52583c3a336748264a4e7743443a73583c7140",
+   "salt_hex": "706c4b3b78593063246d",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "$DCC2$10240#plK;xY0c$m#5e04286857db5572d42cac80c03424e1"
+  },
+  {
+   "id": "reference-5",
+   "op": "pw_verify",
+   "password_hex": "544f772d6376324671566f494d6926502469736731213d2b",
+   "salt_hex": "526252317458",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "$DCC2$10240#RbR1tX#beac1d4c2e2bf0fea9e686d94d3be113"
+  },
+  {
+   "id": "reference-6",
+   "op": "pw_verify",
+   "password_hex": "557849386e5a617a4b443b40494f3e",
+   "salt_hex": "6b70",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "$DCC2$10240#kp#d45b282584c5746cb291d88abe483027"
+  },
+  {
+   "id": "reference-7",
+   "op": "pw_verify",
+   "password_hex": "546737577365",
+   "salt_hex": "3f6e6d",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "$DCC2$10240#?nm#d36a091d9ea6edf56dc778c31e8bbeaa"
+  }
+ ]
+}

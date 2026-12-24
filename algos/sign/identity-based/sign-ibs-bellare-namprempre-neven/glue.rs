@@ -1,0 +1,215 @@
+//! Schnorr identity-based signature of Bellare, Namprempre and Neven (EUROCRYPT 2004), BNN-IBS. The scheme steps follow
+//! the paper, section 7.3; the big-number or group arithmetic is the crate named in algo.toml. Group: ristretto255,
+//! hash: SHA-512. Public key: master public key and identity. `generate` makes a master key and a random identity;
+//! `extract` is the key generation centre.
+
+use curve25519_dalek::{
+    ristretto::{CompressedRistretto, RistrettoPoint},
+    scalar::Scalar,
+};
+use nextssl_core::{
+    EntropySource, Error, Len, Params, PrivateKey, PublicKey, Result, Seed, Sign, Signature, Sizes,
+    Zeroizing,
+};
+use sha2::{Digest, Sha512};
+
+const PK: Len = Len::fixed(64);
+const SK: Len = Len::fixed(96);
+const SIG: Len = Len::fixed(96);
+const CTX: Len = Len::fixed(0);
+/// Domain separation of every hash.
+const LABEL: &[u8] = b"nextssl-sign-ibs-bellare-namprempre-neven-v1";
+
+/// Key generation centre: the key of a 32-byte identity (hash longer names first) under the master key.
+pub fn extract(
+    master: &Scalar,
+    id: &[u8],
+    rng: &mut dyn EntropySource,
+) -> Result<([u8; 32], Scalar)> {
+    let r = draw(rng)?;
+    let com = enc(&RistrettoPoint::mul_base(&r));
+    Ok((com, r + master * challenge(&[b"1", &com, id])))
+}
+
+/// Decodes a group element (canonical encodings only).
+fn point(b: &[u8]) -> Result<RistrettoPoint> {
+    CompressedRistretto::from_slice(b)
+        .ok()
+        .and_then(|p| p.decompress())
+        .ok_or(Error::InvalidInput("not a ristretto255 element"))
+}
+fn enc(p: &RistrettoPoint) -> [u8; 32] {
+    p.compress().to_bytes()
+}
+/// Decodes a scalar below the group order.
+fn scalar(b: &[u8]) -> Result<Scalar> {
+    <[u8; 32]>::try_from(b)
+        .ok()
+        .and_then(|b| Option::from(Scalar::from_canonical_bytes(b)))
+        .ok_or(Error::InvalidInput("not a scalar below the group order"))
+}
+/// A uniform non-zero scalar.
+fn draw(rng: &mut dyn EntropySource) -> Result<Scalar> {
+    let mut b = Zeroizing::new([0u8; 64]);
+    for _ in 0..100 {
+        rng.fill(&mut b[..])?;
+        let s = Scalar::from_bytes_mod_order_wide(&b);
+        if s != Scalar::ZERO {
+            return Ok(s);
+        }
+    }
+    Err(Error::EntropyFailure(
+        "the entropy source gave no usable scalar",
+    ))
+}
+/// SHA-512(LABEL || parts) as a scalar.
+fn challenge(parts: &[&[u8]]) -> Scalar {
+    let mut h = Sha512::new_with_prefix(LABEL);
+    for p in parts {
+        h.update(p);
+    }
+    Scalar::from_bytes_mod_order_wide(&h.finalize().into())
+}
+
+fn generate(rng: &mut dyn EntropySource) -> Result<(Vec<u8>, Zeroizing<Vec<u8>>)> {
+    let x = draw(rng)?;
+    let mut id = [0u8; 32];
+    rng.fill(&mut id)?;
+    let (com, s) = extract(&x, &id, rng)?;
+    let pk = [enc(&RistrettoPoint::mul_base(&x)), id].concat();
+    Ok((pk, Zeroizing::new([com, s.to_bytes(), id].concat())))
+}
+
+fn sign(sk: &[u8], msg: &[u8], rng: &mut dyn EntropySource) -> Result<Vec<u8>> {
+    let (com, rest) = sk.split_at(32);
+    let (s, id) = (scalar(&rest[..32])?, &rest[32..]);
+    let y = draw(rng)?;
+    let yy = enc(&RistrettoPoint::mul_base(&y));
+    let z = y + s * challenge(&[b"2", com, &yy, id, msg]);
+    Ok([com, &yy, &z.to_bytes()].concat())
+}
+
+fn verify(pk: &[u8], msg: &[u8], sig: &[u8]) -> Result<bool> {
+    let x = point(&pk[..32])?;
+    let id = &pk[32..];
+    let (com, rest) = sig.split_at(32);
+    let (Ok(r), Ok(y), Ok(z)) = (point(com), point(&rest[..32]), scalar(&rest[32..])) else {
+        return Ok(false);
+    };
+    let user = r + x * challenge(&[b"1", com, id]);
+    Ok(RistrettoPoint::mul_base(&z) == y + user * challenge(&[b"2", com, &rest[..32], id, msg]))
+}
+
+struct S;
+
+impl Sign for S {
+    fn sizes(&self) -> Sizes {
+        Sizes {
+            pk: Some(PK),
+            sk: Some(SK),
+            sig: Some(SIG),
+            seed: Some(Len::fixed(0)),
+            ctx: Some(CTX),
+            ..Sizes::NONE
+        }
+    }
+
+    fn keygen_from_seed(&self, _seed: &Seed) -> Result<(PublicKey, PrivateKey)> {
+        Err(Error::Unsupported)
+    }
+
+    fn keygen(&self, rng: &mut dyn EntropySource) -> Result<(PublicKey, PrivateKey)> {
+        let (pk, sk) = generate(rng)?;
+        Ok((
+            PublicKey::from_bytes(&pk, PK)?,
+            PrivateKey::from_bytes(&sk, SK)?,
+        ))
+    }
+
+    fn sign(
+        &self,
+        sk: &PrivateKey,
+        msg: &[u8],
+        ctx: &[u8],
+        rng: &mut dyn EntropySource,
+    ) -> Result<Signature> {
+        SK.check("sk", sk.len())?;
+        CTX.check("ctx", ctx.len())?;
+        Signature::from_vec(sign(sk.as_bytes(), msg, rng)?, SIG)
+    }
+
+    fn verify(&self, pk: &PublicKey, msg: &[u8], ctx: &[u8], sig: &Signature) -> Result<bool> {
+        PK.check("pk", pk.len())?;
+        SIG.check("sig", sig.len())?;
+        CTX.check("ctx", ctx.len())?;
+        verify(pk.as_bytes(), msg, sig.as_bytes())
+    }
+}
+
+/// Registry constructor. No parameters.
+pub fn new(_params: &Params) -> Result<Box<dyn Sign>> {
+    Ok(Box::new(S))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn unhex(v: &serde_json::Value) -> Vec<u8> {
+        let s = v.as_str().unwrap();
+        (0..s.len())
+            .step_by(2)
+            .map(|i| u8::from_str_radix(&s[i..i + 2], 16).unwrap())
+            .collect()
+    }
+
+    /// A deterministic stream of any length (test only).
+    struct Stream(u64);
+    impl EntropySource for Stream {
+        fn fill(&mut self, out: &mut [u8]) -> Result<()> {
+            for o in out {
+                self.0 = self
+                    .0
+                    .wrapping_mul(6364136223846793005)
+                    .wrapping_add(1442695040888963407);
+                *o = (self.0 >> 56) as u8;
+            }
+            Ok(())
+        }
+    }
+
+    #[test]
+    fn kat_json() {
+        let j: serde_json::Value = serde_json::from_str(include_str!("kat/kat.json")).unwrap();
+        for v in j["vectors"].as_array().unwrap() {
+            let (pk, msg) = (unhex(&v["pk_hex"]), unhex(&v["msg_hex"]));
+            assert!(
+                verify(&pk, &msg, &unhex(&v["sig_hex"])).unwrap(),
+                "{}",
+                v["id"]
+            );
+            let sig = sign(&unhex(&v["sk_hex"]), &msg, &mut Stream(4)).unwrap();
+            assert!(verify(&pk, &msg, &sig).unwrap(), "{}", v["id"]);
+        }
+    }
+
+    #[test]
+    fn round_trip() {
+        let (pk, sk) = S.keygen(&mut Stream(5)).unwrap();
+        let mut sig = S
+            .sign(&sk, b"message", &[], &mut Stream(6))
+            .unwrap()
+            .as_bytes()
+            .to_vec();
+        assert!(verify(pk.as_bytes(), b"message", &sig).unwrap());
+        assert!(!verify(pk.as_bytes(), b"massage", &sig).unwrap());
+        for i in [0, sig.len() / 2, sig.len() - 1] {
+            sig[i] ^= 1;
+            assert!(
+                !verify(pk.as_bytes(), b"message", &sig).unwrap_or(false),
+                "byte {i}"
+            );
+            sig[i] ^= 1;
+        }
+    }
+}

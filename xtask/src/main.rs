@@ -64,8 +64,8 @@ enum ParamDefault {
 
 /// One `[params.<name>]` table. Types: `u32`, `u64`, `bytes`, `str` (these need `max`), and
 /// `enum` (closed string set `values`, optional `default` that must be one of them).
-/// A `required` param has no default; it must be a `str` with a `test_value` so generic tests
-/// can instantiate the algorithm.
+/// A `required` param has no default; it must be a `str` or `bytes` (hex) with a `test_value` so generic
+/// tests can instantiate the algorithm.
 #[derive(Debug, Deserialize, Serialize, Clone)]
 #[serde(deny_unknown_fields)]
 struct Param {
@@ -571,11 +571,12 @@ fn validate_param(name: &str, p: &Param) -> Res<()> {
     if p.required && p.default.is_some() {
         return Err("required and default are exclusive".into());
     }
-    if p.test_value.is_some() && !(p.ty == "str" && p.required) {
-        return Err("test_value is only for required str params".into());
+    let text = matches!(p.ty.as_str(), "str" | "bytes");
+    if p.test_value.is_some() && !(text && p.required) {
+        return Err("test_value is only for required str and bytes params".into());
     }
-    if p.required && !(p.ty == "str" && p.test_value.is_some()) {
-        return Err("a required param must be type str with a test_value".into());
+    if p.required && !(text && p.test_value.is_some()) {
+        return Err("a required param must be type str or bytes with a test_value".into());
     }
     if p.ty == "enum" {
         if p.max.is_some() || p.min != 0 {
@@ -622,8 +623,13 @@ fn validate_param(name: &str, p: &Param) -> Res<()> {
     if p.ty == "u32" && max > u64::from(u32::MAX) {
         return Err("max exceeds u32".into());
     }
-    if let (Some(tv), "str") = (&p.test_value, p.ty.as_str()) {
-        if (tv.len() as u64) < p.min || (tv.len() as u64) > max {
+    if let Some(tv) = &p.test_value {
+        let hex = p.ty == "bytes";
+        if hex && (tv.len() % 2 != 0 || !tv.bytes().all(|b| b.is_ascii_hexdigit())) {
+            return Err("test_value of a bytes param must be hex".into());
+        }
+        let len = (tv.len() / if hex { 2 } else { 1 }) as u64;
+        if len < p.min || len > max {
             return Err("test_value length outside min..=max".into());
         }
     }
@@ -1591,6 +1597,15 @@ mod param_tests {
         assert!(validate_param("hrp", &long).is_err());
         let num = param("type = \"u32\"\nmin = 1\nmax = 2\nrequired = true\n");
         assert!(validate_param("n", &num).is_err());
+        let bytes = |v: &str| {
+            param(&format!(
+                "type = \"bytes\"\nmin = 1\nmax = 2\nrequired = true\ntest_value = \"{v}\"\n"
+            ))
+        };
+        assert!(validate_param("b", &bytes("00ff")).is_ok());
+        for bad in ["", "0", "0g", "000000"] {
+            assert!(validate_param("b", &bytes(bad)).is_err());
+        }
         let mut a = Algo::__test_default();
         a.params.insert("hrp".into(), ok);
         assert!(gen_registry(&[a])

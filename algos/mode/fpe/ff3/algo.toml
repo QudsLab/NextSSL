@@ -1,0 +1,27 @@
+id        = "ff3"
+kind      = "blockmode"
+category  = "mode"
+family    = "fpe"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = ["NIST SP 800-38G"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "aes", version = "=0.9.4", license = "MIT OR Apache-2.0" }
+# FF3 format-preserving encryption with AES. Spec: NIST SP 800-38G (FF3 withdrawn)
+# One byte per digit. Broken by Durak and Vaudenay (CRYPTO 2017) and withdrawn by NIST.
+
+[params.radix]
+type = "u64"
+min = 2
+max = 256
+default = 10
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 16, max = 32 }
+nonce = 8
+block = 1

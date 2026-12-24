@@ -1,0 +1,18 @@
+id        = "rescue-prime"
+kind      = "hash"
+category  = "hash"
+family    = "rescue-prime"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/KULeuven-COSIC/Marvellous", commit = "b265d9a98d85c4f856a0ba2590045ac03dc241c2", license = "MIT", files = ["rescue_prime.sage", "LICENSE"] }
+# Rescue-Prime over the Goldilocks field, m = 12, capacity 4, 128-bit security, 8 rounds: variable-length hash of field elements. Spec: https://eprint.iacr.org/2020/1143; https://github.com/KULeuven-COSIC/Marvellous rescue_prime.sage
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+out = 64

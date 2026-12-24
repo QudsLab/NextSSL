@@ -1,0 +1,26 @@
+id        = "sign-bbs-plus"
+kind      = "sign"
+category  = "sign"
+family    = "bbs"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# BBS+ signature (Au, Susilo, Mu, SCN 2006; Camenisch, Drijvers, Lehmann 2016) of one or several messages. Arithmetic:
+# the crate above; the scheme steps follow hyperledger-archives/ursa commit c29fdaa96bbe, libzmix/bbs/src/signature.rs.
+# Spec: J. Camenisch, M. Drijvers, A. Lehmann: Anonymous attestation using the strong Diffie Hellman assumption
+# revisited (ePrint 2016/663). Groups: BLS12-381, hash to curve: RFC 9380, hash: SHA-512. `sign_messages` signs a list
+# of messages with one signature.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 96
+sk = 32
+sig = 112
+seed = 0
+ctx = 0

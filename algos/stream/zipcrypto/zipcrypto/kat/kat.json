@@ -1,0 +1,113 @@
+{
+ "algorithm": "zipcrypto",
+ "source": "independent implementation: _ZipDecrypter of the CPython module zipfile; outputs of the pinned upstream code (https://github.com/madler/zlib@3a4e51569cbd) for fixed inputs",
+ "independence": "published-*: independent implementation: _ZipDecrypter of the CPython module zipfile; upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "key_hex": "70617373776f7264",
+   "nonce_hex": "",
+   "pt_hex": "ed662db541ecd415b1d0f2ab5f0160d1b42176f27af9012a949ff94ba4c28d211cc64946e81c37e9",
+   "ct_hex": "030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d14"
+  },
+  {
+   "id": "published-1",
+   "key_hex": "01ff80",
+   "nonce_hex": "",
+   "pt_hex": "40c539b1024859562df24e509f39b231afbac6c534f0e1b11a54a74fd3897ec9580818b33f0ff4003606312a60789f1f45efbff62992cfcbddf087b898e4a6c7bb",
+   "ct_hex": "030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3"
+  },
+  {
+   "id": "published-2",
+   "key_hex": "4e65787453534c4e65787453534c4e65787453534c4e65787453534c4e65787453534c4e65787453534c4e65787453534c4e65787453534c4e65787453534c",
+   "nonce_hex": "",
+   "pt_hex": "2b989bcfe413657cbe1660f75acf053c2d5c8218b73ccdb1d58fbf10a08bb2d2d47a981f4ccf55c650beb6b3ecefd8e705a4ce8ce1e6cd4bdfa52d7e81ebe6d534cca3a87a49299956fe5a79e201ab4c69042a0d03aa41b62b61f376c193409e6c63cddfd7869ad5a747da173e28e8d775286a4a30a45f4dc3dc2941d6534783a69431cef7427dcd60119efd5ccbabf1e3d833a44a87a3f66491ce7e54c6bd4df81d7baa6fea04cd73527077e526938ad850de6d65253dc127e2b3b40a9da80cc3bb54fc3cf6bd23",
+   "ct_hex": "030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d74"
+  },
+  {
+   "id": "upstream-0",
+   "key_hex": "03",
+   "nonce_hex": "",
+   "pt_hex": "",
+   "ct_hex": ""
+  },
+  {
+   "id": "upstream-1",
+   "key_hex": "0a1928374655",
+   "nonce_hex": "",
+   "pt_hex": "10",
+   "ct_hex": "bb"
+  },
+  {
+   "id": "upstream-2",
+   "key_hex": "112233445566778899aabb",
+   "nonce_hex": "",
+   "pt_hex": "1b40658aafd4f9",
+   "ct_hex": "b0154bcdd70ce6"
+  },
+  {
+   "id": "upstream-3",
+   "key_hex": "182b3e5164778a9db0c3d6e9fc0f2235",
+   "nonce_hex": "",
+   "pt_hex": "264f78a1caf31c45",
+   "ct_hex": "95e413fc5836b8e7"
+  },
+  {
+   "id": "upstream-4",
+   "key_hex": "1f34495e73889db2c7dcf1061b30455a6f8499aec3",
+   "nonce_hex": "",
+   "pt_hex": "315e8bb8e5123f6c99c6f3204d7aa7",
+   "ct_hex": "df06c7798f354e18d347246a45b5ef"
+  },
+  {
+   "id": "upstream-5",
+   "key_hex": "263d546b8299b0c7def50c233a51687f96adc4dbf20920374e65",
+   "nonce_hex": "",
+   "pt_hex": "3c6d9ecf00316293c4f5265788b9ea1b",
+   "ct_hex": "f64f8820bb9ec4eb177371571fd479d4"
+  },
+  {
+   "id": "upstream-6",
+   "key_hex": "2d465f7891aac3dcf50e274059728ba4bdd6ef08213a536c859eb7d0e9021b",
+   "nonce_hex": "",
+   "pt_hex": "477cb1e61b5085baef24598ec3f82d6297",
+   "ct_hex": "67b6286b337daab3c1586a451df04a6c8a"
+  },
+  {
+   "id": "upstream-7",
+   "key_hex": "344f6a",
+   "nonce_hex": "",
+   "pt_hex": "528bc4fd366fa8e11a538cc5fe3770a9e21b548dc6ff3871aae31c558ec70039",
+   "ct_hex": "a742831c3f7a67d13e9bf7cb018b944b31e8d790500c3ff1314f6c8c6e1e9b65"
+  },
+  {
+   "id": "upstream-8",
+   "key_hex": "3b587592afcce906",
+   "nonce_hex": "",
+   "pt_hex": "5d9ad714518ecb084582bffc3976b3f02d6aa7e4215e9bd815528fcc094683c0fd",
+   "ct_hex": "1bbcef045df28a7c73545bafb2d4a493143a21c2305c35f8457d67c37b46647612"
+  },
+  {
+   "id": "upstream-9",
+   "key_hex": "4261809fbeddfc1b3a597897b6",
+   "nonce_hex": "",
+   "pt_hex": "68a9ea2b6cadee2f70b1f23374b5f63778b9fa3b7cbdfe3f80c1024384c5064788c90a4b8ccd0e4f90d1125394d5165798d91a5b9cdd1e5fa0e12263a4e52667",
+   "ct_hex": "dfac222f37932e17e9d21a73c8c61ac9a8b3e1fe4b25f0f1a1659f86baf15039f262cb1bf8a6c0bc0d2073244313916d9f6919d7ab498ebb3c09f96d44dca647"
+  },
+  {
+   "id": "upstream-10",
+   "key_hex": "496a8baccdee0f30517293b4d5f61738597a",
+   "nonce_hex": "",
+   "pt_hex": "73b8fd4287cc11569be0256aaff4397ec3084d92d71c61a6eb3075baff4489ce13589de2276cb1f63b80c50a4f94d91e63a8ed3277bc01468bd0155a9fe4296eb3",
+   "ct_hex": "e3a05ad18d2a6ff7f05a003d2ae93652600ada71ac8c6fd25d7f7a905962f27abb5a4c063227b05801b20d4e6145db27ffc148f2ec4ac1f8d263cebb201a2e74d4"
+  },
+  {
+   "id": "upstream-11",
+   "key_hex": "507396b9dcff2245688baed1f4173a5d80a3c6e90c2f52",
+   "nonce_hex": "",
+   "pt_hex": "7ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a539ce52e77c009529be42d76bf08519ae32c75be075099e22b74bd064f98e12a73bc054e97e02972bb044d96df2871ba034c95de2770b9024b94dd266fb8014a93dc256eb7004992db246db6ff4891da236cb5fe4790d9226bb4fd468fd8216ab3fc458ed72069b2fb448dd61f68b1fa438cd51e67b0f9428bd41d66aff8418ad31c65aef74089d21b64adf63f88d11a63acf53e87d01962abf43d",
+   "ct_hex": "ebcc3e944a327f20fbafa7ba309aed44037f21ec6b5ffee98609686a9a7e7ceb73e3a1878f37e2e896eefa7ee68e1167d8a213b0f0052ba5d9d6d841a42f353ef17158e5bc70f33e7d7cb6cc579426bc2882dc074d444ad0dc433e7f7e0a9e4b02cb2fe4123d6d01d5aa7ad1f43b143599bdacf6a208170fcdfd2784cdc044312bd9ad73fa3e5286c2790f9af5ccec1993e89b036dea6ede4914cc1542d28ea03e674dd5ed3e48bcbb429a6f4c1c9baa11e7a95c8ce3114c0454b3b5e47bb7c721b85758beaa7baa"
+  }
+ ]
+}

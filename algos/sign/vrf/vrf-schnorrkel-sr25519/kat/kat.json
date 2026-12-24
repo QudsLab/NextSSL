@@ -1,0 +1,13 @@
+{
+ "algorithm": "vrf-schnorrkel-sr25519",
+ "source": "no KAT yet: the VRF proofs are random; the glue test checks the key of the public Substrate development account Alice and the properties of the scheme",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "alice-key",
+   "seed_hex": "e5be9a5092b81bca64be81d212e7f2f9eba183bb7a90954f7b76361f6edb5c0a",
+   "pk_hex": "d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d"
+  }
+ ]
+}

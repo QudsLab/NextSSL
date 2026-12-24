@@ -1,0 +1,22 @@
+id        = "ecdh-curve1174"
+kind      = "kex"
+category  = "kex"
+family    = "ecdh"
+aliases   = ["curve1174"]
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-ec", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# ECDH over Curve1174. Parameters (numbers only): https://github.com/miracl/core (Apache-2.0), miracl/core c/rom_curve_C1174.c; checked for this import: field and
+# group order are prime, the base point is on the curve and has that order, the cofactor fits the Hasse interval.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk   = 65
+sk   = 32
+ss   = 64
+seed = 48

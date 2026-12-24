@@ -1,0 +1,25 @@
+id        = "kem-ecies-kem"
+kind      = "kem"
+category  = "kem"
+family    = "iso18033"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = ["ISO/IEC 18033-2"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "p256", version = "=0.14.0", license = "MIT OR Apache-2.0" }
+# ECIES-KEM (ISO/IEC 18033-2) over P-256 with KDF1 and SHA-256. Arithmetic: the crate above; the scheme steps follow V.
+# Shoup's public draft of ISO/IEC 18033-2. Spec: ISO/IEC 18033-2, clause 10.2. Modes: no cofactor (the cofactor is 1),
+# points checked, the encapsulation is hashed with the secret.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 65
+sk = 32
+ct = 65
+ss = 32
+seed = 48
+coins = 48

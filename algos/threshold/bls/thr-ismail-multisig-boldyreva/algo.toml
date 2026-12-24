@@ -1,0 +1,25 @@
+id        = "thr-ismail-multisig-boldyreva"
+kind      = "threshold"
+category  = "threshold"
+family    = "bls"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# BLS multi-signature of Boldyreva (PKC 2003): one signature of all parties over one message. Arithmetic: the crate
+# above; the scheme steps follow supranational/blst commit b14d398b4fb1, bindings/rust/src/lib.rs (aggregate). Spec: A.
+# Boldyreva: Threshold signatures, multisignatures and blind signatures based on the gap-Diffie-Hellman-group signature
+# scheme. All n parties sign (t = n). Operation Dkg: everybody makes a key pair and publishes the key with a proof of
+# possession. Operation Sign: input `u32be(share_len) || share || message`, one round; the output is a BLS signature
+# under the sum of the keys (`group_key`).
+
+smoke = "skip"
+smoke_reason = "all parties sign (t = n); the glue test runs the protocol"
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

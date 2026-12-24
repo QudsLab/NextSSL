@@ -1,0 +1,20 @@
+id        = "mysql323"
+kind      = "hash"
+category  = "hash"
+family    = "mysql"
+aliases   = ["mysql-old-password", "old-password"]
+tier      = "broken"
+status    = "active"
+standards = ["MySQL 3.23 OLD_PASSWORD (pre-4.1 authentication)"]
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/MariaDB/server", commit = "fc4c1ae2a13e4c43458a66374525f21c9f9248e8", license = "GPL-2.0-only", files = ["sql/password.c", "COPYING"] }
+# MariaDB sql/password.c hash_password() verbatim (GPL-2.0: behind the copyleft feature). Broken: 62-bit non-cryptographic
+# hash, no salt; kept for legacy database migration and password audits. Root API only.
+# Evidence: 16 vectors, differential against passlib 1.7.4 (kat/kat.json).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+out = 8

@@ -1,0 +1,80 @@
+{
+ "algorithm": "treyfer",
+ "source": "outputs of the pinned upstream code (https://github.com/leomil72/treyfer-lua@93cba3d5f925) for fixed inputs.",
+ "independence": "same package: the vectors were printed by the code under test; not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "upstream-0",
+   "key_hex": "0000000000000000",
+   "pt_hex": "0000000000000000",
+   "ct_hex": "85c87a9e9528ce92"
+  },
+  {
+   "id": "upstream-1",
+   "key_hex": "ffffffffffffffff",
+   "pt_hex": "ffffffffffffffff",
+   "ct_hex": "19e07435101ed312"
+  },
+  {
+   "id": "upstream-2",
+   "key_hex": "0001020304050607",
+   "pt_hex": "0001020304050607",
+   "ct_hex": "888703418317f698"
+  },
+  {
+   "id": "upstream-3",
+   "key_hex": "0112233445566778",
+   "pt_hex": "1122334455667788",
+   "ct_hex": "3b630cdbf1b26e13"
+  },
+  {
+   "id": "upstream-4",
+   "key_hex": "03101d2a3744515e",
+   "pt_hex": "05223f5c7996b3d0",
+   "ct_hex": "bdd198565329aecb"
+  },
+  {
+   "id": "upstream-5",
+   "key_hex": "0a19283746556473",
+   "pt_hex": "1031527394b5d6f7",
+   "ct_hex": "d2509c6e13912c20"
+  },
+  {
+   "id": "upstream-6",
+   "key_hex": "1122334455667788",
+   "pt_hex": "1b40658aafd4f91e",
+   "ct_hex": "51770cdadbc517a8"
+  },
+  {
+   "id": "upstream-7",
+   "key_hex": "182b3e5164778a9d",
+   "pt_hex": "264f78a1caf31c45",
+   "ct_hex": "44c76527f17530ad"
+  },
+  {
+   "id": "upstream-8",
+   "key_hex": "1f34495e73889db2",
+   "pt_hex": "315e8bb8e5123f6c",
+   "ct_hex": "e99451e60124c866"
+  },
+  {
+   "id": "upstream-9",
+   "key_hex": "263d546b8299b0c7",
+   "pt_hex": "3c6d9ecf00316293",
+   "ct_hex": "e791d1721afc32d9"
+  },
+  {
+   "id": "upstream-10",
+   "key_hex": "2d465f7891aac3dc",
+   "pt_hex": "477cb1e61b5085ba",
+   "ct_hex": "38fef0ecb8ea6efc"
+  },
+  {
+   "id": "upstream-11",
+   "key_hex": "344f6a85a0bbd6f1",
+   "pt_hex": "528bc4fd366fa8e1",
+   "ct_hex": "abb55baa00695ff9"
+  }
+ ]
+}

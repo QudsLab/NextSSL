@@ -1,0 +1,305 @@
+{
+ "algorithm": "skey-otp",
+ "source": "RFC 2289 appendix C",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "rfc2289-md4-TeSt-0",
+   "key_hex": "54686973206973206120746573742e",
+   "salt_hex": "54655374",
+   "info_hex": "",
+   "params": {
+    "hash": "md4",
+    "count": 0
+   },
+   "out_hex": "d1854218ebbb0b51"
+  },
+  {
+   "id": "rfc2289-md4-TeSt-1",
+   "key_hex": "54686973206973206120746573742e",
+   "salt_hex": "54655374",
+   "info_hex": "",
+   "params": {
+    "hash": "md4",
+    "count": 1
+   },
+   "out_hex": "63473ef01cd0b444"
+  },
+  {
+   "id": "rfc2289-md4-TeSt-99",
+   "key_hex": "54686973206973206120746573742e",
+   "salt_hex": "54655374",
+   "info_hex": "",
+   "params": {
+    "hash": "md4",
+    "count": 99
+   },
+   "out_hex": "c5e612776e6c237a"
+  },
+  {
+   "id": "rfc2289-md4-alpha1-0",
+   "key_hex": "4162436445664768496a4b",
+   "salt_hex": "616c70686131",
+   "info_hex": "",
+   "params": {
+    "hash": "md4",
+    "count": 0
+   },
+   "out_hex": "50076f47eb1ade4e"
+  },
+  {
+   "id": "rfc2289-md4-alpha1-1",
+   "key_hex": "4162436445664768496a4b",
+   "salt_hex": "616c70686131",
+   "info_hex": "",
+   "params": {
+    "hash": "md4",
+    "count": 1
+   },
+   "out_hex": "65d20d1949b5f7ab"
+  },
+  {
+   "id": "rfc2289-md4-alpha1-99",
+   "key_hex": "4162436445664768496a4b",
+   "salt_hex": "616c70686131",
+   "info_hex": "",
+   "params": {
+    "hash": "md4",
+    "count": 99
+   },
+   "out_hex": "d150c82cce6f62d1"
+  },
+  {
+   "id": "rfc2289-md4-correct-0",
+   "key_hex": "4f545027732061726520676f6f64",
+   "salt_hex": "636f7272656374",
+   "info_hex": "",
+   "params": {
+    "hash": "md4",
+    "count": 0
+   },
+   "out_hex": "849c79d4f6f55388"
+  },
+  {
+   "id": "rfc2289-md4-correct-1",
+   "key_hex": "4f545027732061726520676f6f64",
+   "salt_hex": "636f7272656374",
+   "info_hex": "",
+   "params": {
+    "hash": "md4",
+    "count": 1
+   },
+   "out_hex": "8c0992fb250847b1"
+  },
+  {
+   "id": "rfc2289-md4-correct-99",
+   "key_hex": "4f545027732061726520676f6f64",
+   "salt_hex": "636f7272656374",
+   "info_hex": "",
+   "params": {
+    "hash": "md4",
+    "count": 99
+   },
+   "out_hex": "3f3bf4b4145fd74b"
+  },
+  {
+   "id": "rfc2289-md5-TeSt-0",
+   "key_hex": "54686973206973206120746573742e",
+   "salt_hex": "54655374",
+   "info_hex": "",
+   "params": {
+    "hash": "md5",
+    "count": 0
+   },
+   "out_hex": "9e876134d90499dd"
+  },
+  {
+   "id": "rfc2289-md5-TeSt-1",
+   "key_hex": "54686973206973206120746573742e",
+   "salt_hex": "54655374",
+   "info_hex": "",
+   "params": {
+    "hash": "md5",
+    "count": 1
+   },
+   "out_hex": "7965e05436f5029f"
+  },
+  {
+   "id": "rfc2289-md5-TeSt-99",
+   "key_hex": "54686973206973206120746573742e",
+   "salt_hex": "54655374",
+   "info_hex": "",
+   "params": {
+    "hash": "md5",
+    "count": 99
+   },
+   "out_hex": "50fe1962c4965880"
+  },
+  {
+   "id": "rfc2289-md5-alpha1-0",
+   "key_hex": "4162436445664768496a4b",
+   "salt_hex": "616c70686131",
+   "info_hex": "",
+   "params": {
+    "hash": "md5",
+    "count": 0
+   },
+   "out_hex": "87066dd9644bf206"
+  },
+  {
+   "id": "rfc2289-md5-alpha1-1",
+   "key_hex": "4162436445664768496a4b",
+   "salt_hex": "616c70686131",
+   "info_hex": "",
+   "params": {
+    "hash": "md5",
+    "count": 1
+   },
+   "out_hex": "7cd34c1040add14b"
+  },
+  {
+   "id": "rfc2289-md5-alpha1-99",
+   "key_hex": "4162436445664768496a4b",
+   "salt_hex": "616c70686131",
+   "info_hex": "",
+   "params": {
+    "hash": "md5",
+    "count": 99
+   },
+   "out_hex": "5aa37a81f212146c"
+  },
+  {
+   "id": "rfc2289-md5-correct-0",
+   "key_hex": "4f545027732061726520676f6f64",
+   "salt_hex": "636f7272656374",
+   "info_hex": "",
+   "params": {
+    "hash": "md5",
+    "count": 0
+   },
+   "out_hex": "f205753943de4cf9"
+  },
+  {
+   "id": "rfc2289-md5-correct-1",
+   "key_hex": "4f545027732061726520676f6f64",
+   "salt_hex": "636f7272656374",
+   "info_hex": "",
+   "params": {
+    "hash": "md5",
+    "count": 1
+   },
+   "out_hex": "ddcdac956f234937"
+  },
+  {
+   "id": "rfc2289-md5-correct-99",
+   "key_hex": "4f545027732061726520676f6f64",
+   "salt_hex": "636f7272656374",
+   "info_hex": "",
+   "params": {
+    "hash": "md5",
+    "count": 99
+   },
+   "out_hex": "b203e28fa525be47"
+  },
+  {
+   "id": "rfc2289-sha1-TeSt-0",
+   "key_hex": "54686973206973206120746573742e",
+   "salt_hex": "54655374",
+   "info_hex": "",
+   "params": {
+    "hash": "sha1",
+    "count": 0
+   },
+   "out_hex": "bb9e6ae1979d8ff4"
+  },
+  {
+   "id": "rfc2289-sha1-TeSt-1",
+   "key_hex": "54686973206973206120746573742e",
+   "salt_hex": "54655374",
+   "info_hex": "",
+   "params": {
+    "hash": "sha1",
+    "count": 1
+   },
+   "out_hex": "63d936639734385b"
+  },
+  {
+   "id": "rfc2289-sha1-TeSt-99",
+   "key_hex": "54686973206973206120746573742e",
+   "salt_hex": "54655374",
+   "info_hex": "",
+   "params": {
+    "hash": "sha1",
+    "count": 99
+   },
+   "out_hex": "87fec7768b73ccf9"
+  },
+  {
+   "id": "rfc2289-sha1-alpha1-0",
+   "key_hex": "4162436445664768496a4b",
+   "salt_hex": "616c70686131",
+   "info_hex": "",
+   "params": {
+    "hash": "sha1",
+    "count": 0
+   },
+   "out_hex": "ad85f658ebe383c9"
+  },
+  {
+   "id": "rfc2289-sha1-alpha1-1",
+   "key_hex": "4162436445664768496a4b",
+   "salt_hex": "616c70686131",
+   "info_hex": "",
+   "params": {
+    "hash": "sha1",
+    "count": 1
+   },
+   "out_hex": "d07ce229b5cf119b"
+  },
+  {
+   "id": "rfc2289-sha1-alpha1-99",
+   "key_hex": "4162436445664768496a4b",
+   "salt_hex": "616c70686131",
+   "info_hex": "",
+   "params": {
+    "hash": "sha1",
+    "count": 99
+   },
+   "out_hex": "27bc71035aaf3dc6"
+  },
+  {
+   "id": "rfc2289-sha1-correct-0",
+   "key_hex": "4f545027732061726520676f6f64",
+   "salt_hex": "636f7272656374",
+   "info_hex": "",
+   "params": {
+    "hash": "sha1",
+    "count": 0
+   },
+   "out_hex": "d51f3e99bf8e6f0b"
+  },
+  {
+   "id": "rfc2289-sha1-correct-1",
+   "key_hex": "4f545027732061726520676f6f64",
+   "salt_hex": "636f7272656374",
+   "info_hex": "",
+   "params": {
+    "hash": "sha1",
+    "count": 1
+   },
+   "out_hex": "82aeb52d943774e4"
+  },
+  {
+   "id": "rfc2289-sha1-correct-99",
+   "key_hex": "4f545027732061726520676f6f64",
+   "salt_hex": "636f7272656374",
+   "info_hex": "",
+   "params": {
+    "hash": "sha1",
+    "count": 99
+   },
+   "out_hex": "4f296a74fe1567ec"
+  }
+ ]
+}

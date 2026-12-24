@@ -1,0 +1,92 @@
+{
+ "algorithm": "gmr-1",
+ "source": "outputs of the pinned upstream code (https://github.com/osmocom/osmo-gmr@2b983638688d) for fixed inputs. frame number: 24-bit big-endian, only the low 19 bits enter the cipher; key stream bits most significant first",
+ "independence": "upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "upstream-0",
+   "key_hex": "03101d2a3744515e",
+   "nonce_hex": "00050a",
+   "data_hex": "",
+   "out_hex": ""
+  },
+  {
+   "id": "upstream-1",
+   "key_hex": "0a19283746556473",
+   "nonce_hex": "030a11",
+   "data_hex": "10",
+   "out_hex": "2d"
+  },
+  {
+   "id": "upstream-2",
+   "key_hex": "1122334455667788",
+   "nonce_hex": "060f18",
+   "data_hex": "1b40658aafd4f9",
+   "out_hex": "e39656e8996218"
+  },
+  {
+   "id": "upstream-3",
+   "key_hex": "182b3e5164778a9d",
+   "nonce_hex": "09141f",
+   "data_hex": "264f78a1caf31c45",
+   "out_hex": "3121aec3fa2094a8"
+  },
+  {
+   "id": "upstream-4",
+   "key_hex": "1f34495e73889db2",
+   "nonce_hex": "0c1926",
+   "data_hex": "315e8bb8e5123f6c99c6f3204d7aa7",
+   "out_hex": "785e60c42e0c895dc1906b9d396b66"
+  },
+  {
+   "id": "upstream-5",
+   "key_hex": "263d546b8299b0c7",
+   "nonce_hex": "0f1e2d",
+   "data_hex": "3c6d9ecf00316293c4f5265788b9ea1b",
+   "out_hex": "064580ccbedcb369753de6a7498081f1"
+  },
+  {
+   "id": "upstream-6",
+   "key_hex": "2d465f7891aac3dc",
+   "nonce_hex": "122334",
+   "data_hex": "477cb1e61b5085baef24598ec3f82d6297",
+   "out_hex": "f26cbe58bb29178f8fc17bbc9b626262ab"
+  },
+  {
+   "id": "upstream-7",
+   "key_hex": "344f6a85a0bbd6f1",
+   "nonce_hex": "15283b",
+   "data_hex": "528bc4fd366fa8e11a538cc5fe3770a9e21b548dc6ff3871aae31c558ec70039",
+   "out_hex": "331e9ce5c1ce0d1421b5f342a0cae4cfd3a7dba0e4b654015c139d81af29d623"
+  },
+  {
+   "id": "upstream-8",
+   "key_hex": "3b587592afcce906",
+   "nonce_hex": "182d42",
+   "data_hex": "5d9ad714518ecb084582bffc3976b3f02d6aa7e4215e9bd815528fcc094683c0fd",
+   "out_hex": "d5c88252914821d583ddb8d32a9d48940ff4e206c4ffd35813937181854d4aabcb"
+  },
+  {
+   "id": "upstream-9",
+   "key_hex": "4261809fbeddfc1b",
+   "nonce_hex": "1b3249",
+   "data_hex": "68a9ea2b6cadee2f70b1f23374b5f63778b9fa3b7cbdfe3f80c1024384c5064788c90a4b8ccd0e4f90d1125394d5165798d91a5b9cdd1e5fa0e12263a4e52667",
+   "out_hex": "b0ea3e459e73322b1df3d6a0c49e3ae03b265c99836ccf19797ccfe271778b169a49cd75671df94a08fd06b1cfc637d1da00dffb0af0c2061b920bdbd9fa11f8"
+  },
+  {
+   "id": "upstream-10",
+   "key_hex": "496a8baccdee0f30",
+   "nonce_hex": "1e3750",
+   "data_hex": "73b8fd4287cc11569be0256aaff4397ec3084d92d71c61a6eb3075baff4489ce13589de2276cb1f63b80c50a4f94d91e63a8ed3277bc01468bd0155a9fe4296eb3",
+   "out_hex": "3ea1790243bfb0710acb5002e3a305c489ce7520c4616047b8afc4a5bb9a51d22eba4feda9ebbd1a939c470e12ee6d9041f594399ed5dddf8c1a2b8f0fdce7e383"
+  },
+  {
+   "id": "upstream-11",
+   "key_hex": "507396b9dcff2245",
+   "nonce_hex": "213c57",
+   "data_hex": "7ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a539ce52e77c009529be42d76bf08519ae32c75be075099e22b74bd064f98e12a73bc054e97e02972bb044d96df2871ba034c95de2770b9024b94dd266fb8014a93dc256eb7004992db246db6ff4891da236cb5fe4790d9226bb4fd468fd8216ab3fc458ed72069b2fb448dd61f68b1fa438cd51e67b0f9428bd41d66aff8418ad31c65aef74089d21b64adf63f88d11a63acf53e87d01962abf43d",
+   "out_hex": "8cd68624a76c71832413b8e8789e9c1df41d1e4c6ba58f79223d542c608adb103cdfea5b8de3f7034ac516804ef8b490a666c6f99671fb9688320f9f0713d91bc7217b83c0b8d22f33cb0a2cdf78cf6feeeeb8c38c1c0cfca16b25041d646e4e7f8d602904e82e2e33cb6518683d1edfd5676c283aa81b9cf3da89108dd0bc88ed6bacd126b0fd79b593e53dc76f2dbfb9618b6c24fd2a9e8ddb28e2e230d5389b9f0f2996b1a2715aaa33700d6bfeb389aa7a5d659df5af936d07c15499b707abf4d10ea097f35d"
+  }
+ ]
+}

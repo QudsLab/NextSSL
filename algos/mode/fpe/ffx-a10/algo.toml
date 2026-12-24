@@ -1,0 +1,27 @@
+id        = "ffx-a10"
+kind      = "blockmode"
+category  = "mode"
+family    = "fpe"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "aes", version = "=0.9.4", license = "MIT OR Apache-2.0" }
+# FFX-A10 format-preserving encryption (4 to 36 decimal digits, AES-128). Spec: https://csrc.nist.gov/csrc/media/projects/block-cipher-techniques/documents/bcm/proposed-modes/ffx/ffx-spec.pdf
+# One byte per digit. FFX specification 1.1 (Bellare, Rogaway, Spies 2010); the radix parameter is fixed by the parameter collection.
+
+[params.radix]
+type = "u64"
+min = 10
+max = 10
+default = 10
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = { min = 0, max = 1024 }
+block = 1

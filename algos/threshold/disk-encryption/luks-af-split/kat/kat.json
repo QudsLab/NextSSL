@@ -1,0 +1,61 @@
+{
+ "algorithm": "luks-af-split",
+ "source": "separate Python implementation of AFsplit (reference-*)",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "reference-sha1-32",
+   "params": {
+    "hash": "sha1"
+   },
+   "secret_hex": "b562f6683508ddfcae3ffe6a048fcae50ac1bd76f4cb8cb5621131f2beff4d3f",
+   "stripes_hex": [
+    "84e8e381144e5bb883b962a87f78de740a9dcd50cd85a26351bf50aa2d2e661d",
+    "cdb72e5dddcad458bb2e16571b8be508c40c325246b32c154c690a1e062bdd66",
+    "1cd76b9ca724f5dbbb9d05aa4843b283fab52b59b1ab732e74742be4b3e87313",
+    "ba2a7b35e3ed64d78b04c862f2d7d057c96c75ecff469df28a17ac71c830ecc5",
+    "c4e3371cb386eeddd0917103a580737d5b343a1888f90416f3004bd9efa394a3"
+   ]
+  },
+  {
+   "id": "reference-sha256-64",
+   "params": {
+    "hash": "sha256"
+   },
+   "secret_hex": "621ad6539af9ed8926e445adb9464f1873f8b457b38c35ce948cff13c439e35e93154145b2dd0e8de107a38ffaf857d2210a42a9e6b6f85d4cd33e237f041b9d",
+   "stripes_hex": [
+    "dcd5963a845157d86d83105498a8b5c9c8aca0ea2e94be7a0f4218dcc1da0789f547fd4bcbdb48ace62ef85d1379e54631333e9c329f8ebc0bcf5669a90efd49",
+    "fef1bb6b03c0443789261a284b3be3ce8e1e9c3526a51f9a0d70dcd49e79eefef8d35eb38955679096d484959d0a0e49d115d448638774da598b8f67cf689420",
+    "c61edc6b6b6c524a0d768c6a3e94899c8fa0013fcf0de0e54e6a8ec1278d7b8b0b9dd642dbda59cacc199a90fc73f5d965dd01156333187565b3a6260502c850",
+    "458b0fc9c21baff418f6e64a7027c6e2f300c8017ca14390aee44e84c00b5e9335de2feea57b41e8298602d5906e2fe3152f20f01741c50f8f35b382680b18f4",
+    "084678f4f42634b40c912fc11c02f68e6c2d7c5e4102a45db7a81590b8200a1b71668612e2fa5931601daad3d33d1d06619d6f668cbe38d7d1912c01c2059bf9",
+    "88e4f1bca42248ad7250ff47218426947654e3b6b4b8fa0be165eb93350ad61e3827f6206e01c42d0e86b49671d994ba4d41300c341e610bc09b803ad3ea8b27",
+    "67c350fb9278243e4381c8b990ad43105410a7e85f7e596547bd22a218a5393ef4793461db011c23bebf25b1244556f4ef2a6a34a8cb5353057caeb2347b9e4d"
+   ]
+  },
+  {
+   "id": "reference-sha512-33",
+   "params": {
+    "hash": "sha512"
+   },
+   "secret_hex": "35b952cc59f21b6dac3f7c9402f7c74b0184ad2ae30f107ef4c8d19c992603df5d",
+   "stripes_hex": [
+    "e2783746da991e3bddb2ea850fbe6b3cef21b5cca5e68f37b4dd71a352e87fa239",
+    "118fb852979e2b348b7a6b98e61351928a60748abccc658abe4654c51278f270f1",
+    "4269f5ed4ad6f69a40fe541aa29027b95b8c323ee536b65b74d0dd93727c562ce1"
+   ]
+  },
+  {
+   "id": "reference-sha256-16",
+   "params": {
+    "hash": "sha256"
+   },
+   "secret_hex": "20d90cb2bab2db27aecffda8b4a5703d",
+   "stripes_hex": [
+    "6922798cc708d0cfd9b7f28f0ea6978c",
+    "fc377a5d240408484505a0c579317790"
+   ]
+  }
+ ]
+}

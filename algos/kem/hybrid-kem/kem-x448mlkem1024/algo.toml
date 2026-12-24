@@ -1,0 +1,24 @@
+id        = "kem-x448mlkem1024"
+kind      = "kem"
+category  = "kem"
+family    = "hybrid-kem"
+aliases   = ["X448MLKEM1024"]
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "libcrux-ml-kem", version = "=0.0.13", license = "Apache-2.0" }
+# X448MLKEM1024 as in OpenSSL 3.5 (providers/implementations/kem/mlx_kem.c, commit 47fa23ff850c707c8fff2fb3dd11ff22c3998f80): the existing
+# ml-kem-1024-native and x448 adapters, bytes joined with the ML-KEM half first. Evidence: differential against OpenSSL.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1624
+sk = 3224
+ct = 1624
+ss = 88
+seed = 120
+coins = 88

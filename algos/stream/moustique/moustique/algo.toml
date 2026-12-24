@@ -1,0 +1,20 @@
+id        = "moustique"
+kind      = "blockmode"
+category  = "stream"
+family    = "moustique"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://www.ecrypt.eu.org/stream/p2ciphers/mosquito/mosquito_p2source.zip", sha256 = "d1350acf3aa4efa89b0a43b9d566bad4291d06482c252630815ab18bec96d0c7", license = "NOASSERTION", files = ["ecrypt-Moustique_cipher.c", "ecrypt-Moustique_cipher.h"] }
+# Moustique (eSTREAM phase 3), self-synchronizing stream cipher, 96-bit key, 104-bit IV. Spec: https://www.ecrypt.eu.org/stream/moustique.html
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 12
+nonce = 13
+block = 1

@@ -1,0 +1,32 @@
+{
+ "algorithm": "kex-x3dh",
+ "source": "separate Python implementation (reference-*)",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "client_sk_hex": "b6776c8349be3476c79b69a78392d21cbd64bd0d7f20b7a9f4535278704ffc327fee872ff633f02974eeee967d627a26eadcf035e36065302c15f33a7f8a7e13352e20098617c08aae2a07b6b932cd9592fecd727d2e59ec44bc3385d0b8617f",
+   "server_sk_hex": "1e49cbc3ff9a566960176b057efb9db23f1c7e51046e0a38fd99d29cc2ab623589692572fc51a1c956125e7097cbc1b044d7122d7caaf8444f1e8485dc0f175d7291d20e00de297454a813682099808fbaf0dd8fba3e130f70f84693bc14abfd",
+   "info_hex": "58334448",
+   "ss_hex": "e5995fb6fd2b6d22281615575388872a75d25cf844c84beace3d933767449679",
+   "ss_no_one_time_hex": "46ee477003539d7337140c9c40ab42569803269dfb9bcd9ffa622331033b823f"
+  },
+  {
+   "id": "reference-1",
+   "client_sk_hex": "809a50f1a1588356109b1b4fc661d67fcf467789f2bdc9cc73f75df541511dcd14d71f3849c7da491760cb28b0a5fe48bcae8f37ad20e312800b34e2aa0fc7af8919913e15223a0d15a55fa1e9fe6d5a4b2155685ad2bf491826f5a24f15fd18",
+   "server_sk_hex": "2d04107fdfb256b255bf05fbdff5a743a62e31fe3a0029f6faa5a89039d24b1ce90a60d57daf3d32b7984c7eda6a1ebf4d1cfc3c455f3b43140d779d84d40a70823094e8eda6619d504a779994b13e26c9c9c20c889ebbc386271cb12bea1c4d",
+   "info_hex": "6e65787473736c",
+   "ss_hex": "eb0a00c70664fe916375d96e3606ba42d47aa4ef1f8616bca8d6266a989ac20e",
+   "ss_no_one_time_hex": "0d1e379f7e047c955e85a02b4bbee8a4436cb28ea46a94bd9de6f90e7402ab30"
+  },
+  {
+   "id": "reference-2",
+   "client_sk_hex": "9e8231d27c7bfb1f6288f3aeaf4f70a4211e74621110fa0c7132e3610135d8d3cdce39dfbbba2d87db7c5338e5a2a4c0f0e10c43450d2ad19795121bb757fab767eadbc66de060cc0927ab9981f0291b137bde24c4a3752530f1ac0507e32ea1",
+   "server_sk_hex": "5d0fcc9fe3b3d9a80cf488845aabfc9df67ae660273c4896e13fb87be3cb37a54138deb9fa35a4d432eb870166fd523019bd7fa172c15f4e074f149966de9d92a1c8d6de50962b7f036f9e3d9c5d2a9c05b46e06192c12ed008f18ac90160311",
+   "info_hex": "6e65787473736c",
+   "ss_hex": "a19cadb8a9fa5d3fe2513eb4ac40b713bad89e7b563b0becd23c62372d94b529",
+   "ss_no_one_time_hex": "d8c589e88aec0c9403bf7e0e5002dd29967ec86a2721474dc500e576b518d77a"
+  }
+ ]
+}

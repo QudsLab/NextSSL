@@ -1,0 +1,53 @@
+id        = "pake-sae-pk"
+kind      = "pake"
+category  = "pake"
+family    = "dragonfly"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "p256", version = "=0.14.0", license = "MIT OR Apache-2.0" }
+# SAE-PK (WPA3) with hash to element over P-256 (group 19) and ECDSA P-256. Arithmetic: the crate above; the scheme
+# steps follow wpa_supplicant 2.11, src/common/sae.c and sae_pk.c. Spec: Wi-Fi Alliance WPA3 Specification 3.x, section 6.
+# The password is a fingerprint of the ECDSA key of the access point (the responder), whose private key and modifier are
+# the parameters `ap_key` and `modifier`. The initiator accepts only a peer that signs with this key. The context is the
+# SSID.
+
+[params.identifier]
+type     = "bytes"
+min      = 0
+max      = 65535
+required = false
+
+[params.address_initiator]
+type     = "bytes"
+min      = 6
+max      = 6
+required = false
+
+[params.address_responder]
+type     = "bytes"
+min      = 6
+max      = 6
+required = false
+
+[params.ap_key]
+type     = "bytes"
+min      = 0
+max      = 32
+required = false
+
+[params.modifier]
+type     = "bytes"
+min      = 0
+max      = 16
+required = false
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 14, max = 1024 }
+ss = 32

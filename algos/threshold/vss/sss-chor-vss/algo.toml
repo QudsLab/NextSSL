@@ -1,0 +1,21 @@
+id        = "sss-chor-vss"
+kind      = "threshold"
+category  = "threshold"
+family    = "vss"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "secret-sharing-rs", version = "=0.6.0", license = "BSD-2-Clause" }
+# Chor-Goldwasser-Micali-Awerbuch verifiable secret sharing (FOCS 1985) with public commitments, 2048-bit MODP group 14.
+# Arithmetic: the crate above; the scheme steps follow secret-sharing-rs. Spec: B. Chor, S. Goldwasser, S. Micali, B.
+# Awerbuch: Verifiable secret sharing and achieving simultaneity in the presence of faults. Every share carries the
+# public commitments, and `combine` checks each share against them. Secrets up to 64 bytes. Test: every subset of the
+# shares.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

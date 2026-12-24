@@ -1,0 +1,22 @@
+id        = "ntlmv2"
+kind      = "kdf"
+category  = "kdf"
+family    = "windows"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "md-5", version = "=0.11.0", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-nlmp/ (spec, MIT OR Apache-2.0); no code taken from it.
+# NTLMv2 proof (NTProofStr of MS-NLMP: HMAC-MD5 over MD4 of the password). Spec: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-nlmp/
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 1, max = 512 }
+salt = { min = 0, max = 1024 }
+info = { min = 8, max = 65535 }
+out = 16

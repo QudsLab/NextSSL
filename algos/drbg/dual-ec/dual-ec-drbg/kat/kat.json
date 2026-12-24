@@ -1,0 +1,132 @@
+{
+ "algorithm": "dual-ec-drbg",
+ "source": "core/src/test/java/org/bouncycastle/crypto/prng/test/DualECDRBGTest.java of bc-java (SHA-256 cases)",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "bc-java-1",
+   "entropy_hex": "000102030405060708090a0b0c0d0e0f",
+   "nonce_hex": "2021222324252627",
+   "pers_hex": "",
+   "steps": [
+    {
+     "len": 60,
+     "add_hex": "",
+     "out_hex": "ff5163c388f791e96f1052d5c8f0bd6fbf7144839c4890ff85487c5c12702e4c9849af518ae68deb14d3a62702bbde4b98ab211765fd87aca12fc2a6"
+    },
+    {
+     "len": 60,
+     "add_hex": "",
+     "out_hex": "9a0a11f2dfb88f7260559dd8da6134eb2b34cc0415fa8fd0474db6b85e1a08385f41b435df81296b1b4edf66e0107c0844e3d28a89b05046b89177f2"
+    }
+   ]
+  },
+  {
+   "id": "bc-java-2",
+   "entropy_hex": "000102030405060708090a0b0c0d0e0f",
+   "nonce_hex": "2021222324252627",
+   "pers_hex": "",
+   "steps": [
+    {
+     "len": 60,
+     "add_hex": "606162636465666768696a6b6c6d6e6f",
+     "out_hex": "c08e954fcd486d0b0934a0236692ac705a835d1a3c94d2acd4684ab26e978d7d42e73cc06d6ec1472c63e51bed7f71518395836e2052bbd73a20cabb"
+    },
+    {
+     "len": 60,
+     "add_hex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+     "out_hex": "1d76dee36fcc5f9478c112eafa1c4ccd0635435a6f3a247a3ba3849790b5245070e95c1a67be7a39bfb213f2c0efcc171a3253da6d54da4362ea2099"
+    }
+   ]
+  },
+  {
+   "id": "bc-java-3",
+   "entropy_hex": "000102030405060708090a0b0c0d0e0f",
+   "nonce_hex": "2021222324252627",
+   "pers_hex": "404142434445464748494a4b4c4d4e4f",
+   "steps": [
+    {
+     "len": 60,
+     "add_hex": "",
+     "out_hex": "3ab095cc493a8730d70de923108b2e4710799044ffc27d0a1156250ddf97e8b05ace055e49f3e3f5b928ccd18317a3e68fcb0b6f0459adf9ecf79c87"
+    },
+    {
+     "len": 60,
+     "add_hex": "",
+     "out_hex": "7b902fc35b0af50f57f8822936d08a96e41b16967c6b1aa0bc05032f0d53919dc587b664c883e2fe8f3948002fcd8bcbfc4706bcaa2075ef6bf41167"
+    }
+   ]
+  },
+  {
+   "id": "bc-java-4",
+   "entropy_hex": "000102030405060708090a0b0c0d0e0f",
+   "nonce_hex": "2021222324252627",
+   "pers_hex": "404142434445464748494a4b4c4d4e4f",
+   "steps": [
+    {
+     "len": 60,
+     "add_hex": "606162636465666768696a6b6c6d6e6f",
+     "out_hex": "3b68a1d95ed0312150ac1991189780f37ec50e75249f915cd806bba0c44f9e3a919b2390805e1e90c1d2d1c823b17b96db44535b72e0cfb62723529d"
+    },
+    {
+     "len": 60,
+     "add_hex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+     "out_hex": "250b933475e3bd4fc85d97fd797834b599dededf8b6f15474e1f31b4af215cfa7a8c0a0296a2e374b3886bb0cc7e49dbb19324564b451e64f12864f9"
+    }
+   ]
+  },
+  {
+   "id": "bc-java-5",
+   "entropy_hex": "000102030405060708090a0b0c0d0e0f",
+   "nonce_hex": "2021222324252627",
+   "pers_hex": "",
+   "steps": [
+    {
+     "reseed_hex": "808182838485868788898a8b8c8d8e8f",
+     "add_hex": ""
+    },
+    {
+     "len": 60,
+     "add_hex": "",
+     "out_hex": "8c77288edbea9a742464f78d55e33593c1bf5f9d8cd8609d6d53bac4e4b42252a227a99bad0f2358b05955cd35723b549401c71c9c1f32f8a2018e24"
+    },
+    {
+     "reseed_hex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecf",
+     "add_hex": ""
+    },
+    {
+     "len": 60,
+     "add_hex": "",
+     "out_hex": "56eca61c64f69c1c232e992623c71418bd0b96d783118faad94a09e3a9db74d15e805ba7f14625995ca77612b2ef7a05863699ecbabf70d3d422c014"
+    }
+   ]
+  },
+  {
+   "id": "bc-java-6",
+   "entropy_hex": "000102030405060708090a0b0c0d0e0f",
+   "nonce_hex": "2021222324252627",
+   "pers_hex": "",
+   "steps": [
+    {
+     "reseed_hex": "808182838485868788898a8b8c8d8e8f",
+     "add_hex": "606162636465666768696a6b6c6d6e6f"
+    },
+    {
+     "len": 60,
+     "add_hex": "",
+     "out_hex": "a5c397dfeb540e86f0470e9625d5c5ac2d50016fb201e8df574f2201dfbb42a799feb9e238aad301a493382250eee60d2e2927e500e848e57535abd1"
+    },
+    {
+     "reseed_hex": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecf",
+     "add_hex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf"
+    },
+    {
+     "len": 60,
+     "add_hex": "",
+     "out_hex": "bf9894630bebaf0a0edfe726285eb055fd2ed678b76673803dd327f49dbede87d3e447a6eb73b5d5c52a40078132677f412e9e7de32b9b1cb32421b9"
+    }
+   ]
+  }
+ ]
+}

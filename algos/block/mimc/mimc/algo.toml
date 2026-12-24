@@ -1,0 +1,20 @@
+id        = "mimc"
+kind      = "blockcipher"
+category  = "block"
+family    = "mimc"
+aliases   = ["mimc7"]
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { crate = "num-bigint", version = "=0.4.8", license = "MIT OR Apache-2.0" }
+# MiMC7 over the BN254 scalar field, 91 rounds of x^7 (Albrecht, Grassi, Rechberger, Roy, Tiessen 2016). Spec: https://eprint.iacr.org/2016/492
+# Port of circuits/mimc.circom of https://github.com/iden3/circomlib commit 27beb980c5e97e3dcac5d02816dc0cf4a398bc1f (GPL-3.0-only).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32
+block = 32

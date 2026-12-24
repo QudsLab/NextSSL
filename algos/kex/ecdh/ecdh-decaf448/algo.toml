@@ -1,0 +1,22 @@
+id        = "ecdh-decaf448"
+kind      = "kex"
+category  = "kex"
+family    = "ecdh"
+aliases   = ["curve-decaf448"]
+tier      = "standard"
+status    = "active"
+standards = ["RFC 9496"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "ed448-goldilocks", version = "=0.14.0-pre.15", license = "BSD-3-Clause" }
+# Diffie-Hellman in the decaf448 group. Spec: https://www.rfc-editor.org/rfc/rfc9496
+# RFC 9496 defines the group and its encoding, not a key exchange: the secret is the plain encoding of sk * peer.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 56
+sk = 56
+ss = 56
+seed = 112

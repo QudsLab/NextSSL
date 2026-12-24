@@ -1,0 +1,22 @@
+id        = "ecdh-brainpoolp160t1"
+kind      = "kex"
+category  = "kex"
+family    = "ecdh"
+aliases   = ["curve-brainpoolp160t1"]
+tier      = "legacy"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-ec", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# ECDH over brainpoolP160t1. Parameters (numbers only): https://github.com/J08nY/std-curves (MIT), std-curves brainpoolP160t1; checked for this import: field and
+# group order are prime, the base point is on the curve and has that order, the cofactor fits the Hasse interval.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk   = 41
+sk   = 20
+ss   = 20
+seed = 36

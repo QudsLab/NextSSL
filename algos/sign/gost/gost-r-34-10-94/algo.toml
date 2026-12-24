@@ -1,0 +1,25 @@
+id        = "gost-r-34-10-94"
+kind      = "sign"
+category  = "sign"
+family    = "gost"
+aliases   = ["gost-r-34.10-94"]
+tier      = "candidate"
+status    = "active"
+standards = ["GOST R 34.10-94"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# GOST R 34.10-94 signature with the CryptoPro-A parameters (1024-bit p, 256-bit q) and GOST R 34.11-94. Arithmetic: the
+# crate above; the scheme steps follow bcgit/bc-java commit f6f530b18826, crypto/signers/GOST3410Signer.java. Spec: GOST
+# R 34.10-94; parameters: RFC 4357, section 8.3. The signature is r || s and the numbers are big-endian. Broken by
+# modern standards: 1024-bit discrete logarithms. Not constant time.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 128
+sk = 32
+sig = 64
+seed = 0
+ctx = 0

@@ -1,0 +1,21 @@
+id        = "anemoi"
+kind      = "blockcipher"
+category  = "permutation"
+family    = "anemoi"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint", version = "=0.4.8", license = "MIT OR Apache-2.0" }
+# Anemoi permutation over the BN254 scalar field, one column (l = 1), x^5, 21 rounds.
+# Specification / source: https://eprint.iacr.org/2022/840; https://github.com/anemoi-hash/anemoi-hash anemoi.sage (default parameters, 128-bit security)
+# A public permutation in the block cipher interface: empty key, block = the whole state; the inverse is not offered (Unsupported).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 0
+block = 64

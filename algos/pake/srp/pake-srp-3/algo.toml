@@ -1,0 +1,22 @@
+id        = "pake-srp-3"
+kind      = "pake"
+category  = "pake"
+family    = "srp"
+aliases   = []
+tier      = "legacy"
+status    = "active"
+standards = ["RFC 2945"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "crypto-bigint", version = "=0.7.11", license = "MIT OR Apache-2.0" }
+# SRP-3 with SHA-1 and SHA_Interleave over the 2048-bit group of RFC 5054. Arithmetic: the crate above; the scheme steps
+# follow the specification. Spec: RFC 2945. The context is the user name. The responder makes salt and verifier from the
+# password at the start (the interface has no registration); a real server stores them. Public values are hashed with
+# the full length of the modulus. Superseded by SRP-6a: an active attacker can test two passwords per run.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 1, max = 1024 }
+ss = 40

@@ -1,0 +1,23 @@
+{
+ "algorithm": "pake-cpace-x448",
+ "source": "test vectors of draft-irtf-cfrg-cpace-21, appendix B",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "draft-21-B.2",
+   "prs_hex": "50617373776f7264",
+   "ci_hex": "0b415f696e69746961746f720b425f726573706f6e646572",
+   "sid_hex": "5223e0cdc45d6575668d64c552004124",
+   "g_hex": "9ccb9b0468ea5a8a8193d9d915620f2847565d92449e939b314e76ccb1f88b00e5e803e5b65643c17fdba0c2ba839b09ed5873e811ff5a98",
+   "a_hex": "21b4f4bd9e64ed355c3eb676a28ebedaf6d8f17bdc365995b319097153044080516bd083bfcce66121a3072646994c8430cc382b8dc543e8",
+   "ya_hex": "d8b2cc0fab9298a7a5c6219fb9c2e77dbdb22625f48aef974003ad9d3d5b58ca4e73a6b7033a3d083cd747b55c6f7345467d0a4cf82eebe0",
+   "ad_a_hex": "414461",
+   "b_hex": "848b0779ff415f0af4ea14df9dd1d3c29ac41d836c7808896c4eba19c51ac40a439caf5e61ec88c307c7d619195229412eaa73fb2a5ea20d",
+   "yb_hex": "89aaf7f3f3b708cecf0e1d2c0fab82817ac6c741291106414a25a474187abca5214ca8a3f0b55f6809cbd5316e139b2721afa70dcb0971d3",
+   "ad_b_hex": "414462",
+   "k_hex": "0fa58f732254a0708032d764d19b734b5cc890df45ec244d6d522767af6bdc802868688b543f1a93990a5b05dd536c49d57290f2f0bc028e",
+   "isk_hex": "ff3f4fa2f91e0badf5780ed2b795b97e48bb36d34c3e48cdfa1e7f7939ad0d6987a7fda8857b3cca3c311eaab94ce05e6d9bd111bb417ba0c91baf14b967eafb"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "algorithm": "lrw-aes",
+ "vectors": [
+  {
+   "id": "libtomcrypt lrw_test.c vector 0 (IEEE P1619 draft)",
+   "key_hex": "4562ac25f828176d4c268414b5680185258e2a05e73e9d03ee5a830ccc094c87",
+   "nonce_hex": "80000000000000000000000000000000",
+   "pt_hex": "30313233343536373839414243444546",
+   "ct_hex": "f1b273cd65a3df5fe95d489254634eb8"
+  },
+  {
+   "id": "libtomcrypt lrw_test.c vector 1 (IEEE P1619 draft)",
+   "key_hex": "59704714f557478cd779e80f548879443523c2dec5694fa872a9aca70b2beebc",
+   "nonce_hex": "40000000000000000000000000000000",
+   "pt_hex": "30313233343536373839414243444546",
+   "ct_hex": "00c82bae95bbcde5274f0769b260e136"
+  },
+  {
+   "id": "libtomcrypt lrw_test.c vector 2 (IEEE P1619 draft)",
+   "key_hex": "59704714f557478cd779e80f548879446753c90cb7d8cde506a047781aad8511",
+   "nonce_hex": "00000000000000000000000000000002",
+   "pt_hex": "30313233343536373839414243444546",
+   "ct_hex": "00c82bae95bbcde5274f0769b260e136"
+  },
+  {
+   "id": "libtomcrypt lrw_test.c vector 3 (IEEE P1619 draft)",
+   "key_hex": "d82a9134b26a565030fe69e2377f98474eb55d3105973a3f5e23dafb5a45d6c0",
+   "nonce_hex": "00000000000000000000000200000000",
+   "pt_hex": "30313233343536373839414243444546",
+   "ct_hex": "76322183ed8ff182f9596203690e5e01"
+  },
+  {
+   "id": "AES-128, 3 blocks (the index carries through 15 bytes): computed with Python cryptography AES and the LRW definition",
+   "key_hex": "6465666768696a6b6c6d6e6f70717273101112131415161718191a1b1c1d1e1f",
+   "nonce_hex": "00000000000000000000000000000001",
+   "pt_hex": "000306090c0f1215181b1e2124272a2d303336393c3f4245484b4e5154575a5d606366696c6f7275787b7e8184878a8d",
+   "ct_hex": "9bd341517c7a2bebad690d83a5f0ae5360aad1ab88bf821e82f99b3d1e28debed98a69e6745b89762b424607404038b9"
+  },
+  {
+   "id": "AES-256, 3 blocks (the index carries through 15 bytes): computed with Python cryptography AES and the LRW definition",
+   "key_hex": "6465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f80818283101112131415161718191a1b1c1d1e1f",
+   "nonce_hex": "00ffffffffffffffffffffffffffffff",
+   "pt_hex": "000306090c0f1215181b1e2124272a2d303336393c3f4245484b4e5154575a5d606366696c6f7275787b7e8184878a8d",
+   "ct_hex": "4f81efc44a907b9b7d8c294399e111d8c6bf9071f761f3588ea500e2907d294dfc87c05b80422c9254766ff269e90cc5"
+  },
+  {
+   "id": "AES-192, 4 blocks (the index carries through 15 bytes): computed with Python cryptography AES and the LRW definition",
+   "key_hex": "6465666768696a6b6c6d6e6f707172737475767778797a7b101112131415161718191a1b1c1d1e1f",
+   "nonce_hex": "00000000000000000000000100000000",
+   "pt_hex": "000306090c0f1215181b1e2124272a2d303336393c3f4245484b4e5154575a5d606366696c6f7275787b7e8184878a8d909396999c9fa2a5a8abaeb1b4b7babd",
+   "ct_hex": "08b2ca4f6ae0216f5b1b533c2f416994072fb4da06ce72d61851fe95c80035f3523829fe5cfc3f47f8f83f91380937a047efeed5c75b2a2e860dfc5d6f11a089"
+  }
+ ]
+}

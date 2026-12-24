@@ -1,0 +1,18 @@
+id        = "printcipher-96"
+kind      = "blockcipher"
+category  = "block"
+family    = "printcipher"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/bozhu/PRINTcipher-Python", commit = "a9a8985be841da427eca8ad2e061473c52324569", license = "NOASSERTION", files = ["printcipher.py"] }
+# PRINTcipher-96 (CHES 2010), 96-bit block, 160-bit key, 96 rounds. Spec: https://doi.org/10.1007/978-3-642-15031-9_2
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 20
+block = 12

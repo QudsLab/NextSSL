@@ -1,0 +1,23 @@
+id        = "zk-protostar"
+kind      = "zk"
+category  = "zk"
+family    = "folding"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# ProtoStar accumulation of many instances of a circuit. Arithmetic: the crate above; the scheme steps follow the paper
+# (section 3) and hadasz/plonkish_basefold commit c29f08653121, plonkish/plonkish_backend/src/accumulation/protostar.rs,
+# for a rank-1 constraint system over BLS12-381; the accumulator is opened, the recursion over a cycle of curves is left
+# out. Spec: https://eprint.iacr.org/2023/620. Parameters: a rank-1 constraint system over the scalar field of BLS12-381
+# (public inputs, variables, rows of linear combinations), or nothing for x^3 + x + 5 = y; the setup is the same bytes,
+# there is no secret in it. Statement: a list with the public inputs of every instance. Witness: a list with the private
+# values of every instance. The proof is short but not zero-knowledge.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

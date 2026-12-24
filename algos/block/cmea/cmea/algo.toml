@@ -1,0 +1,18 @@
+id        = "cmea"
+kind      = "blockcipher"
+category  = "block"
+family    = "cmea"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/Ajaypal91/Cryptoanalysis-of-CMEA-and-RSA", commit = "8d9ec16efdd4f4a97320e4955e9fb446694d833f", license = "NOASSERTION", files = ["CMEA.cpp"] }
+# CMEA (TIA TR45.0.A), 24-bit block, 64-bit key. Spec: https://doi.org/10.1007/BFb0052259
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 8
+block = 3

@@ -1,0 +1,27 @@
+{
+ "algorithm": "gost28147-89-gostr3411-94-test",
+ "source": "RFC 5831 section 7.3.1 (GOST R 34.11-94 A.3.1) as listed in gost-engine test_gost2814789.c at af2b7e69e855572202420ffc36bae06ccd70796b",
+ "independence": "independent (published standard example)",
+ "gen": "gost_apply.py",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "tcs[0]: see p. A.3.1 [GOSTR341194], p. 7.3.1 [ENG-GOSTR341194] <http://tools.ietf.org/html/rfc5831#section-7.3.1> Iteration 1, K[1], see Errata for RFC 5831",
+   "key_hex": "546d203368656c326973652073736e62206167796967747473656865202c3d73",
+   "pt_hex": "0000000000000000",
+   "ct_hex": "1b0bbc32cebcab42"
+  },
+  {
+   "id": "tcs[1]: see p. A.3.1 [GOSTR341194], p. 7.3.1 [ENG-GOSTR341194] <http://tools.ietf.org/html/rfc5831#section-7.3.1> Iteration 1, K[4]",
+   "key_hex": "ec0a8ba15ec004a8bac50cac0c621deee1c7b8e7007ae2ecf2731bff4e80e2a0",
+   "pt_hex": "0000000000000000",
+   "ct_hex": "2d562a0d190486e7"
+  },
+  {
+   "id": "tcs[2]: see p. A.3.1 [GOSTR341194], p. 7.3.1 [ENG-GOSTR341194] <http://tools.ietf.org/html/rfc5831#section-7.3.1> Iteration 2, K[1]",
+   "key_hex": "348724a4c1a67667153dde5933884250e3248c657d413b8c1c9ca09a56d968cf",
+   "pt_hex": "34c01533e37d1c56",
+   "ct_hex": "863e78dd2d60d13c"
+  }
+ ]
+}

@@ -1,5 +1,31 @@
 {
  "algorithm": "brng-hmac",
- "vectors": [],
- "note": "vectors are unit tests in glue.rs"
+ "source": "STB 34.101.47 Annex, from bee2 test/crypto (agievich/bee2@4341f7a5c300f8e6dc292559e671eb899d831433)",
+ "independence": "national standard test vectors",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "stb-34.101.47",
+   "entropy_hex": "e9dee72c8f0c0fa62ddb49f46f73964706075316ed247a3739cba38303a98bf6",
+   "nonce_hex": "be32971343fc9a48a02a885f194b09a17ecda4d01544af8ca58450bf66d2e88a",
+   "pers_hex": "",
+   "steps": [
+    {
+     "len": 32,
+     "add_hex": "",
+     "out_hex": "af907a0e470a3a1b268eccccc0b90f239fe94a2dc6e014179fc789cb3c3887e4"
+    },
+    {
+     "len": 32,
+     "add_hex": "",
+     "out_hex": "695c6b96b84948f8d76924e22260859db9b5fe757beda2e17103ee44655a9fef"
+    },
+    {
+     "len": 32,
+     "add_hex": "",
+     "out_hex": "648077ccc5002e0561c6ef512c513b8c24b4f3a157221cfbc1597e969778c1e4"
+    }
+   ]
+  }
+ ]
 }

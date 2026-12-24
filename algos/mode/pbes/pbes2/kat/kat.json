@@ -1,0 +1,68 @@
+{
+ "algorithm": "pbes2",
+ "source": "reference-*: Python version written from the specification",
+ "independence": "published-*: from the named source; reference-*: second implementation",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "params": {
+    "iterations": 1
+   },
+   "key_hex": "70617373776f7264",
+   "nonce_hex": "8633d3c145dc88898513568cb679df0fdcd707716d3d6b8d9950d53d162ca63b",
+   "pt_hex": "",
+   "ct_hex": "ffe7c7df9814449e523c83c3d2bf5295"
+  },
+  {
+   "id": "reference-1",
+   "params": {
+    "iterations": 1
+   },
+   "key_hex": "78",
+   "nonce_hex": "5f5c9fe78755fae1a21ac1add87fc99436df6f9d06d14b9383636e3df8317a7d",
+   "pt_hex": "faf859ed04552bdbdb6cc307457113",
+   "ct_hex": "3ade8ff1edeb0794cc20cb7cb4dcc645"
+  },
+  {
+   "id": "reference-2",
+   "params": {
+    "iterations": 2
+   },
+   "key_hex": "636f727265637420686f727365206261747465727920737461706c65",
+   "nonce_hex": "b4e10f59fe43c1da52ed91dbc3a2213ae3fdbbccdf5d94ccd71ba798ccfc7de0",
+   "pt_hex": "c538324e90a219e577a6769b1f153506",
+   "ct_hex": "d8999f28be63df41bbc3229816d53d2b0b8faf20c36fade79bb7afd08e0cb8a4"
+  },
+  {
+   "id": "reference-3",
+   "params": {
+    "iterations": 1000
+   },
+   "key_hex": "ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00",
+   "nonce_hex": "dd0f8822d14fa3e071052dc8cc7cc9be40526b602297ab7a0e381d2c18a14141",
+   "pt_hex": "92a6eab90051ecb8755bb5dfafcacb1ac2",
+   "ct_hex": "93e5b776781360762b9e1b2b77f53b0a724d7a4606772349036df45224ec6d0d"
+  },
+  {
+   "id": "reference-4",
+   "params": {
+    "iterations": 2048
+   },
+   "key_hex": "70617373776f7264",
+   "nonce_hex": "6e3cc549e27f52ea798eab94b6bd5dea4364ac1a31302ffd1560b09177cf2fea",
+   "pt_hex": "c324d5fdfb272663fafec2375092e75c70135fa13cc37f9ae109c0a1d87f63ee0f8058e3b18097adccca1813990bbbdbee7c56528bb09b4c5c0ab2caf7e50cd7",
+   "ct_hex": "34151de53524be4a0eae838a8f190b1baef923748f43a2841fc7fa25ee88e40700168e47fc055ae00ef1481a9b324e1a7f77940b7dadbf7b5a208e8792f4604d2087aa5678da9aed4182d716b4a90f20"
+  },
+  {
+   "id": "reference-5",
+   "params": {
+    "iterations": 3
+   },
+   "key_hex": "78",
+   "nonce_hex": "661a52c12a4a1cad48e78f4201de474356b70fe3e34caa44d0edf148356cb073",
+   "pt_hex": "d1e287ab0283b620fdcbb82ed0f7f510d5e7fb8cc49194036fa3cb2201903058ac72ab8182bb58035cadead515ad457e678aeb0d925735182ef6372785810ab2e068ec45bfbe55ad48a6fb86b0a04128a1d1e5180b38e55d054a65a42be5d2000224175dd208a11a6ac4389fd0afb0cda066055351e94aa37ef47dbe4988a3563c2dcf32abd13955250e5ee8cf1f135a39a75131364c32c7c1a9de0ea36800eac7b7f006698bc7fdf79caa6dbced44da87085349073b58c1630db052b209305969d1e77d236960c6",
+   "ct_hex": "6d0241583f89b555c03865218452bdc49109d6d3a7651f4e7fcc63433824e8d92aa70a9146d9fbc99bc6fb3f26aacb09d0c2e464de470524c7027a60fd6504841112b2529590d7a4c213667be5359827e2bead355cac737791d69248e62a4ddbcf5f9d3ed87b34d46d3a38725bcff1e04be905c369cf927551ce5b0e49b7e88f422144b352c9fc14f5e1cfc1641a267369ce7ac5e112fc5060c0ec5a682fa1596cc476d2bacb29c5227f4f9321195671621e81e2dc0252ce3da8561a29d37e943f687f998965ad4ed7f1249ee308af79"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+id        = "zk-hyperplonk"
+kind      = "zk"
+category  = "zk"
+family    = "snark"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# HyperPlonk proof of a circuit. Arithmetic: the crate above; the scheme steps follow EspressoSystems/hyperplonk commit
+# 2a3b55c97ad8, hyperplonk/src/snark.rs and subroutines/src/poly_iop/ (zero, product and permutation check), with one
+# opening for every point. Spec: https://eprint.iacr.org/2022/1355. Parameters: a circuit (public inputs, variables,
+# gates with selectors and wires), or nothing for a small one. The setup is for this circuit, its trapdoor is dropped;
+# whoever knows it can forge. Statement: the public inputs. Witness: the private variables. The proof is not
+# zero-knowledge.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

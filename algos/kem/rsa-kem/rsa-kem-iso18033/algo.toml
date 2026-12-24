@@ -1,0 +1,25 @@
+id        = "rsa-kem-iso18033"
+kind      = "kem"
+category  = "kem"
+family    = "rsa-kem"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = ["ISO/IEC 18033-2"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# RSA-KEM with KDF2 and SHA-256, 2048-bit modulus. Arithmetic: the crate above; the scheme steps follow bcgit/bc-java,
+# crypto/kems/RSAKEMGenerator and RSAKEMExtractor. Spec: ISO/IEC 18033-2, clause 11.5; RFC 5990. e = 65537; public key =
+# n, private key = n and d, big-endian. Not constant time.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 256
+sk = 512
+ct = 256
+ss = 32
+seed = 0
+coins = 0

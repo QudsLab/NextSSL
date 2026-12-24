@@ -1,0 +1,24 @@
+id        = "vrf-verifiable-delay"
+kind      = "vdf"
+category  = "other"
+family    = "vdf"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# Wesolowski verifiable delay function in the class group of a 1024-bit discriminant. Arithmetic: the crate above; the
+# scheme steps follow Chia-Network/chiavdf commit 053392a04beb, src/verifier.h, src/proof_common.h, src/bqfc.c. Spec:
+# https://eprint.iacr.org/2018/623. The challenge is the seed of the discriminant, the input is the form (2, 1), output
+# and proof are encoded forms of 100 bytes. A proof is one segment. Not constant time.
+
+[params.max_t]
+type    = "u64"
+default = 1099511627776
+min     = 1
+max     = 4611686018427387904
+
+[kat]
+files = ["kat/kat.json"]

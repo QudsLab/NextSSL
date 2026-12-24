@@ -1,0 +1,20 @@
+id        = "sss-ramp"
+kind      = "threshold"
+category  = "threshold"
+family    = "ramp"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "secret-sharing-rs", version = "=0.6.0", license = "BSD-2-Clause" }
+# McEliece-Sarwate Reed-Solomon ramp sharing (1981): the secret fills all t coefficients. Arithmetic: the crate above;
+# the scheme steps follow secret-sharing-rs. Spec: R. J. McEliece, D. V. Sarwate: On sharing secrets and Reed-Solomon
+# codes. No randomness is used and single shares give partial information: a building block, not a hiding scheme.
+# Secrets up to 64 bytes. Test: every subset of the shares for (2,3), (3,5) and (4,4).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

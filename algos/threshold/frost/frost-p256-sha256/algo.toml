@@ -1,0 +1,22 @@
+id        = "frost-p256-sha256"
+kind      = "threshold"
+category  = "threshold"
+family    = "frost"
+aliases   = ["thr-frost-p256", "frost-p256"]
+tier      = "research"
+status    = "active"
+standards = ["RFC 9591"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "frost-p256", version = "=3.0.0", license = "MIT OR Apache-2.0" }
+# FROST(P-256, SHA-256), ZcashFoundation frost 3.0.0 (git 2016e44ba4a4). Trusted-dealer split/combine, 2-round signing and 3-part DKG
+# as interactive sessions. Replays RFC 9591 Appendix E.4 test vectors; nonce randomness comes only from the caller's EntropySource.
+# Does not fit the Threshold trait (see glue.rs header): no coordinator role (every signer aggregates), message and share share the
+# one `input`, DKG round-2 records are point-to-point secrets routed by the caller. No identifier derivation, rerandomization, refresh, repair.
+# Tier candidate: upstream crates are not independently audited for this adapter; NOT compiled or run when this file was written.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32

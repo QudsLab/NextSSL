@@ -1,0 +1,15 @@
+{
+ "algorithm": "sm4-cbc",
+ "source": "OpenSSL test/recipes/30-test_evp_data (as in crates/nextssl-compose/kat/openssl-modes.json: OpenSSL 3.5.6 (MSYS2 mingw64) `openssl enc -e -<cipher> -nopad -nosalt -K -iv`, default+legacy provider. Keys/IVs/plaintexts are SHA-256 of fixed labels; CTR also uses IVs 0..0ff..ff and ff..ff to check the full-block counter carry. Generator: kat_work note in README.)",
+ "independence": "OpenSSL test vectors",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "openssl-0",
+   "key_hex": "30dbc6e381c0611d3c06d6b98094c130",
+   "nonce_hex": "d041e96e1872b028b71db00307160275",
+   "pt_hex": "799011564263182a99f06d4671595ddbec899624bc5915523d3f87c5eba9426fb1496541b69d7c169fae7d2b5f16ea94",
+   "ct_hex": "0a291897e18ae1e929b9010c4e32b590d96f84732d638f517f2a8cf3207f4a9b793da288405d960c5e182c7ba58605d0"
+  }
+ ]
+}

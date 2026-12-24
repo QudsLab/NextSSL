@@ -1,0 +1,21 @@
+id        = "kex-mlkem-aka"
+kind      = "threshold"
+category  = "kex"
+family    = "mlkem-ake"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ml-kem", version = "=0.3.4", license = "Apache-2.0 OR MIT" }
+# Kyber.AKE with ML-KEM-768. Arithmetic: the crate above; the scheme steps follow avx2/kex.c of the Kyber reference
+# repository. Spec: https://eprint.iacr.org/2017/634 (section 5).
+
+smoke = "skip"
+smoke_reason = "a two-party handshake with long-term keys as input, not the secret sharing of the smoke test"
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

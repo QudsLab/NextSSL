@@ -182,7 +182,7 @@ pub struct AlgoInfo {
     /// Declared byte sizes (`algo.toml [sizes]`).
     pub sizes: Sizes,
     pub params: &'static [ParamSpec],
-    /// `(name, value)` string values (`algo.toml` `test_value`) for `str` parameters that are
+    /// `(name, value)` values (`algo.toml` `test_value`; hex for `bytes`) for parameters that are
     /// `required`, so generic tests can instantiate the algorithm. Empty for most algorithms.
     pub test_params: &'static [(&'static str, &'static str)],
     /// Directory under `algos/`, e.g. `hash/sha2/sha256`.
@@ -196,12 +196,29 @@ pub struct AlgoInfo {
 }
 
 impl AlgoInfo {
-    /// Params that make the algorithm instantiable in generic tests: every `required` string
+    /// Params that make the algorithm instantiable in generic tests: every `required`
     /// parameter set to its declared `test_value`; everything else left to its default.
     pub fn smoke_params(&self) -> Params {
         let mut p = Params::new();
         for (name, value) in self.test_params {
-            p.set(name, nextssl_core::Value::Str((*value).to_string()));
+            let bytes = self
+                .params
+                .iter()
+                .any(|s| s.name == *name && s.ty == nextssl_core::ParamType::Bytes);
+            p.set(
+                name,
+                if bytes {
+                    // xtask checked that the text is hex
+                    let digit = |c: u8| (c as char).to_digit(16).unwrap_or(0) as u8;
+                    let b = value.as_bytes().chunks(2);
+                    nextssl_core::Value::Bytes(
+                        b.map(|c| c.iter().fold(0, |v, c| v << 4 | digit(*c)))
+                            .collect(),
+                    )
+                } else {
+                    nextssl_core::Value::Str((*value).to_string())
+                },
+            );
         }
         p
     }

@@ -1,0 +1,36 @@
+{
+ "algorithm": "spake2-p256-sha256-hkdf-cmac-aes128-rfc9382",
+ "source": "separate Python arithmetic (reference-*), checked against the vectors of the other ciphersuites of the RFC",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "a_hex": "636c69656e74",
+   "b_hex": "736572766572",
+   "aad_hex": "",
+   "w_hex": "f9b66408aa85dd4f2dfdc8057b70614fc00bce07a25af9dce60d8d1ccd9f4453",
+   "x_hex": "ee7d1d9d6a6c33d9ec6aff8b4e2162e47a3e946be21550b99a32338ba520f49d",
+   "y_hex": "8db1e8ddc3acfdb2f81179ea2bb99ba6df26c47eb1d073cc07ad895aad611ace",
+   "pa_hex": "04bf7f0b5899cb31af66efa21e404a690c434b6fb4e3bb2540f16c494f3dc055bd877540014b7b0ca5d97302ddda14a8bd9a41767b5be9001dc8e92a4b8938fcf3",
+   "pb_hex": "044bb1b8c06f4bee998656c96bf0675f4a22c2e03531bfdf36a53de628c64d0ee19daf5f420c2d6bc4b0843a2434ae8032b95bfc451484fd77db66ca4989c355ac",
+   "key_hex": "bfcfca6007ec7e12cbcf0c3d6cfa798e",
+   "ca_hex": "e094779a96e65d34443ac6825df0acf3",
+   "cb_hex": "ff277a7879c464ab0f528e7924b1ca05"
+  },
+  {
+   "id": "reference-1",
+   "a_hex": "636c69656e74",
+   "b_hex": "736572766572",
+   "aad_hex": "616164",
+   "w_hex": "0792e10a711f6c248bc08b349444c4d923716bfdb45b1a4c5e6be77909ca06e9",
+   "x_hex": "f028e3cb9058e68b22db9164613144c99be9a518b27741eb3b5bf94b50a9487c",
+   "y_hex": "cda64a7782f179e6e70f3efc6f76d5ebe4ab913e6d6ac20e16ebb9e91766275c",
+   "pa_hex": "048337e346cb0bdc40005025d3d243bc80cbad08da775b55262fb23f355f6004bfcc467cea5514533347be13b1f68fa121f71c8a3a5ec2191f56dd67800ff1bb72",
+   "pb_hex": "04eb2bd9d02548755f7f5c4c136b36cc5a1bda1a5344686a07efa9f205e231b6336c9c958495bda104cedfca4359dcc44563dfe8dc3fa1ec8638955b8a78aae766",
+   "key_hex": "47ea728891d9e150f7ca8b3829fe39c8",
+   "ca_hex": "2ce0efb4b30f393f7837fc6751437a26",
+   "cb_hex": "382128e49701ad2f10ee0cc131139ceb"
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "algorithm": "kreyvium",
+ "source": "testvectors.h of the upstream (IV fixed there to 11..11), the whole bytes of the 46 key stream bits; outputs of the pinned upstream code (https://github.com/isec-tugraz/hybrid-HE-framework@dafd7e73f6b8) for fixed inputs. first bit = most significant bit",
+ "independence": "published-*: testvectors.h of the upstream (IV fixed there to 11..11), the whole bytes of the 46 key stream bits; upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "key_hex": "55555555555555555555555555555555",
+   "nonce_hex": "11111111111111111111111111111111",
+   "data_hex": "0000000000",
+   "out_hex": "89a3b700d9"
+  },
+  {
+   "id": "upstream-0",
+   "key_hex": "03101d2a3744515e6b7885929facb9c6",
+   "nonce_hex": "00050a0f14191e23282d32373c41464b",
+   "data_hex": "",
+   "out_hex": ""
+  },
+  {
+   "id": "upstream-1",
+   "key_hex": "0a192837465564738291a0afbecddceb",
+   "nonce_hex": "030a11181f262d343b424950575e656c",
+   "data_hex": "10",
+   "out_hex": "cd"
+  },
+  {
+   "id": "upstream-2",
+   "key_hex": "112233445566778899aabbccddeeff10",
+   "nonce_hex": "060f18212a333c454e576069727b848d",
+   "data_hex": "1b40658aafd4f9",
+   "out_hex": "8828120fc96718"
+  },
+  {
+   "id": "upstream-3",
+   "key_hex": "182b3e5164778a9db0c3d6e9fc0f2235",
+   "nonce_hex": "09141f2a35404b56616c77828d98a3ae",
+   "data_hex": "264f78a1caf31c45",
+   "out_hex": "a84dfcfb49ce302e"
+  },
+  {
+   "id": "upstream-4",
+   "key_hex": "1f34495e73889db2c7dcf1061b30455a",
+   "nonce_hex": "0c192633404d5a6774818e9ba8b5c2cf",
+   "data_hex": "315e8bb8e5123f6c99c6f3204d7aa7",
+   "out_hex": "e768cad645afbfd6edce4e278a8021"
+  },
+  {
+   "id": "upstream-5",
+   "key_hex": "263d546b8299b0c7def50c233a51687f",
+   "nonce_hex": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+   "data_hex": "3c6d9ecf00316293c4f5265788b9ea1b",
+   "out_hex": "81e9f0ce9948debf91ea8ca5dedd934c"
+  },
+  {
+   "id": "upstream-6",
+   "key_hex": "2d465f7891aac3dcf50e274059728ba4",
+   "nonce_hex": "12233445566778899aabbccddeef0011",
+   "data_hex": "477cb1e61b5085baef24598ec3f82d6297",
+   "out_hex": "7c60319d801223fd23449e04efc913ec2d"
+  },
+  {
+   "id": "upstream-7",
+   "key_hex": "344f6a85a0bbd6f10c27425d7893aec9",
+   "nonce_hex": "15283b4e6174879aadc0d3e6f90c1f32",
+   "data_hex": "528bc4fd366fa8e11a538cc5fe3770a9e21b548dc6ff3871aae31c558ec70039",
+   "out_hex": "939af636afefe6c4cbe6ab55c8bac2645574773a3d38aa0660e9fd13bcead85e"
+  },
+  {
+   "id": "upstream-8",
+   "key_hex": "3b587592afcce90623405d7a97b4d1ee",
+   "nonce_hex": "182d42576c8196abc0d5eaff14293e53",
+   "data_hex": "5d9ad714518ecb084582bffc3976b3f02d6aa7e4215e9bd815528fcc094683c0fd",
+   "out_hex": "6877731a0d61925905054fe2678aa296d8e68838cfd393c827b198fe59ad3b4098"
+  },
+  {
+   "id": "upstream-9",
+   "key_hex": "4261809fbeddfc1b3a597897b6d5f413",
+   "nonce_hex": "1b324960778ea5bcd3ea01182f465d74",
+   "data_hex": "68a9ea2b6cadee2f70b1f23374b5f63778b9fa3b7cbdfe3f80c1024384c5064788c90a4b8ccd0e4f90d1125394d5165798d91a5b9cdd1e5fa0e12263a4e52667",
+   "out_hex": "48e8949d00c4dc0cfca7f131ec55536111f43ba1845387c0aa880749f0c5bf08e6593b68ca05a3f2f4e4e626dc9c046f892fee585d857b362f6d2139cbc90de7"
+  },
+  {
+   "id": "upstream-10",
+   "key_hex": "496a8baccdee0f30517293b4d5f61738",
+   "nonce_hex": "1e375069829bb4cde6ff18314a637c95",
+   "data_hex": "73b8fd4287cc11569be0256aaff4397ec3084d92d71c61a6eb3075baff4489ce13589de2276cb1f63b80c50a4f94d91e63a8ed3277bc01468bd0155a9fe4296eb3",
+   "out_hex": "d834726522a7ad0f64d9d81794d6adfab3c2f8028916953f015a11f2ba6ec712be72999eeaffe041fb2dc22dee502409441e3340f56479e7ac9ce8f87e4230e329"
+  },
+  {
+   "id": "upstream-11",
+   "key_hex": "507396b9dcff2245688baed1f4173a5d",
+   "nonce_hex": "213c57728da8c3def9142f4a65809bb6",
+   "data_hex": "7ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a539ce52e77c009529be42d76bf08519ae32c75be075099e22b74bd064f98e12a73bc054e97e02972bb044d96df2871ba034c95de2770b9024b94dd266fb8014a93dc256eb7004992db246db6ff4891da236cb5fe4790d9226bb4fd468fd8216ab3fc458ed72069b2fb448dd61f68b1fa438cd51e67b0f9428bd41d66aff8418ad31c65aef74089d21b64adf63f88d11a63acf53e87d01962abf43d",
+   "out_hex": "7445e23b59548c48caa7bb8cd320bb4360522691113bcf2ae2451b2565fd4e1b5a4a32473a2a7d8c3ded0cc0f26c40b7dd8a9c3bc96584b497fb4309087be9dd6c2e37fb6543cbbaa71a3e4b786dbb55b615d63ee831dc78e9cfdcee655edfa314519aa5d3d37368ec8fe2706833ba3f6c7e618c6bae8e982b5079926a84a733c8e6241049f0d9264e85b076ed98e73c5dfd124733d9f3e691c8dc7c1afefd67f0d7802a9b3b5e538a9621bf880442ef079ab1dd8cb79055f7f1e75a1997dd11bb41e533a9922d4f"
+  }
+ ]
+}

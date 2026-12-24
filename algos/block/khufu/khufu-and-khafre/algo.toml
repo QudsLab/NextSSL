@@ -1,0 +1,18 @@
+id        = "khufu-and-khafre"
+kind      = "blockcipher"
+category  = "block"
+family    = "khufu"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/ab300819/applied-cryptography", commit = "3fddc4cda2e1874e978608259034d36c60a4dbba", license = "NOASSERTION", files = ["KHUFU.C"] }
+# Khufu (CRYPTO 1990), 64-bit block, 64-bit key, 16 rounds. Spec: https://doi.org/10.1007/3-540-38424-3_34
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 8
+block = 8

@@ -1,0 +1,22 @@
+id        = "postgres-md5"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "database-hash"
+aliases   = ["postgres", "postgresql-md5", "pg-md5", "postgres-md5-password"]
+tier      = "broken"
+status    = "active"
+standards = ["PostgreSQL MD5 password (pg_authid.rolpassword = md5 + MD5(password + role name))"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/postgres/postgres", commit = "74523aec0df9fa0bbe53d421fa5d56ea7fda0cf7", license = "PostgreSQL", files = ["src/common/md5_common.c", "src/common/md5.c", "src/common/md5_int.h", "src/include/common/md5.h", "src/include/common/cryptohash.h", "COPYRIGHT"] }
+# PostgreSQL src/common/md5_common.c (pg_md5_encrypt) and md5.c verbatim; compat/ replaces postgres.h and the cryptohash selector.
+# Broken: unkeyed MD5 of password||user name (the user name is a public salt). Kept for legacy database migration and audits. Root API only.
+# Salt = user name 1..=63 bytes; password 0..=65536 bytes, no zero byte; derive = the 35-character `md5`+hex value PostgreSQL stores; hash = `$postgres-md5$USER$md5HEX` (self-contained).
+# Evidence: 18 vectors, differential against passlib 1.7.4 (kat/kat.json).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+salt = { min = 1, max = 63 }
+out = 35

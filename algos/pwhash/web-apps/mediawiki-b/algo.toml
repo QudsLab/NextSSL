@@ -1,0 +1,20 @@
+id        = "mediawiki-b"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "web-apps"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "md-5", version = "=0.11.0", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://github.com/hashcat/hashcat (32db01248932d6fc29704ae2a0c144fa7116d6d5, MIT); no code taken from it.
+# MediaWiki `$B$` password hash (MD5(salt || "-" || hex(MD5(password)))). Rust glue over published primitives; the string format follows the upstream named above.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+salt = { min = 1, max = 64 }
+out = { min = 37, max = 100 }

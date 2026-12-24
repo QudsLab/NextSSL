@@ -1,0 +1,23 @@
+id        = "sidh-p610"
+kind      = "kem"
+category  = "kex"
+family    = "sidh"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/microsoft/PQCrypto-SIDH", commit = "98a028a473317855404a27db5696e9d0a06c7d62", license = "MIT", files = ["P610/P610.c", "P610/P610_api.h", "P610/P610_internal.h", "P610/generic/fp_generic.c", "config.h", "internal.h", "fpx.c", "ec_isogeny.c", "sidh.c", "sike.c", "random/random.h", "sha3/fips202.c", "sha3/fips202.h", "LICENSE"] }
+# SIDH key exchange over p610 (Jao, De Feo; Microsoft PQCrypto-SIDH), as a KEM. SIDH is broken: Castryck and Decru recover the secret key from the public key (eprint 2022/975). Spec: https://sike.org/
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk    = 462
+sk    = 39
+ct    = 462
+ss    = 154
+seed  = 0
+coins = 0

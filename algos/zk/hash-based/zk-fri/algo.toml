@@ -1,0 +1,21 @@
+id        = "zk-fri"
+kind      = "zk"
+category  = "zk"
+family    = "hash-based"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# FRI low-degree test over the scalar field of BLS12-381. Arithmetic: the crate above; the scheme steps follow
+# scipr-lab/libiop commit a2ed2ec2f3e8, libiop/protocols/ldt/fri/fri_ldt.tcc, with folding by two. Spec:
+# https://eccc.weizmann.ac.il/report/2017/134/. Statement: logarithm m of the degree bound (4 bytes, little endian) and
+# the root of the Merkle tree over the pairs f(x), f(-x) on the subgroup of order 2^(m + 2). Witness: the 2^m
+# coefficients. The proof is not zero-knowledge: it opens values of the polynomial. 128 queries at rate 1/4.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

@@ -1,0 +1,33 @@
+{
+ "algorithm": "erp-kdf-sha384",
+ "vectors": [
+  {
+   "id": "computed with Python hmac/hashlib from the published formula: T(i) = HMAC-SHA384(K, T(i-1) || label || 0x00 || seed || i), i = 1..255",
+   "key_hex": "616263",
+   "salt_hex": "64617461",
+   "info_hex": "4b44462074657374",
+   "out_hex": "fb3e76c7b9b5a9739cc46926f425e0060490c18ab4d9a0ec6b74e9743d3ce033"
+  },
+  {
+   "id": "computed with Python hmac/hashlib from the published formula: T(i) = HMAC-SHA384(K, T(i-1) || label || 0x00 || seed || i), i = 1..255",
+   "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "salt_hex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b",
+   "info_hex": "5061697277697365206b657920657870616e73696f6e",
+   "out_hex": "d8df7cf537d308e5d47fc4014f70c06bacc4bc9ec592cc63f3af67681c62f6442e6a68c3265ab119adacd7aabbb312fd"
+  },
+  {
+   "id": "computed with Python hmac/hashlib from the published formula: T(i) = HMAC-SHA384(K, T(i-1) || label || 0x00 || seed || i), i = 1..255",
+   "key_hex": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+   "salt_hex": "010203",
+   "info_hex": "46542d5231",
+   "out_hex": "5f48a21f2d6627022f74c1a65b0841ebde0efc2a70ac814d96a9722a457b7e2300eb21684bfa9f590c443b18a59367fe0aa9a691fbb2928eb91f6b2123226bb5f5ca7d36ecd30d3fcfdb273768447950d2d74e891907e2c09457425f954fa0e396eb176a"
+  },
+  {
+   "id": "computed with Python hmac/hashlib from the published formula: T(i) = HMAC-SHA384(K, T(i-1) || label || 0x00 || seed || i), i = 1..255",
+   "key_hex": "6b",
+   "salt_hex": "",
+   "info_hex": "",
+   "out_hex": "5a"
+  }
+ ]
+}

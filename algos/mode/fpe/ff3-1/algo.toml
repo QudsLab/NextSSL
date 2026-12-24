@@ -1,0 +1,27 @@
+id        = "ff3-1"
+kind      = "blockmode"
+category  = "mode"
+family    = "fpe"
+aliases   = []
+tier      = "legacy"
+status    = "active"
+standards = ["NIST SP 800-38G"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "aes", version = "=0.9.4", license = "MIT OR Apache-2.0" }
+# FF3-1 format-preserving encryption with AES (56-bit tweak). Spec: NIST SP 800-38G rev. 1 draft (2019)
+# One byte per digit. NIST removed FF3-1 from the final revision after the attack of Beyne (CRYPTO 2021). Same rounds as ff3, whose NIST samples pass; the 7-byte tweak is split as in rev. 1.
+
+[params.radix]
+type = "u64"
+min = 2
+max = 256
+default = 10
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 16, max = 32 }
+nonce = 7
+block = 1

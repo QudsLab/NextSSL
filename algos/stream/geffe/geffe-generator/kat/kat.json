@@ -1,0 +1,99 @@
+{
+ "algorithm": "geffe-generator",
+ "source": "expected sequence in result.txt of the upstream; outputs of the pinned upstream code (https://github.com/mikitadaroshkin/geffe-generator@08166652042a) for fixed inputs. three big-endian 32-bit states (the top two bits of the first and the top bit of the second are not used); key stream bits most significant first",
+ "independence": "published-*: expected sequence in result.txt of the upstream; upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "key_hex": "26d511974b166a8e84e0e820",
+   "nonce_hex": "",
+   "data_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "out_hex": "71406bf342e64c9cdb313ad81d342bb175f7bb6429344fb823afc43ebc2f23a22fb28b8f4971e863220553c4185ea18cd553afd87631a28cbea16e5806202d6cb26583c20de7f8c10d296f80fbe02d1939532ec8e53ad20ba75b15c06f6e69addf6b098fe018ae8d4de88786efedf376ff615122bbc6a655cff99d0f66ab9136aa72a46dd20829b054fa574f428abdff133d80a7cef2b6f7899a9946a9e405efc53be59358f23cd58bee0d9d439f8550899360a7571d4d5f85392a5f368eb07fb2b9534d9f5eccaa7ef8552d32cd7ff06dfdf4ce0d32884d68683a466e173c3d194c71676f649a1a98812ab2d8c6c2ac829808422f31839239fda02fc2641ffe"
+  },
+  {
+   "id": "upstream-0",
+   "key_hex": "03101d2a3744515e6b788592",
+   "nonce_hex": "",
+   "data_hex": "",
+   "out_hex": ""
+  },
+  {
+   "id": "upstream-1",
+   "key_hex": "0a192837465564738291a0af",
+   "nonce_hex": "",
+   "data_hex": "10",
+   "out_hex": "fe"
+  },
+  {
+   "id": "upstream-2",
+   "key_hex": "112233445566778899aabbcc",
+   "nonce_hex": "",
+   "data_hex": "1b40658aafd4f9",
+   "out_hex": "39ae032102d666"
+  },
+  {
+   "id": "upstream-3",
+   "key_hex": "182b3e5164778a9db0c3d6e9",
+   "nonce_hex": "",
+   "data_hex": "264f78a1caf31c45",
+   "out_hex": "8c37948b2b0eb046"
+  },
+  {
+   "id": "upstream-4",
+   "key_hex": "1f34495e73889db2c7dcf106",
+   "nonce_hex": "",
+   "data_hex": "315e8bb8e5123f6c99c6f3204d7aa7",
+   "out_hex": "5ceca356e57d21541e3aba792c83a3"
+  },
+  {
+   "id": "upstream-5",
+   "key_hex": "263d546b8299b0c7def50c23",
+   "nonce_hex": "",
+   "data_hex": "3c6d9ecf00316293c4f5265788b9ea1b",
+   "out_hex": "db4022ad55f7852f375a06a6d7979971"
+  },
+  {
+   "id": "upstream-6",
+   "key_hex": "2d465f7891aac3dcf50e2740",
+   "nonce_hex": "",
+   "data_hex": "477cb1e61b5085baef24598ec3f82d6297",
+   "out_hex": "7c9fd443d1c3627dd2bc46e070e44d603e"
+  },
+  {
+   "id": "upstream-7",
+   "key_hex": "344f6a85a0bbd6f10c27425d",
+   "nonce_hex": "",
+   "data_hex": "528bc4fd366fa8e11a538cc5fe3770a9e21b548dc6ff3871aae31c558ec70039",
+   "out_hex": "f7e03dd8dac5c0b4cd2161aabd98cec2f9a76cb7674fc2d69b738c6374f287f6"
+  },
+  {
+   "id": "upstream-8",
+   "key_hex": "3b587592afcce90623405d7a",
+   "nonce_hex": "",
+   "data_hex": "5d9ad714518ecb084582bffc3976b3f02d6aa7e4215e9bd815528fcc094683c0fd",
+   "out_hex": "3535e4e0ffd2933b59a580e4c37d746112ed71e9fc3ec4e77d3b52548c1add70a3"
+  },
+  {
+   "id": "upstream-9",
+   "key_hex": "4261809fbeddfc1b3a597897",
+   "nonce_hex": "",
+   "data_hex": "68a9ea2b6cadee2f70b1f23374b5f63778b9fa3b7cbdfe3f80c1024384c5064788c90a4b8ccd0e4f90d1125394d5165798d91a5b9cdd1e5fa0e12263a4e52667",
+   "out_hex": "9188494b05081f942ee54de4f6264f8f4d9a5e5481cbabc7e05a56a526d661c5c2722bcefb5eb4d9be834cab7c67a86ca62e1959ea07acec08a68b7d1138be73"
+  },
+  {
+   "id": "upstream-10",
+   "key_hex": "496a8baccdee0f30517293b4",
+   "nonce_hex": "",
+   "data_hex": "73b8fd4287cc11569be0256aaff4397ec3084d92d71c61a6eb3075baff4489ce13589de2276cb1f63b80c50a4f94d91e63a8ed3277bc01468bd0155a9fe4296eb3",
+   "out_hex": "56498af253018c1e5854692146da22995aa7e0183eade290bc69986b04666b6165cceb7c630599a0b6c61150542084e81ea429c612d88ec021ec62657b73b5d6d4"
+  },
+  {
+   "id": "upstream-11",
+   "key_hex": "507396b9dcff2245688baed1",
+   "nonce_hex": "",
+   "data_hex": "7ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a539ce52e77c009529be42d76bf08519ae32c75be075099e22b74bd064f98e12a73bc054e97e02972bb044d96df2871ba034c95de2770b9024b94dd266fb8014a93dc256eb7004992db246db6ff4891da236cb5fe4790d9226bb4fd468fd8216ab3fc458ed72069b2fb448dd61f68b1fa438cd51e67b0f9428bd41d66aff8418ad31c65aef74089d21b64adf63f88d11a63acf53e87d01962abf43d",
+   "out_hex": "d7a6fe70cfbd3fbc08699d8ded808908d7033499154f574d0ff6962c7d4297453cae42c8e9efd7f987fb032bc0f0c24cca4cc9546a4ad9f5c91b68361d7fd3958fd245abaeeed7ae32f6478d6c5dd2104626da5855cb3a175eaf32008f7aebcf634105014b0938e421d7152626e0359ae9f2ef23d89d7e5cc3975e4e5556c62c8d7c2ee9ce2bec918a5bc9be175698aea10e0531a070de1c7948f58309fda3ce3a55567942add3ce8fc1e7a5ca3cd480a71239300be338167fdc5024de4aa13abc269e5aceb381c5"
+  }
+ ]
+}

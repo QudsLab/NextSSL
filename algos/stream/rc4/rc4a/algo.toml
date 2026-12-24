@@ -1,0 +1,19 @@
+id        = "rc4a"
+kind      = "streamcipher"
+category  = "stream"
+family    = "rc4"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/slightlyskepticalpotat/rc4-variants", commit = "787f9946c4a5f6bcd97c07975fd9abfed049b964", license = "GPL-3.0-only", files = ["RC4.py", "LICENSE"] }
+# RC4A (FSE 2004), key 1 to 256 bytes, no nonce. Spec: https://doi.org/10.1007/978-3-540-25937-4_16
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 1, max = 256 }
+nonce = 0

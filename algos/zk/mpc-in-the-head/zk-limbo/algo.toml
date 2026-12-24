@@ -1,0 +1,23 @@
+id        = "zk-limbo"
+kind      = "zk"
+category  = "zk"
+family    = "mpc-in-the-head"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# Limbo proof of a circuit: MPC in the head with a compressed check of the products. Arithmetic: the crate above; the
+# scheme steps follow KULeuven-COSIC/Limbo commit 29eb7ae6746a, limbo.cpp, with compression factor 2, over the scalar
+# field of BLS12-381 with an arithmetic circuit in place of the binary one and plain lists of seeds in place of the seed
+# tree. Spec: https://eprint.iacr.org/2021/215. Parameters: a rank-1 constraint system over the scalar field of
+# BLS12-381 (public inputs, variables, rows of linear combinations), or nothing for x^3 + x + 5 = y; the setup is the
+# same bytes, there is no secret in it. Statement: the public inputs. Witness: the private values. The three players
+# share the private values and compute a * b - c of every row, which must be zero. 16 players, 32 repetitions.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

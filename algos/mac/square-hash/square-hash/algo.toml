@@ -1,0 +1,19 @@
+id        = "square-hash"
+kind      = "mac"
+category  = "mac"
+family    = "square-hash"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://link.springer.com/content/pdf/10.1007/3-540-48405-1_15.pdf", sha256 = "6548d42f0dff97ea8ec7a1b5e572a1a9711fb6c1e184bb6571154a6e3797ba51", license = "MIT OR Apache-2.0", files = ["ORIGIN.md", "LICENSE"] }
+# Square Hash (Etzel, Patel, Ramzan, CRYPTO 1999): SQH with 32-bit words, p = 2^32 + 15. Spec: M. Etzel, S. Patel, Z. Ramzan: Square Hash: Fast Message Authentication via Optimized Universal Hash Functions (CRYPTO 1999)
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 4, max = 4096 }
+tag = 4

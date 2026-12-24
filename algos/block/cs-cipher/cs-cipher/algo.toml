@@ -1,0 +1,18 @@
+id        = "cs-cipher"
+kind      = "blockcipher"
+category  = "block"
+family    = "cs-cipher"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/cantora/avr-crypto-lib", commit = "b14938245d00969fde184d6c8490ff0d1a7ab7e1", license = "GPL-3.0-or-later", files = ["cscipher.h", "cscipher_sbox.c", "cscipher_sbox.h", "cscipher_small.c", "memxor.h", "memxor_c.c", "LICENSE"] }
+# CS-Cipher (FSE 1998), 64-bit block, 128-bit key, 8 rounds. Spec: https://doi.org/10.1007/3-540-69710-1_13
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+block = 8

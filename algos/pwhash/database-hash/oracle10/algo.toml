@@ -1,0 +1,22 @@
+id        = "oracle10"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "database-hash"
+aliases   = ["oracle", "oracle-des", "oracle7-10"]
+tier      = "broken"
+status    = "active"
+standards = ["Oracle 7-10g DES-based password hash"]
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/openwall/john", commit = "0ec9c550f2e443d200e31ee00134af332e40e733", license = "GPL-2.0-or-later", files = ["src/oracle_fmt_plug.c", "src/formats.h", "src/common-get-hash.h", "src/common-simd-setkey32.h", "src/johnswap.h", "doc/LICENSE"] }
+# John the Ripper oracle plugin verbatim (included by shim.c to reach its static state); compat/ replaces the JtR support headers (ASCII only, scalar).
+# DES from nextssl-ossl-min (verbatim OpenSSL). Broken: DES with a public fixed key, user name as salt; legacy migration and audits only. Root API only.
+# Salt = user name 1..=30 ASCII bytes; password 0..=120 ASCII bytes; derive = the 16 hex characters Oracle stores; hash = `O$USER#HEX16` (JtR form, self-contained).
+# Evidence: 28 vectors, differential against passlib 1.7.4 (kat/kat.json).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+salt = { min = 1, max = 30 }
+out = 16

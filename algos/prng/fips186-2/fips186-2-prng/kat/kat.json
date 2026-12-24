@@ -1,0 +1,73 @@
+{
+ "algorithm": "fips186-2-prng",
+ "source": "RFC 4186 Appendix A (EAP-SIM key derivation: MK to K_encr || K_aut || MSK || EMSK); outputs of a Python version over hashlib/hmac and the cryptography package for fixed inputs",
+ "independence": "published-*: RFC 4186 Appendix A (EAP-SIM key derivation: MK to K_encr || K_aut || MSK || EMSK); reference-*: a Python version over hashlib/hmac and the cryptography package, separate from the code under test",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "seed_hex": "e576d5ca332e9930018bf1baee2763c795b3c712",
+   "out_hex": "536e5ebc4465582aa6a8ec9986ebb62025af1942efcbf4bc72b3943421f2a97439d45aeaf4e30601983e972b6cfd46d1c363773365690d09cd44976b525f47d3a60a985e955c53b090b2e4b73719196a402542968fd14a888f46b9a7886e44885949eab0fff69d52315c6c634fd14a7f0d52023d56f79698fa6596abeed4f93fbb48eb534d985414ceed0d9a8ed33c387c9dfdab92ffbdf240fcecf65a2c93b9"
+  },
+  {
+   "id": "reference-0",
+   "seed_hex": "05223f5c7996b3d0ed0a2744617e9bb8d5f20f2c",
+   "out_hex": "49582cee565fa363a2f2252e1a996775"
+  },
+  {
+   "id": "reference-1",
+   "seed_hex": "1031527394b5d6f718395a7b9cbddeff20416283",
+   "out_hex": "bb9ff43c0bb7bb30ef73a8aad33c1c6af0cc3dafca0dd306a0a3934a96a18f12"
+  },
+  {
+   "id": "reference-2",
+   "seed_hex": "1b40658aafd4f91e43688db2d7fc21466b90b5da",
+   "out_hex": "31a45fe4cca709029a0448fbca8d02fe784749aae2857aa22a4b93f1782ba376aa5e658adf1f0d4f99f70f179e1eb0f13097c2ffc6dd3e9f78ccef5501298f27"
+  },
+  {
+   "id": "reference-3",
+   "seed_hex": "264f78a1caf31c456e97c0e9123b648db6df0831",
+   "out_hex": "8c"
+  },
+  {
+   "id": "reference-4",
+   "seed_hex": "315e8bb8e5123f6c99c6f3204d7aa7d4012e5b88",
+   "out_hex": "4713d8571732e41f145b6b500748fffe53eac944ba5920553f77c4071f24d96c762b6f6928b549d5685a652a9a58ad452e44205b27185ebafbff29360523ae9ea122799c72831708c9883a22b33e018fb213d44bde5172ed4b93f12652d0094a5c9a3dd7"
+  },
+  {
+   "id": "reference-5",
+   "seed_hex": "3c6d9ecf00316293c4f5265788b9ea1b4c7daedf",
+   "out_hex": "1a4a982e17a69b0fbf14e0715078a85f"
+  },
+  {
+   "id": "reference-6",
+   "seed_hex": "477cb1e61b5085baef24598ec3f82d6297cc0136",
+   "out_hex": "f9e25de0a09bba84006610142bd8c3ab509b6245a001df81a97ccda30e27485a"
+  },
+  {
+   "id": "reference-7",
+   "seed_hex": "528bc4fd366fa8e11a538cc5fe3770a9e21b548d",
+   "out_hex": "396f8ac58f5422e7b80c399d15930b77f71eebbd7b391f9ef0275a82d9b631fa36786445f96c32b66a782326f457152a418da7b632f0db1b4e16546994079118"
+  },
+  {
+   "id": "reference-8",
+   "seed_hex": "5d9ad714518ecb084582bffc3976b3f02d6aa7e4",
+   "out_hex": "be"
+  },
+  {
+   "id": "reference-9",
+   "seed_hex": "68a9ea2b6cadee2f70b1f23374b5f63778b9fa3b",
+   "out_hex": "55b1740e883026e7d89be6cd31eb48e60956d10b9b20d6f75d2843b83c1c8fcc541cc99709090886a3293285383caec18ece7e73ac93e99b56f80b0974322a9b8778ac41ed0302c0ba7cb6600a232abebf5852b09c0ab74d9e1047c6649143582a943dea"
+  },
+  {
+   "id": "reference-10",
+   "seed_hex": "73b8fd4287cc11569be0256aaff4397ec3084d92",
+   "out_hex": "d9961debb4dfd5cc61ef9c7f9cf0dc0e"
+  },
+  {
+   "id": "reference-11",
+   "seed_hex": "7ec71059a2eb347dc60f58a1ea337cc50e57a0e9",
+   "out_hex": "c20e1ec90be43411021a2e50c2b04b531359a3fcdd5f60c05ff433bc960d186d"
+  }
+ ]
+}

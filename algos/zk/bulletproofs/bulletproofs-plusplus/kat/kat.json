@@ -1,0 +1,7 @@
+{
+ "algorithm": "bulletproofs-plusplus",
+ "source": "no KAT yet: the paper and the crate publish no vectors",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": []
+}

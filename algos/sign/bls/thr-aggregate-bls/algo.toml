@@ -1,0 +1,26 @@
+id        = "thr-aggregate-bls"
+kind      = "sign"
+category  = "sign"
+family    = "bls"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# Aggregate BLS signature (Boneh, Gentry, Lynn, Shacham, EUROCRYPT 2003) over BLS12-381. Arithmetic: the crate above;
+# the scheme steps follow supranational/blst commit b14d398b4fb1, src/aggregate.c. Spec: D. Boneh, C. Gentry, B. Lynn,
+# H. Shacham: Aggregate and verifiably encrypted signatures from bilinear maps; draft-irtf-cfrg-bls-signature.
+# `aggregate` adds signatures of different messages, `verify_aggregate` checks them together. Ciphersuite NUL of the
+# CFRG draft, public keys in G1.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 48
+sk = 32
+sig = 96
+seed = 0
+ctx = 0

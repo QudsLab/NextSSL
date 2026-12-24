@@ -1,0 +1,20 @@
+id        = "davies-meyer"
+kind      = "hash"
+category  = "hash"
+family    = "block-cipher-hash"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "aes", version = "=0.9.4", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://github.com/falko-strenzke/fleaTLS (613a7cb977333f5f193f91b9e2c780d08aa8a3d5, GPL-3.0-only); no code taken from it.
+# Davies-Meyer hash with AES-128 (as in fleaTLS), 128-bit digest. Spec: https://cacr.uwaterloo.ca/hac/about/chap9.pdf
+# Construction and vectors: https://github.com/falko-strenzke/fleaTLS commit 613a7cb977333f5f193f91b9e2c780d08aa8a3d5 src/common/hash; only the vectors are taken over
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+out = 16

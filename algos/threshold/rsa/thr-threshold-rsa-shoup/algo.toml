@@ -1,0 +1,23 @@
+id        = "thr-threshold-rsa-shoup"
+kind      = "threshold"
+category  = "threshold"
+family    = "rsa"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# Threshold RSA signature of Shoup (EUROCRYPT 2000). Arithmetic: the crate above; the scheme steps follow niclabs/tcrsa
+# commit f8ebd8f6f3aa. Spec: V. Shoup: Practical threshold signatures. The secret is `p || q`, two safe primes of the
+# same length; e = 65537. Operation Sign: input `u32be(share_len) || share || message`, one round between at least t
+# parties; the output is the plain RSASSA-PKCS1-v1_5 signature with SHA-256.
+
+smoke = "skip"
+smoke_reason = "the secret is a pair of safe primes; the glue test runs the protocol"
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

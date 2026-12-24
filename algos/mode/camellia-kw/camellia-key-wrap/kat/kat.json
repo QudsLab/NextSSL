@@ -1,0 +1,47 @@
+{
+ "algorithm": "camellia-key-wrap",
+ "vectors": [
+  {
+   "id": "KEK 128 bits, key data 128 bits: computed with Python cryptography Camellia and the RFC 3394 wrapping loop",
+   "key_hex": "000102030405060708090a0b0c0d0e0f",
+   "nonce_hex": "",
+   "pt_hex": "00112233445566778899aabbccddeeff",
+   "ct_hex": "635d6ac46eedebd3a7f4a06421a4cbd1746b24795ba2f708"
+  },
+  {
+   "id": "KEK 192 bits, key data 192 bits: computed with Python cryptography Camellia and the RFC 3394 wrapping loop",
+   "key_hex": "000102030405060708090a0b0c0d0e0f1011121314151617",
+   "nonce_hex": "",
+   "pt_hex": "00112233445566778899aabbccddeeff0001020304050607",
+   "ct_hex": "ea7b7515bde2f268849fa2b4d96adbacc8111073d463da9fb5e7648f6dd2fe76"
+  },
+  {
+   "id": "KEK 256 bits, key data 256 bits: computed with Python cryptography Camellia and the RFC 3394 wrapping loop",
+   "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "nonce_hex": "",
+   "pt_hex": "00112233445566778899aabbccddeeff00010203040506070011223344556677",
+   "ct_hex": "dca31528ebd21cbda7ebd37bd63cd5a59e2e768ac9a9131016c269e142345cb7956182c05dfcf6c1"
+  },
+  {
+   "id": "KEK 128 bits, key data 256 bits: computed with Python cryptography Camellia and the RFC 3394 wrapping loop",
+   "key_hex": "000102030405060708090a0b0c0d0e0f",
+   "nonce_hex": "",
+   "pt_hex": "00112233445566778899aabbccddeeff00010203040506070011223344556677",
+   "ct_hex": "88fb28ab27ac5a3eb74eb8890a8cd9044cd8ba5402358be2bb0e048c323efd9f573a2e41de1b5999"
+  },
+  {
+   "id": "KEK 256 bits, key data 128 bits: computed with Python cryptography Camellia and the RFC 3394 wrapping loop",
+   "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "nonce_hex": "",
+   "pt_hex": "00112233445566778899aabbccddeeff",
+   "ct_hex": "b43e6793ee3b35b7698253b26bad0ca2d5e7793c6f5ddd48"
+  },
+  {
+   "id": "KEK 192 bits, key data 320 bits: computed with Python cryptography Camellia and the RFC 3394 wrapping loop",
+   "key_hex": "000102030405060708090a0b0c0d0e0f1011121314151617",
+   "nonce_hex": "",
+   "pt_hex": "00112233445566778899aabbccddeeff000102030405060700112233445566778899aabbccddeeff",
+   "ct_hex": "75b362805a936649a76ce25fc09d4b00f95b57dbc74470f7c47fff071970462b95ca918fce46236d6c5990673872a3f9"
+  }
+ ]
+}

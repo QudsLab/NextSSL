@@ -1,0 +1,19 @@
+id        = "lizard"
+kind      = "streamcipher"
+category  = "stream"
+family    = "lizard"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/KozlovIvan/LizardC", commit = "fd03a91f8e117a54dd74871907faf3e6de5cccaa", license = "NOASSERTION", files = ["main.c", "lizard.h"] }
+# Lizard (ToSC 2017/1), 120-bit key, 64-bit IV. Spec: https://doi.org/10.13154/tosc.v2017.i1.45-79
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 15
+nonce = 8

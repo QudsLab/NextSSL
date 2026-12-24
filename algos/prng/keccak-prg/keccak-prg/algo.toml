@@ -1,0 +1,20 @@
+id        = "keccak-prg"
+kind      = "prng"
+category  = "prng"
+family    = "keccak-prg"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "keccak", version = "=0.2.2", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://keccak.team/files/SpongePRNG.pdf; XKCP lib/high/Keccak/PRG/KeccakPRG.inc (spec, MIT OR Apache-2.0); no code taken from it.
+# KeccakPRG: sponge-based pseudo-random generator over Keccak-f[1600], capacity 256 bits, rho = 167 bytes. Spec: https://keccak.team/files/SpongePRNG.pdf; XKCP lib/high/Keccak/PRG/KeccakPRG.inc
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+seed = { min = 0, max = 1048576 }
+out = { min = 1, max = 1048576 }

@@ -1,0 +1,92 @@
+{
+ "algorithm": "cryptmt-v2",
+ "source": "outputs of the pinned upstream code (https://github.com/LittleBigBug/QuickBMS@5315ffe664b8) for fixed inputs",
+ "independence": "upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "upstream-0",
+   "key_hex": "03101d2a3744515e6b7885929facb9c6",
+   "nonce_hex": "00050a0f14191e23282d32373c41464b",
+   "data_hex": "",
+   "out_hex": ""
+  },
+  {
+   "id": "upstream-1",
+   "key_hex": "0a192837465564738291a0afbecddceb",
+   "nonce_hex": "030a11181f262d343b424950575e656c",
+   "data_hex": "10",
+   "out_hex": "ff"
+  },
+  {
+   "id": "upstream-2",
+   "key_hex": "112233445566778899aabbccddeeff10",
+   "nonce_hex": "060f18212a333c454e576069727b848d",
+   "data_hex": "1b40658aafd4f9",
+   "out_hex": "72b1c7390fc1a1"
+  },
+  {
+   "id": "upstream-3",
+   "key_hex": "182b3e5164778a9db0c3d6e9fc0f2235",
+   "nonce_hex": "09141f2a35404b56616c77828d98a3ae",
+   "data_hex": "264f78a1caf31c45",
+   "out_hex": "d57e07e36b9ad498"
+  },
+  {
+   "id": "upstream-4",
+   "key_hex": "1f34495e73889db2c7dcf1061b30455a",
+   "nonce_hex": "0c192633404d5a6774818e9ba8b5c2cf",
+   "data_hex": "315e8bb8e5123f6c99c6f3204d7aa7",
+   "out_hex": "bc6032d66e65790270bd736dfd5d23"
+  },
+  {
+   "id": "upstream-5",
+   "key_hex": "263d546b8299b0c7def50c233a51687f",
+   "nonce_hex": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+   "data_hex": "3c6d9ecf00316293c4f5265788b9ea1b",
+   "out_hex": "6fa3e9bac74bef6259a21bda6269fea8"
+  },
+  {
+   "id": "upstream-6",
+   "key_hex": "2d465f7891aac3dcf50e274059728ba4",
+   "nonce_hex": "12233445566778899aabbccddeef0011",
+   "data_hex": "477cb1e61b5085baef24598ec3f82d6297",
+   "out_hex": "5a3acb4faaaa79d33b562b93cdf077f6e4"
+  },
+  {
+   "id": "upstream-7",
+   "key_hex": "344f6a85a0bbd6f10c27425d7893aec9",
+   "nonce_hex": "15283b4e6174879aadc0d3e6f90c1f32",
+   "data_hex": "528bc4fd366fa8e11a538cc5fe3770a9e21b548dc6ff3871aae31c558ec70039",
+   "out_hex": "7a479408b6e77b0b79662aacdc1a00fae839b7f2196ca568d3cb4e1608b9cf97"
+  },
+  {
+   "id": "upstream-8",
+   "key_hex": "3b587592afcce90623405d7a97b4d1ee",
+   "nonce_hex": "182d42576c8196abc0d5eaff14293e53",
+   "data_hex": "5d9ad714518ecb084582bffc3976b3f02d6aa7e4215e9bd815528fcc094683c0fd",
+   "out_hex": "bd49e5255be57f5e314b87d4a57d512c25df65f6c29370ea92159618fdab2c30b7"
+  },
+  {
+   "id": "upstream-9",
+   "key_hex": "4261809fbeddfc1b3a597897b6d5f413",
+   "nonce_hex": "1b324960778ea5bcd3ea01182f465d74",
+   "data_hex": "68a9ea2b6cadee2f70b1f23374b5f63778b9fa3b7cbdfe3f80c1024384c5064788c90a4b8ccd0e4f90d1125394d5165798d91a5b9cdd1e5fa0e12263a4e52667",
+   "out_hex": "6c60e7cbae46babe36277b4f70790c5c8893f23bea253b50408807f54c5e5356fc7b7f8cd6376a2ae6b572d4e2bf95c9250db98fe4b7941e5be6868de833b920"
+  },
+  {
+   "id": "upstream-10",
+   "key_hex": "496a8baccdee0f30517293b4d5f61738",
+   "nonce_hex": "1e375069829bb4cde6ff18314a637c95",
+   "data_hex": "73b8fd4287cc11569be0256aaff4397ec3084d92d71c61a6eb3075baff4489ce13589de2276cb1f63b80c50a4f94d91e63a8ed3277bc01468bd0155a9fe4296eb3",
+   "out_hex": "1bdb3710da5473c59b15c36c3ccc7d9dc01cdcb59467403afeabac08d21d48e1bdafd3e5e7facbdd42b5ab7099feedc90776d427a8808c2bf04206ecb4766bf113"
+  },
+  {
+   "id": "upstream-11",
+   "key_hex": "507396b9dcff2245688baed1f4173a5d",
+   "nonce_hex": "213c57728da8c3def9142f4a65809bb6",
+   "data_hex": "7ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a539ce52e77c009529be42d76bf08519ae32c75be075099e22b74bd064f98e12a73bc054e97e02972bb044d96df2871ba034c95de2770b9024b94dd266fb8014a93dc256eb7004992db246db6ff4891da236cb5fe4790d9226bb4fd468fd8216ab3fc458ed72069b2fb448dd61f68b1fa438cd51e67b0f9428bd41d66aff8418ad31c65aef74089d21b64adf63f88d11a63acf53e87d01962abf43d",
+   "out_hex": "00917725312cd2047e2116de64392763cabadeff703c2dc21e6c647626f1beea216ed522f1e193c212a9f942b1c5a27f3c8f1676cfc8422e213066669266ac66df7ffd3f4b2638a76cbb28d62b0c403b30a2355e3f89943ff57dfd16ca9a7861cbff3d2fbb113dd5964975e5246de517c7705cfd82c4d48cb9be6255916b917807320e0d15825434f8ed8065a39f1ce832361c9f0a5d933741a839f8a41b081e6a639920a4584a1e719c02782068d94f1f2174faf099b60154157939c472e98761844b122aaf99b6"
+  }
+ ]
+}

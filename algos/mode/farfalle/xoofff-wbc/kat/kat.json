@@ -1,0 +1,5 @@
+{
+ "algorithm": "xoofff-wbc",
+ "vectors": [],
+ "note": "KAT = XKCP tests/UnitTests/testXoofffModes.c selfTestXoofffWBC: bit-by-bit sweeps of key, nonce/tweak, AD and data lengths absorbed into a Keccak sponge; expected checksum \\x96\\x09\\x5c\\xeb\\x82\\xa4\\x7c\\x94\\xfc\\x90\\x42\\xd8\\xb0\\xe3\\xc8\\xe1 (from the same file). Replayed by the glue test xkcp_checksum on native targets (compat/selftest.c)."
+}

@@ -1,0 +1,37 @@
+id        = "kex-ntor"
+kind      = "kex"
+category  = "kex"
+family    = "ntor"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "x25519-dalek", version = "=3.0.0", license = "BSD-3-Clause" }
+# ntor handshake of Tor (ntor-curve25519-sha256-1). Arithmetic: the crate above; the scheme steps follow tor 0.4.8.17,
+# src/test/ntor_ref.py and onion_ntor.c. Spec: https://spec.torproject.org/tor-spec/create-created-cells.html. Keys:
+# static key followed by the ephemeral key; the static key of the relay (server) is its onion key B, the client has none
+# (its first half is not used). `node_id` is the 20-byte identity digest of the relay. The registry interface gives the
+# 72 bytes of key material; `request`, `reply` and `accept` are the messages with the authentication of the relay.
+
+[params.role]
+type    = "enum"
+values  = ["client", "server"]
+default = "client"
+
+[params.node_id]
+type     = "bytes"
+min      = 20
+max      = 20
+required = true
+test_value = "286156f7a98ee04f0e37f02c57c37f24f6a17988"
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 64
+sk = 64
+ss = 72
+seed = 64

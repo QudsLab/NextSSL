@@ -1,0 +1,21 @@
+id        = "chacha20-poly1305-openssh"
+kind      = "aead"
+category  = "aead"
+family    = "chacha"
+aliases   = ["chacha20-poly1305@openssh.com"]
+tier      = "research"
+status    = "active"
+standards = ["OpenSSH PROTOCOL.chacha20poly1305", "draft-ietf-sshm-chacha20-poly1305"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/openssh/openssh-portable", commit = "c3fa29ef23ede2285d246ed95af9873b20e7d25f", license = "BSD-2-Clause AND LicenseRef-Public-Domain", files = ["cipher-chachapoly.c", "cipher-chachapoly.h", "chacha.c", "chacha.h", "poly1305.c", "poly1305.h", "ssherr.h", "openbsd-compat/explicit_bzero.c", "openbsd-compat/timingsafe_bcmp.c", "openbsd-compat/freezero.c", "LICENSE"] }
+# openssh-portable chachapoly_crypt() compiled verbatim; compat/ and shim.c are ours (see upstream/ORIGIN.md).
+# Key = K_2 || K_1 (64 bytes), nonce = sequence number (4 bytes BE), plaintext = packet length (4) || payload, no aad.
+
+[sizes]
+key   = 64
+nonce = 4
+tag   = 16
+
+[kat]
+files = ["kat/kat.json"]

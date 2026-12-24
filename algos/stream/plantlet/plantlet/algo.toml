@@ -1,0 +1,19 @@
+id        = "plantlet"
+kind      = "streamcipher"
+category  = "stream"
+family    = "plantlet"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/Satyam-Crypto/Restricted_Near-Collision-Attack_on_Plantlet", commit = "a9b62f94a90b0b1ba5ad025b7bcdd90ed132066d", license = "NOASSERTION", files = ["2_Plantlet_Encryption.sage"] }
+# Plantlet (ToSC 2016/2), 80-bit key, 90-bit IV. Spec: https://doi.org/10.13154/tosc.v2016.i2.52-79
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 10
+nonce = 11

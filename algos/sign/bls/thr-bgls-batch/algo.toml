@@ -1,0 +1,26 @@
+id        = "thr-bgls-batch"
+kind      = "sign"
+category  = "sign"
+family    = "bls"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# Batch verification of BLS signatures with random weights over BLS12-381. Arithmetic: the crate above; the scheme steps
+# follow supranational/blst commit b14d398b4fb1, src/aggregate.c (mul_n_aggregate). Spec: J. Camenisch, S. Hohenberger,
+# M. Pedersen: Batch verification of short signatures; V. Buterin: Fast verification of multiple BLS signatures.
+# `verify_batch` checks many signatures with one final pairing product. Ciphersuite NUL of the CFRG draft, public keys
+# in G1.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 48
+sk = 32
+sig = 96
+seed = 0
+ctx = 0

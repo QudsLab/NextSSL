@@ -1,0 +1,90 @@
+{
+ "algorithm": "sss-packed",
+ "source": "src/packed.rs, unit tests test_recover_polynomial and test_evaluate_polynomial",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "upstream-unit-tests",
+   "secrets": [
+    1,
+    2,
+    3
+   ],
+   "randomness": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "polynomial": [
+    113,
+    -382,
+    -172,
+    267,
+    -325,
+    432,
+    388,
+    -321
+   ],
+   "coefficients": [
+    113,
+    51,
+    261,
+    267,
+    108,
+    432,
+    388,
+    112,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "points": [
+    0,
+    77,
+    230,
+    91,
+    286,
+    179,
+    337,
+    83,
+    212,
+    88,
+    406,
+    58,
+    425,
+    345,
+    350,
+    336,
+    430,
+    404,
+    51,
+    60,
+    305,
+    395,
+    84,
+    156,
+    160,
+    112,
+    422
+   ]
+  }
+ ]
+}

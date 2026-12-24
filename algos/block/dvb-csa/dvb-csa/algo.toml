@@ -1,0 +1,18 @@
+id        = "dvb-csa"
+kind      = "blockcipher"
+category  = "block"
+family    = "dvb-csa"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { url = "https://download.videolan.org/pub/videolan/libdvbcsa/1.1.0/libdvbcsa-1.1.0.tar.gz", sha256 = "4db78af5cdb2641dfb1136fe3531960a477c9e3e3b6ba19a2754d046af3f456d", license = "GPL-2.0-or-later", files = ["dvbcsa_algo.c", "dvbcsa_block.c", "dvbcsa_key.c", "dvbcsa_stream.c", "dvbcsa_pv.h", "dvbcsa/dvbcsa.h", "LICENSE"] }
+# DVB Common Scrambling Algorithm (CSA1), one 184-byte transport stream payload per call, 64-bit control word. Spec: https://www.videolan.org/developers/libdvbcsa.html
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 8
+block = 184

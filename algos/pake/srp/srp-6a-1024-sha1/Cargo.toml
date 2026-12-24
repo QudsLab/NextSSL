@@ -1,0 +1,22 @@
+[package]
+name = "nextssl-algo-srp-6a-1024-sha1"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+srp = "=0.6.0"
+sha1 = { version = "=0.10.6", default-features = false }
+
+[dev-dependencies]
+nextssl-core = { workspace = true, features = ["testing"] }
+serde_json.workspace = true
+
+[lints]
+workspace = true

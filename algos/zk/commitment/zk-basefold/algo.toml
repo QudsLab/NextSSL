@@ -1,0 +1,21 @@
+id        = "zk-basefold"
+kind      = "zk"
+category  = "zk"
+family    = "commitment"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# BaseFold multilinear polynomial commitment with a Reed-Solomon code. Arithmetic: the crate above; the scheme steps
+# follow hadasz/plonkish_basefold commit c29f08653121, plonkish/plonkish_backend/src/pcs/multilinear/basefold.rs, with
+# the Reed-Solomon code as the foldable code. Spec: https://eprint.iacr.org/2023/1705. Statement: root of the tree over
+# the code word, point (bit k of the index belongs to coordinate k) and value. Witness: the 2^n values on the corners of
+# the cube. The opening is not zero-knowledge. 128 queries at rate 1/4.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

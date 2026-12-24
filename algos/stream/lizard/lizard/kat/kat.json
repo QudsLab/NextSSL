@@ -1,0 +1,120 @@
+{
+ "algorithm": "lizard",
+ "source": "tests 1 to 4 of main.c (values of the Lizard paper); outputs of the pinned upstream code (https://github.com/KozlovIvan/LizardC@fd03a91f8e11) for fixed inputs. bit strings, first bit = most significant bit of the first byte",
+ "independence": "published-*: tests 1 to 4 of main.c (values of the Lizard paper); upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "key_hex": "0000000000000000ffffffffffffff",
+   "nonce_hex": "ffffffffffffffff",
+   "data_hex": "00000000000000000000000000000000",
+   "out_hex": "4d190941816f942358f0d164f4eceb09"
+  },
+  {
+   "id": "published-1",
+   "key_hex": "7893257383493a0b0f030939409205",
+   "nonce_hex": "6969696969696969",
+   "data_hex": "00000000000000000000000000000000",
+   "out_hex": "50161073d0e2cb919f09707b98ceea99"
+  },
+  {
+   "id": "published-2",
+   "key_hex": "000000000000000000000000000000",
+   "nonce_hex": "0000000000000000",
+   "data_hex": "00000000000000000000000000000000",
+   "out_hex": "b6304ca4ca276b3355ec2e10968e84b3"
+  },
+  {
+   "id": "published-3",
+   "key_hex": "0123456789abcdef0123456789abcd",
+   "nonce_hex": "abcdef0123456789",
+   "data_hex": "00000000000000000000000000000000",
+   "out_hex": "983311a97831586548209dafbf26fc93"
+  },
+  {
+   "id": "upstream-0",
+   "key_hex": "03101d2a3744515e6b7885929facb9",
+   "nonce_hex": "00050a0f14191e23",
+   "data_hex": "",
+   "out_hex": ""
+  },
+  {
+   "id": "upstream-1",
+   "key_hex": "0a192837465564738291a0afbecddc",
+   "nonce_hex": "030a11181f262d34",
+   "data_hex": "10",
+   "out_hex": "90"
+  },
+  {
+   "id": "upstream-2",
+   "key_hex": "112233445566778899aabbccddeeff",
+   "nonce_hex": "060f18212a333c45",
+   "data_hex": "1b40658aafd4f9",
+   "out_hex": "d916387fe3b723"
+  },
+  {
+   "id": "upstream-3",
+   "key_hex": "182b3e5164778a9db0c3d6e9fc0f22",
+   "nonce_hex": "09141f2a35404b56",
+   "data_hex": "264f78a1caf31c45",
+   "out_hex": "371d6f8ea416b28f"
+  },
+  {
+   "id": "upstream-4",
+   "key_hex": "1f34495e73889db2c7dcf1061b3045",
+   "nonce_hex": "0c192633404d5a67",
+   "data_hex": "315e8bb8e5123f6c99c6f3204d7aa7",
+   "out_hex": "d982ed72bfc985d1bcc49ea296e84b"
+  },
+  {
+   "id": "upstream-5",
+   "key_hex": "263d546b8299b0c7def50c233a5168",
+   "nonce_hex": "0f1e2d3c4b5a6978",
+   "data_hex": "3c6d9ecf00316293c4f5265788b9ea1b",
+   "out_hex": "46755c782ad2b19675b193d6ce5d3916"
+  },
+  {
+   "id": "upstream-6",
+   "key_hex": "2d465f7891aac3dcf50e274059728b",
+   "nonce_hex": "1223344556677889",
+   "data_hex": "477cb1e61b5085baef24598ec3f82d6297",
+   "out_hex": "61b4d2ffe8eea17b1debe3df9b0191c859"
+  },
+  {
+   "id": "upstream-7",
+   "key_hex": "344f6a85a0bbd6f10c27425d7893ae",
+   "nonce_hex": "15283b4e6174879a",
+   "data_hex": "528bc4fd366fa8e11a538cc5fe3770a9e21b548dc6ff3871aae31c558ec70039",
+   "out_hex": "b57387efbfc01ffe6cc811b888372b19813c0fe68771f6ecce3fd946ae7bacce"
+  },
+  {
+   "id": "upstream-8",
+   "key_hex": "3b587592afcce90623405d7a97b4d1",
+   "nonce_hex": "182d42576c8196ab",
+   "data_hex": "5d9ad714518ecb084582bffc3976b3f02d6aa7e4215e9bd815528fcc094683c0fd",
+   "out_hex": "9ffa3f228e9f1957ed95171d0a20514771ae75acb2eb31d01ca6dc094ec0639bd0"
+  },
+  {
+   "id": "upstream-9",
+   "key_hex": "4261809fbeddfc1b3a597897b6d5f4",
+   "nonce_hex": "1b324960778ea5bc",
+   "data_hex": "68a9ea2b6cadee2f70b1f23374b5f63778b9fa3b7cbdfe3f80c1024384c5064788c90a4b8ccd0e4f90d1125394d5165798d91a5b9cdd1e5fa0e12263a4e52667",
+   "out_hex": "8ce535ece51b0cbb5ac0bf73df4bfdcaa1c5e2c27a894ee7fe94f0051c64d77014a3664759f6471a8cdabcc671218ef3410ea159e03675a7ae1c2a7a89c6ad06"
+  },
+  {
+   "id": "upstream-10",
+   "key_hex": "496a8baccdee0f30517293b4d5f617",
+   "nonce_hex": "1e375069829bb4cd",
+   "data_hex": "73b8fd4287cc11569be0256aaff4397ec3084d92d71c61a6eb3075baff4489ce13589de2276cb1f63b80c50a4f94d91e63a8ed3277bc01468bd0155a9fe4296eb3",
+   "out_hex": "9c9c15a7215e436eddbf44eb625d8cedfd1ab5979079d8d9ff433a82c2feee515832767dc7178d21e7f0958505b01e91457a0c6101e1e44646d0bb40ec440337b7"
+  },
+  {
+   "id": "upstream-11",
+   "key_hex": "507396b9dcff2245688baed1f4173a",
+   "nonce_hex": "213c57728da8c3de",
+   "data_hex": "7ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a539ce52e77c009529be42d76bf08519ae32c75be075099e22b74bd064f98e12a73bc054e97e02972bb044d96df2871ba034c95de2770b9024b94dd266fb8014a93dc256eb7004992db246db6ff4891da236cb5fe4790d9226bb4fd468fd8216ab3fc458ed72069b2fb448dd61f68b1fa438cd51e67b0f9428bd41d66aff8418ad31c65aef74089d21b64adf63f88d11a63acf53e87d01962abf43d",
+   "out_hex": "030e92d67c25fe328f9032cdca5d74b05413286ce83ffceff9e85cf32be7a73c26268ba7ada5e467649dcff8f0ab843ee3e959ba5e71660b630445d295311fe22a3d1fcead6b7f6bfc991e6c67ad84fa16361580cdcb720d35fd52b27bd29012e5d1534c146ac5a195fceb91db12f597cbff20b0a1319b5f23feb52a547f62a79eb67dc5286bea00ad033c3a414ec3cf201ded0a6ac102a2080869c7cc264f8c6a84e4a7fe8a51cc271611a854d06a1751fc83c877c8cd3e3337c29ea60b4597b47df6f63f902885"
+  }
+ ]
+}

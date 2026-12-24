@@ -22,6 +22,9 @@ mod ffi {
             out: *mut u8,
             outlen: usize,
         ) -> c_int;
+        #[cfg(all(test, not(target_family = "wasm")))]
+        #[link_name = "nextssl__xoofff__shim_selftest"]
+        pub fn selftest() -> c_int;
     }
 }
 
@@ -62,4 +65,14 @@ impl Mac for Impl {
 /// Registry constructor. No parameters.
 pub fn new(_params: &Params) -> Result<Box<dyn Mac>> {
     Ok(Box::new(Impl))
+}
+
+#[cfg(all(test, not(target_family = "wasm")))]
+mod xkcp_unit_test {
+    #[test]
+    #[allow(unsafe_code)]
+    fn xkcp_checksum() {
+        // SAFETY: no arguments; the harness uses its own buffers (it exits the process on a mismatch).
+        assert_eq!(unsafe { super::ffi::selftest() }, 0);
+    }
 }

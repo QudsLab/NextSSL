@@ -1,0 +1,19 @@
+id        = "uea2"
+kind      = "streamcipher"
+category  = "stream"
+family    = "snow-3gpp"
+aliases   = ["128-eea1", "snow-3g-f8", "eea1"]
+tier      = "standard"
+status    = "active"
+standards = ["3GPP TS 35.215 (UEA2 f8)", "3GPP TS 33.401 B.1.2 (128-EEA1)", "ETSI/SAGE UEA2&UIA2 document 3 (implementors test data)"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/mitshell/CryptoMobile", commit = "0857cbbf140c05c54688bdb2076c25eb8f3ddb89", license = "NOASSERTION", files = ["C_alg/SNOW_3G.c", "C_alg/SNOW_3G.h", "LICENSE"] }
+# SNOW 3G f8 of the ETSI/SAGE reference code; shim.c and glue are ours. Whole bytes only.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key   = 16
+nonce = 6

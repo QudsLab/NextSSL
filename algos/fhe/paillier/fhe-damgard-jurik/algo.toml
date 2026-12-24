@@ -1,0 +1,21 @@
+id        = "fhe-damgard-jurik"
+kind      = "he"
+category  = "fhe"
+family    = "paillier"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# Damgard-Jurik encryption (PKC 2001) with s = 2: plaintexts modulo n^2, ciphertexts modulo n^3. Arithmetic: the crate
+# above; the scheme steps follow cryptobiu/libscapi commit 1f70a8854850, src/mid_layer/DamgardJurikEnc.cpp. Spec: I.
+# Damgard, M. Jurik: A Generalisation, a Simplification and Some Applications of Paillier's Probabilistic Public-Key
+# System. Numbers are big-endian with the byte length of the modulus; the plaintext is a big-endian number, decryption
+# returns it without leading zeros. Not constant time.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

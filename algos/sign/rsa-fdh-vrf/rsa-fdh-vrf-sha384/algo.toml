@@ -1,0 +1,24 @@
+id        = "rsa-fdh-vrf-sha384"
+kind      = "sign"
+category  = "sign"
+family    = "rsa-fdh-vrf"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = ["RFC 9381"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# RSA-FDH-VRF-SHA384, 2048 to 4096-bit modulus. Arithmetic: the crate above; the scheme steps follow RFC 9381, section 4.
+# Spec: RFC 9381, section 4. The signature is the proof pi; `proof_to_hash` gives the VRF output beta. The public
+# exponent is 65537; new keys have 2048 bits. A VRF key must be generated honestly. Not constant time.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = { min = 256, max = 512 }
+sk = { min = 512, max = 1024 }
+sig = { min = 256, max = 512 }
+seed = 0
+ctx = 0

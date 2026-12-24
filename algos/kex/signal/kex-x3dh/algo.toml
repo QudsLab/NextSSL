@@ -1,0 +1,36 @@
+id        = "kex-x3dh"
+kind      = "kex"
+category  = "kex"
+family    = "signal"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "x25519-dalek", version = "=3.0.0", license = "BSD-3-Clause" }
+# X3DH key agreement (X25519, SHA-256). Arithmetic: the crate above; the scheme steps follow the specification, revision 1.
+# Spec: https://signal.org/docs/specifications/x3dh/. Keys: three X25519 keys, identity key, then signed prekey
+# (responder) or ephemeral key (initiator), then one-time prekey (not used for the initiator). `info` names the
+# application. The signature of the signed prekey (XEdDSA) is not part of this crate and must be checked by the caller,
+# else the exchange has no forward secrecy against an active attacker.
+
+[params.role]
+type    = "enum"
+values  = ["client", "server"]
+default = "client"
+
+[params.info]
+type     = "bytes"
+min      = 0
+max      = 65535
+required = false
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 96
+sk = 96
+ss = 32
+seed = 96

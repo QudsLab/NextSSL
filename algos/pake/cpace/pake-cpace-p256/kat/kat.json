@@ -1,0 +1,23 @@
+{
+ "algorithm": "pake-cpace-p256",
+ "source": "test vectors of draft-irtf-cfrg-cpace-21, appendix B",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "draft-21-B.5",
+   "prs_hex": "50617373776f7264",
+   "ci_hex": "0b415f696e69746961746f720b425f726573706f6e646572",
+   "sid_hex": "34b36454cab2e7842c389f7d88ecb7df",
+   "g_hex": "0439bff2b051701594d3e9c7e93be9213af15db42214dfc4f7ee929a6697f774d7ba5fb289b982399e4acd281a988bf058ea7ff6d7ff34fdb72157bb464ff4af87",
+   "a_hex": "37574cfbf1b95ff6a8e2d7be462d4d01e6dde2618f34f4de9df869b24f532c5d",
+   "ya_hex": "04cf55f0a53a1b4c43002e1be8171f42737cf20b7cd6177b901ef962c2e2d486b2f738263c6da5aa902fe185ae2cda587df8d27a16fc19c32a7b31aab097919736",
+   "ad_a_hex": "414461",
+   "b_hex": "e5672fc9eb4e721f41d80181ec4c9fd9886668acc48024d33c82bb102aecba52",
+   "yb_hex": "046f538f9b8eb4e628bcace0fbba7d36fea44e98334d233c22101a2f28eb3afc1a61b2bd14c0f11b222b5ea34df7756d104e2b5da09c9e8ffa330c150f47e84cef",
+   "ad_b_hex": "414462",
+   "k_hex": "9dd152b687ded1e071cc0625bd1ffff4c4ccd7d77cb4987c7d1e4ecb3a0db812",
+   "isk_hex": "d67704f1c69b85736f273e73198a79fe5e4f60cb405e32f708e0aff5fdb5f9db"
+  }
+ ]
+}

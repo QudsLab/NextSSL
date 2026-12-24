@@ -1,0 +1,27 @@
+id        = "ring-arcturus"
+kind      = "sign"
+category  = "sign"
+family    = "ring"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+# Arcturus: proof for several ring members that keys, linking tags and the balance of commitments are right. Arithmetic:
+# the crate above; the scheme steps follow the paper, section 3, and cargodog/arcturus 0.4.0 (base 2, over
+# ristretto255). Spec: https://eprint.iacr.org/2020/312. Group: ristretto255, hash: SHA-512. Size of the signature is
+# logarithmic in the ring. Public key: 2 to 64 members of two keys each (spending key, commitment to zero). Private key:
+# number of signers (1 to 8), position and two secrets of each, ring. The commitments of the signers must sum to a
+# commitment to zero. The signature starts with the number of signers and their linking tags.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = { min = 128, max = 4096 }
+sk = { min = 194, max = 4617 }
+sig = { min = 417, max = 4193 }
+seed = 0
+ctx = 0

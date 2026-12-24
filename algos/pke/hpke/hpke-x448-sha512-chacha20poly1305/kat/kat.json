@@ -1,0 +1,19 @@
+{
+ "algorithm": "hpke-x448-sha512-chacha20poly1305",
+ "source": "test vectors of RFC 9180 (cfrg/draft-irtf-cfrg-hpke)",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "rfc9180-base",
+   "ikm_r_hex": "1a91ec4a112661d663caad07437e07486dcc80b499c83c6bf17fb2faba77c180404d983bd32ed4284fa1aee3bb3887b61402036b058c3c8d",
+   "sk_hex": "c2f51845154d6bb6917e44ef0fa0a1fbf1d80f61d199486e75295e8a7e50432d548a7f8040953826c4f1bce79e433dedb4469391c3cc98a1",
+   "pk_hex": "f2fdb31a7829a6d2d78b9d8b670397457c92cb2417af37dbe0c1c12a9547e4eda9fde09fc3fe0f359bb7b4151e8a6fb592530af71d9dc0b5",
+   "ikm_e_hex": "178e4db14a03ebf5b5205e11a3c3918431b4d4bb143b62a52bebdd61d107d23122868395cca3dbc46e98964d4c1dfdc4b0e05cbb2934d9e5",
+   "label_hex": "4f6465206f6e2061204772656369616e2055726e",
+   "aad_hex": "436f756e742d30",
+   "msg_hex": "4265617574792069732074727574682c20747275746820626561757479",
+   "ct_hex": "3d4f6aa08c635205bcd96a0791695d08638714474b4d2c0132b69e25cdb826e1a2a84bc0c40c4fc75f52051b034e0afa82b8457e28794f924df124bd68d45b84dd5b82146597cdab8b56ab618166f814c2fe98ce35f43b09917283a58810aac71e852bff0a"
+  }
+ ]
+}

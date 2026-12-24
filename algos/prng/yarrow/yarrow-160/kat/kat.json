@@ -1,0 +1,68 @@
+{
+ "algorithm": "yarrow-160",
+ "source": "outputs of a Python version over hashlib/hmac and the cryptography package for fixed inputs",
+ "independence": "reference-*: a Python version over hashlib/hmac and the cryptography package, separate from the code under test",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "seed_hex": "05",
+   "out_hex": "ddbb11c7d7087853d88ae58843bec391"
+  },
+  {
+   "id": "reference-1",
+   "seed_hex": "1031527394b5d6",
+   "out_hex": "e3db25a008bbc9584d156adcae3275144ca39a33e2b0955a4979618e8eaa331d"
+  },
+  {
+   "id": "reference-2",
+   "seed_hex": "1b40658aafd4f91e",
+   "out_hex": "1df0fa760beebebc06fca772d1dea8a7ab7c10d50c5cd39bf089b9a131e61d1488ed8a4805179913ef9a4ca822985137a4690e643a21637ad399d70d96d981d7"
+  },
+  {
+   "id": "reference-3",
+   "seed_hex": "264f78a1caf31c456e97c0e9123b64",
+   "out_hex": "46"
+  },
+  {
+   "id": "reference-4",
+   "seed_hex": "315e8bb8e5123f6c99c6f3204d7aa7d4",
+   "out_hex": "72399e27ba6165597dc04fa56af2e21cf7d235221dcc81f44a7b959f85ed131c409e1ddc52f2adac270fdbbcf619f24e15a4e2db566eccf3383ee7fc2d8ab68e4932188371db562edd6e6932e6a4b9b0fa21ecb281d07aac3c7cc9e2db451a4aeafc640a"
+  },
+  {
+   "id": "reference-5",
+   "seed_hex": "3c6d9ecf00316293c4f5265788b9ea1b4c",
+   "out_hex": "8526ea1c776bbca4b5dd2c2d6241463a"
+  },
+  {
+   "id": "reference-6",
+   "seed_hex": "477cb1e61b5085baef24598ec3f82d6297cc01366ba0d50a3f74a9de13487db2",
+   "out_hex": "edda35c9120c44d380b775f916192fe6c1a7fea98c1452adcf0d3b6a09b6bca4"
+  },
+  {
+   "id": "reference-7",
+   "seed_hex": "528bc4fd366fa8e11a538cc5fe3770a9e21b548dc6ff3871aae31c558ec7003972",
+   "out_hex": "716e88d15c9ba5d910b32bd30269c4a825a22d8802e6d150919a6ee48e86e2ece989ee5de2ff96ed10d26d92080c1c17a327d6e964209305b9a7675edfcd6ee2"
+  },
+  {
+   "id": "reference-8",
+   "seed_hex": "5d9ad714518ecb084582bffc3976b3f02d6aa7e4215e9bd815528fcc094683c0fd3a77b4f12e6ba8e5225f9cd9165390cd0a4784c1fe3b78b5f22f6ca9e62360",
+   "out_hex": "6f"
+  },
+  {
+   "id": "reference-9",
+   "seed_hex": "68a9ea2b6cadee2f70b1f23374b5f63778b9fa3b7cbdfe3f80c1024384c5064788c90a4b8ccd0e4f90d1125394d5165798d91a5b9cdd1e5fa0e12263a4e52667a8",
+   "out_hex": "bc975486b08627ec24cc85945f0631ee142f50d631ccd79276a15a6603266e431e794305a6256845fe116517708ad982fc2a6fd80bece142dfe96efd69e3b8bc7645efdd1a6bd1fb8464a03b85538f0fe30e621a31b99bdfdd3d30c0dfb37dccbda5f144"
+  },
+  {
+   "id": "reference-10",
+   "seed_hex": "73b8fd4287cc11569be0256aaff4397ec3084d92d71c61a6eb3075baff4489ce13589de2276cb1f63b80c50a4f94d91e63a8ed3277bc01468bd0155a9fe4296eb3f83d82c70c5196db2065aaef3479be03488dd2175ca1e62b70b5fa3f84c90e5398dd2267acf1367bc0054a8fd4195ea3e82d72b7fc4186cb10559adf2469aef3387dc2074c91d61b60a5ea2f74b9fe4388cd12579ce1266bb0f53a7fc4094e93d81d62a7ec3176bb00458acf14599ee3286db2f73c81c60b5095da1f64a9ee3378bd02478cd116",
+   "out_hex": "e7578bea1efef5f002376974860c4137"
+  },
+  {
+   "id": "reference-11",
+   "seed_hex": "7e",
+   "out_hex": "d3d4dce2c0c1b9f5dc4da1df3d420872527d5aa55a2a8514eefe6c5c4ea9bc5c"
+  }
+ ]
+}

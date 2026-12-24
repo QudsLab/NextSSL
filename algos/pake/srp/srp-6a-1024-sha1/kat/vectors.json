@@ -1,0 +1,18 @@
+{
+ "algorithm": "srp-6a-1024-sha1",
+ "source": "RFC 5054 Appendix B (SRP test vectors), parsed from https://www.rfc-editor.org/rfc/rfc5054.txt by D:/Dev/kat_work/import/srp_sha1_gen.py; checked by the crate test full_exchange_rfc5054",
+ "independence": "independent (RFC 5054)",
+ "vectors": [
+  {
+   "id": "rfc5054-appendix-b",
+   "user": "alice",
+   "password": "password123",
+   "salt_hex": "beb25379d1a8581eb5a727673a2441ee",
+   "a_hex": "60975527035cf2ad1989806f0407210bc81edc04e2762a56afd529ddda2d4393",
+   "b_hex": "e487cb59d31ac550471e81f00f6928e01dda08e974a004f49e61f5d105284d20",
+   "A_hex": "61d5e490f6f1b79547b0704c436f523dd0e560f0c64115bb72557ec44352e8903211c04692272d8b2d1a5358a2cf1b6e0bfcf99f921530ec8e39356179eae45e42ba92aeaced825171e1e8b9af6d9c03e1327f44be087ef06530e69f66615261eef54073ca11cf5858f0edfdfe15efeab349ef5d76988a3672fac47b0769447b",
+   "B_hex": "bd0c61512c692c0cb6d041fa01bb152d4916a1e77af46ae105393011baf38964dc46a0670dd125b95a981652236f99d9b681cbf87837ec996c6da04453728610d0c6ddb58b318885d7d82c7f8deb75ce7bd4fbaa37089e6f9c6059f388838e7a00030b331eb76840910440b1b27aaeaeeb4012b7d7665238a8e3fb004b117b58",
+   "premaster_hex": "b0dc82babcf30674ae450c0287745e7990a3381f63b387aaf271a10d233861e359b48220f7c4693c9ae12b0a6f67809f0876e2d013800d6c41bb59b6d5979b5c00a172b4a2a5903a0bdcaf8a709585eb2afafa8f3499b200210dcc1f10eb33943cd67fc88a2f39a4be5bec4ec0a3212dc346d7e474b29ede8a469ffeca686e5a"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "algorithm": "blum-micali",
+ "source": "separate Python arithmetic (reference-*)",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "seed_hex": "cd072cd8be6f9f62ac4c09c28206e7e35594aa6b342f5d0a3a5e4842fab428f7",
+   "out_hex": "530aa36b948ccdf5"
+  },
+  {
+   "id": "reference-1",
+   "seed_hex": "f5b165224a58b791df6af1d8303e61cdc4bb86c3d1c427103c344c4189eb2f1e",
+   "out_hex": "3a774806295f872293c68488c0"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+id        = "ibe-sakai-kasahara"
+kind      = "pke"
+category  = "pke"
+family    = "ibe"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# Sakai-Kasahara identity-based key encapsulation (SK-KEM). Arithmetic: the crate above; the scheme steps follow
+# jim-b/ECCSI-SAKKE commit c2a6afbb6506, src/sakke/sakke.c. Spec: R. Sakai, M. Kasahara: ID based cryptosystems with
+# pairing on elliptic curve (ePrint 2003/054); L. Chen, Z. Cheng: Security proof of Sakai-Kasahara's identity-based
+# encryption scheme. The label is the identity. The private key is the master key of the key authority; `extract` makes
+# the key of one user, and `decrypt` accepts either. The scheme encapsulates a random element of the target group; the
+# data part is a SHA-512 stream with a tag over header and data. Groups: BLS12-381 (the paper uses a symmetric pairing),
+# hash to curve: RFC 9380.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = { min = 1, max = 1048576 }
+sk = { min = 1, max = 1048576 }
+ct = { min = 1, max = 1048576 }
+out = { min = 0, max = 65536 }
+ctx = { min = 1, max = 255 }

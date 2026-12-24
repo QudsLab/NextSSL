@@ -1,0 +1,21 @@
+id        = "tetra-taa1"
+kind      = "kdf"
+category  = "kdf"
+family    = "tetra"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/MidnightBlueLabs/TETRA_crypto", commit = "defed030f6155ac70ff5d8bea97b348cb92ee1f6", license = "Apache-2.0", files = ["taa1.c", "taa1.h", "hurdle.c", "hurdle.h", "common.c", "common.h", "LICENSE"] }
+# TETRA TAA1 authentication: TA11 then TA12, output XRES1 (4 bytes) and DCK1 (10 bytes). Spec: https://www.etsi.org/deliver/etsi_ts/101000_101099/10105301/
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+salt = 10
+info = 10
+out = 14

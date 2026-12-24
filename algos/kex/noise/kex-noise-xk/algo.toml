@@ -1,0 +1,36 @@
+id        = "kex-noise-xk"
+kind      = "kex"
+category  = "kex"
+family    = "noise"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "x25519-dalek", version = "=3.0.0", license = "BSD-3-Clause" }
+# Noise protocol Noise_XK_25519_ChaChaPoly_BLAKE2s. Arithmetic: the crate above; the scheme steps follow the
+# specification. Spec: Noise Protocol Framework, revision 34. Keys: the static key followed by the ephemeral key. The
+# registry interface computes the whole handshake with empty payloads from both public keys and gives the two transport
+# keys, initiator first; the type `Handshake` exchanges the real messages. A new ephemeral key is needed for every
+# exchange.
+
+[params.role]
+type    = "enum"
+values  = ["client", "server"]
+default = "client"
+
+[params.prologue]
+type     = "bytes"
+min      = 0
+max      = 65535
+required = false
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 64
+sk = 64
+ss = 64
+seed = 64

@@ -1,0 +1,23 @@
+[package]
+name = "nextssl-algo-pake-pace-dh-gm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+aes = { version = "=0.9.4", default-features = false }
+cmac = { version = "=0.8.0", default-features = false }
+crypto-bigint = { version = "=0.7.11", default-features = false, features = ["alloc", "zeroize"] }
+sha1 = { version = "=0.11.0", default-features = false }
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

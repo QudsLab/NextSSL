@@ -1,5 +1,22 @@
 {
  "algorithm": "belt-hash",
- "vectors": [],
- "note": "no published vectors matched; never invented."
+ "source": "STB 34.101.31 Annex A, tests A.23-1 to A.23-3, from bee2 test/crypto (agievich/bee2@4341f7a5c300f8e6dc292559e671eb899d831433)",
+ "independence": "national standard test vectors",
+ "vectors": [
+  {
+   "id": "a23-1",
+   "msg_hex": "b194bac80a08f53b366d008e58",
+   "out_hex": "abef9725d4c5a83597a367d14494cc2542f20f659ddfecc961a3ec550cba8c75"
+  },
+  {
+   "id": "a23-2",
+   "msg_hex": "b194bac80a08f53b366d008e584a5de48504fa9d1bb6c7ac252e72c202fdce0d",
+   "out_hex": "749e4c3653aece5e48db4761227742eb6dbe13f4a80f7beff1a9cf8d10ee7786"
+  },
+  {
+   "id": "a23-3",
+   "msg_hex": "b194bac80a08f53b366d008e584a5de48504fa9d1bb6c7ac252e72c202fdce0d5be3d61217b96181fe6786ad716b890b",
+   "out_hex": "9d02ee446fb6a29fe5c982d4b13af9d3e90861bc4cef27cf306bfb0b174a154a"
+  }
+ ]
 }

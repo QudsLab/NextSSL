@@ -1,0 +1,59 @@
+id        = "kex-ssh-curve25519"
+kind      = "kex"
+category  = "kex"
+family    = "ssh"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = ["RFC 8731"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "x25519-dalek", version = "=3.0.0", license = "BSD-3-Clause" }
+# SSH key exchange curve25519-sha256. Arithmetic: the crate above; the scheme steps follow RFC 8731. Spec: RFC 8731.
+# Parameters: `v_c`, `v_s` identification strings, `i_c`, `i_s` KEXINIT payloads, `k_s` host key of the server. The
+# result is the exchange hash followed by the keys C and D of RFC 4253, section 7.2 (`derive` makes the others). The
+# host key signature over the exchange hash is checked by the protocol above.
+
+[params.role]
+type    = "enum"
+values  = ["client", "server"]
+default = "client"
+
+[params.v_c]
+type     = "bytes"
+min      = 0
+max      = 1048576
+required = false
+
+[params.v_s]
+type     = "bytes"
+min      = 0
+max      = 1048576
+required = false
+
+[params.i_c]
+type     = "bytes"
+min      = 0
+max      = 1048576
+required = false
+
+[params.i_s]
+type     = "bytes"
+min      = 0
+max      = 1048576
+required = false
+
+[params.k_s]
+type     = "bytes"
+min      = 0
+max      = 1048576
+required = false
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 32
+sk = 32
+ss = 96
+seed = 32

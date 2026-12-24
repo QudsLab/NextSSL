@@ -1,0 +1,37 @@
+id        = "kex-double-ratchet"
+kind      = "kex"
+category  = "kex"
+family    = "signal"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "x25519-dalek", version = "=3.0.0", license = "BSD-3-Clause" }
+# Double Ratchet (X25519, HKDF-SHA256, HMAC-SHA256, AES-256-CBC with HMAC). Arithmetic: the crate above; the scheme
+# steps follow the specification, revision 4, with the functions recommended in section 7.2. Spec:
+# https://signal.org/docs/specifications/doubleratchet/. The registry interface gives the first step (next root key and
+# first chain key) for the shared key `root` of a previous agreement such as X3DH; the type `Ratchet` encrypts and
+# decrypts the messages, also out of order.
+
+[params.role]
+type    = "enum"
+values  = ["client", "server"]
+default = "client"
+
+[params.root]
+type     = "bytes"
+min      = 32
+max      = 32
+required = true
+test_value = "d376a6960935e6a68ab59296ee1891904db6991ea235269ef0e8e3ba30024a20"
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 32
+sk = 32
+ss = 64
+seed = 32

@@ -1,0 +1,22 @@
+id        = "zk-spartan"
+kind      = "zk"
+category  = "zk"
+family    = "snark"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# Spartan proof of a circuit without trusted setup. Arithmetic: the crate above; the scheme steps follow
+# microsoft/Spartan commit d62b961f9497, src/r1csproof.rs and src/dense_mlpoly.rs (the variant where the verifier
+# evaluates the matrices), over BLS12-381. Spec: https://eprint.iacr.org/2019/550. Parameters: a rank-1 constraint
+# system over the scalar field of BLS12-381 (public inputs, variables, rows of linear combinations), or nothing for x^3 +
+# x + 5 = y. Statement: the public inputs. Witness: the private values. The setup is the circuit, there is no secret in
+# it. The proof is not zero-knowledge: the messages of the sumchecks and the opening are in the clear.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

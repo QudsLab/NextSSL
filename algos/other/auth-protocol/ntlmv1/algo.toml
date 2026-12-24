@@ -1,0 +1,22 @@
+id        = "ntlmv1"
+kind      = "kdf"
+category  = "other"
+family    = "auth-protocol"
+aliases   = ["netntlmv1", "ntlm-v1-response", "mschapv1-nt-response"]
+tier      = "broken"
+status    = "active"
+standards = ["MS-NLMP 3.3.1 (NTLM v1)", "RFC 2433 (MS-CHAPv1) appendix A"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://w1.fi/cgit/hostap", commit = "0c4d1511cd249a69b014b09d231fd88449dd6a27", license = "BSD-3-Clause", files = ["src/utils/build_config.h", "src/utils/common.h", "src/utils/os.h", "src/utils/wpa_debug.h", "src/utils/wpabuf.h", "src/crypto/crypto.h", "src/crypto/md5.h", "src/crypto/ms_funcs.c", "src/crypto/ms_funcs.h", "src/crypto/md4-internal.c", "src/crypto/des-internal.c", "src/crypto/des_i.h", "src/crypto/rc4.c", "src/crypto/sha1-internal.c", "src/crypto/sha1.h", "src/crypto/sha1_i.h", "COPYING", "README", "LICENSE"] }
+# hostap ms_funcs.c compiled verbatim; shim.c and compat/ are ours (calls and headers only, see upstream/ORIGIN.md).
+# NTLMv1 NT response (DESL of the MD4 NT hash; also MS-CHAPv1, RFC 2433). key = the password (UTF-8, at most 256 bytes), salt = the 8-byte server challenge, info = empty, out = the 24-byte response.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 1, max = 256 }
+salt = { min = 8, max = 8 }
+info = { min = 0, max = 0 }
+out = { min = 24, max = 24 }

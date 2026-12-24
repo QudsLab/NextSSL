@@ -1,0 +1,125 @@
+{
+ "algorithm": "qarma-v2",
+ "source": "Crypto-TII/claasp@f2239d639ae5 unit tests, values of the designers' paper; outputs of the pinned upstream code (https://github.com/cysecud/crypto-lw@4606fcfada68) for fixed inputs. big-endian 64-bit words",
+ "independence": "published-*: Crypto-TII/claasp@f2239d639ae5 unit tests, values of the designers' paper; upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "key_hex": "0123456789abcdeffedcba9876543210",
+   "pt_hex": "0000000000000000",
+   "ct_hex": "d459510ab82c66fc",
+   "params": {
+    "tweak_hex": "7e5c3a18f6d4b2901eb852fc9630da74"
+   }
+  },
+  {
+   "id": "upstream-0",
+   "key_hex": "00000000000000000000000000000000",
+   "pt_hex": "0000000000000000",
+   "ct_hex": "fc6812eebc3d1f2b",
+   "params": {
+    "tweak_hex": "00000000000000000000000000000000"
+   }
+  },
+  {
+   "id": "upstream-1",
+   "key_hex": "ffffffffffffffffffffffffffffffff",
+   "pt_hex": "ffffffffffffffff",
+   "ct_hex": "1219eb40fb36319a",
+   "params": {
+    "tweak_hex": "ffffffffffffffffffffffffffffffff"
+   }
+  },
+  {
+   "id": "upstream-2",
+   "key_hex": "000102030405060708090a0b0c0d0e0f",
+   "pt_hex": "0001020304050607",
+   "ct_hex": "9ad261927ec09825",
+   "params": {
+    "tweak_hex": "101112131415161718191a1b1c1d1e1f"
+   }
+  },
+  {
+   "id": "upstream-3",
+   "key_hex": "0112233445566778899aabbccddeef00",
+   "pt_hex": "1122334455667788",
+   "ct_hex": "c0d7082d54055611",
+   "params": {
+    "tweak_hex": "112233445566778899aabbccddeeff10"
+   }
+  },
+  {
+   "id": "upstream-4",
+   "key_hex": "03101d2a3744515e6b7885929facb9c6",
+   "pt_hex": "05223f5c7996b3d0",
+   "ct_hex": "bc7f67bd09f8a1be",
+   "params": {
+    "tweak_hex": "d3e0edfa0714212e3b4855626f7c8996"
+   }
+  },
+  {
+   "id": "upstream-5",
+   "key_hex": "0a192837465564738291a0afbecddceb",
+   "pt_hex": "1031527394b5d6f7",
+   "ct_hex": "656364289596038e",
+   "params": {
+    "tweak_hex": "fa091827364554637281909faebdccdb"
+   }
+  },
+  {
+   "id": "upstream-6",
+   "key_hex": "112233445566778899aabbccddeeff10",
+   "pt_hex": "1b40658aafd4f91e",
+   "ct_hex": "4ca99d49713bcee9",
+   "params": {
+    "tweak_hex": "2132435465768798a9bacbdcedfe0f20"
+   }
+  },
+  {
+   "id": "upstream-7",
+   "key_hex": "182b3e5164778a9db0c3d6e9fc0f2235",
+   "pt_hex": "264f78a1caf31c45",
+   "ct_hex": "3b5ac85107d85752",
+   "params": {
+    "tweak_hex": "485b6e8194a7bacde0f306192c3f5265"
+   }
+  },
+  {
+   "id": "upstream-8",
+   "key_hex": "1f34495e73889db2c7dcf1061b30455a",
+   "pt_hex": "315e8bb8e5123f6c",
+   "ct_hex": "9f9afddf3d5d29ee",
+   "params": {
+    "tweak_hex": "6f8499aec3d8ed02172c41566b8095aa"
+   }
+  },
+  {
+   "id": "upstream-9",
+   "key_hex": "263d546b8299b0c7def50c233a51687f",
+   "pt_hex": "3c6d9ecf00316293",
+   "ct_hex": "390145c1fc2c5d50",
+   "params": {
+    "tweak_hex": "96adc4dbf20920374e657c93aac1d8ef"
+   }
+  },
+  {
+   "id": "upstream-10",
+   "key_hex": "2d465f7891aac3dcf50e274059728ba4",
+   "pt_hex": "477cb1e61b5085ba",
+   "ct_hex": "192119726c6c3e70",
+   "params": {
+    "tweak_hex": "bdd6ef08213a536c859eb7d0e9021b34"
+   }
+  },
+  {
+   "id": "upstream-11",
+   "key_hex": "344f6a85a0bbd6f10c27425d7893aec9",
+   "pt_hex": "528bc4fd366fa8e1",
+   "ct_hex": "ec9095dfd7e867eb",
+   "params": {
+    "tweak_hex": "e4ff1a35506b86a1bcd7f20d28435e79"
+   }
+  }
+ ]
+}

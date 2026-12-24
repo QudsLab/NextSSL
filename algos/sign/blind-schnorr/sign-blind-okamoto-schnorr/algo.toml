@@ -1,0 +1,25 @@
+id        = "sign-blind-okamoto-schnorr"
+kind      = "sign"
+category  = "sign"
+family    = "blind-schnorr"
+aliases   = ["sign-blind-pointcheval-stern"]
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+# Blind Okamoto-Schnorr signature of Pointcheval and Stern (1996). Arithmetic: the crate above; the scheme steps follow
+# the paper, section 4. Spec: D. Pointcheval, J. Stern: Provably secure blind signature schemes (ASIACRYPT 1996). Group:
+# ristretto255, hash: SHA-512. `sign` runs the signer and the user in one call; the public functions are the single
+# moves of the protocol. Secure for few parallel sessions only (ROS).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 32
+sk = 64
+sig = 96
+seed = 0
+ctx = 0

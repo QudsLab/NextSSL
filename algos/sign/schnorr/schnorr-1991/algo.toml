@@ -1,0 +1,24 @@
+id        = "schnorr-1991"
+kind      = "sign"
+category  = "sign"
+family    = "schnorr"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# Schnorr signature (1991) in the 2048-bit MODP group 14 with SHA-256. Arithmetic: the crate above; the scheme steps
+# follow JHUISI/charm commit bf613cc70f9d, charm/schemes/pksig/pksig_schnorr91.py, with e = SHA-256(r || M). Spec: C. P.
+# Schnorr: Efficient signature generation by smart cards, J. Cryptology 4 (1991). Not constant time.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 256
+sk = 512
+sig = 288
+seed = 0
+ctx = 0

@@ -1,0 +1,99 @@
+{
+ "algorithm": "ntlmv2",
+ "source": "self-test hash of hashcat module 5600 (NetNTLMv2); outputs of a Python version over hmac and pycryptodome MD4 for fixed inputs",
+ "independence": "published-*: self-test hash of hashcat module 5600 (NetNTLMv2); reference-*: a Python version over hmac and pycryptodome MD4, separate from the code under test",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "key_hex": "6800610073006800630061007400",
+   "salt_hex": "300055004c0035004700330037004a004f00490030005300580036005600420031004900530030004b00410037003400",
+   "info_hex": "ebe1afa18b7fbfa6010100000000000031c8aa092510945398b9f7b7dde1a9fb00000000f7876f2b04b700",
+   "out_hex": "aab8bf8675658dd2a939458a1077ba08"
+  },
+  {
+   "id": "reference-0",
+   "key_hex": "03",
+   "salt_hex": "",
+   "info_hex": "000306090c0f1215",
+   "out_hex": "e23ad30b7a4362dd26d083e618361af2"
+  },
+  {
+   "id": "reference-1",
+   "key_hex": "0a1928374655",
+   "salt_hex": "030a11181f",
+   "info_hex": "01060b10151a1f24292e33383d",
+   "out_hex": "fd825ca1a62ca86990da97b6a8882071"
+  },
+  {
+   "id": "reference-2",
+   "key_hex": "112233445566778899aabb",
+   "salt_hex": "060f18212a333c454e57",
+   "info_hex": "020910171e252c333a41484f565d646b7279",
+   "out_hex": "ce53cdb73ca814f0f3649139b179c6cc"
+  },
+  {
+   "id": "reference-3",
+   "key_hex": "182b3e5164778a9db0c3d6e9fc0f2235",
+   "salt_hex": "09141f2a35404b56616c77828d98a3",
+   "info_hex": "030c151e273039424b545d666f78818a939ca5aeb7c0c9",
+   "out_hex": "39276020fa74d592fec052b0680b97f3"
+  },
+  {
+   "id": "reference-4",
+   "key_hex": "1f34495e73889db2c7dcf1061b30455a6f8499aec3",
+   "salt_hex": "0c192633404d5a6774818e9ba8b5c2cfdce9f603",
+   "info_hex": "040f1a25303b46515c67727d88939ea9b4bfcad5e0ebf6010c17222d",
+   "out_hex": "8e80a12968366919741b91ddaaa5dd86"
+  },
+  {
+   "id": "reference-5",
+   "key_hex": "263d546b8299b0c7def50c233a51687f96adc4dbf20920374e65",
+   "salt_hex": "0f1e2d3c4b5a69788796a5b4c3d2e1f0ff0e1d2c3b4a596877",
+   "info_hex": "05121f2c394653606d7a8794a1aebbc8d5e2effc091623303d4a5764717e8b98a5",
+   "out_hex": "1e2b1633e4d13235c86f2cc7e22e3a35"
+  },
+  {
+   "id": "reference-6",
+   "key_hex": "2d465f7891aac3dcf50e274059728ba4bdd6ef08213a536c859eb7d0e9021b",
+   "salt_hex": "12233445566778899aabbccddeef00112233445566778899aabbccddeeff",
+   "info_hex": "061524334251606f7e8d9cabbac9d8e7f60514233241505f6e7d8c9baab9c8d7e6f504132231",
+   "out_hex": "533c03d5bf5188c9e95cb7912f6efb79"
+  },
+  {
+   "id": "reference-7",
+   "key_hex": "344f6a",
+   "salt_hex": "1528",
+   "info_hex": "0718293a4b5c6d7e8fa0",
+   "out_hex": "6738469013cdb669b96b3395cf225841"
+  },
+  {
+   "id": "reference-8",
+   "key_hex": "3b587592afcce906",
+   "salt_hex": "182d42576c8196",
+   "info_hex": "081b2e4154677a8da0b3c6d9ecff12",
+   "out_hex": "6256e428e7dc68fc778ddfd25274707e"
+  },
+  {
+   "id": "reference-9",
+   "key_hex": "4261809fbeddfc1b3a597897b6",
+   "salt_hex": "1b324960778ea5bcd3ea0118",
+   "info_hex": "091e33485d72879cb1c6dbf0051a2f44596e8398",
+   "out_hex": "4a673cff4ad8d703213d303f4d2f9683"
+  },
+  {
+   "id": "reference-10",
+   "key_hex": "496a8baccdee0f30517293b4d5f61738597a",
+   "salt_hex": "1e375069829bb4cde6ff18314a637c95ae",
+   "info_hex": "0a21384f667d94abc2d9f0071e354c637a91a8bfd6ed041b32",
+   "out_hex": "795707bac38b8e1d8fbe618afc1429c5"
+  },
+  {
+   "id": "reference-11",
+   "key_hex": "507396b9dcff2245688baed1f4173a5d80a3c6e90c2f52",
+   "salt_hex": "213c57728da8c3def9142f4a65809bb6d1ec07223d58",
+   "info_hex": "0b243d566f88a1bad3ec051e375069829bb4cde6ff18314a637c95aec7e0",
+   "out_hex": "47e4852392d49d41ba5a7074dd4b61c4"
+  }
+ ]
+}

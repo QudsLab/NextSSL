@@ -1,5 +1,22 @@
 {
  "algorithm": "bake-kdf",
- "vectors": [],
- "note": "STB 34.101.66 test B.4 keys not extracted yet"
+ "source": "STB 34.101.66 Annex B.4 data, from bee2 test/crypto (agievich/bee2@4341f7a5c300f8e6dc292559e671eb899d831433)",
+ "independence": "national standard test vectors",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "b4-0",
+   "key_hex": "723356e335ed70620ffb1842752092c32603eb666040920587d800575becfc42",
+   "salt_hex": "6b13acbb086fb87618bcc2ef20a3fa89475654cb367e670a2441730b24b8ab31cd3d6487dc4eeb23456978186a069c71375d75c2df198bad1e61eea0dbbff737",
+   "info_hex": "0000000000000000",
+   "out_hex": "dac4d8f411f9c523d28bbaab32a5270e4dfa1f0f757ef8e0f30af08fbde1e7f4"
+  },
+  {
+   "id": "b4-1",
+   "key_hex": "723356e335ed70620ffb1842752092c32603eb666040920587d800575becfc42",
+   "salt_hex": "6b13acbb086fb87618bcc2ef20a3fa89475654cb367e670a2441730b24b8ab31cd3d6487dc4eeb23456978186a069c71375d75c2df198bad1e61eea0dbbff737",
+   "info_hex": "0100000000000000",
+   "out_hex": "54ac058284d679cf4c47d3d72651f3e4ef0d61d1d0ed5baf8ff30b8924e599d8"
+  }
+ ]
 }

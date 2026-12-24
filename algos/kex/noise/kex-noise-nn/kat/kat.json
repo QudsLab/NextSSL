@@ -1,0 +1,73 @@
+{
+ "algorithm": "kex-noise-nn",
+ "source": "Noise test vectors of cacophony, noise-c and snow",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "cacophony-0",
+   "prologue_hex": "4a6f686e2047616c74",
+   "init_ephemeral_hex": "893e28b9dc6ca8d611ab664754b8ceb7bac5117349a4439a6b0569da977c464a",
+   "resp_ephemeral_hex": "bbdb4cdbd309f1a1f2e1456967fe288cadd6f712d65dc7b7793d5e63da6b375b",
+   "messages": [
+    {
+     "payload_hex": "4c756477696720766f6e204d69736573",
+     "ciphertext_hex": "ca35def5ae56cec33dc2036731ab14896bc4c75dbb07a61f879f8e3afa4c79444c756477696720766f6e204d69736573"
+    },
+    {
+     "payload_hex": "4d757272617920526f746862617264",
+     "ciphertext_hex": "95ebc60d2b1fa672c1f46a8aa265ef51bfe38e7ccb39ec5be34069f144808843ff34a6759d06e7733c83aeb5556c15bc762b664b3ba0556b1e7eaea4168bb6"
+    },
+    {
+     "payload_hex": "462e20412e20486179656b",
+     "ciphertext_hex": "79285da88da3535f52b07b70006c85706de7ddb1fd3dddac995b7e"
+    },
+    {
+     "payload_hex": "4361726c204d656e676572",
+     "ciphertext_hex": "ffdad3a7f0db4c39077f223659c5c1d107666405566ecdf4ab53bf"
+    },
+    {
+     "payload_hex": "4a65616e2d426170746973746520536179",
+     "ciphertext_hex": "2b9801f5084b9a7e9df57382fb4af099a63cd8ff97bc3284c4c5f28994be58ae46"
+    },
+    {
+     "payload_hex": "457567656e2042f6686d20766f6e2042617765726b",
+     "ciphertext_hex": "6c94a97c5de175c870fb9e8d5c50c59d20752b0695baf24e151011ee46a184a65b444e9d97"
+    }
+   ]
+  },
+  {
+   "id": "noise-c-1",
+   "prologue_hex": "50726f6c6f677565313233",
+   "init_ephemeral_hex": "893e28b9dc6ca8d611ab664754b8ceb7bac5117349a4439a6b0569da977c464a",
+   "resp_ephemeral_hex": "bbdb4cdbd309f1a1f2e1456967fe288cadd6f712d65dc7b7793d5e63da6b375b",
+   "handshake_hash_hex": "ac2a3111b17b0b852250bad55299915cb7a38717c325f2ed432c466004c31b8b",
+   "messages": [
+    {
+     "payload_hex": "4c756477696720766f6e204d69736573",
+     "ciphertext_hex": "ca35def5ae56cec33dc2036731ab14896bc4c75dbb07a61f879f8e3afa4c79444c756477696720766f6e204d69736573"
+    },
+    {
+     "payload_hex": "4d757272617920526f746862617264",
+     "ciphertext_hex": "95ebc60d2b1fa672c1f46a8aa265ef51bfe38e7ccb39ec5be34069f144808843ff34a6759d06e7733c83aeb5556c15b56584ed0ddadecbae8878c170fee361"
+    },
+    {
+     "payload_hex": "462e20412e20486179656b",
+     "ciphertext_hex": "79285da88da3535f52b07b70006c85706de7ddb1fd3dddac995b7e"
+    },
+    {
+     "payload_hex": "4361726c204d656e676572",
+     "ciphertext_hex": "ffdad3a7f0db4c39077f223659c5c1d107666405566ecdf4ab53bf"
+    },
+    {
+     "payload_hex": "4a65616e2d426170746973746520536179",
+     "ciphertext_hex": "2b9801f5084b9a7e9df57382fb4af099a63cd8ff97bc3284c4c5f28994be58ae46"
+    },
+    {
+     "payload_hex": "457567656e2042f6686d20766f6e2042617765726b",
+     "ciphertext_hex": "6c94a97c5de175c870fb9e8d5c50c59d20752b0695baf24e151011ee46a184a65b444e9d97"
+    }
+   ]
+  }
+ ]
+}

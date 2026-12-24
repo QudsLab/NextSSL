@@ -1,0 +1,21 @@
+id        = "commit-fujisaki-okamoto"
+kind      = "zk"
+category  = "zk"
+family    = "commitment"
+aliases   = ["commit-damgard-fujisaki"]
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# Fujisaki-Okamoto integer commitment modulo an RSA modulus (also the Damgard-Fujisaki form). Arithmetic: the crate
+# above; the scheme steps follow the papers. Spec: E. Fujisaki, T. Okamoto (CRYPTO 1997); I. Damgard, E. Fujisaki
+# (ASIACRYPT 2002). Interface: the statement is the message, the witness is empty, `prove` returns the commitment
+# followed by the opening, and `verify` opens it. Setup: n, g, h of 256 bytes each; the factors of n and the logarithm
+# of h must be unknown. Not constant time.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

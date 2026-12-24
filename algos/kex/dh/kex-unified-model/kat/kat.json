@@ -1,0 +1,29 @@
+{
+ "algorithm": "kex-unified-model",
+ "source": "separate Python implementation (reference-*)",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "client_sk_hex": "01fcfd73dc9478bccc187004ff2698b5ea311eb5e45ed9d28a566b0f9629564601ff7c3675df4bffcd552457fb3bd34bfcab244e821eecba877db45207473f74",
+   "server_sk_hex": "02215390952f3e4e165164d2a764e5d15c5c6d10ccff1a855a747696a81cd33602cb6df7f7f4ca1ebe20c3ee10395c0a736d60d2f32784555ce9995e74d01c8a",
+   "other_info_hex": "",
+   "ss_hex": "c458dbb7acb9e93838cbc55a1c253a7de205569e81c222e09e3f464567c3e52b"
+  },
+  {
+   "id": "reference-1",
+   "client_sk_hex": "014228ea656ece8524e0a82d7c45a3376ca87a94b11272985687fc1943da3381017ecef9ef20aaa9f83cfbe86b51995ad9ccc0fb28bb0a553b6f17eeb5c0316d",
+   "server_sk_hex": "026edcb3e6d54f9c5b7e4e04f5810db83cfef570a0eb3081d5d08925845efcc5025afb01f221fb581849380aa27f4cb4c0668bb6709711256af825b2f121a0b4",
+   "other_info_hex": "29956d452831de44e354c878bb8ead938af0486d",
+   "ss_hex": "4cadb7da6f04f5b4efdfc60cf5dab68a1562a414e322506829e4078718d12710"
+  },
+  {
+   "id": "reference-2",
+   "client_sk_hex": "012f2c4dc5958c386f1f1ba3f22a8ec04f8ec3953e9348baf5bdd1cc7f4c3ae1015c153095bc35ffb83b2641d238b706d96000076f355b7efce9518b4aecff25",
+   "server_sk_hex": "02e64c1885bddbe7bf026997526a15a93454267603e68896032d69656cfcd0340241d5c02b242d5a39e0c1198f328f0a1a46b7ea167f77e579f4100607ba8897",
+   "other_info_hex": "5d10d30a33d61f3461bf63620510c960616440edb6f5b2e644fdd60669276c3a9838fcf235d25775",
+   "ss_hex": "87fe053fd556b85ff26eb644e0003f6f0055a6799fc5f80dfa0c2e86f009b344"
+  }
+ ]
+}

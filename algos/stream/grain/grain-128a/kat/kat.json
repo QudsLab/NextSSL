@@ -1,0 +1,148 @@
+{
+ "algorithm": "grain-128a",
+ "source": "the first four are Table 3 of the Grain-128a paper; the others are computed with a separate Python version that also gives the four; outputs of the pinned upstream code (https://github.com/rweather/lightweight-crypto@x) for fixed inputs. IV0 = 0: the pre-output is the keystream; IV0 = 1: every second pre-output bit after the first 64 (the mode with authentication, see grain-128a-mac)",
+ "independence": "published-or-reference-*: the first four are Table 3 of the Grain-128a paper; the others are computed with a separate Python version that also gives the four; upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-or-reference-0",
+   "key_hex": "00000000000000000000000000000000",
+   "nonce_hex": "000000000000000000000000",
+   "data_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "out_hex": "c0207f221660650b6a952ae26586136fa0904140c8621cfe8660c0dec0969e9436f4ace92cf1ebb7"
+  },
+  {
+   "id": "published-or-reference-1",
+   "key_hex": "0123456789abcdef123456789abcdef0",
+   "nonce_hex": "0123456789abcdef12345678",
+   "data_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "out_hex": "f88720c13f46e6a43c07eeed89161a4dd73bd6b8be8b6b116879714ebb630e0a4c12f0399412982c"
+  },
+  {
+   "id": "published-or-reference-2",
+   "key_hex": "00000000000000000000000000000000",
+   "nonce_hex": "800000000000000000000000",
+   "data_hex": "00000000000000000000000000000000",
+   "out_hex": "0d2b1f2ebc83da7e6658ee3150f9ef47"
+  },
+  {
+   "id": "published-or-reference-3",
+   "key_hex": "0123456789abcdef123456789abcdef0",
+   "nonce_hex": "8123456789abcdef12345678",
+   "data_hex": "00000000000000000000000000000000",
+   "out_hex": "a49d971c976bf596b45f93e242ded8c1"
+  },
+  {
+   "id": "published-or-reference-4",
+   "key_hex": "0102030405060708090a0b0c0d0e0f10",
+   "nonce_hex": "830102030405060708090a0b",
+   "data_hex": "00010203040506",
+   "out_hex": "36d26e867253fa"
+  },
+  {
+   "id": "published-or-reference-5",
+   "key_hex": "02030405060708090a0b0c0d0e0f1011",
+   "nonce_hex": "0302030405060708090a0b0c",
+   "data_hex": "000102030405060708090a0b0c0d",
+   "out_hex": "40e8a54ff4ff60386fd46de37b9a"
+  },
+  {
+   "id": "published-or-reference-6",
+   "key_hex": "05060708090a0b0c0d0e0f1011121314",
+   "nonce_hex": "8305060708090a0b0c0d0e0f",
+   "data_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122",
+   "out_hex": "8689434f9186e2be373b550f403a72f2bf2005560bd066c38b603d51b151ecf9410685"
+  },
+  {
+   "id": "published-or-reference-7",
+   "key_hex": "0c0d0e0f101112131415161718191a1b",
+   "nonce_hex": "030c0d0e0f10111213141516",
+   "data_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f50515253",
+   "out_hex": "2ba1c082cbdbf578f0b4d963515c3583589afec3f817fcec9bea16bc7a0c0403dce366219d8ce8e270a0cefd0a1138a6c23b84f2e2b1d77d10b2b1f7ac660fd525026c24ce95144fee5f998b034737f3d2baff8d"
+  },
+  {
+   "id": "upstream-0",
+   "key_hex": "03101d2a3744515e6b7885929facb9c6",
+   "nonce_hex": "00050a0f14191e23282d3237",
+   "data_hex": "",
+   "out_hex": ""
+  },
+  {
+   "id": "upstream-1",
+   "key_hex": "0a192837465564738291a0afbecddceb",
+   "nonce_hex": "030a11181f262d343b424950",
+   "data_hex": "10",
+   "out_hex": "04"
+  },
+  {
+   "id": "upstream-2",
+   "key_hex": "112233445566778899aabbccddeeff10",
+   "nonce_hex": "060f18212a333c454e576069",
+   "data_hex": "1b40658aafd4f9",
+   "out_hex": "0c815ee9b2e8e3"
+  },
+  {
+   "id": "upstream-3",
+   "key_hex": "182b3e5164778a9db0c3d6e9fc0f2235",
+   "nonce_hex": "09141f2a35404b56616c7782",
+   "data_hex": "264f78a1caf31c45",
+   "out_hex": "b12a77a61433ef8b"
+  },
+  {
+   "id": "upstream-4",
+   "key_hex": "1f34495e73889db2c7dcf1061b30455a",
+   "nonce_hex": "0c192633404d5a6774818e9b",
+   "data_hex": "315e8bb8e5123f6c99c6f3204d7aa7",
+   "out_hex": "ade7764f62f1462ca2c2bdb954a10b"
+  },
+  {
+   "id": "upstream-5",
+   "key_hex": "263d546b8299b0c7def50c233a51687f",
+   "nonce_hex": "0f1e2d3c4b5a69788796a5b4",
+   "data_hex": "3c6d9ecf00316293c4f5265788b9ea1b",
+   "out_hex": "7bfb211166dfea627bfef9d40544ed1d"
+  },
+  {
+   "id": "upstream-6",
+   "key_hex": "2d465f7891aac3dcf50e274059728ba4",
+   "nonce_hex": "12233445566778899aabbccd",
+   "data_hex": "477cb1e61b5085baef24598ec3f82d6297",
+   "out_hex": "884030287b6397e64a3da2b1048ffa9ff6"
+  },
+  {
+   "id": "upstream-7",
+   "key_hex": "344f6a85a0bbd6f10c27425d7893aec9",
+   "nonce_hex": "15283b4e6174879aadc0d3e6",
+   "data_hex": "528bc4fd366fa8e11a538cc5fe3770a9e21b548dc6ff3871aae31c558ec70039",
+   "out_hex": "51ed50521c68b9b0d4458239daff6870a4a57127490cfcc07bd0934bf93cc2f9"
+  },
+  {
+   "id": "upstream-8",
+   "key_hex": "3b587592afcce90623405d7a97b4d1ee",
+   "nonce_hex": "182d42576c8196abc0d5eaff",
+   "data_hex": "5d9ad714518ecb084582bffc3976b3f02d6aa7e4215e9bd815528fcc094683c0fd",
+   "out_hex": "a95c7a383825881228968e06f83ded41e0c1f7dc9535a9f972a86a4846f290b3d4"
+  },
+  {
+   "id": "upstream-9",
+   "key_hex": "4261809fbeddfc1b3a597897b6d5f413",
+   "nonce_hex": "1b324960778ea5bcd3ea0118",
+   "data_hex": "68a9ea2b6cadee2f70b1f23374b5f63778b9fa3b7cbdfe3f80c1024384c5064788c90a4b8ccd0e4f90d1125394d5165798d91a5b9cdd1e5fa0e12263a4e52667",
+   "out_hex": "91612e32c64cd7071caeed586fe9862a30118196da1b423bf90aaced8682fbf4473d40db5ec47b2417c45ac9bc5f55a87d3119e6b178e9a7a7f9db7d447b8859"
+  },
+  {
+   "id": "upstream-10",
+   "key_hex": "496a8baccdee0f30517293b4d5f61738",
+   "nonce_hex": "1e375069829bb4cde6ff1831",
+   "data_hex": "73b8fd4287cc11569be0256aaff4397ec3084d92d71c61a6eb3075baff4489ce13589de2276cb1f63b80c50a4f94d91e63a8ed3277bc01468bd0155a9fe4296eb3",
+   "out_hex": "722ded664c4b5532bfa760de498b84ad71ab92741608dc634f16c46becd931e246339b0dce0c7e465f05fd59a07bc5322c5a2ef00afdff6aec22f1ed54649b63ba"
+  },
+  {
+   "id": "upstream-11",
+   "key_hex": "507396b9dcff2245688baed1f4173a5d",
+   "nonce_hex": "213c57728da8c3def9142f4a",
+   "data_hex": "7ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a539ce52e77c009529be42d76bf08519ae32c75be075099e22b74bd064f98e12a73bc054e97e02972bb044d96df2871ba034c95de2770b9024b94dd266fb8014a93dc256eb7004992db246db6ff4891da236cb5fe4790d9226bb4fd468fd8216ab3fc458ed72069b2fb448dd61f68b1fa438cd51e67b0f9428bd41d66aff8418ad31c65aef74089d21b64adf63f88d11a63acf53e87d01962abf43d",
+   "out_hex": "3c585f8e2dce1a47868c2f58f1327fce553404793c4d07c6fbe413cb0ab96ccaabc48eb270ee87c0698aa6282dd6f28ace86dfeee27303325c21d0b88d00d8bca0f317ab6da20643952c0877f455c31816b414cc7e9e9aa6a9574955448050adfb40ad542240df4644e4a46ce0f5e86c2397c061b210dd104b069f0e20f1b7069d8c2100588c406c0c40a95b904877843cf25f7a212104caabc66d7f2fbf1ffa10f21a49dfc60d5d85830cabb2fa6168d16cb28e9db82bd32073f8c55e2201d0f191970660b6cec1"
+  }
+ ]
+}

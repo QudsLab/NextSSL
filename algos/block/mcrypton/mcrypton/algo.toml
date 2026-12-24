@@ -1,0 +1,18 @@
+id        = "mcrypton"
+kind      = "blockcipher"
+category  = "block"
+family    = "mcrypton"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/kmarquet/bloc", commit = "6e0e50dc58cdd22ddec4a72fe3c9956aa512ee3e", license = "LGPL-2.1-only", files = ["mCrypton128.c", "LICENSE"] }
+# mCrypton (WISA 2005) with a 128-bit key, 64-bit block, 12 rounds. Spec: https://doi.org/10.1007/11604938_19
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+block = 8

@@ -1,0 +1,18 @@
+id        = "kn-cipher"
+kind      = "blockcipher"
+category  = "block"
+family    = "kn-cipher"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/doslahtm/KN_Cipher", commit = "229996bb4972c7cca7ca87cc9cbc84afd0f568c4", license = "NOASSERTION", files = ["main.c"] }
+# KN-Cipher (Nyberg, Knudsen 1995), 64-bit block, six 32-bit round keys, 6 rounds. Spec: https://doi.org/10.1007/BF00204800
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 24
+block = 8

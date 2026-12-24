@@ -1,0 +1,25 @@
+id        = "thr-threshold-paillier-dj"
+kind      = "threshold"
+category  = "threshold"
+family    = "paillier"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# Threshold Paillier decryption (Damgard, Jurik, PKC 2001; Fouque, Poupard, Stern 2000), s = 1. Arithmetic: the crate
+# above; the scheme steps follow the paper, section 4.1 (same scheme as niclabs/tcpaillier). Spec: I. Damgard, M. Jurik:
+# A generalisation, a simplification and some applications of Paillier's probabilistic public-key system. The secret is
+# `p || q`, two safe primes of the same length. Operation Sign is the joint decryption: input `u32be(share_len) || share
+# || ciphertext`, one round between at least t parties; the output is the plaintext number, big-endian with the length
+# of the modulus.
+
+smoke = "skip"
+smoke_reason = "the secret is a pair of safe primes; the glue test runs the protocol"
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

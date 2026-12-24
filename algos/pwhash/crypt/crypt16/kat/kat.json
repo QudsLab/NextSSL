@@ -1,0 +1,217 @@
+{
+ "algorithm": "crypt16",
+ "source": "published vectors: known_correct_hashes of the passlib 1.7.4 test suite; reference: passlib 1.7.4 with random input",
+ "independence": "published-*: from the named source; reference-*: independent implementation",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "op": "pw_verify",
+   "password_hex": "70617373706872617365",
+   "salt_hex": "7169",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "qi8H8R7OM4xMUNMPuRAZxlY."
+  },
+  {
+   "id": "published-1",
+   "op": "pw_verify",
+   "password_hex": "7072696e7466",
+   "salt_hex": "6161",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "aaCjFz4Sh8Eg2QSqAReePlq6"
+  },
+  {
+   "id": "published-2",
+   "op": "pw_verify",
+   "password_hex": "7072696e7466",
+   "salt_hex": "4141",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "AA/xje2RyeiSU0iBY3PDwjYo"
+  },
+  {
+   "id": "published-3",
+   "op": "pw_verify",
+   "password_hex": "4c4f4c4f415149434938325142344950",
+   "salt_hex": "2f2e",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "/.FcK3mad6JwYt8LVmDqz9Lc"
+  },
+  {
+   "id": "published-4",
+   "op": "pw_verify",
+   "password_hex": "4c4f4c4f4151494349",
+   "salt_hex": "2f2e",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "/.FcK3mad6JwYSaRHJoTPzY2"
+  },
+  {
+   "id": "published-5",
+   "op": "pw_verify",
+   "password_hex": "4c4f4c4f41514943",
+   "salt_hex": "2f2e",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "/.FcK3mad6JwYelhbtlysKy6"
+  },
+  {
+   "id": "published-6",
+   "op": "pw_verify",
+   "password_hex": "4c",
+   "salt_hex": "2f2e",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "/.CIu/PzYCkl6elhbtlysKy6"
+  },
+  {
+   "id": "reference-0",
+   "op": "pw_verify",
+   "password_hex": "6667616325612625613c512b7a",
+   "salt_hex": "3675",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "6umORYIwArNrg7n/mzMVNeTc"
+  },
+  {
+   "id": "reference-1",
+   "op": "pw_verify",
+   "password_hex": "24434378266b2b4c21734b55663c466a",
+   "salt_hex": "592e",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "Y.p.FJDh63gOIKRe36oMCods"
+  },
+  {
+   "id": "reference-2",
+   "op": "pw_verify",
+   "password_hex": "6a6f5568",
+   "salt_hex": "3973",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "9sTcNhY5iVHd.WX2vFuC/s52"
+  },
+  {
+   "id": "reference-3",
+   "op": "pw_verify",
+   "password_hex": "354842315155724324",
+   "salt_hex": "754a",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "uJo9.v1stQEW6kQ9OjiZBhRw"
+  },
+  {
+   "id": "reference-4",
+   "op": "pw_verify",
+   "password_hex": "4946795362474b6f416e25446d3a",
+   "salt_hex": "2e71",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": ".qJUFqhgJxLcMo9h67DMBTSk"
+  },
+  {
+   "id": "reference-5",
+   "op": "pw_verify",
+   "password_hex": "705a522a6c6a3b4630574636",
+   "salt_hex": "444c",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "DLSSnBP2cYmzw1BRmY.peTC2"
+  },
+  {
+   "id": "reference-6",
+   "op": "pw_verify",
+   "password_hex": "43477a577a2d7259662630",
+   "salt_hex": "4e46",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "NFpQSfeF6xakgrN1KZgSK5AA"
+  },
+  {
+   "id": "reference-7",
+   "op": "pw_verify",
+   "password_hex": "",
+   "salt_hex": "6456",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "dV...........841ZEAINu7Y"
+  },
+  {
+   "id": "reference-8",
+   "op": "pw_verify",
+   "password_hex": "554f4c512525732b3839796947666150",
+   "salt_hex": "5132",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "Q2QPU6A/NazmUc9BK5AmaJo."
+  },
+  {
+   "id": "reference-9",
+   "op": "pw_verify",
+   "password_hex": "262e3f332167462b4a386a754e2b",
+   "salt_hex": "4c49",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "LIK0CCC4/c5uEWv7GEO0rXJE"
+  },
+  {
+   "id": "reference-10",
+   "op": "pw_verify",
+   "password_hex": "54443b3e69636675",
+   "salt_hex": "3534",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "54B6RJ3rr6Ot2VDa02tZMzDA"
+  },
+  {
+   "id": "reference-11",
+   "op": "pw_verify",
+   "password_hex": "6e2d506d6d6439722d386e376d",
+   "salt_hex": "456e",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "EnuL2W46bR9c.lfDP49hg78Y"
+  }
+ ]
+}

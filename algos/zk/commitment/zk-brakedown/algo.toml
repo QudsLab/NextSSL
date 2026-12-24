@@ -1,0 +1,21 @@
+id        = "zk-brakedown"
+kind      = "zk"
+category  = "zk"
+family    = "commitment"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# Brakedown multilinear polynomial commitment with a linear-time code. Arithmetic: the crate above; the scheme steps
+# follow hadasz/plonkish_basefold commit c29f08653121, plonkish/plonkish_backend/src/util/code/brakedown.rs
+# (BrakedownSpec6) and src/pcs/multilinear/brakedown.rs. Spec: https://eprint.iacr.org/2021/1043. Statement: root of the
+# tree, point (bit k of the index belongs to coordinate k) and value. Witness: the 2^n values on the corners of the
+# cube. The proof is not zero-knowledge.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

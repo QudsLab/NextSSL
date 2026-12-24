@@ -1,0 +1,19 @@
+id        = "lotus-domino-5"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "lotus"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/openwall/john", commit = "669fa387858837261ec03187f99ac087f5c8ea45", license = "GPL-2.0-or-later", files = ["lotus5_fmt_plug.c", "LICENSE"] }
+# Lotus Notes/Domino 5 HTTP password (unsalted Lotus digest). Rust glue over published primitives; the string format follows the upstream named above.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+salt = 0
+out = 32

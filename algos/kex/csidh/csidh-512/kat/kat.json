@@ -1,0 +1,14 @@
+{
+ "algorithm": "csidh-512",
+ "source": "key pairs and secrets printed by the pinned upstream code (https://csidh.isogeny.org/csidh-20261201.tar.xz)",
+ "independence": "upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "upstream-0",
+   "sk_hex": "0401fffc04fc00040303fefbfcff0401fdfe01fd0403fd02ff0203fd00fc030105fffefffbfe0102fb02fc0101030405fe050305fffcfbfcfffd0501000504fb020501fbff0205fbfd02",
+   "peer_pk_hex": "b858b51768f9cdd89aa3755977c117c03394b3123604cd679ad345b62da589bd67eda076bea80056ac757d00c1df3c5eff42ed0c305f10554797f3388991253e",
+   "ss_hex": "dc692559e1a5cd49efad752b8557d2d7bcf601a6b9cdc45b6b96cdea326b224f4aab3c59599919a0638197dcb62380689a2212659bb1144d906aeaa7c365750d"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+id        = "rsa-fdh"
+kind      = "sign"
+category  = "sign"
+family    = "rsa-fdh"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# RSA full-domain hash signature, 2048-bit modulus, SHA-256. Arithmetic: the crate above; the scheme steps follow crate
+# rsa-fdh 0.5.0 (src/common.rs) and its hash from crate fdh 0.7.3. Spec: M. Bellare, P. Rogaway: Random oracles are
+# practical (CCS 1993). e = 65537; deterministic. Not constant time.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 256
+sk = 512
+sig = 256
+seed = 0
+ctx = 0

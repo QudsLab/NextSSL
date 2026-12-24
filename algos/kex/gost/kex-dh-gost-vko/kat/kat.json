@@ -1,0 +1,26 @@
+{
+ "algorithm": "kex-dh-gost-vko",
+ "source": "separate Python implementation (reference-*)",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "params": {
+    "ukm_hex": "01"
+   },
+   "sk_hex": "c7520a01d9b9ecb0050cd7687e35b8156340e4cb8b4defcf79487153fdf5e275",
+   "peer_pk_hex": "43e2c34125d278b65d2c9ff332b4b30707eba544b1ac95610c08adb663351e1d479b166269e2580c267b56958fc66b830a076535e2d8573f7841d4e3c31d2e68",
+   "ss_hex": "0c063a4527150cef2e5efa08c0c1fe6f6c50decfb8ef04340b384a8cb5b8312f"
+  },
+  {
+   "id": "reference-1",
+   "params": {
+    "ukm_hex": "1d175fbdbc37115f"
+   },
+   "sk_hex": "05e4792c5a2aae9415ea880b4de989e90235c9090f096f3fc0da8d405ae4f300",
+   "peer_pk_hex": "0c2ced611bc5ea13987e8c2004cbe8fa1b3170fc1af1239335df0b180301c28e4f8b9505ad2a19b96ad776f69e77c7c73b4502f094ad6129437257c3a23cd09d",
+   "ss_hex": "d18ba79386c3410a4d71ea28da4219e0f752bf263e9ba20a085bcee41be460a8"
+  }
+ ]
+}

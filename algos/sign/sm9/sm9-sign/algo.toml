@@ -1,0 +1,31 @@
+id        = "sm9-sign"
+kind      = "sign"
+category  = "sign"
+family    = "sm9"
+aliases   = ["sm9-identity-based-signature-gm-t-0044.2"]
+tier      = "candidate"
+status    = "active"
+standards = ["GM/T 0044.2-2016"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "sm9_core", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# SM9 identity-based signature. Arithmetic: the crate above; the scheme steps follow the crate sm9 0.4.0 (MIT OR
+# Apache-2.0) and the standard. Spec: GM/T 0044.2-2016. The public key is the master public key followed by the
+# identity; key generation takes the master private key as seed and the identity as parameter `id`. The arithmetic of
+# sm9_core is not constant-time.
+
+[params.id]
+type     = "bytes"
+min      = 1
+max      = 8192
+required = false
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = { min = 129, max = 8320 }
+sk = { min = 193, max = 8384 }
+sig = 96
+seed = 64
+ctx = 0

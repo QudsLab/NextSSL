@@ -68,8 +68,12 @@ mod tests {
     #[test]
     fn lengths_checked() {
         let g = new(&Params::new()).unwrap();
-        assert!(g.generate(&[0u8; SEED_LEN - 1], &mut [0u8; OUT_LEN]).is_err());
-        assert!(g.generate(&[0u8; SEED_LEN + 1], &mut [0u8; OUT_LEN]).is_err());
+        assert!(g
+            .generate(&[0u8; SEED_LEN - 1], &mut [0u8; OUT_LEN])
+            .is_err());
+        assert!(g
+            .generate(&[0u8; SEED_LEN + 1], &mut [0u8; OUT_LEN])
+            .is_err());
         assert!(g.generate(&[0u8; SEED_LEN], &mut []).is_err());
     }
 
@@ -92,13 +96,17 @@ mod tests {
 
     #[test]
     fn kat_vectors() {
-        let path = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("kat").join("kat.json");
-        let doc: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+        let path = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("kat")
+            .join("kat.json");
+        let doc: serde_json::Value =
+            serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
         let g = new(&Params::new()).unwrap();
         let mut n = 0;
         for v in doc["vectors"].as_array().unwrap() {
             let mut out = vec![0u8; OUT_LEN];
-            g.generate(&unhex(v["seed_hex"].as_str().unwrap()), &mut out).unwrap();
+            g.generate(&unhex(v["seed_hex"].as_str().unwrap()), &mut out)
+                .unwrap();
             assert_eq!(out, unhex(v["out_hex"].as_str().unwrap()), "{}", v["id"]);
             n += 1;
         }

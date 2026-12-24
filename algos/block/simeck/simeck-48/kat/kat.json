@@ -1,0 +1,86 @@
+{
+ "algorithm": "simeck-48",
+ "source": "Crypto-TII/claasp@f2239d639ae5 unit tests, values of the designers' paper; outputs of the pinned upstream code (https://github.com/bozhu/Simeck@c48011a37a84) for fixed inputs. big-endian numbers",
+ "independence": "published-*: Crypto-TII/claasp@f2239d639ae5 unit tests, values of the designers' paper; upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "key_hex": "1a19181211100a0908020100",
+   "pt_hex": "72696320646e",
+   "ct_hex": "f3cf25e33b36"
+  },
+  {
+   "id": "upstream-0",
+   "key_hex": "000000000000000000000000",
+   "pt_hex": "000000000000",
+   "ct_hex": "f914dffeb3b7"
+  },
+  {
+   "id": "upstream-1",
+   "key_hex": "ffffffffffffffffffffffff",
+   "pt_hex": "ffffffffffff",
+   "ct_hex": "b036ad9e621e"
+  },
+  {
+   "id": "upstream-2",
+   "key_hex": "000102030405060708090a0b",
+   "pt_hex": "000102030405",
+   "ct_hex": "dbada55d533e"
+  },
+  {
+   "id": "upstream-3",
+   "key_hex": "0112233445566778899aabbc",
+   "pt_hex": "112233445566",
+   "ct_hex": "a549037df7ef"
+  },
+  {
+   "id": "upstream-4",
+   "key_hex": "03101d2a3744515e6b788592",
+   "pt_hex": "05223f5c7996",
+   "ct_hex": "76db60b6fe49"
+  },
+  {
+   "id": "upstream-5",
+   "key_hex": "0a192837465564738291a0af",
+   "pt_hex": "1031527394b5",
+   "ct_hex": "5e0563e3aa1c"
+  },
+  {
+   "id": "upstream-6",
+   "key_hex": "112233445566778899aabbcc",
+   "pt_hex": "1b40658aafd4",
+   "ct_hex": "188990faf848"
+  },
+  {
+   "id": "upstream-7",
+   "key_hex": "182b3e5164778a9db0c3d6e9",
+   "pt_hex": "264f78a1caf3",
+   "ct_hex": "0875ea56c934"
+  },
+  {
+   "id": "upstream-8",
+   "key_hex": "1f34495e73889db2c7dcf106",
+   "pt_hex": "315e8bb8e512",
+   "ct_hex": "2ca766810ba1"
+  },
+  {
+   "id": "upstream-9",
+   "key_hex": "263d546b8299b0c7def50c23",
+   "pt_hex": "3c6d9ecf0031",
+   "ct_hex": "40b6ec4514f6"
+  },
+  {
+   "id": "upstream-10",
+   "key_hex": "2d465f7891aac3dcf50e2740",
+   "pt_hex": "477cb1e61b50",
+   "ct_hex": "1a2d22f852b1"
+  },
+  {
+   "id": "upstream-11",
+   "key_hex": "344f6a85a0bbd6f10c27425d",
+   "pt_hex": "528bc4fd366f",
+   "ct_hex": "04e607c254e8"
+  }
+ ]
+}

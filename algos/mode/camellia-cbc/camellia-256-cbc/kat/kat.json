@@ -1,0 +1,135 @@
+{
+ "algorithm": "camellia-256-cbc",
+ "source": "OpenSSL test/recipes/30-test_evp_data (as in crates/nextssl-compose/kat/openssl-modes.json: OpenSSL 3.5.6 (MSYS2 mingw64) `openssl enc -e -<cipher> -nopad -nosalt -K -iv`, default+legacy provider. Keys/IVs/plaintexts are SHA-256 of fixed labels; CTR also uses IVs 0..0ff..ff and ff..ff to check the full-block counter carry. Generator: kat_work note in README.); Wycheproof testvectors_v1/camellia_cbc_pkcs5_test.json, valid cases (C2SP/wycheproof@cb2308fa39a7451e03405ef4796d62dc9924d82d)",
+ "independence": "OpenSSL and Wycheproof vectors",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "openssl-0",
+   "key_hex": "40af76da21d0174c8dff88be39964d120ed3e23a826db3183a62b035f67f9487",
+   "nonce_hex": "d57a3a24b919ec16cb65d4f999f157d9",
+   "pt_hex": "277b6421fd7a578b798d13f58445a03ade69cd3ea66e9216f589e679955172397c43d28a0695537f6c263eb540ece587",
+   "ct_hex": "e53e43744253cfef67457c3db702a45b242ed7f76a481b991e5ebd9ec6944913b8cea98abab03352598d2bf5e996c473"
+  },
+  {
+   "id": "tc145",
+   "params": {
+    "padding": "pkcs7"
+   },
+   "key_hex": "7bf9e536b66a215c22233fe2daaa743a898b9acb9f7802de70b40e3d6e43ef97",
+   "nonce_hex": "eb38ef61717e1324ae064e86f1c3e797",
+   "pt_hex": "",
+   "ct_hex": "9a3d7994bd657564054e8175fafe8ba5"
+  },
+  {
+   "id": "tc146",
+   "params": {
+    "padding": "pkcs7"
+   },
+   "key_hex": "612e837843ceae7f61d49625faa7e7494f9253e20cb3adcea686512b043936cd",
+   "nonce_hex": "9ec7b863ac845cad5e4673da21f5b6a9",
+   "pt_hex": "cc37fae15f745a2f40e2c8b192f2b38d",
+   "ct_hex": "97010511e5ac5528022606c7702faca39aa637493727029e04e90d0fa214dc11"
+  },
+  {
+   "id": "tc147",
+   "params": {
+    "padding": "pkcs7"
+   },
+   "key_hex": "96e1e4896fb2cd05f133a6a100bc5609a7ac3ca6d81721e922dadd69ad07a892",
+   "nonce_hex": "e70d83a77a2ce722ac214c00837acedf",
+   "pt_hex": "91a17e4dfcc3166a1add26ff0e7c12056e8a654f28a6de24f4ba739ceb5b5b18",
+   "ct_hex": "e043407f58350b23b60e85777ee71415c79f09020c7fdea7804f5963091aac2ca6dde2b42f30bcf25406293f9c628e8c"
+  },
+  {
+   "id": "tc148",
+   "params": {
+    "padding": "pkcs7"
+   },
+   "key_hex": "649e373e681ef52e3c10ac265484750932a9918f28fb824f7cb50adab39781fe",
+   "nonce_hex": "bd003c0a9d804c29f053a77cb380cb47",
+   "pt_hex": "39b447bd3a01983c1cb761b456d69000948ceb870562a536126a0d18a8e7e49b16de8fe672f13d0808d8b7d957899917",
+   "ct_hex": "aff5d819caf757a3bd5d5901ec7384f7dc76054f01c411c356887cec834cfdb2060683616acb6258322a242cc3dfd0e1664021bd7ac2ba09b30496a9c085d07e"
+  },
+  {
+   "id": "tc149",
+   "params": {
+    "padding": "pkcs7"
+   },
+   "key_hex": "e754076ceab3fdaf4f9bcab7d4f0df0cbbafbc87731b8f9b7cd2166472e8eebc",
+   "nonce_hex": "014d2e13dfbcb969ba3bb91442d52eca",
+   "pt_hex": "40",
+   "ct_hex": "0ed12d67f37e68d26fb770ccfa1944af"
+  },
+  {
+   "id": "tc150",
+   "params": {
+    "padding": "pkcs7"
+   },
+   "key_hex": "ea3b016bdd387dd64d837c71683808f335dbdc53598a4ea8c5f952473fafaf5f",
+   "nonce_hex": "fae3e2054113f6b3b904aadbfe59655c",
+   "pt_hex": "6601",
+   "ct_hex": "ce37343921de5eb62950efaf0b77edbd"
+  },
+  {
+   "id": "tc151",
+   "params": {
+    "padding": "pkcs7"
+   },
+   "key_hex": "73d4709637857dafab6ad8b2b0a51b06524717fedf100296644f7cfdaae1805b",
+   "nonce_hex": "203cd3e0068e43d38b6f2e48a188f252",
+   "pt_hex": "f1d300",
+   "ct_hex": "96732743b2fcaf8078a5f1dc6e2fa2a5"
+  },
+  {
+   "id": "tc152",
+   "params": {
+    "padding": "pkcs7"
+   },
+   "key_hex": "d5c81b399d4c0d1583a13da56de6d2dc45a66e7b47c24ab1192e246dc961dd77",
+   "nonce_hex": "abcf220eede012279c3a2d33295ff273",
+   "pt_hex": "2ae63cbf",
+   "ct_hex": "7be00459a446f90bc39b66cdde25c626"
+  },
+  {
+   "id": "tc153",
+   "params": {
+    "padding": "pkcs7"
+   },
+   "key_hex": "2521203fa0dddf59d837b2830f87b1aa61f958155df3ca4d1df2457cb4284dc8",
+   "nonce_hex": "01373953578902909ae4f6cb0a72587c",
+   "pt_hex": "af3a015ea1",
+   "ct_hex": "4a98e2ac18b07c41237fee2b97a4b5bf"
+  },
+  {
+   "id": "tc154",
+   "params": {
+    "padding": "pkcs7"
+   },
+   "key_hex": "665a02bc265a66d01775091da56726b6668bfd903cb7af66fb1b78a8a062e43c",
+   "nonce_hex": "3fb0d5ecd06c71150748b599595833cb",
+   "pt_hex": "3f56935def3f",
+   "ct_hex": "572a369460e26635f10cf93595c30033"
+  },
+  {
+   "id": "tc155",
+   "params": {
+    "padding": "pkcs7"
+   },
+   "key_hex": "facd75b22221380047305bc981f570e2a1af38928ea7e2059e3af5fc6b82b493",
+   "nonce_hex": "27a2db6114ece34fb6c23302d9ba07c6",
+   "pt_hex": "57bb86beed156f",
+   "ct_hex": "26784d460ebe9c6a6ce84c49f0b13d97"
+  },
+  {
+   "id": "tc156",
+   "params": {
+    "padding": "pkcs7"
+   },
+   "key_hex": "505aa98819809ef63b9a368a1e8bc2e922da45b03ce02d9a7966b15006dba2d5",
+   "nonce_hex": "9b2b631e3f24bdc814a14abb3416059e",
+   "pt_hex": "2e4e7ef728fe11af",
+   "ct_hex": "c53e58bdddc782e63dec6b975495dcb6"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+id        = "lightmac"
+kind      = "mac"
+category  = "mac"
+family    = "lightmac"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/KULeuven-COSIC/lightmac", commit = "1376e8b8df69e895665cd8ac0f836f1faf2af1b3", license = "NOASSERTION", files = ["lightmac.c", "present128.c", "present.c", "boxes.inc", "verbose.inc", "lightmac.h", "present.h", "utils.h", "parameters.h"] }
+# LightMAC with PRESENT-128, 32-bit counters and a 64-bit tag. Spec: https://eprint.iacr.org/2016/190
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32
+tag = 8

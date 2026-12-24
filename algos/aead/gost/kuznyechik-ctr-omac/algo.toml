@@ -1,0 +1,21 @@
+id        = "kuznyechik-ctr-omac"
+kind      = "aead"
+category  = "aead"
+family    = "gost"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = ["RFC 9189"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "kuznyechik", version = "=0.9.0", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://www.rfc-editor.org/rfc/rfc9189 (spec, MIT OR Apache-2.0); no code taken from it.
+# Kuznyechik-CTR-OMAC: record protection of the TLS 1.2 suite TLS_GOSTR341112_256_WITH_KUZNYECHIK_CTR_OMAC (CTR-ACPKM, N = 4096 bytes, and OMAC). Spec: https://www.rfc-editor.org/rfc/rfc9189
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 64
+nonce = 8
+tag = 16

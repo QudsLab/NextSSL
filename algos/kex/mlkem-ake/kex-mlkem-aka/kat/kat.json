@@ -1,0 +1,7 @@
+{
+ "algorithm": "kex-mlkem-aka",
+ "source": "no KAT yet: the glue test runs both sides",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": []
+}

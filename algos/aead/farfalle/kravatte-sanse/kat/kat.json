@@ -1,0 +1,5 @@
+{
+ "algorithm": "kravatte-sanse",
+ "vectors": [],
+ "note": "KAT = XKCP tests/UnitTests/testKravatteModes.c selfTestKravatte_SANSE: bit-by-bit sweeps of key, nonce/tweak, AD and data lengths absorbed into a Keccak sponge; expected checksum \\x25\\x15\\x37\\xb4\\xc7\\x1f\\x14\\x37\\x22\\x3d\\x59\\xa2\\x92\\xf6\\x6d\\x82 (from the same file). Replayed by the glue test xkcp_checksum on native targets (compat/selftest.c)."
+}

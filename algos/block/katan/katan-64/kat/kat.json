@@ -1,0 +1,80 @@
+{
+ "algorithm": "katan-64",
+ "source": "outputs of the pinned upstream code (https://github.com/kmarquet/bloc@6e0e50dc58cd) for fixed inputs. key and blocks are big-endian numbers whose bit i is the element i of the designers' bitsliced reference code",
+ "independence": "same package: the vectors were printed by the code under test; not independent",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "upstream-0",
+   "key_hex": "00000000000000000000",
+   "pt_hex": "0000000000000000",
+   "ct_hex": "0000000000000000"
+  },
+  {
+   "id": "upstream-1",
+   "key_hex": "ffffffffffffffffffff",
+   "pt_hex": "ffffffffffffffff",
+   "ct_hex": "501049441b279982"
+  },
+  {
+   "id": "upstream-2",
+   "key_hex": "00010203040506070809",
+   "pt_hex": "0001020304050607",
+   "ct_hex": "e363bd801774be2f"
+  },
+  {
+   "id": "upstream-3",
+   "key_hex": "0112233445566778899a",
+   "pt_hex": "1122334455667788",
+   "ct_hex": "563099c43ea83d48"
+  },
+  {
+   "id": "upstream-4",
+   "key_hex": "03101d2a3744515e6b78",
+   "pt_hex": "05223f5c7996b3d0",
+   "ct_hex": "efd6c10f5f63bdc9"
+  },
+  {
+   "id": "upstream-5",
+   "key_hex": "0a192837465564738291",
+   "pt_hex": "1031527394b5d6f7",
+   "ct_hex": "157875f5bc7d8fc2"
+  },
+  {
+   "id": "upstream-6",
+   "key_hex": "112233445566778899aa",
+   "pt_hex": "1b40658aafd4f91e",
+   "ct_hex": "41f52a2cae3b296d"
+  },
+  {
+   "id": "upstream-7",
+   "key_hex": "182b3e5164778a9db0c3",
+   "pt_hex": "264f78a1caf31c45",
+   "ct_hex": "d7853f40358abb19"
+  },
+  {
+   "id": "upstream-8",
+   "key_hex": "1f34495e73889db2c7dc",
+   "pt_hex": "315e8bb8e5123f6c",
+   "ct_hex": "4a5b8351da49a6c9"
+  },
+  {
+   "id": "upstream-9",
+   "key_hex": "263d546b8299b0c7def5",
+   "pt_hex": "3c6d9ecf00316293",
+   "ct_hex": "7a9f27c38ced981a"
+  },
+  {
+   "id": "upstream-10",
+   "key_hex": "2d465f7891aac3dcf50e",
+   "pt_hex": "477cb1e61b5085ba",
+   "ct_hex": "2abf267598dcb2f5"
+  },
+  {
+   "id": "upstream-11",
+   "key_hex": "344f6a85a0bbd6f10c27",
+   "pt_hex": "528bc4fd366fa8e1",
+   "ct_hex": "2d28afea42fac59e"
+  }
+ ]
+}

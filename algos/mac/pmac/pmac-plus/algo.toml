@@ -1,0 +1,20 @@
+id        = "pmac-plus"
+kind      = "mac"
+category  = "mac"
+family    = "pmac"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "aes", version = "=0.9.4", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://doi.org/10.1007/978-3-642-22792-9_34 (spec, MIT OR Apache-2.0); no code taken from it.
+# PMAC_Plus with AES-128 (Yasuda, CRYPTO 2011). Spec: https://doi.org/10.1007/978-3-642-22792-9_34
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 48
+tag = 16

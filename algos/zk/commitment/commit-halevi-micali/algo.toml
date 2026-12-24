@@ -1,0 +1,21 @@
+id        = "commit-halevi-micali"
+kind      = "zk"
+category  = "zk"
+family    = "commitment"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "sha2", version = "=0.11.1", license = "MIT OR Apache-2.0" }
+# Halevi-Micali commitment from a collision-free hash (SHA-256) and a Toeplitz universal hash. Arithmetic: the crate
+# above; the scheme steps follow the paper, section 4. Spec: S. Halevi, S. Micali: Practical and provably-secure
+# commitment schemes from collision-free hashing (CRYPTO 1996). Interface: the statement is the message, the witness is
+# empty, `prove` returns the commitment followed by the opening, and `verify` opens it. Statistically hiding, binding
+# under collision resistance.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

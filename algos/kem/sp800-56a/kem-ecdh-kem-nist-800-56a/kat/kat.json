@@ -1,0 +1,38 @@
+{
+ "algorithm": "kem-ecdh-kem-nist-800-56a",
+ "source": "separate Python arithmetic (reference-*)",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "seed_hex": "887d516d9d77c7064e9723c9e01bb342dac48509b1dc1619ffd5476c3ae88a2cbcc077c935c02770baf8e69ebb54727b",
+   "coins_hex": "02cd305473670b751dbf1f3bb750c7bea224c493b6c9aafd9edeb7e894ef48fc9e10aee28a1debe6879e372825324a19",
+   "pk_hex": "04d7b28478df72e29b5c537fbd32ead57ecd6d8cf4eef4dd0cfd3744ac99d53be52122b08ddf01cb478f4910b7a6fdacac81e1857f371b12538b580cf99640b0ea",
+   "sk_hex": "b8b1433b2d79a0606b66265f6dd1f2b082316a6af2cb923ef33ab3ef33fb557d",
+   "ct_hex": "044b39a19183d1b10802cc44dc711794f92fd966f40b52c9d7b141b9259e37cec11569cc9bd3951a46de01ca273a38d37cc99970ba088947b007d5d27b178db599",
+   "ss_hex": "cad957b552fa19e2ff763609c11e991588a2095b7982788bb76aacf350e800e6",
+   "other_info_hex": "696e666f"
+  },
+  {
+   "id": "reference-1",
+   "seed_hex": "33e66392418087ee7fa3e12955ee00e11989253730f26a20396f5bbfd05ef8961bb44c4415ee7dc711d7449baca43d22",
+   "coins_hex": "ea4016c08d29b35ad661f1ed8a197ace2b8c6e5d086920a437b3350272192ee44c59b4d4907f15c2a577bb24d6e14373",
+   "pk_hex": "0462a588ac456b22b1e1eda804ec57b3a4cde823730c4af6e7dfa21998c98959baf95a2a148ce7ac9c6ca08b6a51f177492d587f59a820487e9bf8440c73b38414",
+   "sk_hex": "07aa993acf1262545c1ed75c1642ba9bbb93e352ed18a843a860bd03b3b1e12a",
+   "ct_hex": "04da258215abc826a20273a22216163ee872f1f33930cc90e4130f1df4c7af90f85aa08373d2c87e1850886b9a8aa0ab387f754a925f849a1e31a42c27906f43b2",
+   "ss_hex": "d96ce93948a883ac3ec8abc46249f29b193dfe46d885500d549e44e8af0801d9",
+   "other_info_hex": "696e666f"
+  },
+  {
+   "id": "reference-2",
+   "seed_hex": "38b148227a0fb37c2eb9cca4e7d5020ec130252c83e65f90ad1d8e310f5fe7d61545d83667af48fbe35e512de5b92990",
+   "coins_hex": "23376cc8ebf75510d204c83fa07a82d57129cc01ba58b5ac9cbb3f255d55bb103741dcab3a2c3188e4b3092f6746634e",
+   "pk_hex": "04826e9af487f8393b58cd7946ad945014ab536df03a05e7b929aa8cee3d98ae588fae3a7a4a427f349b62d081f29731122f5b025b2eb62c5e4566fcfa85fb97e0",
+   "sk_hex": "05201bfb7916ff5985a277f4516895884ca975def84b98c7a524c5b2e81ba0af",
+   "ct_hex": "0481566afe6bff6a2462ccc447bdc91cc6b99c9432bf5500b3742c66f7353e8f0b1c55c8e7cef5a50321f35bc6fbbe35209440c5b06b573d025d69cd4aecd6b446",
+   "ss_hex": "06f234707f7bec6cd19f907a5d9fe2b2eaf1104dafc9da7b1eac18d8db62e3c6",
+   "other_info_hex": "696e666f"
+  }
+ ]
+}

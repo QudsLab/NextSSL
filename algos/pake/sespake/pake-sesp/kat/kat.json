@@ -1,0 +1,24 @@
+{
+ "algorithm": "pake-sesp",
+ "source": "RFC 8133, appendix A.2.1",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "rfc8133-A.2.1",
+   "password_hex": "313233343536",
+   "context_hex": "00000000",
+   "rng_a_hex": "000000000000000000000000000000001f2538097d5a031fa68bbb43c84d12b3de47b7061c0d5e24993e0c873cdba6b3",
+   "rng_b_hex": "00000000000000000000000000000000dc497d9ef6324912fd367840ee509a2032aedb1c0a890d133b45f596fccbd45d2923be84e16cd6ae529049f1f1bbe9eb",
+   "messages": [
+    "0100000000",
+    "012923be84e16cd6ae529049f1f1bbe9eb",
+    "8d9e227470e3b9b5308722edc2e26b805e79a8fcf307b98160a7b28343564f20419d1f52e7e3ed2093fa1d07fa8361c511cae7377f1a607be3dd612c449e4fe8",
+    "2de210197d7d204fdd862a75dcbf8084ef6d48d3f6cb0ebcae354a1d2f7a13dc72d54e62dbaf0afb0779724a30ae078f137ce5da6178d7a472c7dc99cef03275",
+    "237a03c35f4917ce86b3589445f11e1a6f108b2fdd0aa9e810664b255960b579",
+    "9ee0e8733b069850804d9798731dcd1cffe87a3b151f0ae83ea96afb4ffc31e4"
+   ],
+   "ss_hex": "1a626554921dc2e92b4dd8d67dbe5a5662e56299373f06799535ad26094ecaa3"
+  }
+ ]
+}

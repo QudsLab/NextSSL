@@ -1,0 +1,68 @@
+{
+ "algorithm": "haraka-v2",
+ "source": "outputs of a Python version of the Java source with its own AES round for fixed inputs",
+ "independence": "reference-*: a Python version of the Java source with its own AES round, separate from the code under test",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "msg_hex": "05223f5c7996b3d0ed0a2744617e9bb8d5f20f2c496683a0bddaf714314e6b88",
+   "out_hex": "8f7aa83dac62dc36a528d3743d7bffa8887875712c3c49110c3f3fc7d4d3ba23"
+  },
+  {
+   "id": "reference-1",
+   "msg_hex": "1031527394b5d6f718395a7b9cbddeff20416283a4c5e60728496a8baccdee0f30517293b4d5f61738597a9bbcddfe1f406182a3c4e5062748698aabcced0e2f",
+   "out_hex": "5882a795f76a3cf0bb8ffebfb6b4e0a45e84d327da089740a70b42b0a71ce022"
+  },
+  {
+   "id": "reference-2",
+   "msg_hex": "1b40658aafd4f91e43688db2d7fc21466b90b5daff24496e93b8dd02274c7196",
+   "out_hex": "43a9c793d23e23d077e669e9a7aa30d4c137c27fb04b077bbec66ed9b3dfebe7"
+  },
+  {
+   "id": "reference-3",
+   "msg_hex": "264f78a1caf31c456e97c0e9123b648db6df08315a83acd5fe275079a2cbf41d466f98c1ea133c658eb7e009325b84add6ff28517aa3ccf51e477099c2eb143d",
+   "out_hex": "65d487b92849a5931bbbd89462232daf92f7487c3d4369b11eb6cb567ce9b889"
+  },
+  {
+   "id": "reference-4",
+   "msg_hex": "315e8bb8e5123f6c99c6f3204d7aa7d4012e5b88b5e20f3c6996c3f01d4a77a4",
+   "out_hex": "2b4bd04df03d6b23903c10acf5f91b16105010181ce877588bc337768b588f46"
+  },
+  {
+   "id": "reference-5",
+   "msg_hex": "3c6d9ecf00316293c4f5265788b9ea1b4c7daedf104172a3d405366798c9fa2b5c8dbeef205182b3e4154677a8d90a3b6c9dceff306192c3f4255687b8e91a4b",
+   "out_hex": "114dbce4b216dc1f52f9d3ab6c5d79d7ce13eabcf25f7f1d54c06fc54d4797a9"
+  },
+  {
+   "id": "reference-6",
+   "msg_hex": "477cb1e61b5085baef24598ec3f82d6297cc01366ba0d50a3f74a9de13487db2",
+   "out_hex": "15c35b1df857c3bb93764cc2658ffda95d3f63b299ad73e7767e9ef387db2641"
+  },
+  {
+   "id": "reference-7",
+   "msg_hex": "528bc4fd366fa8e11a538cc5fe3770a9e21b548dc6ff3871aae31c558ec7003972abe41d568fc8013a73ace51e5790c9023b74ade61f5891ca033c75aee72059",
+   "out_hex": "e9b05ee0f68537aa115a93a4e43c6d2cf7f7d716c98e21967e51935603d72002"
+  },
+  {
+   "id": "reference-8",
+   "msg_hex": "5d9ad714518ecb084582bffc3976b3f02d6aa7e4215e9bd815528fcc094683c0",
+   "out_hex": "17e52f210c8305b18ebed1f8e0ba5614590ab62fe9d32e64a6ca4b088741b840"
+  },
+  {
+   "id": "reference-9",
+   "msg_hex": "68a9ea2b6cadee2f70b1f23374b5f63778b9fa3b7cbdfe3f80c1024384c5064788c90a4b8ccd0e4f90d1125394d5165798d91a5b9cdd1e5fa0e12263a4e52667",
+   "out_hex": "22f0373c54c593ce2ac74cc34ca3cae48bba6b2f41bb2a543cdcab9560645769"
+  },
+  {
+   "id": "reference-10",
+   "msg_hex": "73b8fd4287cc11569be0256aaff4397ec3084d92d71c61a6eb3075baff4489ce",
+   "out_hex": "7f82146fe1245c9216e7bbe4f8f5b81008029fea38cf15d9135fc8760ce36d90"
+  },
+  {
+   "id": "reference-11",
+   "msg_hex": "7ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a539ce52e77c009529be42d76bf08519ae32c75",
+   "out_hex": "fc51475abfd97cf618ce12c91be853c5d38074b7dc5595aa3262cddd95b56283"
+  }
+ ]
+}

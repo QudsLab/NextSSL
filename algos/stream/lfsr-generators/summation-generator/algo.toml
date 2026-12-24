@@ -1,0 +1,19 @@
+id        = "summation-generator"
+kind      = "streamcipher"
+category  = "stream"
+family    = "lfsr-generators"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/sagemath/sage", commit = "6e43b9df94e958975ff6d9286c0cf008123c8cce", license = "GPL-2.0-or-later", files = ["stream_cipher.py"] }
+# Summation generator (CRYPTO 1985) over 2 to 8 LFSRs, with carry. Spec: https://cacr.uwaterloo.ca/hac/about/chap6.pdf
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 32, max = 128 }
+nonce = 0

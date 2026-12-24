@@ -1,0 +1,24 @@
+id        = "elgamal-signature"
+kind      = "sign"
+category  = "sign"
+family    = "elgamal"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# ElGamal signature (1985) in the 2048-bit MODP group 14, generator 11, SHA-256. Arithmetic: the crate above; the scheme
+# steps follow algorithm 11.64 of the Handbook. Spec: T. ElGamal: A public key cryptosystem and a signature scheme based
+# on discrete logarithms; Handbook of Applied Cryptography, algorithm 11.64. Exponents modulo p - 1. Not constant time.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 256
+sk = 256
+sig = 512
+seed = 0
+ctx = 0

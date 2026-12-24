@@ -3395,16 +3395,141 @@
 000d41 96f84f7fb3cbadac turboshake128
 000d42 8fbc29a74cdb9c19 turboshake256
 000d43 56f4d7442304e6d1 bulletproofs-range
+000d45 477909cac43b5f59 abe-bsw07-cp
+000d47 a06640c9e3b2dfb6 abe-fuzzy-ibe-sahai-waters
+000d49 90319c0e7f06ca9e abe-gofe-fame
+000d4d b831a6aa3ea3568b abe-gpsw06-kp
+000d4f d0689da47a2c4598 abe-lewko-waters-decentralized
+000d50 fbde1d5169c6e36e abe-ma-abe-rouselakis
+000d52 3ae1ffab3c096544 abe-ostrovsky-sahai-waters-nonmonotone
+000d53 2df47998bd8bad68 abe-rabe-sahai-waters-ibe-revocation
+000d54 558638f614a590eb abe-waters11-cp
+000d58 49b51ea5d6cc79f9 bash-prg
+000d5a ceaecea3c3c41416 ccm-star
+000d5b 7f7952c1882c525f chacha20-poly1305-openssh
+000d5c 93e6b0d3cf5bd934 eax-prime
+000d60 a02e2d2cb27d9e44 gcm-sst
+000d62 69d33576ff937f79 iacbc
+000d63 3785c35028b61517 iapm
+000d64 2eb2cea69c5e67ea kravatte-sane
+000d65 106a5884fd940469 kravatte-sanse
+000d66 b353d34d3e5024e2 kravatte-wbc-ae
+000d67 15699e9b59703ff7 kuznyechik-ctr-omac
+000d68 d25ceaa821693836 magma-ctr-omac
+000d69 21b7576a8f3ba665 mcmambo
+000d6e 7c60c20ea63e3c33 rocca
+000d6f 8ca4b1a1ee563964 rocca-s
+000d70 ecbfa518a14b9d9a spongewrap
+000d71 3838706c1395b015 tkip
+000d72 fe5ff610dda5da28 uea1
+000d73 e5b3d61431b57b95 wep
+000d74 281934ec1ba8e221 xcbc-encryption
+000d75 fdf6e9d12f7f3af3 xecb-authentication
+000d76 d333eb19d70ab8b1 xoofff-sane
+000d77 f73bbd6f83821075 xoofff-sanse
+000d78 8d7a08c396e2b987 tetra-taa1
+000d79 07d2fa230b563c8c adiantum-cipher
+000d7a 273b0da0f3a946b5 akelarre
+000d7c be9cdeb71fb73a9f bipbip
+000d80 b5a12ede4d762148 ciminion
+000d81 b4e494ff3acb6557 cipherunicorn-a
+000d82 149ca19a6b70a2d5 cipherunicorn-e
+000d83 c43620a85d352a87 cmea
+000d84 b0e437fd61cab520 coconut98
+000d86 355543f790a3b210 craft
+000d88 88661f0a94242a3d cs-cipher
+000d8b d8da3dc014326c2f dst40
+000d8c db7947069c0afa77 dst80
+000d8d 814e831c427b2b56 dvb-csa
 000d8e 29eddc6a38636676 fantomas
+000d8f c02e24b1c8f18311 g-des
+000d90 446af976ac8a2119 gost28147-mesh
+000d93 a57523809f22ce01 hummingbird-2
+000d96 42dfb23a0fda3d6e katan-32
+000d97 cc5a6b72dd15ef7e katan-48
+000d98 8bc935da8a1eefb5 katan-64
+000d9a 692d640562cd92dc khufu-and-khafre
+000d9b 2b2a82927a3e11c1 klein-64
+000d9c b9148ffc05fc7bac klein-80
+000d9d f98c518624e1919c klein-96
+000d9e 24ca8fe8c0a77dde kn-cipher
+000d9f d40b3acccb7a89cb ktantan-32
+000da0 0263389ecf71f4ff ktantan-48
+000da1 5f56ef7afe3eb77d ktantan-64
+000da2 b7a1c7a8a708df4c ladder-des
 000da3 b0f04dd88a878cd8 lblock
+000da4 a755eff4883c7b7e led-128
+000da5 f80007098dbf257a led-64
+000da6 4850247e434b138c lici
+000da7 5458c87ff5c4f846 lowmc
+000da8 31909638a28e3a69 madryga
+000da9 53a17e7d82eb169c mantis-5
+000daa bede3c9611aa8a99 mantis-6
+000dab 860b53e6d4b5928f mantis-7
+000dac 84574b3f9d06ee84 mcrypton
+000dad 5f1fc77252f5b84f mibs-64
+000dae ba9ba271683a83cd mibs-80
+000daf a25b85336dd348ed midori-128
+000db0 918e220a8b26ce44 midori-64
+000db1 e65b570ac05e96f3 mimc
+000db4 014c78ccfb944876 orthros
+000db5 5ed05a1b41cb0e9d piccolo-64-128
 000db6 85a2ef47260189ca piccolo-64-80
+000db7 4072fac2e710ef52 printcipher-48
+000db8 a20e083eb94d4b6e printcipher-96
+000db9 f3c2984127dd2db5 puffin
+000dbb f0ec495889b53a45 qarma-v2
 000dbc 61548851de374de2 rectangle-64-128
 000dbd 3c66973506ca0066 rectangle-64-80
+000dbf 655b8e2593b17636 redoc-iii
 000dc0 8f898d19194840b8 roadrunner-64-128
 000dc1 ef17df0e0bba25bb roadrunner-64-80
 000dc2 287782ef42356ef3 robin
 000dc3 348bd7a3bacd7dce robin-star
+000dc5 ef3569a2c35eab87 sc2000
+000dc6 3d4c91644d5c558b sea-96
+000dc7 06c0644c70a7df2e shacal-1
+000dca 6342d635c77d4c24 simeck-48
+000dcb 321cd2281a1d0aad speedy-6-192
+000dcc 8797e0931ba5d1f7 treyfer
+000dcd da9e96b401da78ec warp
+000dcf 55260d3f6bf8e818 commit-bilinear-accumulator
+000dd0 f1f7b03e34b776df commit-boneh-bunz-fisch-accumulator
+000dd1 c7af70ac7b1369f2 commit-camenisch-lysyanskaya-accumulator
+000dd2 a0fb96aab18fe16c commit-damgard-fujisaki retired
+000dd3 d1d1ef7a2977e238 commit-elgamal
+000dd4 7d0a054b942d2a94 commit-fujisaki-okamoto
+000dd5 393d987f786307d6 commit-halevi-micali
+000dd6 c1e02ff572684fbe commit-naor
+000dd7 f220043d2cffdfd5 commit-pedersen
+000dd8 e6a618c526c27afb commit-pedersen-secp256k1
+000dd9 7d84dc22f3e51237 commit-rsa-accumulator
+000ddb 49338691e765945a commit-vector-catalano-fiore
+000ddf 4dda45f52daee53b zk-gemini
+000de0 5cec135d8acf3031 zk-hyrax
+000de1 abaf4eacad695234 zk-ipa-pc
+000de2 bfdfbe71cf1d3d17 zk-kzg
+000de4 39d6c27d52ff52f2 zk-pst13
+000de5 4f659f8fd4043dec zk-zeromorph
+000de6 0b75036229fb860d curve-babyjubjub retired
+000de7 f19bdf09429ae9b5 curve-bign-256v1 retired
+000de8 f36d820df918203f curve-bign-384v1 retired
+000de9 c6262f8bffa048bd curve-bign-512v1 retired
+000dea f06feb2ec8babf73 curve-bls12-381 retired
+000deb f889a98f546319d2 curve-bls12-446 retired
+000dec b3c91acea0cd65e9 curve-bls12-455 retired
+000ded cadea7912d6eea9d curve-bls12-461 retired
+000dee 894369a6ffb44b02 curve-bls12-638 retired
+000def 99b25954d1dfbdde curve-bls24-315 retired
+000df0 b4089c6846a4b955 curve-bls24-317 retired
+000df1 aebb91bde7a4969f curve-bls48-286 retired
+000df2 c6a40d45e85ac768 curve-bls48-581 retired
+000df3 dae6f24ad1f2deee curve-bn158 retired
+000df4 25f7f915256fcb67 curve-bn256 retired
+000df5 d84e23494cd4174f curve-bn382 retired
+000df6 a838dce4371a0245 curve-bn462 retired
 000df7 f1c1154b24b42f7a curve-brainpoolp160r1 retired
+000df8 fd47f2b110b9f85c curve-brainpoolp160t1 retired
 000df9 09dfb216800eba0f curve-brainpoolp192r1 retired
 000dfa b594d658e4e395ae curve-brainpoolp192t1 retired
 000dfb bbf6bba164cbd3f9 curve-brainpoolp224t1 retired
@@ -3412,13 +3537,43 @@
 000dfd 9de4e114d48723ab curve-brainpoolp320t1 retired
 000dfe 630c4c8ca785e7f8 curve-brainpoolp384t1 retired
 000dff 621d67d4a66c3a08 curve-brainpoolp512t1 retired
+000e00 751725fbe3e63651 curve-bw6-633 retired
+000e01 fd125a67cbb1c2e6 curve-bw6-761 retired
+000e02 22ea05461aadbe16 curve-cp6-782 retired
+000e03 49cefe823bd83a00 curve-curve3617 retired
+000e04 6b044536c7236d6b curve-curve383187 retired
+000e05 46844059cae70bfb curve-curve9767 retired
+000e06 1d42896cd7292c8b curve-decaf448 retired
+000e07 3bb3c0ace1af4c0a curve-e-222 retired
+000e08 ed9e8ecb737ee7fd curve-e-382 retired
+000e09 f1f2d84b59739531 curve-e-521 retired
+000e0a 84042c66fe3de932 curve-fourq retired
+000e0b 4e4dedeb658afb32 curve-gost-cryptopro-a retired
 000e0c 24bcf68bbba47a2f curve-gost-cryptopro-b retired
 000e0d 537ac8c24df2a28e curve-gost-cryptopro-c retired
+000e0e 82e62c3b6b1dcf1b curve-gost-cryptopro-xcha retired
 000e0f f8bd13534fd5bcdf curve-gost-cryptopro-xchb retired
 000e10 d27a21361f0f47bd curve-gost-tc26-256-a retired
 000e11 157ddcd4508821e0 curve-gost-tc26-512-a retired
 000e12 979383d3ee60ac36 curve-gost-tc26-512-b retired
 000e13 a75814993f5a2168 curve-gost-tc26-512-c retired
+000e14 21a190d6f6e075ca curve-grumpkin retired
+000e15 d78811b008f4f858 curve-kss16-330 retired
+000e17 c6ce9d02f615dfea curve-m-221 retired
+000e18 ac4add2c173a4526 curve-m-383 retired
+000e19 c53c75efbde889e1 curve-m-511 retired
+000e1a e5749be533e1e923 curve-mnt4-298 retired
+000e1b 44905f503fc6c821 curve-mnt4-753 retired
+000e1c 2b42d0e8c2ef3357 curve-mnt6-298 retired
+000e1d c01eaa47a4540845 curve-mnt6-753 retired
+000e1e 66a20b1fe43f8318 curve-numsp256d1 retired
+000e1f ba8157a480c56817 curve-numsp256t1 retired
+000e20 6f90bb77065f5eb8 curve-numsp384d1 retired
+000e21 bc80e44901002066 curve-numsp384t1 retired
+000e22 9e921d492758034c curve-numsp512d1 retired
+000e23 2fa6549415a6e7cb curve-numsp512t1 retired
+000e24 63638cdb58da72e5 curve-pallas retired
+000e25 4e5b478db509cbb2 curve-ristretto255 retired
 000e26 1a7b2e8a05e1e034 curve-secp112r1 retired
 000e27 c15a115ace0c7a89 curve-secp112r2 retired
 000e28 aba4e7d0dffdb1aa curve-secp128r1 retired
@@ -3427,28 +3582,521 @@
 000e2b 9d8539ec7707b009 curve-sect113r2 retired
 000e2c 80c4680639a8eb1b curve-sect131r1 retired
 000e2d 3aad7fc3d97a7946 curve-sect131r2 retired
+000e2e 5ce1d191615b91e6 curve-sm2 retired
+000e2f a072a378480559b2 curve-sm9-256 retired
+000e30 ae0758bc0b83a8a8 curve-tweedledee retired
+000e31 72c6c3f2d6a2d660 curve-tweedledum retired
+000e32 25147a584a73aaaa curve-vesta retired
+000e33 4be2fde85803d48c curve-wei25519 retired
+000e34 6a2e6e85d2a1b7db curve-wei448 retired
+000e35 7e309d50ba0590ae ed3363 retired
+000e56 704edb25f08fb0be belt-fmt
+000e57 d9c7d685f591b2f2 bps
+000e58 37e8acf5d41307df fe1-fpe
+000e59 012739b679783332 ff3
+000e5a c52129f21ffa05fb ff3-1
+000e5b 0892a543c416433f ffx-a10
+000e5c cfe3b5af3cdd7d4c ffx-a2
+000e5d 616f16a9110a19e7 h2c-curve25519-sha512-ell2
+000e5e 69932c1175d7834d h2c-curve448-shake256-ell2
+000e5f eb475461fdb6e7f1 abreast-davies-meyer
 000e60 66f17aa765d447b0 aich
+000e62 2e95ac47e6fc0003 bao
+000e63 e4913cb389a904b0 btih
+000e65 70ecf84c8852e7db d-quark
+000e66 a6d0285c4ca55f89 davies-meyer
 000e67 be1bf0fb22dd143e ed2k
+000e69 de8e14e7f8bc7038 fork-256
+000e6b 3d55e4daf86fe2e1 haraka-v2
+000e6c 2529709672e07fac hirose-hash
+000e6d 997c8a32ff74106d mash-1
+000e6e 0d29c0ebe5b77b88 mash-2
+000e6f 036e12d1edf81c66 matyas-meyer-oseas
+000e70 8567637d265e00ff mdc-4
+000e71 d8353487658bba5a miyaguchi-preneel
+000e72 405dc7565658c749 monolith
+000e73 e2fadcd0cae4dc83 n-hash
+000e74 7002c4e0cb2b7efa ponic
+000e75 1a0ab440778b61d6 ponic-1280
+000e76 91a1738ae18d0362 reinforced-concrete
+000e77 0f56f96369103513 rescue-prime
+000e78 3dab8b9aa77639cf rumba20
+000e79 59f822bc0fc4a9c2 s-quark
+000e7a d41dc6385e804fd6 sakura
+000e7b 2f35727bec238783 spongent-128
+000e7c c6820c1b3cc5874e spongent-160
+000e7d 5156d26b2888ae55 spongent-224
+000e7e 490fbd4f804cecd3 spongent-256
+000e7f 1061d54c5c087939 spongent-88
+000e80 5c397539c679bb8f swifft
+000e81 ddb4da002dffb65c tandem-davies-meyer
+000e82 73b34c25b44dbce4 tip5
 000e83 da1fab230f239aea tth
+000e84 d383f9d854a49ab8 u-quark
+000e85 837a937c1b75e21f vsh
+000e86 13714205eb26ea8b ibe-bb2
+000e87 6ea7e49521086578 ibe-boneh-boyen-goh-hibe
+000e88 9726c56323801456 ibe-boneh-franklin-basic
+000e89 87153d91a46d911b ibe-boneh-franklin-full
+000e8b b47aa4f729ec2db1 ibe-cocks-id
+000e8d 897cb3e939eba734 ibe-gentry-silverberg-hibe
+000e91 4b5152d425eef318 ibe-lewko-waters-hibe
+000e92 6f93cb488f40fcd9 ibe-rfc5091-bb1
+000e93 c629be52dc2a9f7c ibe-rfc5091-bf
+000e94 f4a292e2d82e7430 ibe-sakai-kasahara
+000e95 f7b22c7f390b6c8f ibe-sakai-kasahara-rfc6508 retired
+000e96 16a86beebb04da19 ibe-sakke-mikey retired
+000e97 62662a6c886120ef ibe-waters05
+000e98 c6196103ea3d0fdc ibe-waters09-dual
+000e99 1df9494f4d4202ec acpkm
+000e9a 4bc74731f0be8709 evp-bytestokey
 000e9b 382a9e7099377273 ieee80211-kdf-sha256
 000e9c 8b6850749e1d2d05 ieee80211-prf
+000e9d a44845cee1eeea5a ikev1-prf
+000e9e d3e958d7075ad53b ikev2-prf-plus
+000e9f 44e9d339f24f674c krb5kdf
+000ea0 f88c737f59e84a83 pbes1
+000ea1 fbcb2e54b95423e7 pbes2
+000ea2 7e57f8e4c6d026c4 srtp-kdf
+000ea3 9414257bc3166af5 ace-kem
+000ea5 66957efdff9f2d54 kem-ecies-kem
+000ea6 4f1205206cd86cce kem-hpke-mlkem
+000ea7 648ac4419982c0a3 kem-mlkem768x25519-openssh retired
+000ea8 1f0d2d528893d462 kem-rsa-kem
+000ea9 24cab1aaa57d7914 kem-secp256r1mlkem768 retired
+000eaa 70044402582a7a3a kem-secp384r1mlkem1024 retired
+000eab 74a4941f93352799 kem-sntrup761x25519 retired
+000eac 1cc5589628dbebb9 kem-x-wing retired
+000ead 2449996cb4b797be kem-x25519kyber768-draft00 retired
+000eae cf042004493f9961 kem-x25519mlkem768 retired
+000eaf a2fea90eac06d648 kem-x448mlkem1024
+000eb4 f39b1caf311c1475 psec-kem
+000eb5 a49bc0955765dfab rsa-kem-iso18033
+000eb6 78760c6e1f672039 sm9-identity-based-kem-gm-t-0044.4 retired
+000eb7 0426e2cf0d23d0ce bandersnatch retired
+000eb8 13a385a861c7fdb0 bcns15
+000eb9 2d0bfbb4a0ce52fb bls12-377 retired
+000eba 70006bc111e6345d bn254 retired
+000ebc 18fed6d507853f69 csidh-1024
+000ebd e529f3359501275a csidh-512
+000ebe aa9618d8f3abbaa7 curve1174 retired
+000ec0 199266161e998f91 curve41417 retired
+000ec2 c42d61976a88ce53 frodo-ccs16
+000ec4 4ee0f84ae41c8ed2 hpke-x448-sha512-aes256gcm
+000ec5 da3cdb1e0bad113b hpke-x448-sha512-chacha20poly1305
+000ec6 86cfcf3e9b76822a jubjub retired
+000ec7 82157fa5dfc02d7d kem-ecdh-kem-nist-800-56a
+000ec8 d8df35e06c67bad2 kex-ake-lattice-peikert14 retired
 000ec9 fbb80c182935ea5b kex-dh-1024-modp2 retired
+000eca cca7974ce0b27535 kex-dh-gost-vko
 000ecb fb36242ea7636fc7 kex-dh-modp-1024-160 retired
 000ecc e13883a0d37966de kex-dh-modp-2048-224 retired
 000ecd 28fa209efb96b361 kex-dh-modp-2048-256 retired
 000ece 641548a19455fa66 kex-dh-modp-768 retired
+000ecf 023f84f895b5ca40 kex-double-ratchet
+000ed0 b0623f990459b2f5 kex-ecmqv retired
+000ed1 6407d29d3a9d94f7 kex-fhmqv retired
+000ed2 b1779ac8eb41a60e kex-mlkem-aka
+000ed3 38423e020d7b9716 kex-mqv retired
+000ed4 e14747c42b8c1472 kex-noise-ik
+000ed5 3c91d9318e07006c kex-noise-ik-psk
+000ed6 2799e7b73c294fd5 kex-noise-kk
+000ed7 8a053e42ced05e06 kex-noise-nk
+000ed8 679abaf3af48c414 kex-noise-nn
+000ed9 ef85faf4848d73be kex-noise-xk
+000eda 62bf26c1fd1e4144 kex-noise-xx
+000edb 8a3bb6bb371fe857 kex-ntor
+000edc ce762221c1cdb469 kex-ntorv3
+000edd 241e826b0760f13c kex-omqv retired
+000ede 780d2e81469a7abc kex-pq-wireguard
+000edf ebc3cd172045739e kex-pqxdh
+000ee0 7a2ac9acd3914454 kex-sigma
+000ee1 94a5501c3b37fb7e kex-ssh-curve25519
+000ee2 ff26f6b8e1ad4431 kex-ssh-curve448
 000ee3 d8c49fc30df33bbb kex-ssh-dh-group1 retired
 000ee4 c03071d09167a327 kex-ssh-dh-group14 retired
 000ee5 735560616c80ec9e kex-ssh-dh-group16 retired
 000ee6 0e6732777a4e235d kex-ssh-dh-group18 retired
+000ee7 2e5f419c45d4765b kex-ssh-gss
+000ee8 cfcba7edd02e242b kex-unified-model
+000ee9 890bb28d86277a96 kex-x3dh
+000eea d44fa822f58ffc6d newhope-simple
+000eeb 25e9230b7527104f newhope-usenix
+000eec b08d9f8ce0f4cc05 pallas-vesta retired
+000ef1 a13b9aec6d18e18d sidh-p434
+000ef2 cc03cb5d9435d2a1 sidh-p503
+000ef3 e42e221c0f91c95c sidh-p610
+000ef4 cc14f7408f6d097e sidh-p751
+000ef5 ca6ca311016d44d5 sm9-kex
+000ef8 579ea3de82bfa6bd vko-gostr3410-2012-256
+000ef9 6d32d114e41c5fc2 vko-gostr3410-2012-512
+000efa 30c4d79e5825fc0b kexp15
+000efb c7b5c63f903ae5ef 128-eia1
+000efc e72d4991a7107e1a 128-eia2
 000efd 239564144d45de68 128-eia3
+000efe 8b7e853b652020d4 auth-kpdk-md5
+000f00 83ba0ad8a084b127 clhash
+000f01 34ad055b3be9799a emac
+000f02 14fc89b3510fdb4f ewcdm
+000f03 2fa7a3f28903bdea fcbc-mac
+000f04 b5bfab8477b12150 hotp
+000f05 57a1caa2fde17b28 iso9797-macdes
 000f06 f995b5211b7cc3d8 iso9797-retail-mac retired
+000f07 e8d485cd4279b45f kravatte
+000f08 be2efdacdd30e162 lightmac
+000f09 37bfd2508fbbac94 maa
+000f0a fa3c75c12369fd41 mdx-mac
+000f0b 84719a696a02037d mmh
+000f0c 3a3711b8416ae521 nmac
+000f0d a904d05521d91740 ntlmv2
+000f0e a87bd33f8dca33c9 ocra
+000f0f 2b3ccb1228cc9064 pmac-plus
 000f10 45a0b4afdc72adaf poly1305-aes
+000f11 f43ed0192e249078 square-hash
+000f12 e28efe9bd6061d5b tmac
+000f13 00a00074dc9e4ebf totp
+000f14 0fa33cc1075035ee uia1
+000f15 84e7b463bf196157 uia2
 000f16 0fbbace7560a02b8 umac retired
 000f17 eb4abc312a4049dc vmac retired
+000f18 8629ba6e3d6bcd39 xor-mac
+000f19 5693cb63e376c9d5 zmac
+000f1a 052cd19454917fd8 128-eea2
+000f1b 4af53fc8f2d62737 aes-cfb1
+000f1c 7e60836b39eec20e bitlocker-aes-cbc-elephant
+000f1d 6c28167290fa6b00 camellia-key-wrap
+000f1e 81e5538af2cf4177 cmc
+000f1f 5e4f8efc0c55507f cryptopro-key-wrap
+000f20 8345343b5f37ae34 eme1
+000f21 6e8d299d071af043 essiv
+000f23 32c0461caa2807a3 hctr
+000f24 77db4bd7f8a43cb9 hctr2 retired
+000f26 22fdaa0b1281fa51 kravatte-wbc
+000f27 c5bbe7eae933593d krb5-aes-cts-hmac-sha1-96
+000f28 72afb8fcc1abcc8f krb5-aes-cts-hmac-sha2
+000f29 309959ea7a588913 krb5-camellia-cts-cmac
+000f2a 6d32415609d8e055 krb5-rc4-hmac
+000f2b 6f9494cacb5e56f9 lrw retired
+000f2c bd4d017a09c87282 pcbc retired
+000f2d 6f8a603096d388a5 rc2-key-wrap
+000f2e 2fe4ab17e61e3161 srtp-aes-cm
+000f2f 5dc52f928c245660 srtp-aes-f8
+000f30 ad101420218bb940 tdes-key-wrap
+000f31 0c67b2c1fcfba9fb tet
+000f32 8813a6d058320dec xcb-aes
+000f33 1737bb84f6af504b xex
+000f34 a44fa684b952520b xoofff-wbc
+000f35 56847e525b0d4b0b oprf-decaf448-shake256
+000f42 a12da94abed5e10d abc-v2
+000f44 f5b7b9e7752bd7a2 bulletproofs-plusplus
+000f45 a426c9d22f9607a1 cryptmt-v1
+000f46 3718d4c9df9ba159 cryptmt-v2
+000f48 49f56f16c05c5f18 eaglesign-v2
+000f4a 151e8b14a172dafe grain-128a
+000f4c 4013de1975cd33f2 luks-af-split
+000f4e f73e1efa34d3900e ms-chapv2
+000f4f b6b773d3921d2eff ntlmv1
+000f63 d5e2bbcac5c11d22 rqc-128-r1
+000f64 377daab118a55e4f rqc-192-r1
+000f65 1db9be170462848b rqc-256-r1
+000f66 a0e6e225e393f82b skey-otp
+000f6a 94ebc0eaca551a76 spake2-edwards25519-sha256-hkdf-hmac-rfc9382
+000f6b ce45a23fb3b45ce3 spake2-edwards448-sha512-hkdf-hmac-rfc9382
+000f6c 4c512bdb94e81854 spake2-p256-sha256-hkdf-cmac-aes128-rfc9382
+000f6d 57924efaf08067dd spake2-p256-sha256-hkdf-hmac-rfc9382
+000f6e 8c698fda216a3bde spake2-p256-sha512-hkdf-cmac-aes128-rfc9382
+000f6f e6d696a0397bef9e spake2-p256-sha512-hkdf-hmac-rfc9382
+000f70 940aab7a4c2ef82c spake2-p384-sha256-hkdf-hmac-rfc9382
+000f71 b46ea82809c5f389 spake2-p384-sha512-hkdf-hmac-rfc9382
+000f72 ea68e3a1516970ac spake2-p521-sha512-hkdf-hmac-rfc9382
+000f77 3374a3643be35fa9 vrf-pietrzak-vdf
+000f78 408afd6b8d5fa624 vrf-verifiable-delay
+000f79 b1605e65c577e8bb pake-aucpace-spec
+000f7a 5abc51813623033a pake-cpace-p256
+000f7b 1b73e6475f6da3a1 pake-cpace-ristretto255
+000f7c 0270160b460c91cd pake-cpace-x25519
+000f7d 7076d5fa42f679a7 pake-cpace-x448
+000f7e 22a73e7d7afbc945 pake-deke
+000f7f da00535f6741a79d pake-dragonfly-sae
+000f80 bea338f007562397 pake-eap-pwd
+000f81 b4c5d18ab2e780d5 pake-eke
+000f82 ce04ef336aaedc6c pake-j-pake
+000f83 c0a94d97efb9921a pake-j-pake-p256
+000f85 a66f7c339bddf655 pake-oprf-voprf retired
+000f86 0075b6826f914e4e pake-pace retired
+000f87 bfc2391e56ecd3ff pake-pace-dh-gm
+000f88 8571e666b3e64ec6 pake-pace-dh-im
+000f89 f14fb48dabd2884e pake-pace-ecdh-cam
+000f8a 8f82785e03ea1f9d pake-pace-ecdh-gm
+000f8b 4e43b512844cbc98 pake-pace-ecdh-im
+000f8c 30d6d9effe9cc711 pake-poprf retired
+000f8d 49a014103d23cda5 pake-sae-pk
+000f8e 7912ae2f52504899 pake-sesp
+000f8f c9676dcbf5b4d440 pake-spake2 retired
+000f90 21d9c6b777fa535f pake-srp-3
+000f91 d9ba4d2158de5253 pake-srp-6
+000f92 dbc1bb419e4ffb3d pake-srp-6a-sha1 retired
+000f93 a6103279f5415add pake-srp-6a-sha512
+000f94 b06f80e8f901cefb spake2plus-edwards25519-sha256
+000f95 0972328dec02e462 spake2plus-p256-sha256
+000f96 561cd4b104d20f09 spake2plus-p384-sha512
+000f97 2682b332d1998715 spake2plus-p521-sha512
+000f98 5732c3489fd064b3 anemoi
+000f99 5425f1020e4a274e areion
+000f9a 823d39f5cd26e0ad gmimc
+000f9b fc51faad8db3c20e griffin
+000f9c b78f00319bd91f39 neptune
+000f9d f9f66427da5cc2c7 poseidon
+000f9e b990409ad0ce71ae poseidon2
+000f9f 824ef7874151e9c8 rescue
+000fa0 da56c6fd0e931e04 simpira-v2
+000fa1 5944ae849448011c vision
+000fa2 f614ffc42c02db2f xoodoo
+000fa5 3569f48b3c16b4a0 bf-ibe retired
+000fa6 e5436cb220201c02 blum-goldwasser
+000fa7 e5a70dfb554bc908 cramer-shoup
+000fa8 04aae10ae8988f38 cramer-shoup-lite
+000fa9 40f6f4d61ce40000 dhies retired
+000faa 982d4e69b0d72022 ecies-sec1
+000fab 52d148efc37a5123 fhe-benaloh
+000fad 0fc8418bbdcbef8b fhe-damgard-jurik
+000fae d5bd3b3dedb0c994 fhe-elgamal-exp
+000faf 2164fd312488568b fhe-okamoto-uchiyama
+000fb0 6849c76c8d4be342 fhe-paillier
+000fb1 6aef7c978f2965fa fujisaki-okamoto-pke
+000fb3 8c22b88e4555ee13 kurosawa-desmedt
+000fb7 8cf5bf9f38433a06 naccache-stern
+000fb9 9efbb71a29aa18a1 rabin-pke
+000fbb 1926068086e7eb72 rsa-multi-prime
+000fbc b2f69b1409721e6c sm9-identity-based-encryption-gm-t-0044.1 retired
+000fbd 794b886ae3a566ea ars4x32-7
+000fbe 392fa5fb2b73ca50 blum-blum-shub
+000fbf 2489b4c91ea2def3 blum-micali
+000fc0 36208172811ef757 dual-ec-drbg
 000fc1 b5b803c40047cb5a eap-fips186-2-prf
+000fc2 dabd6ce01860f971 fips186-2-prng
+000fc3 bbc093b9819f87c7 fortuna
+000fc4 92d4bb92ff2b0bb3 keccak-prg
 000fc5 0a2c286d3ac2a87b philox4x32-10
 000fc6 499319be4b44ee7e threefry4x32-20
+000fc7 156a517208fbc641 yarrow-160
+000fc8 488b19570877427f atlassian-pbkdf2-sha1
+000fc9 dc722566575886b1 bcrypt-sha256
+000fca 239e6a480bf22f1a bigcrypt
+000fcb 499c37ce4b0cbb00 cisco-asa-md5
+000fcc 3d30eb23c7f1056d cisco-pix-md5
+000fcd 86288a6fbd2f1540 cisco-type7
+000fce b034bc58d87e6e9a crypt16
+000fcf af9335b9d69242fb cta-pbkdf2-sha1
+000fd0 a4f2fa4ef31f8f7b dlitz-pbkdf2-sha1
+000fd1 3a278a0dc98e2c67 drupal7-sha512
+000fd2 8e23339e7688d816 fshp
+000fd3 a9855407a026935a grub-pbkdf2-sha512
+000fd4 7cdabc31abf0b9d1 lotus-domino-5
+000fd5 ca1de917b126335c lotus-domino-6
+000fd6 bc99c31105cef5d0 mediawiki-b
+000fd7 12bc537a6caeb6e9 msdcc
+000fd8 e5a9ea9f54affa73 msdcc2
+000fd9 d739f7c1c62ff51a mssql2000
+000fda dc437b3ffff6cece mssql2005
+000fdb 4c58451c11187fec mysql323
+000fdc f79a9da64ad32d0d mysql41
+000fdd f723154d11ae7fb7 oracle10
+000fde 103cdae1625a55a4 oracle11
+000fe0 2b4856c20805d21d postgres-md5
+000fe1 ee469676e2a69af7 sap-codvn-b
+000fe2 72b210169773d9bf sap-codvn-f-g
+000fe3 11d0f2e70a901d49 scram-hash
+000fec 8ca9cafe9fba33a7 cha-cheon-ibs
+000fed a3336ea2b30077ca composite-sig-mldsa44-rsa2048-pkcs15-sha256
+000fee 89a4dfbba0a076b7 composite-sig-mldsa44-rsa2048-pss-sha256
+000fef c7a4abcc7094129e composite-sig-mldsa65-ecdsa-brainpoolp256r1-sha512
+000ff0 9dbe3f7ed137dd17 composite-sig-mldsa65-rsa3072-pkcs15-sha512
+000ff1 507f521479837509 composite-sig-mldsa65-rsa3072-pss-sha512
+000ff2 6d125c264fcd91df composite-sig-mldsa65-rsa4096-pkcs15-sha512
+000ff3 75d9e7090892d926 composite-sig-mldsa65-rsa4096-pss-sha512
+000ff4 8dfe1abca3fbcad6 composite-sig-mldsa87-ecdsa-brainpoolp384r1-sha512
+000ff5 c6a887d6ebfd4450 composite-sig-mldsa87-rsa3072-pss-sha512
+000ff6 17bc706077f0b662 composite-sig-mldsa87-rsa4096-pss-sha512
+000ffa 8b3bf341d064e58a elgamal-signature
+000ffb a9d10ff6f66bb606 fiat-shamir-signature
+000ffc df866c94e3d523a5 fors
+000ffe a45548cc595eb8c1 gost-3410-2012-256 retired
+000fff 606128c0693e8946 gost-3410-2012-512 retired
+001000 5b41b158fe38c8fe gost-r-34.10-94 retired
+001002 9cc610bf380829f6 gq-signature
+001004 a1b71dac1d9a5ee4 group-bbs retired
+001006 108ee201622315bf group-cl04
+00100a cb3f1c296ce20a0b group-short-bbs04
+00100c b2286469ed9643ac hess-ibs
+00100d db5d853b74cdb424 hors
+00100e edab786c5277a54f horst
+001010 a8c7af7fd8b6ee84 kcdsa
+001011 5a6e3cec7eef6cdd lamport
+001016 02915815fe9abff5 okamoto-signature
+001018 5f1c74ceb364ac61 rabin-signature
+001019 8fced00b6ce28145 rainbow
+00101a 8e21e216e4f086fc rainbow181212
+00101b ed45cdfe02e4719e ring-abe-ohkubo-suzuki
+00101c b5c85246b387916d ring-arcturus
+00101d ea225ff5c7fe6b6e ring-borromean
+00101e 2652f310b4d248b4 ring-clsag
+00101f a909639e1eddfe6a ring-cryptonote
+001021 48fafdd5d1abdeef ring-groth-kohlweiss
+001022 723357a7fe347912 ring-lelantus
+001023 3e3966205882dd97 ring-lsag
+001024 0a75723eab1afa68 ring-mlsag
+001026 17e5039c335ab611 ring-tesla
+001027 2d12cabd24d9d5b1 ring-triptych
+001028 30096110a546b277 rsa-fdh
+001029 51e934cc61d7fa05 schnorr-1991
+00102a d28bcb5c8e3ce645 sign-bbs-ietf
+00102b 05a90d10dd828857 sign-bbs-plus
+00102c 7f432ec3ee178602 sign-blind-abe-okamoto
+00102d e1f7b08bd9d6501e sign-blind-chaum
+00102e 2491a4f10afdb622 sign-blind-clause-blind-schnorr
+00102f 34ab982c653b6e25 sign-blind-okamoto-schnorr
+001031 b121cd4865240c5b sign-blind-pointcheval-stern retired
+001032 57493934e4c6612a sign-blind-rsa
+001033 b747dba42ddcefbd sign-blind-rsa-pss-deterministic
+001034 d063e2a9ea8db9e1 sign-blind-rsa-pss-zero
+001035 2d27babe1dac0b39 sign-blind-rsa-pss-zero-det
+001036 bb35e9fda61bffd9 sign-blind-schnorr
+001037 b9bd49f76fb8b44f sign-bls-multi-set
+001038 2684c820a844be98 sign-boneh-boyen-sdh
+001039 a44738db279ef6c1 sign-ibs-bellare-namprempre-neven
+00103a 6e5aa107866fa02b sign-paterson-ibs
+00103c a5a91da4fa481ed9 sign-waters
+00103d 58aafade27912326 sm9-identity-based-signature-gm-t-0044.2 retired
+00103e 7846a755cda2803c sm9-sign
+00103f 6b35917948b5e60f sphincs-c retired
+001045 6eabf4745b44d644 thr-bls-min-pk retired
+001046 89068cf261452b18 thr-bls-min-sig
+001048 bfc818d85c98e821 winternitz-ots
+001049 acad8540136300f7 wots-plus
+00104b 4f0c17ebcbdf6141 sss-asmuth-bloom
+00104c 37a58ceb367f7d5a sss-bip39-sss retired
+00104d 100861fd1b920df7 sss-blakley
+00104e 743c37336bb12034 sss-chor-vss
+00104f 5dbead7b25834133 sss-feldman-vss
+001050 92af92d72e81d0e6 sss-hashicorp-vault
+001053 8d9af47519e699ac sss-krawczyk-short
+001054 95900b9252ec4cf5 sss-mignotte
+001055 d7916262662922ad sss-packed
+001056 1f827c64715a1872 sss-pedersen-vss
+001057 9d9b12c6226eda6e sss-rabin-ida
+001058 fed702f25a14e83a sss-ramp
+001059 b4840890d07df7b1 sss-schoenmakers-pvss
+00105a 477265b8a7d2e0ad sss-scrape
+00105b 35654faa9a8fab6a sss-shamir retired
+00105c 80c14b73a2041d67 sss-shamir-gf256 retired
+00105e 5bf620365aee9224 128-eea1 retired
+00105f 4120c144df4e78f5 alternating-step-generator
+001061 e6ecee3b8d546880 css-cipher
+001062 5c88e7a226e11ad1 e0
+001063 3c4ef966f728d7c0 espresso
+001064 b474a99a2705e23c fish
+001067 8b63afbd4e60ef8c geffe-generator
+001068 88e29cacf69a0d4f gmr-1
+00106a 54a85d2ae7b0a4d8 helix
+00106b 73d5990d6c9e8771 iclass-cipher
+00106c 5e9ecccd727489de kreyvium
+00106f b95cbcfe0cd25ed0 lizard
+001070 f8685538bda2d6dc mag
+001071 d19949c3d422029d mosquito
+001072 c0002b541fbebc71 moustique
+001073 8bb5c8106da533c3 mugi
+001075 a4c18ee0ada59e34 pasta
+001076 ce9255f4a1bcbec6 pike
+001077 9e854deb4cb31cc6 plantlet
+001078 53af8b2312ead086 pomaranch-v3
+00107a 8134894cc0b99b81 rasta
+00107b 75bbe2092540fd93 rc4a
+00107c fd385e3e07314ef4 self-shrinking-generator
+00107d 2dec32fe1d2f67cc shrinking-generator
+00107e 75c697747ee0a20b snow-vi
+001080 91c1b23a7c565dff stop-and-go-generator
+001081 b21c56e410143c6e strumok
+001082 ae13a62aa210a924 summation-generator
+001083 9c875853e2977c6f threshold-generator
+001084 3965a8bbe6dfa5d5 trbdk3-yaea
+001085 387b5aac31eee572 uea2
+001086 42ea6e5dc44a227c zipcrypto
+001087 01d5f88073b7be42 zk-crypt
+001088 028df33ca3478d12 thr-agg-schnorr-cisa
+001089 8e05cadd61a32b4b thr-aggregate-bls
+00108a 08e044f209a40d17 thr-bellare-neven
+00108b 6cc03365217f8983 thr-bgls-batch
+001090 d4e56b01edc81d51 thr-frost-dkg-pedersen retired
+001091 bdff79b9cb75ba6f thr-frost-ed25519 retired
+001092 fe0dab7e33e6e59c thr-frost-ed448 retired
+001093 dc67161a4536b76f thr-frost-p256 retired
+001094 a7bdb4f0f7fec518 thr-frost-ristretto255 retired
+001095 5275f62c2932d529 thr-frost-secp256k1 retired
+001096 8e02aceec10eed80 thr-frost-secp256k1-taproot retired
+00109a b902db67a6b86938 thr-gjkr-dkg
+00109b 82e860a0e354ff3c thr-ismail-multisig-boldyreva
+00109e 9e9565d49f5e3ad7 thr-musig
+0010a0 1d035aad9143ed86 thr-musig2
+0010a2 bd73d16595c5db7e thr-simple-threshold-schnorr
+0010a3 f278bd45cb6f22f5 thr-tcdsa-ed25519
+0010a4 fd1f53f6f69d8735 thr-threshold-bls
+0010a5 11b2d96099ac6388 thr-threshold-elgamal
+0010a6 7c329b0a8e06710a thr-threshold-ibe
+0010a7 a9413359f66edd69 thr-threshold-paillier-dj
+0010a8 7397423bb672e4a7 thr-threshold-rsa-shoup
+0010a9 acc6ad7932f8ce23 vrf-dodis-yampolskiy
+0010aa 51700a26e9ca6d2e vrf-ecvrf-edwards25519-sha512-ell2 retired
+0010ab 54fbaf48f4fe6454 vrf-ecvrf-edwards25519-sha512-tai retired
+0010ac 1d0d4149b6a5351b vrf-ecvrf-p256-sha256-sswu retired
+0010ad 44b8ebcbd446d432 vrf-ecvrf-p256-sha256-tai retired
+0010af f0557f9edfbf6add vrf-rsa-fdh retired
+0010b0 31747c29390bd8ed vrf-schnorrkel-sr25519
+0010b1 40688f7c81d7cfc0 bear-lion
+0010b2 914d352a4a441f42 strobe
+0010b5 ac5513567f4d73a0 zk-aurora
+0010b6 2f36b6df90412708 zk-banquet
+0010b7 26cffbfa93f4907f zk-basefold
+0010b9 49d1c27caee4fcc1 zk-bctv14
+0010be 5e79805166fba1ed zk-brakedown
+0010bf bbe4a9a823346ce9 zk-bulletproofs retired
+0010c0 e5d9dca92f7798a6 zk-caulk
+0010c2 ebe1a1e7153c081e zk-deep-fri
+0010c4 f597981c21a2972e zk-fri
+0010c6 09be617c8aa666ab zk-gkr
+0010c7 937a1a4ef14be1dc zk-gm17
+0010c8 686f66a16c247f48 zk-groth16
+0010cb e225a7c4e911d30c zk-hypernova
+0010cc bac0c3b8dd9b3e6c zk-hyperplonk
+0010cf d34f0ed0e7d64340 zk-kkw
+0010d3 162b3bc216d1acf7 zk-libra
+0010d4 af2bbbd0adee7086 zk-ligero
+0010d6 426c6f9e2fc75856 zk-limbo
+0010d9 9c5b67f78e73d6d3 zk-logup
+0010db 30b84ed1c906dd8d zk-marlin
+0010dc ae7707571a853b7a zk-nova
+0010de 83a0ccbfe274fd6c zk-pghr13
+0010df 255caee599c3699d zk-plonk
+0010e2 863a295fa6bf9ab4 zk-plookup
+0010e3 db8ff250518e776c zk-protogalaxy
+0010e4 5baa5e9f1af36541 zk-protostar
+0010e6 86768fe1856eaf17 zk-sigma-chaum-pedersen
+0010e7 5e1044038fd55b6a zk-sigma-cramer-damgard-schoenmakers
+0010e8 6261f4e171e2e245 zk-sigma-fiat-shamir
+0010e9 6d638da6775d23d6 zk-sigma-guillou-quisquater
+0010ea 6c8e858f2e63dc50 zk-sigma-okamoto
+0010eb f14b0130e455e7b1 zk-sigma-schnorr
+0010ec 57d1ed04576c6b74 zk-sonic
+0010ed feb4ad3d734a4e07 zk-spartan
+0010ef 1f70b69bfd744d79 zk-stir
+0010f0 4749e6fe3f2a4b5c zk-sumcheck
+0010f1 c45eef5ff097ecb3 zk-supernova
+0010f2 ae79d303b6ea4f10 zk-turboplonk
+0010f3 f9c67041cb4d1d0c zk-ultraplonk
+0010f4 f7d8e0f2f5314141 zk-virgo
+0010f6 9e38db1519ce9fb5 zk-whir
+0010f9 673420b82a45c442 zk-zkb-plus-plus
+0010fa 60f7c08e0c304017 zk-zkboo
 0010fb 4fbc5f6528100b89 ml-kem-1024-libcrux
 0010fc 8dfaae613b1a9304 ml-kem-512-libcrux
 0010fd a876dad526544f21 ml-kem-768-libcrux
@@ -3558,3 +4206,264 @@
 001165 1e6cab325ef1f66f dh-rfc5114-2048-224
 001166 3bcb52945df8df8e dh-rfc5114-2048-256
 001167 9844b485f138e706 erp-kdf-sha256
+001168 2d93f45815ffe24d lrw-aes
+001169 ed813b9abe1cf1e6 xoofff-wbc-ae
+00116a 14bbbf50a4e3ca40 des-pcbc
+00116b d6134f7f988dbc32 gost28147-89-gostr3411-94-test
+00116c 60cc7ca5d1ac68e9 acpkm-magma
+00116d aed8c68e93258be6 ecdh-frp256v1
+00116e fa22b1e1c617cedb ecdh-gc256b
+00116f b2c296f50aaf758f ecdh-sm2p256v1
+001170 fa6ac7e9f6bd3447 ecdh-wei25519
+001171 a0e62158459c3207 ecdh-wei448
+001172 db7b13a1b82c4a07 eap-fast-tprf
+001173 0f72db5d3a245110 erp-kdf-sha384
+001174 d4137aa8bae8502e erp-kdf-sha512
+001175 1c12ff6531f5d086 ieee80211-kdf-sha384
+001176 6eafff2539265aa6 ieee80211-kdf-sha512
+001177 af95875d19e78572 secp256r1-mlkem768
+001178 8a1c6ec395d943ea x-wing
+001179 ef77e96affcc3600 ecdh-gost2001-test
+00117a 5f821e02267c285c ecdh-gost2012-512-test
+00117b a143a3f0766562b1 ecdh-p224
+00117c 4d884e9693f01f4b ecdh-secp256k1
+00117d a591719892fb288c ecdh-sm2p256test
+00117e 880e8614764fad40 aes-128-hctr2
+00117f 1113825df8ae4aeb aes-256-hctr2
+001180 de355939e964047e ecvrf-edwards25519-sha512-ell2
+001181 48cb6baf500eb840 ecvrf-edwards25519-sha512-tai
+001182 ad61e570547f8509 ecvrf-p256-sha256-sswu
+001183 c2573789f30e0def ecvrf-p256-sha256-tai
+001184 8b377874513a5631 mlkem768x25519-sha256
+001185 06ccf5519261a5d9 sntrup761x25519-sha512
+001186 f4aca23965eab01b x25519kyber768-draft00
+001187 7454e53db0ad8f3e srp-6a-1024-sha1
+001188 913a4bc88ae906c4 bc-shamir
+001189 786681ad3c85a0f8 frost-ed25519-sha512
+00118a c2f11f7cbb91f39f frost-ed448-shake256
+00118b 81e0ea9985839baa frost-p256-sha256
+00118c 955fe39f85dc88f8 frost-ristretto255-sha512
+00118d 046844e94f4c116f frost-secp256k1-sha256
+00118e 1eb68d670ece35ce frost-secp256k1-tr
+00118f f6d32e6d0562ea2b slip39
+001190 d801f4d79430c0eb aria-128-ccm
+001191 6321df69916d30a2 aria-192-ccm
+001192 e2d364c760f274f8 aria-256-ccm
+001193 8f4cf05a9f0329c2 aria-192-gcm
+001194 c54c7292f2115187 aria-256-gcm
+001195 516915ecde7fc2ba camellia-128-ccm
+001196 c80cba57e94a1f95 camellia-192-ccm
+001197 052f425dae0235ba camellia-256-ccm
+001198 3381fae8c846c133 krb5-aes256-cts-hmac-sha384-192
+001199 dc90e48258bc2cc3 kexp15-magma
+00119a 7c59fd5449aa35ab cipherunicorn-a-128
+00119b 770dc737d61de62b cipherunicorn-a-192
+00119c 9e8767649fe27f04 sc2000-256
+00119d 2fec8d27894d0eeb c-quark
+00119e a98598331c06f7c3 hkdf-sha384
+00119f e4e451d07e563a81 hkdf-sha512
+0011a0 34f2b51cc99ba486 sm9-kem
+0011a1 461fe114022275c9 ecdh-babyjubjub
+0011a2 0c897d1f1595d0bf ecdh-bandersnatch
+0011a3 4d04163b319a3ecd ecdh-bls12-377
+0011a4 f13939ca4e6c42a7 ecdh-bls12-381
+0011a5 dad36935c510e0e8 ecdh-bls12-383
+0011a6 9a9255db43178dfd ecdh-bls12-443
+0011a7 3c7aa72a4f119dae ecdh-bls12-446
+0011a8 205049c34248e2e6 ecdh-bls12-455
+0011a9 d4fef2ab088f5e89 ecdh-bls12-461
+0011aa 1bf712b04ae679ec ecdh-bls12-638
+0011ab 5d4f33a56b9a593b ecdh-bls24-315
+0011ac b7010ec9c53628a3 ecdh-bls24-317
+0011ad 84938b123bdda205 ecdh-bls24-479
+0011ae 1d0a6b160fac4a2e ecdh-bls48-286
+0011af 7bea5294754e18d4 ecdh-bls48-556
+0011b0 af5b1ef2c0e0a887 ecdh-bls48-581
+0011b1 ba2732ad2b9d1281 ecdh-bn158
+0011b2 1fdc1cc18b4c3d00 ecdh-bn190
+0011b3 f67e2102f3290af9 ecdh-bn222
+0011b4 ae61548b26a5d9e4 ecdh-bn254
+0011b5 e13e5e236f95b59e ecdh-bn256
+0011b6 cef611875eebb55a ecdh-bn286
+0011b7 de04db25a7d0bdfe ecdh-bn318
+0011b8 5506c3a555990730 ecdh-bn350
+0011b9 33b54f2d5980cba8 ecdh-bn382
+0011ba 6ba4550f07ce6ca8 ecdh-bn414
+0011bb 7bcd2d29dfa19cc2 ecdh-bn446
+0011bc 442dd84340273eb1 ecdh-bn462
+0011bd 3a609fc8f1f15a41 ecdh-bn478
+0011be c643b4bffcb86747 ecdh-bn510
+0011bf 9f7db78f7c25a01d ecdh-bn542
+0011c0 f4dda66faa47a245 ecdh-bn574
+0011c1 d8a27cbb98419b17 ecdh-bn606
+0011c2 30c121719890ab05 ecdh-bn638
+0011c3 3a6d02d4d2af89ae ecdh-brainpoolp160t1
+0011c4 b15940b70eb6df17 ecdh-bw6-633
+0011c5 5b39619a32ea258d ecdh-bw6-761
+0011c6 8078b97c4ecb9df3 ecdh-bw6-767
+0011c7 79f0d36459a9f0c8 ecdh-cp6-782
+0011c8 25e0fb3ba8283bce ecdh-curve1174
+0011c9 8ea2025f4f7ec13a ecdh-curve22103
+0011ca ee08015bab1a3229 ecdh-curve383187
+0011cb 347c1cde4523c804 ecdh-curve41417
+0011cc 8b9cc80704b20633 ecdh-curve4417
+0011cd afb8ae2161c0194c ecdh-curve67254
+0011ce 599a4d187c76d0cd ecdh-curve9767
+0011cf 57e42ea0bb154b62 ecdh-decaf448
+0011d0 9a92919a3f972a53 ecdh-e-222
+0011d1 0550cc4a0955061c ecdh-e-382
+0011d2 8ec19633263a96c7 ecdh-e-521
+0011d3 c89f638b2e49ca3e ecdh-ed3363
+0011d4 2b8f80e5c19237a9 ecdh-fourq
+0011d5 1dec88f3cbbee02d ecdh-fp224bn
+0011d6 37cb113af80821f0 ecdh-fp254bna
+0011d7 f2b17d2923eebb68 ecdh-fp256bn
+0011d8 115fa4e4836c893e ecdh-fp384bn
+0011d9 676155e4ededa2ca ecdh-fp512bn
+0011da 0e222749cfcce615 ecdh-grumpkin
+0011db 5830276b3351ae1c ecdh-jubjub
+0011dc e53a73d6f3f868f5 ecdh-kss16-330
+0011dd 05beff4868557016 ecdh-kss16-766
+0011de 2f11027187399258 ecdh-kss18-354
+0011df 783024bafd62ae89 ecdh-kss18-508
+0011e0 0b198a3f218c1ec3 ecdh-kss18-638
+0011e1 f6891045ebdcfb8b ecdh-m-221
+0011e2 72304bf69824d50a ecdh-m-383
+0011e3 6763917e4f5207aa ecdh-m-511
+0011e4 d60c6390a3bed232 ecdh-mdc201601
+0011e5 213f74f84c8c80de ecdh-mnt4-298
+0011e6 482a75a6cc8c7f69 ecdh-mnt4-753
+0011e7 a7df25edfcb31054 ecdh-mnt6-298
+0011e8 2b472d4870091687 ecdh-mnt6-753
+0011e9 8658f469c09a662f ecdh-numsp256d1
+0011ea db3aac9a387823e5 ecdh-numsp256t1
+0011eb 7f78ad49db17892b ecdh-numsp384d1
+0011ec 493456e9617256e9 ecdh-numsp384t1
+0011ed 7bf6e110cc4b4c83 ecdh-numsp512d1
+0011ee 10e4aa798ac61ddd ecdh-numsp512t1
+0011ef 8bddc8c899e7bf53 ecdh-pallas
+0011f0 3a2f3ddd1e55b8a5 ecdh-prime192v2
+0011f1 4869617f863e5c4e ecdh-prime192v3
+0011f2 4578590b3d6c8c4f ecdh-prime239v1
+0011f3 b28f0be2d403d234 ecdh-prime239v2
+0011f4 f49dfd818a761909 ecdh-prime239v3
+0011f5 61a082e791ea26dd ecdh-ristretto255
+0011f6 7c577cae44445c85 ecdh-sm9-256
+0011f7 32e2cf08b83570b5 ecdh-tom-256
+0011f8 48dbad3fe02b14ad ecdh-tweedledee
+0011f9 b67bac9b02040710 ecdh-tweedledum
+0011fa 03805ba3b254bf77 ecdh-vesta
+0011fb e01fef9550102e8f ecdh-wtls8
+0011fc dd5f96af021aad16 ecdh-wtls9
+0011fd 232b3880b44e71da aes-128-gmac
+0011fe 6fe083b6d3033413 aes-192-gmac
+0011ff 96e064a5c8c10aae aes-256-gmac
+001200 9af07cc488766a8f aes-128-cmac
+001201 244c80e638c7580b aes-192-cmac
+001202 dafa9e57f025161d aes-256-cmac
+001203 b1e2337f182c4775 aria-128-cmac
+001204 9191ba9fa7a0f344 aria-192-cmac
+001205 c41a30fbfa1767b8 aria-256-cmac
+001206 2e9e66dc56169796 camellia-128-cmac
+001207 6ff1e9b178931a4a camellia-192-cmac
+001208 e84ac22f4155e0de camellia-256-cmac
+001209 66d83cf912a90748 grain-128a-mac
+00120a 22b1256a93fc9b04 hmac-sha224
+00120b bb1d3adf62ba91ac hmac-sha3-224
+00120c 95b23e9afdaa432f hmac-sha384
+00120d c678b8c2b45539d7 hmac-sha512-224
+00120e 480e553a47d65515 hmac-sha512-256
+00120f b8efaf03e61a29fb hmac-sm3
+001210 2e461dfad25230a3 aes-128-kw
+001211 d6545a38329814e1 aes-128-kwp
+001212 531c7b4510a79eea aes-192-kw
+001213 fa78b9582bda29d7 aes-192-kwp
+001214 92070f93d306497c aes-256-kw
+001215 bf93d664b954528b aes-256-kwp
+001216 ce14697efe41c947 aria-128-cbc
+001217 c3180f5461b2781d aria-192-cbc
+001218 a32a6cead7b4a674 aria-256-cbc
+001219 e972bd5a47fcc707 aria-128-cfb
+00121a 3c4f2e60bc32a9de aria-128-cfb8
+00121b e686b52ae91e7024 aria-192-cfb
+00121c 2da4412928cdda90 aria-192-cfb8
+00121d 842424e2f6561da4 aria-256-cfb
+00121e 3095a5d41a033f2c aria-256-cfb8
+00121f 08aa82848415766f aria-128-kw
+001220 2ccd997a2c6e1762 aria-128-kwp
+001221 3b6a7067c18ff7b3 aria-192-kw
+001222 05bd32a4b37bfec9 aria-192-kwp
+001223 0b31bf4418eeb947 aria-256-kw
+001224 e5705fa5ea230aa8 aria-256-kwp
+001225 1e5bd3da283c630b camellia-128-cbc
+001226 29f590cd1a597834 camellia-192-cbc
+001227 bd1299c6357853c9 camellia-256-cbc
+001228 6b637e1444592925 camellia-128-cfb
+001229 0a0621ea4fa27d20 camellia-128-cfb8
+00122a c7eb3b3f162d702d camellia-192-cfb
+00122b 1e3cbd8f52ce23d8 camellia-192-cfb8
+00122c c1ef262addd5e634 camellia-256-cfb
+00122d b585eb81cfbafdba camellia-256-cfb8
+00122e 65d7260345f7090c camellia-128-kw
+00122f f8ee54ae7b77b39e camellia-192-kw
+001230 f6a193f27b0ac260 camellia-256-kw
+001231 02fb456b239b0362 sm4-cbc
+001232 d054b86da2c61f50 sm4-cfb
+001233 69b3a58c97b6152d poprf-decaf448-shake256
+001234 b0eab167c4e78489 poprf-p256-sha256
+001235 cc693247e58ee1b3 poprf-p384-sha384
+001236 07cd0d7134723ad5 poprf-p521-sha512
+001237 55920ee6a8f859e7 poprf-ristretto255-sha512
+001238 1fd3f8bdc38ce655 voprf-decaf448-shake256
+001239 3ce6762ad8433ae8 voprf-p256-sha256
+00123a 0b48ca364dd7588f voprf-p384-sha384
+00123b eb65676e0f9301d8 voprf-p521-sha512
+00123c 4d7f5e7e5ca7cec1 voprf-ristretto255-sha512
+00123d 8d359e8572de21c8 pake-cpace-decaf448
+00123e 96077450afc6e459 pake-cpace-p384
+00123f e034375f8331d467 pake-cpace-p521
+001240 908cc6e7b449ada7 spake2plus-edwards448-sha512
+001241 f9b9dfd057e0c752 spake2plus-p256-sha256-cmac-aes128
+001242 62e5e9505a3a70fe spake2plus-p256-sha512
+001243 447cd0264f8bbab6 spake2plus-p256-sha512-cmac-aes128
+001244 7f0f78d2b1b913c0 spake2plus-p384-sha256
+001245 c6f8ed8161f56aeb sm9-encrypt
+001246 f8055f87143be163 sign-bbs-ietf-shake256
+001247 6f34e88dae587dea eaglesign-v2-5
+001248 c686376341d260a7 eaglesign-v2-52
+001249 f91c9fdfbae605c5 gost-r-34-10-94
+00124a bf2c86c9afc58232 ring-tesla-709
+00124b 2f52171d9923bed4 ring-tesla-827
+00124c 6d04b5d2e018e930 rsa-fdh-vrf-sha256
+00124d 952a9962f3664712 rsa-fdh-vrf-sha384
+00124e c6368d7740fbe256 rsa-fdh-vrf-sha512
+00124f f77599a74eb397aa sphincs-c-shake-128f
+001250 b206b6e4ab27a5c8 sphincs-c-shake-128s
+001251 f1f46f4e0ffd7924 sphincs-c-shake-192f
+001252 65a1e7eb756f5385 sphincs-c-shake-192s
+001253 90ef8d9aa48079d0 sphincs-c-shake-256f
+001254 a3b318639cd43484 sphincs-c-shake-256s
+001255 3f86b391c734dab5 aria-128-ctr
+001256 8cacc23b8e663b54 aria-192-ctr
+001257 0c6f419435ca67fe aria-256-ctr
+001258 50af710efc39787a aria-128-ofb
+001259 609b1fe66db89a90 aria-192-ofb
+00125a 3dc879becda57614 aria-256-ofb
+00125b 731959f41eabb064 camellia-128-ofb
+00125c d7c4146b8c3d6a73 camellia-192-ofb
+00125d a0d352103d6eda73 camellia-256-ofb
+00125e b4f325d6ff919d76 mag-v2
+00125f 919ab8a5b376c3d8 mag-v3
+001260 09dae288b3d90e20 sm4-ctr
+001261 e59bc7b49e1ce856 sm4-ofb
+001262 5f1eb6ffc3d3c57d sss-benaloh-leichter
+001263 0c427c1ad3c0b0e7 sss-ito-saito-nishizeki
+001264 b21c4cdc3d10f977 sss-blakley-meadows
+001265 8a0056712f16d01b sss-brickell
+001266 4a0b7a8009b0c98a sss-karchmer-wigderson
+001267 7acb6fb9e3ebd477 sss-kothari
+001268 659d7c6bc4ed0bda sss-massey
+001269 5ff2eed94a2d8f7b sss-yamamoto
+00126a e042ce741cfca1ef sss-karnin-greene-hellman
+00126b 7253031e15edcbfb sss-sskr
+00126c 123082985a1c0462 sss-ben-or-goldwasser-wigderson-vss

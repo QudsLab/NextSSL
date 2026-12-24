@@ -1,0 +1,29 @@
+{
+ "algorithm": "aria-128-ofb",
+ "source": "OpenSSL test/recipes/30-test_evp_data (as in crates/nextssl-compose/kat/openssl-modes.json: OpenSSL 3.5.6 (MSYS2 mingw64) `openssl enc -e -<cipher> -nopad -nosalt -K -iv`, default+legacy provider. Keys/IVs/plaintexts are SHA-256 of fixed labels; CTR also uses IVs 0..0ff..ff and ff..ff to check the full-block counter carry. Generator: kat_work note in README.)",
+ "independence": "OpenSSL test vectors",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "openssl-0",
+   "key_hex": "313fcf88d886e70328286d86d37ccf6a",
+   "nonce_hex": "0a36e5fd9eba5aee754a6fb4339cc2b0",
+   "data_hex": "02",
+   "out_hex": "d7"
+  },
+  {
+   "id": "openssl-1",
+   "key_hex": "313fcf88d886e70328286d86d37ccf6a",
+   "nonce_hex": "0a36e5fd9eba5aee754a6fb4339cc2b0",
+   "data_hex": "43ffa96d016068a1f3ceab959da6ba45",
+   "out_hex": "964139b6bf6830479841cd57b83c2335"
+  },
+  {
+   "id": "openssl-2",
+   "key_hex": "313fcf88d886e70328286d86d37ccf6a",
+   "nonce_hex": "0a36e5fd9eba5aee754a6fb4339cc2b0",
+   "data_hex": "f21bbb0199b7c8a0f22a62caf1d057f27cacf50358e281b2390054e96926b5eab2655a798e",
+   "out_hex": "27a52bda27bf904699a50408d44ace82a35d94836fc24dded2041ef8ea35e38b0bbe8a4819"
+  }
+ ]
+}

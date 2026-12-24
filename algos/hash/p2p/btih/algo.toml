@@ -1,0 +1,18 @@
+id        = "btih"
+kind      = "hash"
+category  = "hash"
+family    = "p2p"
+aliases   = []
+tier      = "legacy"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/rhash/RHash", commit = "3f34a07e513b6ef252210bcd5b8b2d0b1221cdcb", license = "0BSD", files = ["torrent.c", "torrent.h", "sha1.c", "sha1.h", "hex.c", "hex.h", "util.c", "util.h", "byte_order.c", "byte_order.h", "algorithms.h", "rhash.h", "ustd.h", "sha_ni.h", "LICENSE"] }
+# BitTorrent v1 info hash of one nameless file (BEP 3), as computed by RHash. Spec: https://www.bittorrent.org/beps/bep_0003.html
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+out = 20

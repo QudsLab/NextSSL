@@ -1,0 +1,22 @@
+id        = "ecdh-ed3363"
+kind      = "kex"
+category  = "kex"
+family    = "ecdh"
+aliases   = ["ed3363"]
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-ec", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# ECDH over Ed3363 (HighFive). Parameters (numbers only): https://github.com/sdiehl/elliptic-curve (MIT), sdiehl/elliptic-curve src/Data/Curve/Edwards/Ed3363.hs; checked for this import: field and
+# group order are prime, the base point is on the curve and has that order, the cofactor fits the Hasse interval.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk   = 85
+sk   = 42
+ss   = 84
+seed = 58

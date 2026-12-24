@@ -1,0 +1,7 @@
+{
+ "algorithm": "thr-threshold-bls",
+ "source": "no KAT yet: the glue test runs the protocol and checks the result with a separate verifier",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": []
+}

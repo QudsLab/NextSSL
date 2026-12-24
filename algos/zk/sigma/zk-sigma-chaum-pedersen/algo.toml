@@ -1,0 +1,20 @@
+id        = "zk-sigma-chaum-pedersen"
+kind      = "zk"
+category  = "zk"
+family    = "sigma"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+# Chaum-Pedersen proof of equal discrete logarithms, made non-interactive with Fiat-Shamir. Arithmetic: the crate above;
+# the scheme steps follow cloudflare/circl commit db2e483979aa, zk/dleq. Spec: D. Chaum, T. P. Pedersen: Wallet
+# databases with observers (CRYPTO 1992). Group: ristretto255, hash: SHA-512. Statement H, X = xG, Y = xH; witness x;
+# proof A || B || s.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

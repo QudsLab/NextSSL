@@ -1,0 +1,18 @@
+id        = "mibs-64"
+kind      = "blockcipher"
+category  = "block"
+family    = "mibs"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/kmarquet/bloc", commit = "6e0e50dc58cdd22ddec4a72fe3c9956aa512ee3e", license = "LGPL-2.1-only", files = ["mibs64.c", "LICENSE"] }
+# MIBS-64 (CANS 2009), 64-bit block, 64-bit key, 32 rounds. Spec: https://doi.org/10.1007/978-3-642-10433-6_22
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 8
+block = 8

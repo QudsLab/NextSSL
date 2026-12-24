@@ -1,0 +1,20 @@
+id        = "yarrow-160"
+kind      = "prng"
+category  = "prng"
+family    = "yarrow"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "aes", version = "=0.9.4", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://github.com/libtom/libtomcrypt src/prngs/yarrow.c; Kelsey, Schneier, Ferguson: Yarrow-160 (SAC 1999) (spec, MIT OR Apache-2.0); no code taken from it.
+# Yarrow as built by LibTomCrypt (one entropy pool; SHA-256 pool hash and AES-256-CTR output). Spec: https://github.com/libtom/libtomcrypt src/prngs/yarrow.c; Kelsey, Schneier, Ferguson: Yarrow-160 (SAC 1999)
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+seed = { min = 1, max = 65536 }
+out = { min = 1, max = 1048576 }

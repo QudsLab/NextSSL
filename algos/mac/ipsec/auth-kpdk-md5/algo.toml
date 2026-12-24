@@ -1,0 +1,20 @@
+id        = "auth-kpdk-md5"
+kind      = "mac"
+category  = "mac"
+family    = "ipsec"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = ["RFC 1828"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "md-5", version = "=0.11.0", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://www.rfc-editor.org/rfc/rfc1828 (spec, MIT OR Apache-2.0); no code taken from it.
+# Keyed MD5 of early IPsec (RFC 1828, "KPDK": key, pad, data, key). Spec: https://www.rfc-editor.org/rfc/rfc1828
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 1, max = 256 }
+tag = 16

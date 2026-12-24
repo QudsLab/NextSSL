@@ -1,0 +1,22 @@
+id        = "ecdh-bls12-446"
+kind      = "kex"
+category  = "kex"
+family    = "ecdh"
+aliases   = ["curve-bls12-446"]
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-ec", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# ECDH over BLS12-446. Parameters (numbers only): https://github.com/J08nY/std-curves (MIT), std-curves BLS12-446; checked for this import: field and
+# group order are prime, the base point is on the curve and has that order, the cofactor fits the Hasse interval.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk   = 113
+sk   = 38
+ss   = 56
+seed = 54

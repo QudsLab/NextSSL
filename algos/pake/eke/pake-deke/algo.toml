@@ -1,0 +1,34 @@
+id        = "pake-deke"
+kind      = "pake"
+category  = "pake"
+family    = "eke"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = ["RFC 6124"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "crypto-bigint", version = "=0.7.11", license = "MIT OR Apache-2.0" }
+# EAP-EKE: Diffie-Hellman EKE over group 14 with AES-128-CBC and HMAC-SHA-256. Arithmetic: the crate above; the scheme
+# steps follow the RFC. Spec: RFC 6124. DHGROUP_EKE_14, ENCR_AES128_CBC, PRF_HMAC_SHA2_256, MAC_HMAC_SHA2_256. The
+# initiator is the EAP server; the messages have no EAP headers, and the context stands for the identity messages in the
+# authenticated transcript. The shared secret is the MSK.
+
+[params.id_server]
+type     = "bytes"
+min      = 0
+max      = 65535
+required = false
+
+[params.id_peer]
+type     = "bytes"
+min      = 0
+max      = 65535
+required = false
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 1, max = 1024 }
+ss = 64

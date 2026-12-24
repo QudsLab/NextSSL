@@ -1,0 +1,19 @@
+id        = "e0"
+kind      = "streamcipher"
+category  = "stream"
+family    = "e0"
+aliases   = []
+tier      = "legacy"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/edderick/E0_Python", commit = "68baff1e8629720807dcbc5fda807d1947862866", license = "MIT", files = ["StateMachine.py", "Component.py", "state_machine_test.py", "sampledata4.txt", "LICENSE"] }
+# E0 (Bluetooth BR/EDR encryption), 128-bit constrained key, device address and clock as nonce. Spec: https://www.bluetooth.com/specifications/specs/core-specification/
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 10

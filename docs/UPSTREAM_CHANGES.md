@@ -26274,7 +26274,7 @@ Crates: xmss-sha2-10-192, xmss-sha2-10-256, xmss-sha2-10-512, xmss-sha2-16-192, 
 
 Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c reads the signing index with `idx = (unsigned long)bytes_to_ull(...)` into an `unsigned long long`. With a 32-bit `long` the cast drops the high bits, so an index >= 2^32 (total height 40/60) would sign with a reused one-time key, and an exhausted key (index set to all ones) would sign again. The compiled copy (OUT_DIR) casts to `unsigned long long`, the value the code means on LP64; LP64 targets compile the verbatim file.
 
-## 3. Compatibility files (535 distinct files, 253 names)
+## 3. Compatibility files (649 distinct files, 317 names)
 
 | file | variants | crates | purpose (first comment) |
 |---|---|---|---|
@@ -26290,9 +26290,11 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `QtCore/QtGlobal` | 1 | 1 | NextSSL compat (not upstream code): the Qt names the two classes use. |
 | `QtGlobal` | 1 | 1 | NextSSL compat (not upstream code): see QtCore/QtGlobal. |
 | `Timer.h` | 1 | 1 | NextSSL compat (not upstream code): the packet statistics timer is not used by one-block calls. |
+| `aes.c` | 1 | 7 | verbatim from PQClean 0586a824fc0d, common/aes.c (public domain) |
+| `aes.h` | 1 | 7 | * Initializes the context * |
 | `aes_drbg.h` | 1 | 3 | NextSSL compat header (not upstream code): random.c is built with NIST_DRBG_AES so that it does not define randombytes() |
 | `alloc.h` | 1 | 1 | ours: Borland <alloc.h> (fealnx.c includes it for malloc) |
-| `api.h` | 9 | 44 | NextSSL compat (not upstream code): NIST names and the sizes of kem_bike.h. |
+| `api.h` | 10 | 45 | NextSSL compat (not upstream code): NIST names and the sizes of kem_bike.h. |
 | `apple/byteswap.h` | 1 | 3 | NextSSL compat (not upstream), macOS only: glibc <byteswap.h> names for the Darwin byte swaps. |
 | `apple/endian.h` | 2 | 33 | NextSSL compat (not upstream), macOS only: glibc <endian.h> names for the Darwin byte-order macros. |
 | `apple/malloc.h` | 1 | 13 | NextSSL compat (not upstream), macOS only: glibc <malloc.h> is absent there; the upstream |
@@ -26301,13 +26303,24 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `apr_xlate.h` | 1 | 1 | NextSSL compat (not upstream code): no character set translation (APR_HAS_XLATE is 0). |
 | `apu.h` | 1 | 1 | NextSSL compat (not upstream code): the APR types and switches apr_md5.c and apr_md5.h use. |
 | `apu_config.h` | 1 | 1 | NextSSL compat (not upstream code): no configuration values are needed. |
+| `arch.h` | 1 | 4 | NextSSL compat (not upstream, not crypto): the few John the Ripper arch.h names the format plugins use. Scalar (non-SIMD) |
 | `arpa/inet.h` | 1 | 1 | NextSSL compat (not upstream code): htonl for the 32-bit block code (little-endian targets). |
+| `avr/pgmspace.h` | 1 | 1 | NextSSL compat for avr-libc <avr/pgmspace.h>: flash reads are plain memory reads. |
+| `bc-crypto-base.h` | 1 | 1 |  |
+| `bc-crypto-base/bc-crypto-base.h` | 1 | 1 | NextSSL compat (not upstream, not crypto): the two bc-crypto-base functions bc-shamir uses. |
+| `bc_crypto_cb.c` | 1 | 1 | NextSSL compat (not upstream, not crypto): bc-crypto-base's hmac_sha256() as a call into RustCrypto hmac + sha2 |
 | `bn_rand_stub.c` | 1 | 3 | NextSSL compat (not upstream code): bn_gf2m.c refers to BN_rand from its quadratic solver, which BIKE never calls: it fails. |
 | `brg_endian.h` | 1 | 2 | --------------------------------------------------------------------------- |
+| `cipherutils.h` | 1 | 1 | NextSSL compat: only what the unused bit stream functions of cipher.c need. |
+| `cli.h` | 1 | 1 | NextSSL compat: unused. |
+| `common.h` | 1 | 4 | NextSSL compat (not upstream, not crypto): the John the Ripper misc.h / memory.h / common.h helpers the format plugins use. |
+| `common/ieee802_11_defs.h` | 1 | 1 | NextSSL compat header: intentionally empty |
+| `commonutil.h` | 1 | 1 |  |
 | `compat.c` | 1 | 4 | NextSSL portability code for umac.c (not UMAC logic). |
 | `conf.h` | 1 | 1 | ours, NOT upstream: replaces upstream conf/conf.h (the upstream asks every user to configure that file). |
-| `config.h` | 5 | 21 | NextSSL compat (not upstream): src/sum.c needs nothing from config.h. |
+| `config.h` | 9 | 33 | NextSSL compat (not upstream code): XKCP's generated configuration for this crate. Serial reference |
 | `core/crypto_core.h` | 1 | 5 |  |
+| `crc32.h` | 1 | 1 | NextSSL compat header: intentionally empty |
 | `crypt-port.h` | 1 | 1 | NextSSL compat header (not upstream code): the small part of libxcrypt's lib/crypt-port.h that crypt-sunmd5.c and alg-md5.c use. |
 | `cryptlib.h` | 2 | 10 | NextSSL compat (not upstream code): the parts of crypto/cryptlib.h the BIGNUM files use. |
 | `crypto_aead.h` | 3 | 454 | NextSSL compat header (not upstream code): SUPERCOP prototypes. |
@@ -26326,10 +26339,10 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `crypto_dh.h` | 3 | 31 | NextSSL compat (not upstream code): SUPERCOP prototypes. |
 | `crypto_encrypt.h` | 4 | 35 | NextSSL compat (not upstream code): SUPERCOP prototypes with C linkage. |
 | `crypto_hash.h` | 5 | 185 | NextSSL compat header (not upstream code): SUPERCOP prototypes. |
-| `crypto_hash_blake256.h` | 1 | 1 | NextSSL compat (not upstream code): SUPERCOP prototypes of the sibling primitive. |
-| `crypto_hash_blake512.h` | 1 | 1 | NextSSL compat (not upstream code): SUPERCOP prototypes of the sibling primitive. |
+| `crypto_hash_blake256.h` | 1 | 2 | NextSSL compat (not upstream code): SUPERCOP prototypes of the sibling primitive. |
+| `crypto_hash_blake512.h` | 1 | 2 | NextSSL compat (not upstream code): SUPERCOP prototypes of the sibling primitive. |
 | `crypto_hash_sha1.h` | 2 | 2 | NextSSL compat (not upstream code): SUPERCOP prototypes of the sibling primitive. |
-| `crypto_hash_sha256.h` | 7 | 45 | NextSSL compat header (not upstream code): SUPERCOP crypto_hash_sha256 as a call of the verbatim OpenSSL SHA256 (nextssl-ossl-min). |
+| `crypto_hash_sha256.h` | 8 | 50 | NextSSL compat header (not upstream code): SUPERCOP crypto_hash_sha256 as a call of the verbatim OpenSSL SHA256 (nextssl-ossl-min). |
 | `crypto_hash_sha3512.h` | 2 | 9 | NextSSL compat (not upstream code): SUPERCOP prototype of the sibling hash. |
 | `crypto_hash_sha384.h` | 2 | 13 | NextSSL compat header (not upstream code): SUPERCOP crypto_hash_sha384 as a call of the verbatim OpenSSL SHA384 (nextssl-ossl-min). |
 | `crypto_hash_sha512.h` | 6 | 62 | NextSSL compat (not upstream code): SUPERCOP prototype of the sibling hash. |
@@ -26345,14 +26358,14 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `crypto_onetimeauth.h` | 1 | 1 | NextSSL compat header (not upstream code). With NS_SUP_NAME defined (support wrapper unit) it maps crypto_onetimeauth onto that SUPERCOP lib. |
 | `crypto_onetimeauth_poly1305.h` | 1 | 1 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_onetimeauth_poly1305 built from onetimeauth_poly1305/api.h (implementation ref). |
 | `crypto_secretbox.h` | 1 | 1 | NextSSL compat header (not upstream code): SUPERCOP prototypes. |
-| `crypto_sign.h` | 10 | 262 | NextSSL compat header (not upstream code): SUPERCOP prototypes. |
+| `crypto_sign.h` | 10 | 265 | NextSSL compat header (not upstream code): SUPERCOP prototypes. |
 | `crypto_sort.h` | 2 | 26 | NextSSL compat header (not upstream code). With NS_SUP_NAME defined (support wrapper unit) it maps crypto_sort onto that SUPERCOP lib. |
 | `crypto_sort_int32.h` | 2 | 15 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_sort_int32 built from sort_int32/api.h (implementation portable3). |
 | `crypto_sort_int64.h` | 1 | 10 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_sort_int64 built from sort_int64/api.h (implementation portable4). |
 | `crypto_sort_uint32.h` | 1 | 11 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_sort_uint32 built from sort_uint32/api.h (implementation compact). |
 | `crypto_stream.h` | 5 | 18 | NextSSL compat header (not upstream code). With NS_SUP_NAME defined (support wrapper unit) it maps crypto_stream onto that SUPERCOP lib. |
 | `crypto_stream_aes256ctr.h` | 3 | 9 | NextSSL compat (not upstream code): SUPERCOP prototypes of the sibling primitive. |
-| `crypto_stream_chacha12.h` | 1 | 1 | NextSSL compat (not upstream code): SUPERCOP prototypes of the sibling primitive. |
+| `crypto_stream_chacha12.h` | 1 | 2 | NextSSL compat (not upstream code): SUPERCOP prototypes of the sibling primitive. |
 | `crypto_stream_salsa20.h` | 4 | 17 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_stream_salsa20 built from stream_salsa20/api.h (implementation ref). |
 | `crypto_stream_xsalsa20.h` | 1 | 1 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_stream_xsalsa20 built from stream_xsalsa20/api.h (implementation ref). |
 | `crypto_uint16.h` | 1 | 70 | NextSSL compat header (not upstream code). |
@@ -26365,25 +26378,30 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `crypto_verify_8.h` | 1 | 1 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_verify_8 built from verify_8/api.h (implementation ref). |
 | `crypto_xof.h` | 1 | 10 | NextSSL compat header (not upstream code). With NS_SUP_NAME defined (support wrapper unit) it maps crypto_xof onto that SUPERCOP lib. |
 | `crypto_xof_shake256.h` | 1 | 10 | NextSSL compat header (not upstream code): SUPERCOP lib crypto_xof_shake256 built from xof_shake256/api.h (implementation mlkn-ref). |
+| `cryptohash_md5.c` | 1 | 1 | NextSSL compat (not upstream, not crypto): PostgreSQL's src/common/cryptohash.c selects an MD5 backend (OpenSSL or its own |
 | `cryptopp/dh.h` | 1 | 3 | NextSSL compat (not upstream code): <cryptopp/dh.h> of the installed layout. |
+| `debug.h` | 1 | 1 | NextSSL compat: debugging off. |
 | `dectmon.h` | 1 | 1 | NextSSL compat (not upstream code): dsc.c needs only the integer types of dectmon.h. |
 | `e_os.h` | 1 | 7 | NextSSL compat (not upstream code): nothing of e_os.h is needed by the compiled files. |
-| `ecrypt-config.h` | 1 | 2 | ecrypt-config.h |
-| `ecrypt-machine.h` | 1 | 2 | ecrypt-machine.h |
-| `ecrypt-portable.h` | 1 | 2 | ecrypt-portable.h |
+| `ecrypt-config.h` | 2 | 3 | ecrypt-config.h |
+| `ecrypt-machine.h` | 2 | 3 | ecrypt-machine.h |
+| `ecrypt-portable.h` | 2 | 3 | ecrypt-portable.h |
 | `ecrypt-sync.h` | 2 | 3 | NextSSL forwarder (not crypto): the package names its ECRYPT API header "achterbahn.h". |
 | `emmintrin.h` | 1 | 11 | NextSSL compat header (NOT upstream code, not crypto): <emmintrin.h> for targets without SSE2. The mpfq sources use the GCC |
 | `endian.h` | 1 | 2 | NextSSL compat (not upstream): htobe16 is used only by the never called print functions of src/sum.c. |
 | `estream-functions.h` | 1 | 3 | Key size in bits. |
-| `forced_memzero.c` | 1 | 4 | NextSSL compat: forced_memzero() as defined in hostap src/utils/common.c (BSD-3-Clause, commit 0c4d1511cd249a69b014b09d231fd88449dd6a27), |
+| `forced_memzero.c` | 1 | 12 | NextSSL compat: forced_memzero() as defined in hostap src/utils/common.c (BSD-3-Clause, commit 0c4d1511cd249a69b014b09d231fd88449dd6a27), |
+| `getopt.h` | 1 | 1 | not used by the functions this crate calls |
 | `gmp.h` | 1 | 21 | NextSSL compat (not upstream code): ffi includes <gmp.h> and uses nothing of it. |
 | `hash.h` | 1 | 6 | NextSSL compat (not upstream): replaces lib/hash/hash.h of the HQC package, an OpenSSL SHA-512 wrapper. |
-| `hash/crypto_hash.h` | 1 | 6 |  |
+| `hash/crypto_hash.h` | 1 | 7 |  |
 | `hash_sha256.c` | 1 | 7 | NextSSL compat (not upstream code): SUPERCOP's crypto_hash_sha256, computed by SHA256() of nextssl-ossl-min. |
 | `hash_sha3512.c` | 1 | 6 | NextSSL compat (not upstream code): SUPERCOP's crypto_hash_sha3512, computed by EVP_sha3_512 of nextssl-ossl-min. |
 | `hash_sha512.c` | 1 | 9 | NextSSL compat (not upstream code): SUPERCOP's crypto_hash_sha512, computed by EVP_sha512 of nextssl-ossl-min. |
 | `human.h` | 1 | 2 | NextSSL compat (not upstream): only the never called print functions of src/sum.c use these. |
-| `includes.h` | 2 | 8 | NextSSL compat (ours, not upstream): stands in for hostap src/utils/includes.h, which also pulls in socket |
+| `immintrin.h` | 1 | 1 | NextSSL compat header (not upstream code): the SSE2/SSSE3/PCLMULQDQ intrinsics clhash.c uses, in portable C. The carry-less |
+| `includes.h` | 3 | 17 | NextSSL compat (ours, not upstream): stands in for openssh-portable includes.h (config.h, defines.h and the |
+| `jtr_compat.c` | 1 | 4 | NextSSL compat (not upstream, not crypto): the support code the John the Ripper format plugins link against |
 | `keccak/KangarooTwelve.h` | 1 | 2 | NextSSL compat (not upstream code): the 2017 KangarooTwelve call of the package is XKCP's KT128 (same function). |
 | `kernel/crypto/internal/hash.h` | 1 | 1 |  |
 | `kernel/linux/init.h` | 1 | 1 |  |
@@ -26402,11 +26420,17 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `libkeccak.a.headers/align.h` | 1 | 103 | NextSSL include shim: SUPERCOP spelling of an XKCP header. |
 | `libkeccak.a.headers/brg_endian.h` | 2 | 115 | NextSSL include shim: SUPERCOP spelling of an XKCP header. |
 | `linux/byteorder/little_endian.h` | 1 | 1 | NextSSL compat (not upstream code): every target of the library is little-endian. |
+| `log.h` | 1 | 1 | NextSSL compat (ours): cipher-chachapoly.c includes log.h but logs nothing. |
+| `m_string.h` | 1 | 2 | NextSSL compat (not upstream, not crypto): stands in for a MariaDB header password.c includes. |
+| `mariadb.h` | 1 | 2 | NextSSL compat (not upstream, not crypto): stands in for a MariaDB header password.c includes. |
 | `mem.h` | 1 | 1 | ours: Borland <mem.h>: memcpy/memset plus movmem(src, dst, n), which is memmove with swapped arguments |
-| `memory.h` | 1 | 5 | NextSSL compat header (not upstream code): <memory.h> is a non-standard alias of <string.h> (absent on wasi). |
+| `memory.h` | 2 | 9 | NextSSL compat header (not upstream code): <memory.h> is a non-standard alias of <string.h> (absent on wasi). |
 | `mir1_cxx.cpp` | 1 | 1 | NextSSL wrapper (not upstream code): mir1.c is C++ (references); built through this unit so every compiler treats |
-| `misc.h` | 1 | 4 | NextSSL portability header (not upstream code): the four byte helpers umac.c uses from OpenSSH's misc.h. |
+| `misc.h` | 2 | 8 | NextSSL portability header (not upstream code): the four byte helpers umac.c uses from OpenSSH's misc.h. |
 | `mm_malloc.h` | 1 | 6 | NextSSL compat (not upstream code): aligned allocation for every target (the compiler header is x86 only). |
+| `mpfq_2_113.h` | 1 | 1 | NextSSL compat header (not upstream code): GF(2^113) with the part of the mpfq API that the upstream uses. mpfq generates |
+| `mpfq_2_139.h` | 1 | 1 | NextSSL compat header (not upstream code): GF(2^139) with the part of the mpfq API that the upstream uses. mpfq generates |
+| `mpfq_2_89.h` | 1 | 1 | NextSSL compat header (not upstream code): GF(2^89) with the part of the mpfq API that the upstream uses. mpfq generates |
 | `msvc/alloca.h` | 1 | 3 | NextSSL compat (not upstream), MSVC targets only: alloca lives in <malloc.h> there. |
 | `msvc/byteswap.h` | 1 | 2 | NextSSL compat (not upstream), MSVC targets only: glibc <byteswap.h> names on the CRT byte swaps. |
 | `msvc/endian.h` | 1 | 3 | NextSSL compat (not upstream), MSVC targets only: glibc <endian.h> names. Every MSVC target |
@@ -26417,6 +26441,9 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `msvc/sys/param.h` | 1 | 2 | NextSSL compat (not upstream), MSVC targets only: catena.c includes <sys/param.h> and uses nothing |
 | `msvc/sys/time.h` | 1 | 6 | NextSSL compat (not upstream), MSVC targets only: POSIX <sys/time.h>; the upstream includes it but does not call anything from it. |
 | `msvc/unistd.h` | 3 | 85 | NextSSL compat (not upstream), MSVC only: upstream ref/hanmre.c includes <unistd.h> but uses |
+| `my_rnd.h` | 1 | 2 | NextSSL compat (not upstream, not crypto): stands in for a MariaDB header password.c includes. |
+| `my_sys.h` | 1 | 2 | NextSSL compat (not upstream, not crypto): stands in for a MariaDB header password.c includes. |
+| `mysql.h` | 1 | 2 | NextSSL compat (not upstream, not crypto): stands in for a MariaDB header password.c includes. |
 | `newdes2p.h` | 1 | 1 | ours: NEWDES2.C includes "newdes2p.h" (lower case); the file in the archive is NEWDES2P.H |
 | `nextssl_ketje_tag.h` | 1 | 3 | NextSSL compat (not upstream): force-included in this crate's C++ build; see upstream.patches. |
 | `nextssl_pre.h` | 59 | 70 | NextSSL compat header (not upstream code): cl.exe has no GNU __attribute__; the annotations (aligned(16)) carry no semantics for the portable C. |
@@ -26438,11 +26465,12 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `ns_msvc_pre.h` | 3 | 35 | NextSSL compat (not upstream), force-included on MSVC targets only. |
 | `ns_msvc_uint.h` | 1 | 1 | NextSSL compat (not upstream code), MSVC only: arch.h declares its own 64-bit UINT; windows.h has a 32-bit one. |
 | `ns_nofs.h` | 1 | 2 | NextSSL compat (not upstream code), wasm32-unknown-unknown only: that target has no file streams (libc++ leaves std::ifstream |
-| `ns_pre.h` | 2 | 118 | NextSSL compat header (not upstream code), force-included into every libecc source. |
+| `ns_pre.h` | 2 | 128 | NextSSL compat header (not upstream code), force-included into every libecc source. |
 | `ns_rand.c` | 1 | 1 | NextSSL (not upstream code): the upstream draws its key material from libc rand() seeded with time(). |
 | `ns_rng.cpp` | 1 | 21 | NextSSL wrapper (not upstream code): the seed expander of rng.c is part of the scheme; its randombytes is renamed, |
 | `ns_seedexp.c` | 1 | 1 | NextSSL compat (not upstream code): the seed expander of the package rng.c. Its DRBG entry points are renamed away; |
 | `ns_smu.h` | 2 | 2 | NextSSL compat (not upstream code): smu_sum_192 is x86-64 add-with-carry assembly. Other CPUs get the same addition in C. |
+| `ns_std.h` | 1 | 2 | NextSSL compat (not upstream code): the standard headers first, then `pow` (a constant of the upstream) gets its own name. |
 | `ns_wasm_clock.h` | 1 | 1 | NextSSL compat (not upstream code), wasm32 only: WASI has no process clock. rng.cpp mixes clock() into an unused |
 | `ns_wasm_fstream.h` | 1 | 1 | NextSSL compat (not upstream code), force-included on wasm32 only: wasi libc++ has no filesystem, so it declares no file |
 | `ns_xkcp_plain64.c` | 2 | 176 | NextSSL compat TU (not upstream code): selects the plain-C XKCP symbol names, then includes the verbatim upstream file. |
@@ -26450,19 +26478,22 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `ns_xkcp_sha3x4.c` | 3 | 151 | NextSSL compat TU (not upstream code): selects the plain-C XKCP symbol names, then includes the verbatim upstream file. |
 | `ns_xkcp_times4.c` | 2 | 151 | NextSSL compat TU (not upstream code): selects the plain-C XKCP symbol names, then includes the verbatim upstream file. |
 | `omp.h` | 1 | 1 | NextSSL compat stub (not upstream). Lyra2.c includes <omp.h> unconditionally, but with |
-| `openssl/aes.h` | 3 | 61 | NextSSL compat header (not upstream code): the CAESAR OCB reference code includes <openssl/aes.h>. |
-| `openssl/conf.h` | 3 | 68 | NextSSL compat header (not upstream code): <openssl/conf.h>. |
-| `openssl/crypto.h` | 4 | 77 | NextSSL compat header (not upstream code): <openssl/crypto.h>. |
+| `omp_autotune.h` | 1 | 4 | NextSSL compat: no OpenMP autotuning. |
+| `openbsd-compat/openssl-compat.h` | 1 | 1 | NextSSL compat (ours): the OpenSSL compatibility layer is not used (no HAVE_EVP_CHACHA20). |
+| `openssl/aes.h` | 5 | 65 | NextSSL compat header (not upstream code): the CAESAR OCB reference code includes <openssl/aes.h>. |
+| `openssl/conf.h` | 4 | 71 | NextSSL compat header (not upstream code): <openssl/conf.h>. |
+| `openssl/crypto.h` | 5 | 81 | NextSSL compat header (not upstream code): <openssl/crypto.h>. |
 | `openssl/e_os2.h` | 1 | 36 | ours: refcount.h (a shrunk copy of OpenSSL internal header) includes it for OPENSSL_THREADS and types; the shared nextssl-ossl-min header set has no e_os2.h. |
-| `openssl/err.h` | 4 | 71 | NextSSL compat header (not upstream code): <openssl/err.h>. |
-| `openssl/evp.h` | 7 | 72 | NextSSL compat header (not upstream code): the slice of the OpenSSL EVP API that NIST/SUPERCOP reference code calls, |
+| `openssl/err.h` | 5 | 74 | NextSSL compat header (not upstream code): <openssl/err.h>. |
+| `openssl/evp.h` | 9 | 76 | NextSSL compat header (not upstream code): the slice of the OpenSSL EVP API that NIST/SUPERCOP reference code calls, |
 | `openssl/ns_ossl_misc.h` | 2 | 53 | NextSSL compat header (not upstream code): no-op OpenSSL housekeeping calls (error queue, config, FIPS switch). |
 | `openssl/objects.h` | 1 | 53 | NextSSL compat header (not upstream code): <openssl/objects.h>. |
 | `openssl/opensslconf.h` | 2 | 10 | NextSSL compat (not upstream code): the word-size choice that OpenSSL's Configure writes. |
 | `openssl/opensslv.h` | 1 | 53 | NextSSL compat header (not upstream code): <openssl/opensslv.h>. |
-| `openssl/rand.h` | 3 | 75 | NextSSL compat header (not upstream code): RAND_bytes is the caller's entropy source (shim.c randombytes). |
-| `openssl/sha.h` | 5 | 184 | NextSSL compat header (not upstream code): the OpenSSL SHA-2 context API (SHA256_Init/Update/Final, SHA384_*, SHA512_*) |
+| `openssl/rand.h` | 7 | 83 | NextSSL compat header (not upstream code): RAND_bytes is the caller's entropy source (shim.c randombytes). |
+| `openssl/sha.h` | 9 | 192 | NextSSL compat header (not upstream code): the OpenSSL SHA-2 context API (SHA256_Init/Update/Final, SHA384_*, SHA512_*) |
 | `openssl/trace.h` | 1 | 36 | ours: refcount.h includes <openssl/trace.h> but uses nothing from it. |
+| `options.h` | 1 | 4 | NextSSL compat (not upstream): the one John the Ripper option the format plugins read. This build always runs the |
 | `oqs/aes.h` | 4 | 177 | NextSSL compat wrapper (not upstream code): provides <oqs/aes.h> from the verbatim copy. |
 | `oqs/aes_ops.h` | 3 | 175 | NextSSL compat wrapper (not upstream code): provides <oqs/aes_ops.h> from the verbatim copy. |
 | `oqs/common.h` | 4 | 273 | NextSSL compat wrapper (not upstream code): provides <oqs/common.h> from the verbatim copy. |
@@ -26479,21 +26510,39 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `oqs/sha3x4.h` | 2 | 176 | NextSSL compat wrapper (not upstream code): provides <oqs/sha3x4.h> from the verbatim copy. |
 | `oqs/sha3x4_ops.h` | 2 | 176 | NextSSL compat wrapper (not upstream code): provides <oqs/sha3x4_ops.h> from the verbatim copy. |
 | `oqs/sig.h` | 1 | 98 | NextSSL compat wrapper (not upstream code): provides <oqs/sig.h> from the verbatim copy. |
+| `os_random.c` | 1 | 3 | NextSSL compat (ours, not crypto): ms_funcs.c references os_get_random() only in |
 | `osmocom/core/bit16gen.h` | 1 | 11 | * bit16gen.h |
 | `osmocom/core/bit32gen.h` | 1 | 11 | * bit32gen.h |
 | `osmocom/core/bit64gen.h` | 1 | 11 | * bit64gen.h |
+| `osmocom/core/bits.h` | 1 | 1 | NextSSL compat: libosmocore calls one unpacked bit ubit_t. |
 | `osmocom/core/utils.h` | 1 | 11 | ours: replaces libosmocore's core/utils.h (talloc, backtrace, panic ...) for the wired files; only OSMO_ASSERT is used. |
 | `osmocom/crypt/auth.h` | 1 | 11 | ours: replaces libosmocore's crypt/auth.h (needs linuxlist, plugins, talloc). Declares the three tiny conversion helpers |
 | `osmocom/crypt/gprs_cipher.h` | 1 | 11 | ours: replaces libosmocore's crypt/gprs_cipher.h (plugin registry) for gea.c. Enum values are copied from the upstream header. |
-| `pre.h` | 11 | 89 | ours, NOT upstream: force-included before every source of this crate. |
+| `params.h` | 7 | 11 | NextSSL compat (not upstream): the John the Ripper params.h constants the format plugins and formats.h use. |
+| `password.h` | 1 | 2 | NextSSL compat (not upstream, not crypto): stands in for a MariaDB header password.c includes. |
+| `pm3_cmd.h` | 1 | 1 |  |
+| `postgres.h` | 1 | 1 | NextSSL compat (not upstream): stands in for PostgreSQL's postgres.h / postgres_fe.h: only the types and macros that |
+| `postgres_fe.h` | 1 | 1 | NextSSL compat (not upstream): stands in for PostgreSQL's postgres.h / postgres_fe.h: only the types and macros that |
+| `pre.h` | 11 | 94 | ours, NOT upstream: force-included before every source of this crate. |
+| `qarmav2.h` | 1 | 1 | NextSSL: the upstream default 4 is a reduced test size; the paper gives r = 9 for the 128-bit key version. The untouched file is upstream/ref/qarmav2.h. |
 | `qruov_config.h` | 25 | 36 | ours, NOT upstream: exactly what qruov_config_h_gen.c of the package prints for this set (-DQRUOV_* values of qruov_config.src, platform refa, PRG aes). |
-| `randombytes.h` | 20 | 522 | NextSSL compat header (not upstream code): randombytes is supplied by shim.c. |
-| `rng.h` | 2 | 20 | NextSSL compat (not upstream code): the package's DRBG header; randombytes is the caller's entropy. |
+| `randombytes.h` | 23 | 532 | NextSSL compat header (not upstream code): randombytes is supplied by shim.c. |
+| `rng.h` | 3 | 21 | NextSSL compat (not upstream code): the package's DRBG header; randombytes is the caller's entropy. |
 | `rng_nist.c` | 1 | 15 | NextSSL wrapper (not upstream code): compiles the verbatim NIST rng.c for its seedexpander_init/seedexpander only. |
 | `rng_wrap.c` | 1 | 6 | NextSSL compat (not upstream): compiles the verbatim NIST rng.c with its KAT DRBG entry points renamed, so |
 | `salsa_core.c` | 1 | 1 | NextSSL wrapper (not upstream code): SUPERCOP crypto_core/salsa20/ref/core.c as crypto_core_salsa20. |
 | `salsa_xor.c` | 1 | 1 | NextSSL wrapper (not upstream code): SUPERCOP crypto_stream/salsa20/ref/xor.c as crypto_stream_salsa20_xor. |
+| `selftest.c` | 10 | 10 | NextSSL test harness (ours, not crypto, not upstream): XKCP's own unit test, compiled verbatim on native |
 | `services.c` | 1 | 7 | NextSSL compat (not upstream code): memory, locks, extra data, errors and the random generator of libcrypto: single-threaded use (the adapter serialises calls), |
+| `sha.h` | 1 | 4 | NextSSL compat: the format plugins' <sha.h> is OpenSSL's SHA-1 API; nextssl-ossl-min provides it (renamed nextssl_ossl_*). |
+| `sha1_cb.c` | 1 | 1 | NextSSL compat (not upstream, not crypto): MariaDB's my_sha1()/my_sha1_multi() (mysys_ssl/my_sha1.cc, which wraps |
+| `sha2.c` | 1 | 3 | NextSSL: sha512 is renamed ns_pq_sha512, the upstream has a function of that name |
+| `sha2.h` | 1 | 3 | NextSSL: sha512 is renamed ns_pq_sha512, the upstream has a function of that name |
+| `sha256/blocks.c` | 1 | 5 | verbatim from SUPERCOP 20261018, crypto_hashblocks/sha256/ref/blocks.c (public domain) |
+| `sha256/crypto_hash.h` | 1 | 5 |  |
+| `sha256/crypto_hashblocks.h` | 1 | 5 |  |
+| `sha256/crypto_hashblocks_sha256.h` | 1 | 5 |  |
+| `sha256/hash.c` | 1 | 5 | verbatim from SUPERCOP 20261018, crypto_hash/sha256/ref/hash.c (public domain) |
 | `sha3/KeccakHash.h` | 1 | 95 | NextSSL include shim: SUPERCOP spelling of an XKCP header. |
 | `sha3/KeccakP-1600-SnP.h` | 1 | 6 | NextSSL include shim: SUPERCOP spelling of an XKCP header. |
 | `sha3/KeccakSponge.h` | 1 | 95 | NextSSL include shim: SUPERCOP spelling of an XKCP header. |
@@ -26504,29 +26553,44 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `sibling_sha256.c` | 1 | 3 | NextSSL wrapper (not upstream code): builds SUPERCOP crypto_hash/sha256/openssl/hash.c as crypto_hash_sha256. |
 | `sibling_sha3512.c` | 1 | 3 | NextSSL wrapper (not upstream code): builds SUPERCOP crypto_hash/sha3512/openssl/hash.c as crypto_hash_sha3512. |
 | `sibling_sha512.c` | 2 | 8 | NextSSL wrapper (not upstream code): builds SUPERCOP crypto_hash/sha512/openssl/hash.c as crypto_hash_sha512. |
+| `simd-intrinsics.h` | 1 | 4 | NextSSL compat: the scalar build has no SIMD code; intentionally empty. |
 | `sizes.c` | 3 | 3 | NextSSL compat (not upstream code): compile-time check of the sizes the adapter states. |
+| `sshbuf.h` | 1 | 1 | NextSSL compat (ours): the two byte-order macros cipher-chachapoly.c takes from openssh-portable sshbuf.h |
 | `std_defs.h` | 3 | 8 | ours, NOT upstream: a reconstruction of the std_defs.h that Brian Gladman's 1999 AES-candidate sources include as |
-| `stream/crypto_stream.h` | 4 | 7 | NextSSL compat for the sibling eSTREAM wrapper: the SUPERCOP names of this primitive. |
+| `stream/crypto_stream.h` | 5 | 8 | NextSSL compat for the sibling eSTREAM wrapper: the SUPERCOP names of this primitive. |
 | `strings.h` | 2 | 37 | NextSSL compat header (not upstream code): <strings.h> does not exist on MSVC; twocats-common.c includes it but uses nothing from it. |
+| `stubs.c` | 2 | 2 | NextSSL compat (not upstream, not crypto). password.c references these from functions this crate never calls |
 | `sys/endian.h` | 1 | 1 | NextSSL compat header (not upstream code): <sys/endian.h> (BSD) as used by Gladman's Sha2.c: BYTE_ORDER, LITTLE_ENDIAN, BIG_ENDIAN |
 | `sys/param.h` | 2 | 41 | NextSSL compat header (not upstream code): endianness macros for MSVC. |
+| `sys/random.h` | 1 | 1 | NextSSL compat: only the upstream demo main() (never called) seeds from getrandom. |
 | `system.h` | 1 | 2 | NextSSL compat (not upstream): the few declarations src/sum.c takes from coreutils' system.h. FILE becomes a cursor over |
+| `tools.h` | 1 | 16 | NextSSL compat for upstream utils/tools.h: the same rotate macros; the timing and UART hooks of the MSP430 |
+| `unicode.h` | 1 | 4 | NextSSL compat (not upstream): the John the Ripper unicode.h functions the format plugins call. They exist only to |
 | `unistd.h` | 2 | 45 | NextSSL compat (not upstream code): included by rbc.h, nothing of it is used. |
 | `user_settings.h` | 2 | 4 | NextSSL build configuration (not upstream) for wolfCrypt. |
+| `utils.c` | 1 | 1 | NextSSL compat: the upstream repository has no utils.c; orthros.c uses only printf from it |
 | `utils.h` | 1 | 1 | NextSSL compat (not upstream code): nothing of utils.h is used by dsaa.c. |
+| `utils/common.h` | 1 | 1 | NextSSL compat header (not upstream code): the few hostap helpers used by the kept parts of tkip.c, wep.c and crc32.c |
+| `utils/crc32.h` | 1 | 1 | NextSSL compat header: intentionally empty |
+| `utils/includes.h` | 1 | 1 | NextSSL compat header: intentionally empty |
 | `w_aes256ctr.c` | 1 | 1 | NextSSL wrapper (not upstream code). |
 | `w_api.c` | 2 | 2 | NextSSL wrapper (not upstream code). |
-| `w_blake256.c` | 1 | 1 | NextSSL wrapper (not upstream code). |
-| `w_blake512.c` | 1 | 1 | NextSSL wrapper (not upstream code). |
-| `w_chacha.c` | 1 | 1 | NextSSL wrapper (not upstream code): SUPERCOP passes CRYPTO_NAMESPACE on the command line. |
+| `w_blake256.c` | 1 | 2 | NextSSL wrapper (not upstream code). |
+| `w_blake512.c` | 1 | 2 | NextSSL wrapper (not upstream code). |
+| `w_chacha.c` | 2 | 2 | NextSSL wrapper (not upstream code): SUPERCOP passes CRYPTO_NAMESPACE on the command line. |
+| `w_compose.cpp` | 2 | 2 |  |
 | `w_core.c` | 1 | 5 | NextSSL wrapper (not upstream code). |
+| `w_gauss.cpp` | 1 | 2 |  |
+| `w_gf.cpp` | 1 | 2 |  |
 | `w_hash.c` | 1 | 3 | NextSSL wrapper (not upstream code). |
 | `w_kem.cpp` | 1 | 1 | NextSSL wrapper (not upstream code): the package builds kem.c with the C++ compiler. |
 | `w_rand.c` | 1 | 2 | NextSSL wrapper (not upstream code): the upstream's randombytes(uint8_t *, size_t) over the shim's. |
+| `w_rng.c` | 1 | 3 | NextSSL wrapper (not upstream code): the seed expander of rng.c is part of the scheme; its randombytes gets another name. |
 | `w_sha1.c` | 1 | 1 | NextSSL wrapper (not upstream code). |
 | `w_sha512.c` | 1 | 1 | NextSSL wrapper (not upstream code). |
 | `w_sort.c` | 1 | 1 | NextSSL wrapper (not upstream code). |
 | `windows.h` | 1 | 1 | NextSSL compat header (not upstream code): the few Windows types and status codes mcs_psw.cpp uses, with their |
+| `wlantest.h` | 1 | 1 | NextSSL compat header: intentionally empty |
 | `wrapper.c` | 3 | 3 | NextSSL wrapper (not upstream code): one-shot LSH-224 through the verbatim KISA reference. |
 | `x86intrin.h` | 2 | 10 | NextSSL compat (not upstream code): XOP and the SSE sets below it, done by SIMDe in portable C on every target. |
 | `xkcp/config.h` | 1 | 133 | NextSSL: stand-in for the config.h that XKCP's build system generates (not upstream code). |
@@ -26538,7 +26602,7 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 
 | line | crates |
 |---|---|
-| `#define __attribute__(x)` | 1944 |
+| `#define __attribute__(x)` | 1946 |
 | `#define weak selectany` | 31 |
 | `#define SUPERCOP 1` | 27 |
 | `#endif` | 27 |
@@ -26646,19 +26710,19 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 
 | define | crates |
 |---|---|
-| `WITH_LIBECC_CONFIG_OVERRIDE` | 115 |
-| `WITH_STDLIB` | 115 |
-| `WITH_HASH_SHA256` | 57 |
-| `WITH_SIG_ECFSDSA` | 37 |
+| `WITH_LIBECC_CONFIG_OVERRIDE` | 125 |
+| `WITH_STDLIB` | 125 |
+| `WITH_HASH_SHA256` | 67 |
+| `WITH_SIG_ECFSDSA` | 47 |
+| `WITH_ECCCDH` | 34 |
 | `NS_HASH=SHA256` | 33 |
 | `QRUOV_PRIM_OQS` | 30 |
+| `ARGTYPE=4` | 27 |
+| `LTC_NO_TEST` | 27 |
+| `NDEBUG` | 27 |
 | `WITH_SIG_ECSDSA` | 26 |
-| `NDEBUG` | 25 |
-| `WITH_ECCCDH` | 24 |
 | `WITH_HASH_STREEBOG256` | 24 |
 | `WITH_HASH_STREEBOG512` | 24 |
-| `ARGTYPE=4` | 23 |
-| `LTC_NO_TEST` | 23 |
 | `NS_HASH=SHA384` | 20 |
 | `WITH_HASH_SHA384` | 20 |
 | `SNOVA_OPT=10` | 18 |
@@ -26680,38 +26744,42 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `WITH_SIG_ECKCDSA` | 13 |
 | `WITH_SIG_ECOSDSA` | 13 |
 | `APPLY_NAMESPACE=oqs_sig_private_sdith_ref_` | 12 |
+| `CONFIG_CRYPTO_INTERNAL` | 12 |
+| `CONFIG_NO_STDOUT_DEBUG` | 12 |
 | `ONLY_REF_IMPLEMENTATION` | 12 |
 | `SDITH3_FOR_LIBOQS` | 12 |
 | `SNOVA_l=4` | 12 |
 | `_UTILS_OQS_` | 12 |
+| `LTC_NO_ACCEL` | 11 |
 | `ALIGNED` | 10 |
 | `PC` | 10 |
 | `AESCTR` | 9 |
+| `NS_CURVE=GOST_R3410_2001_CRYPTOPRO_A_PARAMSET` | 9 |
 | `NS_SIG=ECDSA` | 9 |
+| `WITH_CURVE_GOST_R3410_2001_CRYPTOPRO_A_PARAMSET` | 9 |
 | `WITH_SIG_ECDSA` | 9 |
+| `ECRYPT_API` | 8 |
 | `NS_CURVE=BRAINPOOLP256R1` | 8 |
 | `NS_CURVE=BRAINPOOLP320R1` | 8 |
 | `NS_CURVE=BRAINPOOLP384R1` | 8 |
 | `NS_CURVE=BRAINPOOLP512R1` | 8 |
+| `NS_CURVE=FRP256V1` | 8 |
 | `NS_CURVE=GOST256` | 8 |
 | `NS_CURVE=GOST512` | 8 |
-| `NS_CURVE=GOST_R3410_2001_CRYPTOPRO_A_PARAMSET` | 8 |
+| `NS_CURVE=SECP224R1` | 8 |
 | `NS_HASH=STREEBOG512` | 8 |
 | `WITH_CURVE_BRAINPOOLP256R1` | 8 |
 | `WITH_CURVE_BRAINPOOLP320R1` | 8 |
 | `WITH_CURVE_BRAINPOOLP384R1` | 8 |
 | `WITH_CURVE_BRAINPOOLP512R1` | 8 |
+| `WITH_CURVE_FRP256V1` | 8 |
 | `WITH_CURVE_GOST256` | 8 |
 | `WITH_CURVE_GOST512` | 8 |
-| `WITH_CURVE_GOST_R3410_2001_CRYPTOPRO_A_PARAMSET` | 8 |
+| `WITH_CURVE_SECP224R1` | 8 |
 | `CONFIGURED=1` | 7 |
-| `LTC_NO_ACCEL` | 7 |
-| `NS_CURVE=FRP256V1` | 7 |
-| `NS_CURVE=SECP224R1` | 7 |
+| `NS_CURVE=SECP256K1` | 7 |
 | `SODIUM_STATIC=1` | 7 |
-| `WITH_CURVE_FRP256V1` | 7 |
-| `WITH_CURVE_SECP224R1` | 7 |
-| `NS_CURVE=SECP256K1` | 6 |
+| `WITH_CURVE_SECP256K1` | 7 |
 | `NS_CURVE=SECP256R1` | 6 |
 | `NS_CURVE=SECP384R1` | 6 |
 | `NS_CURVE=SECP521R1` | 6 |
@@ -26723,34 +26791,38 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `SNOVA_r=8` | 6 |
 | `SNOVA_v=38` | 6 |
 | `SNOVA_v=40` | 6 |
-| `WITH_CURVE_SECP256K1` | 6 |
 | `WITH_CURVE_SECP256R1` | 6 |
 | `WITH_CURVE_SECP384R1` | 6 |
 | `WITH_CURVE_SECP521R1` | 6 |
 | `main=nextssl_unused_main` | 6 |
-| `CONFIG_CRYPTO_INTERNAL` | 4 |
-| `CONFIG_NO_STDOUT_DEBUG` | 4 |
+| `SPONGENT_FRAMING=0` | 5 |
 | `HAVE_RANDOMBYTES_NORETVAL` | 4 |
 | `MAYO_BUILD_TYPE_OPT` | 4 |
+| `NO_IMPORT_EXPORT` | 4 |
 | `NS_KEYLEN=8` | 4 |
 | `SNOVA_m1=5` | 4 |
 | `SNOVA_o=6` | 4 |
 | `SNOVA_v=27` | 4 |
+| `SPONGENT_RATE=16` | 4 |
 | `WOLFSSL_USER_SETTINGS` | 4 |
+| `_AMD64_` | 4 |
+| `_GENERIC_` | 4 |
 | `_OV_CLASSIC` | 4 |
 | `_OV_PKC` | 4 |
 | `_OV_PKC_SKC` | 4 |
+| `__NIX__` | 4 |
 | `DISABLE_VPCLMUL` | 3 |
 | `ENABLE_SIGN=ON` | 3 |
 | `HAVE_STACKEFFICIENT` | 3 |
 | `HQC_ARCH_REF=1` | 3 |
 | `NIST_DRBG_AES=1` | 3 |
-| `NO_IMPORT_EXPORT` | 3 |
+| `NS_SBOX=Gost28147_TC26ParamSetZ` | 3 |
 | `NS_SIG=ECRDSA` | 3 |
 | `OUTPUT_BLOCK_SIZE=4` | 3 |
 | `OUTPUT_BLOCK_SIZE=8` | 3 |
 | `PARAM_GF251` | 3 |
 | `PARAM_GF256` | 3 |
+| `RINGELT=uint64_t` | 3 |
 | `SQISIGN_BUILD_TYPE_REF=ON` | 3 |
 | `SQISIGN_GF_IMPL_REF=ON` | 3 |
 | `SQISIGN_NAMESPACE_GENERIC_AS_VARIANT=1` | 3 |
@@ -26764,7 +26836,6 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `CAT_1` | 2 |
 | `CAT_3` | 2 |
 | `CAT_5` | 2 |
-| `ECRYPT_API` | 2 |
 | `ECRYPT_VARIANT=1` | 2 |
 | `FAST` | 2 |
 | `HAVE_MEMMOVE=1` | 2 |
@@ -26773,7 +26844,6 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `NS_SBOX=Gost28147_CryptoProParamSetB` | 2 |
 | `NS_SBOX=Gost28147_CryptoProParamSetC` | 2 |
 | `NS_SBOX=Gost28147_CryptoProParamSetD` | 2 |
-| `NS_SBOX=Gost28147_TC26ParamSetZ` | 2 |
 | `NS_SBOX=Gost28147_TestParamSet` | 2 |
 | `PARAM_L1` | 2 |
 | `PARAM_L3` | 2 |
@@ -26804,6 +26874,7 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `SNOVA_o=3` | 2 |
 | `SNOVA_r=5` | 2 |
 | `SNOVA_v=29` | 2 |
+| `SPONGENT_RATE=8` | 2 |
 | `STDC_HEADERS=1` | 2 |
 | `__BLST_NO_ASM__` | 2 |
 | `__BLST_PORTABLE__` | 2 |
@@ -26817,6 +26888,9 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `AES_128_ECB_C=pqmayo_MAYO_5_opt_AES_128_ECB_C` | 1 |
 | `BENCH=0` | 1 |
 | `BLOCK_LEN_INT64=12` | 1 |
+| `CONSTANT_TIME=1` | 1 |
+| `CQUARK` | 1 |
+| `DQUARK` | 1 |
 | `EARWORM_BUILD_REF` | 1 |
 | `ECRYPT_LITTLE_ENDIAN` | 1 |
 | `ECRYPT_VARIANT=2` | 1 |
@@ -26824,13 +26898,17 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `FUNC_PREFIX=OQS_KEM_bike_l1` | 1 |
 | `FUNC_PREFIX=OQS_KEM_bike_l3` | 1 |
 | `FUNC_PREFIX=OQS_KEM_bike_l5` | 1 |
+| `HAVE_CONFIG_H=1` | 1 |
+| `HAVE_LIBCRYPTO=1` | 1 |
 | `LEVEL=1` | 1 |
 | `LEVEL=3` | 1 |
 | `LEVEL=5` | 1 |
+| `LTC_FORTUNA_RESEED_RATELIMIT_STATIC` | 1 |
 | `MAYO_VARIANT=MAYO_1` | 1 |
 | `MAYO_VARIANT=MAYO_2` | 1 |
 | `MAYO_VARIANT=MAYO_3` | 1 |
 | `MAYO_VARIANT=MAYO_5` | 1 |
+| `NEWHOPE_N=1024` | 1 |
 | `NS_A5_ALGO=1` | 1 |
 | `NS_A5_ALGO=2` | 1 |
 | `NS_A5_ALGO=3` | 1 |
@@ -26848,17 +26926,24 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `NS_CURVE=BRAINPOOLP512T1` | 1 |
 | `NS_CURVE=GOST_R3410_2001_CRYPTOPRO_B_PARAMSET` | 1 |
 | `NS_CURVE=GOST_R3410_2001_CRYPTOPRO_C_PARAMSET` | 1 |
+| `NS_CURVE=GOST_R3410_2001_TESTPARAMSET` | 1 |
 | `NS_CURVE=GOST_R3410_2012_256_PARAMSETA` | 1 |
 | `NS_CURVE=GOST_R3410_2012_512_PARAMSETA` | 1 |
 | `NS_CURVE=GOST_R3410_2012_512_PARAMSETB` | 1 |
 | `NS_CURVE=GOST_R3410_2012_512_PARAMSETC` | 1 |
+| `NS_CURVE=GOST_R3410_2012_512_PARAMSETTEST` | 1 |
 | `NS_CURVE=SECP192K1` | 1 |
 | `NS_CURVE=SECP192R1` | 1 |
 | `NS_CURVE=SECP224K1` | 1 |
+| `NS_CURVE=SM2P256TEST` | 1 |
+| `NS_CURVE=SM2P256V1` | 1 |
+| `NS_CURVE=WEI25519` | 1 |
+| `NS_CURVE=WEI448` | 1 |
 | `NS_GEA=gea1` | 1 |
 | `NS_GEA=gea2` | 1 |
 | `NS_GEA=gea3` | 1 |
 | `NS_GEA=gea4` | 1 |
+| `NS_SBOX=GostR3411_94_TestParamSet` | 1 |
 | `N_COLS=256` | 1 |
 | `OPTIMIZED` | 1 |
 | `OQS_ENABLE_KEM_bike_l1=1` | 1 |
@@ -26910,6 +26995,7 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `QRUOV_NAMESPACE_PREFIX=qruov_5q7L10_aes_ref_` | 1 |
 | `QRUOV_NAMESPACE_PREFIX=qruov_5q7L10_shake_ref_` | 1 |
 | `RHO=1` | 1 |
+| `RLWE_RANDOMNESS_USE_DEV_URANDOM` | 1 |
 | `SLOW_CODE=1` | 1 |
 | `SNOVA_NAME=SNOVA_III_B` | 1 |
 | `SNOVA_NAME=SNOVA_III_B_AES` | 1 |
@@ -26931,13 +27017,40 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `SNOVA_NAME=SNOVA_V_S_AES` | 1 |
 | `SOLARIS2X=1` | 1 |
 | `SPONGE=0` | 1 |
+| `SPONGENT_FRAMING=2` | 1 |
+| `SPONGENT_ROUNDS=120` | 1 |
+| `SPONGENT_ROUNDS=140` | 1 |
+| `SPONGENT_ROUNDS=45` | 1 |
+| `SPONGENT_ROUNDS=70` | 1 |
+| `SPONGENT_ROUNDS=90` | 1 |
+| `SPONGENT_SECURITY=128` | 1 |
+| `SPONGENT_SECURITY=160` | 1 |
+| `SPONGENT_SECURITY=224` | 1 |
+| `SPONGENT_SECURITY=256` | 1 |
+| `SPONGENT_SECURITY=88` | 1 |
+| `SPONGENT_VERSION=1281288` | 1 |
+| `SPONGENT_VERSION=16016016` | 1 |
+| `SPONGENT_VERSION=22422416` | 1 |
+| `SPONGENT_VERSION=25625616` | 1 |
+| `SPONGENT_VERSION=88808` | 1 |
+| `SPONGENT_WIDTH=136` | 1 |
+| `SPONGENT_WIDTH=176` | 1 |
+| `SPONGENT_WIDTH=240` | 1 |
+| `SPONGENT_WIDTH=272` | 1 |
+| `SPONGENT_WIDTH=88` | 1 |
 | `SQISIGN_VARIANT=p324_3` | 1 |
 | `SQISIGN_VARIANT=p500_27` | 1 |
 | `SQISIGN_VARIANT=p664_17` | 1 |
+| `SQUARK` | 1 |
 | `SUFFIX=_ref` | 1 |
+| `TESLA_N=1024` | 1 |
+| `TESLA_N=709` | 1 |
+| `TESLA_N=827` | 1 |
 | `UMAC_OUTPUT_LEN=12` | 1 |
 | `UMAC_OUTPUT_LEN=4` | 1 |
 | `UMAC_OUTPUT_LEN=8` | 1 |
+| `UQUARK` | 1 |
+| `USE_ENDO` | 1 |
 | `USE_SNTRUP761X25519=1` | 1 |
 | `WITH_CURVE_BIGN256V1` | 1 |
 | `WITH_CURVE_BIGN384V1` | 1 |
@@ -26952,13 +27065,19 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `WITH_CURVE_BRAINPOOLP512T1` | 1 |
 | `WITH_CURVE_GOST_R3410_2001_CRYPTOPRO_B_PARAMSET` | 1 |
 | `WITH_CURVE_GOST_R3410_2001_CRYPTOPRO_C_PARAMSET` | 1 |
+| `WITH_CURVE_GOST_R3410_2001_TESTPARAMSET` | 1 |
 | `WITH_CURVE_GOST_R3410_2012_256_PARAMSETA` | 1 |
 | `WITH_CURVE_GOST_R3410_2012_512_PARAMSETA` | 1 |
 | `WITH_CURVE_GOST_R3410_2012_512_PARAMSETB` | 1 |
 | `WITH_CURVE_GOST_R3410_2012_512_PARAMSETC` | 1 |
+| `WITH_CURVE_GOST_R3410_2012_512_PARAMSETTEST` | 1 |
 | `WITH_CURVE_SECP192K1` | 1 |
 | `WITH_CURVE_SECP192R1` | 1 |
 | `WITH_CURVE_SECP224K1` | 1 |
+| `WITH_CURVE_SM2P256TEST` | 1 |
+| `WITH_CURVE_SM2P256V1` | 1 |
+| `WITH_CURVE_WEI25519` | 1 |
+| `WITH_CURVE_WEI448` | 1 |
 | `WITH_HASH_BASH224` | 1 |
 | `_HF=0` | 1 |
 | `_PHOTON128_` | 1 |
@@ -26967,6 +27086,9 @@ Targets with a 32-bit C `long` (Windows, wasm32, other 32-bit) only: xmss_core.c
 | `_PHOTON224_` | 1 |
 | `_PHOTON256_` | 1 |
 | `_PHOTON80_` | 1 |
+| `_X86_` | 1 |
+| `__LINUX__` | 1 |
+| `bzero=ns_bzero` | 1 |
 | `main=nextssl_lookup3_unused_main` | 1 |
 | `main=nextssl_qarma_main` | 1 |
 | `nPARALLEL=1` | 1 |

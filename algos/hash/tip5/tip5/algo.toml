@@ -1,0 +1,18 @@
+id        = "tip5"
+kind      = "hash"
+category  = "hash"
+family    = "tip5"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/Neptune-Crypto/twenty-first", commit = "022009316ecef0c07556998baade6d753893a821", license = "MIT OR Apache-2.0", files = ["mod.rs", "naive.rs", "LICENSE"] }
+# Tip5 (Goldilocks field): variable-length hash of field elements. Spec: https://eprint.iacr.org/2023/107; https://github.com/Neptune-Crypto/twenty-first twenty-first/src/tip5
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+out = 40

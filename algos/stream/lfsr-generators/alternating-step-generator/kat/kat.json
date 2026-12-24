@@ -1,0 +1,92 @@
+{
+ "algorithm": "alternating-step-generator",
+ "source": "outputs of the pinned upstream code (https://github.com/sagemath/sage@6e43b9df94e9) for fixed inputs. key: per register 16 bytes = connection polynomial (bit j = coefficient of x^j, degree 2 to 63, constant term 1) and state (bit j = j-th output bit, not zero), both big-endian; key stream bits most significant first",
+ "independence": "upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "upstream-0",
+   "key_hex": "43101d2a3744515f6b7885929facb9c653e0edfa0714212f3b4855626f7c899663b0bdcad7e4f1ff0b1825323f4c5966",
+   "nonce_hex": "",
+   "data_hex": "",
+   "out_hex": ""
+  },
+  {
+   "id": "upstream-1",
+   "key_hex": "4a192837465564738291a0afbecddceb7a091827364554637281909faebdccdb6af90817263544536271808f9eadbccb",
+   "nonce_hex": "",
+   "data_hex": "10",
+   "out_hex": "c9"
+  },
+  {
+   "id": "upstream-2",
+   "key_hex": "512233445566778999aabbccddeeff106132435465768799a9bacbdcedfe0f2071425364758697a9b9cadbecfd0e1f30",
+   "nonce_hex": "",
+   "data_hex": "1b40658aafd4f9",
+   "out_hex": "1d49926aa0a3e4"
+  },
+  {
+   "id": "upstream-3",
+   "key_hex": "582b3e5164778a9db0c3d6e9fc0f2235485b6e8194a7bacde0f306192c3f5265788b9eb1c4d7eafd102336495c6f8295",
+   "nonce_hex": "",
+   "data_hex": "264f78a1caf31c45",
+   "out_hex": "8c851714cad40157"
+  },
+  {
+   "id": "upstream-4",
+   "key_hex": "5f34495e73889db3c7dcf1061b30455a6f8499aec3d8ed03172c41566b8095aa7fd4e9fe13283d53677c91a6bbd0e5fa",
+   "nonce_hex": "",
+   "data_hex": "315e8bb8e5123f6c99c6f3204d7aa7",
+   "out_hex": "1b9dc72f723dc4c5ec486783bf810d"
+  },
+  {
+   "id": "upstream-5",
+   "key_hex": "663d546b8299b0c7def50c233a51687f56adc4dbf20920374e657c93aac1d8ef461d344b627990a7bed5ec031a31485f",
+   "nonce_hex": "",
+   "data_hex": "3c6d9ecf00316293c4f5265788b9ea1b",
+   "out_hex": "ca6bd191d0c008c45afc3ed62268d238"
+  },
+  {
+   "id": "upstream-6",
+   "key_hex": "6d465f7891aac3ddf50e274059728ba47dd6ef08213a536d859eb7d0e9021b344d667f98b1cae3fd152e47607992abc4",
+   "nonce_hex": "",
+   "data_hex": "477cb1e61b5085baef24598ec3f82d6297",
+   "out_hex": "560d63508ae1798b4b19b44c192d6af1d8"
+  },
+  {
+   "id": "upstream-7",
+   "key_hex": "744f6a85a0bbd6f10c27425d7893aec964ff1a35506b86a1bcd7f20d28435e7954afcae5001b36516c87a2bdd8f30e29",
+   "nonce_hex": "",
+   "data_hex": "528bc4fd366fa8e11a538cc5fe3770a9e21b548dc6ff3871aae31c558ec70039",
+   "out_hex": "f47f3c96f10c4eb233aea255f9a3a9099154105bcbd098f86f494eab05f55037"
+  },
+  {
+   "id": "upstream-8",
+   "key_hex": "7b587592afcce90723405d7a97b4d1ee4b2845627f9cb9d7f3102d4a6784a1be5bf815324f6c89a7c3e0fd1a3754718e",
+   "nonce_hex": "",
+   "data_hex": "5d9ad714518ecb084582bffc3976b3f02d6aa7e4215e9bd815528fcc094683c0fd",
+   "out_hex": "6d74aa562c7f9f6564d4ca434111527cd465cbaeb8936c1508d108ce2bc27787f1"
+  },
+  {
+   "id": "upstream-9",
+   "key_hex": "4261809fbeddfc1b3a597897b6d5f4137251708faecdec0b2a496887a6c5e4036241607f9ebddcfb1a39587796b5d4f3",
+   "nonce_hex": "",
+   "data_hex": "68a9ea2b6cadee2f70b1f23374b5f63778b9fa3b7cbdfe3f80c1024384c5064788c90a4b8ccd0e4f90d1125394d5165798d91a5b9cdd1e5fa0e12263a4e52667",
+   "out_hex": "a1566149f21b24adb2c62bb9d6549b08d3305c7cde0a37a8a38d5dc549669e1771faec9c852ec24aaa399fd060391c4159309741d5adf9b8027de5a2618e37ee"
+  },
+  {
+   "id": "upstream-10",
+   "key_hex": "496a8baccdee0f31517293b4d5f61738597a9bbcddfe1f416182a3c4e5062748698aabcced0e2f517192b3d4f5163758",
+   "nonce_hex": "",
+   "data_hex": "73b8fd4287cc11569be0256aaff4397ec3084d92d71c61a6eb3075baff4489ce13589de2276cb1f63b80c50a4f94d91e63a8ed3277bc01468bd0155a9fe4296eb3",
+   "out_hex": "70d2be1c74267cf6115c2d3015e60111d702188a8793bd82c9a21d1c130d53bec8edec9295752606272f2b01e0cdab0b0b03c73961fb56f69e56b7e5ca4c976405"
+  },
+  {
+   "id": "upstream-11",
+   "key_hex": "507396b9dcff2245688baed1f4173a5d40a3c6e90c2f527598bbde0124476a8d70d3f6193c5f82a5c8eb0e3154779abd",
+   "nonce_hex": "",
+   "data_hex": "7ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a539ce52e77c009529be42d76bf08519ae32c75be075099e22b74bd064f98e12a73bc054e97e02972bb044d96df2871ba034c95de2770b9024b94dd266fb8014a93dc256eb7004992db246db6ff4891da236cb5fe4790d9226bb4fd468fd8216ab3fc458ed72069b2fb448dd61f68b1fa438cd51e67b0f9428bd41d66aff8418ad31c65aef74089d21b64adf63f88d11a63acf53e87d01962abf43d",
+   "out_hex": "db31ba826d59d2363a64c1aa56c95b51216fd8a5a9e19e85cdeacd3377dcff31b1612318a065047624755312340157744f469ba372b5ec0ad155d9a98480e42a8213d8da1a6224fb168924b696d658e8204026512842634c60916e9b7f2ce81c00cdaca82ce1b94dd86f9971789ab36657c46ccc3fa74c3449c724c8de82f61c6f49300ec48e106dbdf8b0bb9726d94889686332c53d3bc8c3ad2390ea9ef72eb83bf017ae26be1510369f3b5eb8646d6cc451d150ac0877caba9d85c01213ffc0fa392d75b39c1a"
+  }
+ ]
+}

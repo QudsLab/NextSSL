@@ -1,0 +1,20 @@
+id        = "tmac"
+kind      = "mac"
+category  = "mac"
+family    = "cbc-mac"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "aes", version = "=0.9.4", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://doi.org/10.1007/3-540-36563-X_3 (spec, MIT OR Apache-2.0); no code taken from it.
+# TMAC with AES-128 (Kurosawa, Iwata: two-key CBC-MAC). Spec: https://doi.org/10.1007/3-540-36563-X_3
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32
+tag = 16

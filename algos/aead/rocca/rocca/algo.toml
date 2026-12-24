@@ -1,0 +1,21 @@
+id        = "rocca"
+kind      = "aead"
+category  = "aead"
+family    = "rocca"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "aes", version = "=0.9.4", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://tosc.iacr.org/index.php/ToSC/article/view/8904; https://github.com/ericlagergren/rocca src/rocca.c (spec, MIT OR Apache-2.0); no code taken from it.
+# Rocca (Sakamoto, Liu, Nakano, Kiyomoto, Isobe). Spec: https://tosc.iacr.org/index.php/ToSC/article/view/8904; https://github.com/ericlagergren/rocca src/rocca.c
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32
+nonce = 16
+tag = 16

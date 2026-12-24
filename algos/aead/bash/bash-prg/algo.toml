@@ -1,0 +1,20 @@
+id        = "bash-prg"
+kind      = "aead"
+category  = "aead"
+family    = "bash"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/agievich/bee2", commit = "4341f7a5c300f8e6dc292559e671eb899d831433", license = "Apache-2.0", files = ["src/crypto/bash/bash_f.c", "src/crypto/bash/bash_prg.c", "src/core/blob.c", "src/core/mem.c", "src/core/u64.c", "src/core/word.c", "include/bee2/defs.h", "src/crypto/bash/bash_favx512.c", "src/crypto/bash/bash_favx2.c", "src/crypto/bash/bash_fsse2.c", "src/crypto/bash/bash_fneon.c", "src/crypto/bash/bash_f32.c", "src/crypto/bash/bash_f64.c", "include/bee2/core/mem.h", "include/bee2/core/util.h", "include/bee2/crypto/bash.h", "include/bee2/core/blob.h", "include/bee2/core/word.h", "include/bee2/core/u64.h", "include/bee2/core/u32.h", "include/bee2/core/safe.h", "include/bee2/core/u16.h", "LICENSE"] }
+# bash-prg authenticated encryption (STB 34.101.77), level 256, capacity 1. Spec: https://apmi.bsu.by/assets/files/std/bash-spec241.pdf
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32
+nonce = 16
+tag = 32

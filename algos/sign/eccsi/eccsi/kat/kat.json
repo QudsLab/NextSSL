@@ -1,5 +1,15 @@
 {
  "algorithm": "eccsi",
- "vectors": [],
- "note": "no vectors replayed by the registry"
+ "source": "RFC 6507 Appendix A",
+ "independence": "RFC test vectors",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "rfc6507-a",
+   "pk_hex": "50d4670bde75244f28d2838a0d25558a7a72686d4522d4c8273fb6442aebfa93dbdd37551afd263b5dfd617f3960c65a8c298850ff99f20366dce7d4367217f4",
+   "ctx_hex": "323031312d30320074656c3a2b34343737303039303031323300",
+   "msg_hex": "6d65737361676500",
+   "sig_hex": "269d4c8fdeb66a74e4ef8c0d5dcc597ddfe6029c2affc4936008cd2cc1045d81e09b528d0ef8d6df1aa3ecbf80110cfcec9fc68252cebb679f4134846940ccfd04758a142779be89e829e71984cb40ef758cc4ad775fc5b9a3e1c8ed52f6fa36d9a79d247692f4eda3a6bdab77d6aa6474a464ae4934663c5265ba7018ba091f79"
+  }
+ ]
 }

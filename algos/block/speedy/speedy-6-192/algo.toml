@@ -1,0 +1,18 @@
+id        = "speedy-6-192"
+kind      = "blockcipher"
+category  = "block"
+family    = "speedy"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/antonuxii/Crypto-Benchmark", commit = "6c562ac5f1cfd1d13b75c03f3e72b5aab3d82137", license = "NOASSERTION", files = ["SPEEDY.c"] }
+# SPEEDY-6-192 (CHES 2021), 192-bit block, 192-bit key, 6 rounds. Spec: https://eprint.iacr.org/2021/612
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 24
+block = 24

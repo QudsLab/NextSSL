@@ -1,0 +1,61 @@
+{
+ "algorithm": "eap-fast-tprf",
+ "vectors": [
+  {
+   "id": "RFC 4851 Appendix B.1 master_secret (hostap crypto_module_tests.c)",
+   "key_hex": "0b97390f37517809811efd9c6e65942b632ce953893808ba360b037cd185e414",
+   "salt_hex": "3ffb11c46cbfa57a5440dae822d311d3f76de41dd933e5937097eba9b366f42a000000026a66432a8d14432cec582d2fc79c3364ba04ad3a5254d6a579ad1e00",
+   "info_hex": "50414320746f206d617374657220736563726574206c6162656c2068617368",
+   "out_hex": "4a1a512c0160bc023ccfbc833f03bc6488c1312f0ba9a27716a8d8e8bdc9d229384b7a85be164d2733d5247987b1c5a2"
+  },
+  {
+   "id": "RFC 4851 Appendix B.2 IMCK (hostap crypto_module_tests.c)",
+   "key_hex": "d64b7d7217592805aff9b7ff666da1968f0b5e06467a448464c1c80c96440998ff92a8b4c6422871",
+   "salt_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+   "info_hex": "496e6e6572204d6574686f647320436f6d706f756e64204b657973",
+   "out_hex": "16153c3f2155efd97f34aec81a4e66804cc376f28aa96f96c2545f8cab6502e118407b56beeaa7c5765d8f0bc507c6b904d06956728b6bb815ec577b"
+  },
+  {
+   "id": "RFC 4851 Appendix B.2 MSK (hostap crypto_module_tests.c)",
+   "key_hex": "16153c3f2155efd97f34aec81a4e66804cc376f28aa96f96c2545f8cab6502e118407b56beeaa7c5",
+   "salt_hex": "",
+   "info_hex": "53657373696f6e204b65792047656e65726174696e672046756e6374696f6e",
+   "out_hex": "4d83a9be6f8a74ed6a02660a634d2c33c2da6015c6370451903863da543e14b92799181e07bf0f5a5e3c3293808c6c4967ed24fe4540a0595e37c2e9d05d0ae3"
+  },
+  {
+   "id": "RFC 4851 Appendix B.2 EMSK (hostap crypto_module_tests.c)",
+   "key_hex": "16153c3f2155efd97f34aec81a4e66804cc376f28aa96f96c2545f8cab6502e118407b56beeaa7c5",
+   "salt_hex": "",
+   "info_hex": "457874656e6465642053657373696f6e204b65792047656e65726174696e672046756e6374696f6e",
+   "out_hex": "3ad4abdb76b27f3bea322c2b74f42855ef2dba78c9572f0d06cd517c209398a976ea7021d70e255497edb28af6edfd0a2ae7a15890105044b38285db0614d2f9"
+  },
+  {
+   "id": "computed with Python hmac/hashlib from RFC 4851 section 5.5",
+   "key_hex": "616263",
+   "salt_hex": "64617461",
+   "info_hex": "4b44462074657374",
+   "out_hex": "82086d5ad230041d22e86c73eb69de625ffee99d0da48b3361d1763ca81f4201"
+  },
+  {
+   "id": "computed with Python hmac/hashlib from RFC 4851 section 5.5",
+   "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "salt_hex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b",
+   "info_hex": "5061697277697365206b657920657870616e73696f6e",
+   "out_hex": "da78c8e44ba27c5cecdc329534f9e4300f17419b0b6cde2e3008907c353774860acf2f6047f6be219cc40e9846055f39"
+  },
+  {
+   "id": "computed with Python hmac/hashlib from RFC 4851 section 5.5",
+   "key_hex": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+   "salt_hex": "010203",
+   "info_hex": "46542d5231",
+   "out_hex": "88183fba39259bd1b68b7aa9bbaffff74ab34346781e9415b65b27948452db1304a357371bdc34b019c5b24c4b9f41bdef575ecace362d582501c4825f1b9d0b17c6f0744fb6dcf2c09e088fd0fa40a3c32ce0c1fc0af0c3ff30d1993f1092776142bfdf"
+  },
+  {
+   "id": "computed with Python hmac/hashlib from RFC 4851 section 5.5",
+   "key_hex": "6b",
+   "salt_hex": "",
+   "info_hex": "",
+   "out_hex": "b6"
+  }
+ ]
+}

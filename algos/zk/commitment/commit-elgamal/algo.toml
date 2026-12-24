@@ -1,0 +1,21 @@
+id        = "commit-elgamal"
+kind      = "zk"
+category  = "zk"
+family    = "commitment"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+# ElGamal commitment over ristretto255. Arithmetic: the crate above; the scheme steps follow cryptobiu/libscapi commit
+# 1f70a8854850, CommitmentSchemeElGamal. Spec: T. ElGamal (1985) used as a commitment, see O. Goldreich: Foundations of
+# Cryptography. Group: ristretto255, hash: SHA-512. Interface: the statement is the message, the witness is empty,
+# `prove` returns the commitment followed by the opening, and `verify` opens it. Perfectly binding, computationally
+# hiding.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

@@ -1,0 +1,104 @@
+{
+ "algorithm": "tdes-key-wrap",
+ "source": "published-0: RFC 3217 section 3.4; the others: Python version over pycryptodome; outputs of a Python version over hashlib/hmac and the cryptography package for fixed inputs",
+ "independence": "published-*: published-0: RFC 3217 section 3.4; the others: Python version over pycryptodome; reference-*: a Python version over hashlib/hmac and the cryptography package, separate from the code under test",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "key_hex": "255e0d1c07b646dfb3134cc843ba8aa71f025b7c0838251f",
+   "nonce_hex": "5dd4cbfc96f5453b",
+   "aad_hex": "",
+   "pt_hex": "2923bf85e06dd6ae529149f1f1bae9eab3a7da3d860d3e98",
+   "ct_hex": "690107618ef092b3b48ca1796b234ae9fa33ebb4159604037db5d6a84eb3aac2768c632775a467d4"
+  },
+  {
+   "id": "published-1",
+   "key_hex": "010e1a2934434f5d687683919dabb6c4d0dfeaf804131f2c",
+   "nonce_hex": "01080f161d242b32",
+   "aad_hex": "",
+   "pt_hex": "04203e5b7994b3ceec082643617c9bb6d5f10e2a4964839e",
+   "ct_hex": "4fe920b34bee906ffed281a49541199e333f6dd550c856f49aba678b8631bf5228e73fd00b647555"
+  },
+  {
+   "id": "published-2",
+   "key_hex": "020e1c293743515d6b7685919eabb9c4d3dfecf80713202c",
+   "nonce_hex": "020910171e252c33",
+   "aad_hex": "",
+   "pt_hex": "04233e5d7997b3d0ec0b2645617f9bb9d5f20e2c496783a1",
+   "ct_hex": "ef1c089022186ad607d92db13e477f7e81176806f52c85fe3766dfe00d1e0b19817304394f0b46c7"
+  },
+  {
+   "id": "published-3",
+   "key_hex": "02101c2a3745515e6b7985929eadb9c7d3e0ecfb0715202f",
+   "nonce_hex": "030a11181f262d34",
+   "aad_hex": "",
+   "pt_hex": "0723405d7a97b5d0ef0b2945627f9db9d6f2102c4a6785a1",
+   "ct_hex": "55c6882c6e04957d1d855db931e1f8bc31e933055402e91b1e0324c01e39fb160364e9b2bff7b2a3"
+  },
+  {
+   "id": "published-4",
+   "key_hex": "04101f2a3845525e6d798692a1adbac7d5e0effb0815232f",
+   "nonce_hex": "040b121920272e35",
+   "aad_hex": "",
+   "pt_hex": "0725405e7a98b5d3ef0d294662809dbad6f4102f4a6885a2",
+   "ct_hex": "1389f4cf059cf0b21c0ea56c25a8a3f379b1cf3bbe0d378fd154b61a1a3b199eb65986427731229b"
+  },
+  {
+   "id": "published-5",
+   "key_hex": "04131f2c384652616d7a8694a1aebac8d5e3effd08162331",
+   "nonce_hex": "050c131a21282f36",
+   "aad_hex": "",
+   "pt_hex": "0825435e7c98b6d3f10d2a4664809ebad9f4132f4c6886a2",
+   "ct_hex": "e9f9d1b1892e3be62ff313182c70733e8e8239b6eaab57927ef610c3d3f161349d61c3036bc0c87a"
+  },
+  {
+   "id": "published-6",
+   "key_hex": "0713202c3b4654616e7a8994a2aebcc8d6e3f1fd0b162531",
+   "nonce_hex": "060d141b22293037",
+   "aad_hex": "",
+   "pt_hex": "082643617c9bb6d5f10e2a4964839ebcd9f713314c6b86a4",
+   "ct_hex": "a0d124a4bc0b2311e9e3bbab0500f6e0cc8112ddc02eaf60806b633556264cb822c17b5f8177d481"
+  },
+  {
+   "id": "published-7",
+   "key_hex": "0715202f3b4954626e7c8997a2b0bccbd6e5f1fe0b192532",
+   "nonce_hex": "070e151c232a3138",
+   "aad_hex": "",
+   "pt_hex": "0b2645617f9bb9d5f20e2c496783a1bcdaf715314f6b89a4",
+   "ct_hex": "9878870dbd8d7307b8a5422fd17f278ff6523f611770f13af2e652e42f2dc26f145c98e1a38299b1"
+  },
+  {
+   "id": "published-8",
+   "key_hex": "0815232f3d495762707c8a97a4b0bfcbd9e5f2fe0d192632",
+   "nonce_hex": "080f161d242b3239",
+   "aad_hex": "",
+   "pt_hex": "0b2945627f9db9d6f2102c4a6785a1bfdaf815324f6d89a7",
+   "ct_hex": "5a86f2a4b87071221a96aa99ef5f6f09e9b37dbd5e8c402e0f155e61f1bcc4c220c86733fd9a44b3"
+  },
+  {
+   "id": "published-9",
+   "key_hex": "081623313d4a5764707f8a98a4b3bfcdd9e6f2010d1a2634",
+   "nonce_hex": "0910171e252c333a",
+   "aad_hex": "",
+   "pt_hex": "0d294662809dbad6f4102f4a6885a2bfdcf81632516d8aa7",
+   "ct_hex": "c5ab45171d65847872de0ef6cfc3fb2c6beed757e13abb6dd213d4ae2bfa6ad8ad3c39578049714e"
+  },
+  {
+   "id": "published-10",
+   "key_hex": "0b1625313e4a5864737f8c98a7b3c1cddae6f4010e1a2934",
+   "nonce_hex": "0a11181f262d343b",
+   "aad_hex": "",
+   "pt_hex": "0d2a4664809ebad9f4132f4c6886a2c1dcfb1634516e8aa8",
+   "ct_hex": "10c8d5e75b88cbaf6ccde9a6b1cc162691ca582c4b3213ed0e194032616d7525a0c53fd11116f7af"
+  },
+  {
+   "id": "published-11",
+   "key_hex": "0b1925323e4c586773808c9ba7b5c1cedae9f4020e1c2937",
+   "nonce_hex": "0b121920272e353c",
+   "aad_hex": "",
+   "pt_hex": "0e2a4964839ebcd9f713314c6b86a4c1dffb1934526e8ca8",
+   "ct_hex": "2a197d0faaf658002df30757599bd1584d98f175d1b3499de60abbed554b9c337b48dfe1a4c332d1"
+  }
+ ]
+}

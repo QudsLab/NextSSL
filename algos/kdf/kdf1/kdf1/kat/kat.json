@@ -1,5 +1,148 @@
 {
  "algorithm": "kdf1",
- "vectors": [],
- "note": "independent vectors not fetched yet"
+ "source": "Python hashlib: Hash(Z || P) for every supported hash (tools outside the repo); the published Botan/P1363 vectors use SHA-1, which this build does not include",
+ "independence": "reference-*: independent implementation, not published vectors",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "params": {
+    "hash": "sha256"
+   },
+   "key_hex": "f286387072f85683a9a7df924990dc7b9e2662324f3bc4d7d63fad50036bd0b886ecf899b39671d89dfa1e3f2cf1ddefdb6499bf027e04f3dca3ef40c7aa9eb6672aa077f27dcc2bcf3614ef6713da077ab2458e",
+   "salt_hex": "",
+   "info_hex": "",
+   "out_hex": "40675b2cade8649ff8cc5d9f6d9648ddfc7a1aeec99d376f8e6a67bdae11afb2"
+  },
+  {
+   "id": "reference-1",
+   "params": {
+    "hash": "sha256"
+   },
+   "key_hex": "c1dc35355de5836ac8b11918b4cfc3060980a1a7cc11c715bad844f3d863",
+   "salt_hex": "",
+   "info_hex": "",
+   "out_hex": "33d3fe44cd9c4abb3a8d58c3e45b4219cb23189f70aead531679b98dfe77c69f"
+  },
+  {
+   "id": "reference-2",
+   "params": {
+    "hash": "sha224"
+   },
+   "key_hex": "5dce5222065f7a856915fca2ea7f0d0ea1ad96bfa7cbf333e0ec9fa7a75731d61138b708e4f4a3d1804d5a529fb20c34c2a88f6ccc562aae",
+   "salt_hex": "dcbc2df621554b713fe2d3ae23601472acc7cf96",
+   "info_hex": "",
+   "out_hex": "8fddad697533dfbf98eab57a33af5feb8f97391718e6f01c0865db8d"
+  },
+  {
+   "id": "reference-3",
+   "params": {
+    "hash": "sha224"
+   },
+   "key_hex": "2457748d",
+   "salt_hex": "",
+   "info_hex": "",
+   "out_hex": "3525ec9a9150f02b4f39779fd0b3107952d6e5d8c8a6c9b468e8f667"
+  },
+  {
+   "id": "reference-4",
+   "params": {
+    "hash": "sha384"
+   },
+   "key_hex": "78df32aa8c7a22e2fbc22e2b1a492ac173d03859e5d0595de9f29a0ca559badb2a93281e79dfb58d25a9fa5fce3e4e5f85337d83264a0daf18f62b656363f190bafae6ad8696de352b81be212faba9b6",
+   "salt_hex": "d7404f67726cac7a62429948957e532cc172ce58",
+   "info_hex": "",
+   "out_hex": "ae2c1122f9afca0a8344dc075876cfe0e9039c0457aa8ecd2cf63fa69dcb90d5f15dad0d3bb79174d6dda2f6a60f7133"
+  },
+  {
+   "id": "reference-5",
+   "params": {
+    "hash": "sha384"
+   },
+   "key_hex": "ba344639769fc2f75d9cc7074aa145b399fef98a20d92310c24dcaa5",
+   "salt_hex": "c373a40727cfb2d16c0dbfe73c90ea3d76d2ea17",
+   "info_hex": "",
+   "out_hex": "35d551e653ad9d6c5d0d4feec6386efd74372250aad3f5215aeeed4f649b66714bf1ba43f416572322267dbb125d187f"
+  },
+  {
+   "id": "reference-6",
+   "params": {
+    "hash": "sha512"
+   },
+   "key_hex": "7a831c7ac34d3752a0cd72",
+   "salt_hex": "",
+   "info_hex": "",
+   "out_hex": "30c4a23092cbd5a6a96e03d4778b2815e1e2e91381ea7bc997ffaf5a2cf776e9b8b9272305ebf6e38f0884f48ba7912ed65a48407b657331e315c4a2de746541"
+  },
+  {
+   "id": "reference-7",
+   "params": {
+    "hash": "sha512"
+   },
+   "key_hex": "6b824a1b1822605d0870fd6636edd6cc96dcd4832fd8c908f9d0faf992a7871932bf48d5f317bf703df198196f385e9d318027450b25bc121fd78692d228a21071eebc",
+   "salt_hex": "f84b45b36dc20b91309c59646160cd8e012c0f58",
+   "info_hex": "",
+   "out_hex": "e37a19c639761524486614129b8ea5d25bf10554e9be849ae3a77789633cf052e850f5012e18fa060e2470a0e25b886b29e6c16c60b3f813edc4c30ee8083e65"
+  },
+  {
+   "id": "reference-8",
+   "params": {
+    "hash": "sha3-256"
+   },
+   "key_hex": "961a92e03e257e7f6b34eba507a1737fc370618ad1c46476e6",
+   "salt_hex": "23ef1830d7b42b94f5d38d2898ecf4471b3e8068",
+   "info_hex": "",
+   "out_hex": "447042ba4c3d075979d7c3d2adcd44fdde95f9c9467f8a2a860b8cb4c87e6c20"
+  },
+  {
+   "id": "reference-9",
+   "params": {
+    "hash": "sha3-256"
+   },
+   "key_hex": "ea59d900975ef3b8179a1fb872907532cec43e7fcaf845e6c8991c02bd8bfb245a6b1e0866d57bbd7c56d5d4d26f3c4085cb38256cd8107327aaa2246be788d2d052596701a9fffc6409c2ef",
+   "salt_hex": "e295d5e3b50c105ebd24066a70005859c3e89125",
+   "info_hex": "",
+   "out_hex": "34a5fa532b05629161655ae640be7f4f1bd00d54ae120abb2532db2b8e263761"
+  },
+  {
+   "id": "reference-10",
+   "params": {
+    "hash": "sha3-384"
+   },
+   "key_hex": "bf877ff70e381695fb6773ac934c9eb280fef86ddf0af4dc5ff8a816264c75285b78cc7bb166c1852e9c0c35d263cbbba1399b0222f9",
+   "salt_hex": "",
+   "info_hex": "",
+   "out_hex": "b1bd4938d53f7d7955fee2330de72ca55b5f8a3ff8baafbb69d3d68219cbc9aae4907928dff45b19928339092a094f44"
+  },
+  {
+   "id": "reference-11",
+   "params": {
+    "hash": "sha3-384"
+   },
+   "key_hex": "89cb305ccfe84ec4214ebc89734fdd66c04129ed1d8119bcc0cf30a08736b0e4d29228fba27d3727d68b18e2ea2055dab3d19c6cb6c38ccbc11c394f433395d7a47831bb5a",
+   "salt_hex": "",
+   "info_hex": "",
+   "out_hex": "92273150dc14f3664a2b12dac043bae13948ea305f12b67ef9427ee580b97cc9af00494b36a9c8d067aa39bfb5a5f255"
+  },
+  {
+   "id": "reference-12",
+   "params": {
+    "hash": "sha3-512"
+   },
+   "key_hex": "f781663ff0b6f2c2f3316348b132af560720e2544df13f812dc49e936119a8a939b40c82c57020402f9b3a5685cedf6e65476213d9",
+   "salt_hex": "dbc1dd81f0cb794732892780b1a916fd2833dd4c",
+   "info_hex": "",
+   "out_hex": "b3f4d5b0ee8896ffa324a2652d3b41367479ae2f362ccf5a5c581a66293d1da3d6b040cd67a2f8646464c4f7845c5b4005a3edd83202c4a0343c6571306cd3f3"
+  },
+  {
+   "id": "reference-13",
+   "params": {
+    "hash": "sha3-512"
+   },
+   "key_hex": "9c659c78bc1df22d5ef1cd8d8fe22b085b7bae25538e52e56ee56f2a26bf43866f1138",
+   "salt_hex": "aaf248438f05b07b8b8ca5098f7fc8c3d7443625",
+   "info_hex": "",
+   "out_hex": "97983cb68e935bd59eff54a467b5a82e82a8c887ab81aabc559da8d74c30e130660fa671cfe5194a51a5f1ead274974bddd4200e5f69f1dffaad8c5e03aa93b9"
+  }
+ ]
 }

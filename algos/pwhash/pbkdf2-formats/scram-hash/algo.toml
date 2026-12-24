@@ -1,0 +1,26 @@
+id        = "scram-hash"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "pbkdf2-formats"
+aliases   = []
+tier      = "legacy"
+status    = "active"
+standards = ["RFC 5802"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "pbkdf2", version = "=0.13.0", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://foss.heptapod.net/python-libs/passlib (1.7.4, BSD-3-Clause); no code taken from it.
+# SCRAM salted password set `$scram$` (RFC 5802 SaltedPassword for SHA-1, SHA-256 and SHA-512, passlib format). Rust glue over published primitives; the string format follows the upstream named above.
+
+[params.rounds]
+type     = "u32"
+min      = 1
+max      = 16777216
+default  = 100000
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+salt = { min = 8, max = 64 }
+out = { min = 180, max = 290 }

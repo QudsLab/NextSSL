@@ -1,0 +1,20 @@
+id        = "blum-micali"
+kind      = "prng"
+category  = "prng"
+family    = "number-theoretic"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# Blum-Micali generator. Arithmetic: the crate above; the scheme steps follow the paper. Spec: M. Blum, S. Micali: How
+# to generate cryptographically strong sequences of pseudorandom bits (SIAM J. Comput. 1984).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+seed = { min = 32, max = 256 }
+out = { min = 1, max = 1024 }

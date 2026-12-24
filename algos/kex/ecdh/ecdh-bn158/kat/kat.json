@@ -1,0 +1,40 @@
+{
+ "algorithm": "ecdh-bn158",
+ "source": "outputs of a separate Python implementation (affine formulas) for fixed inputs",
+ "independence": "reference-*: Python integers and affine addition, separate from ark-ec",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "seed_hex": "29f0950330dfa9fe598a796b7669df97d465cdfef3a9fd94d716a6512891e63cb4d8fc86",
+   "sk_hex": "1f07181283a4d94fc21886e6e49d7dfc1c45a701",
+   "pk_hex": "041b57d34c6fa7141a435811c3c7c3071dcb66b306154c540f987d62c286b1656f3e5b344c6be862d5",
+   "peer_pk_hex": "042088560aa412d54bd68042596e10a3685ff87daa1bfceca6784a0de5fc9c66354958f919e3d21cf9",
+   "ss_hex": "113261587703b08f37e86ccf363c91eb3c3e64c8"
+  },
+  {
+   "id": "reference-1",
+   "seed_hex": "407a7e079b16928eb276dfeb211652b126778b7e9b276ee3e1a7a739ca26e91b4701aecd",
+   "sk_hex": "015bc6fb555e331c921ac3ee14e418741dcbc8f8",
+   "pk_hex": "0417b8a9a22f6b78da0969e921faf872303eafe2f01a0fc059d79be1eaff39c1b13cd22152f39b64c8",
+   "peer_pk_hex": "0423947822cbe16d4540817bb442ada6c26330921a1014d3b5ff4a6210933e227a080cd30c394377fe",
+   "ss_hex": "04cff599e34425ac82acac93c3caee8f9c4a2a7b"
+  },
+  {
+   "id": "reference-2",
+   "seed_hex": "dc9fe8da19a817e99afdfd8be1bebca2866e2c11b440055091ec0c13416e81f36ad3b8e8",
+   "sk_hex": "183d10a99a2ff8607fa0c1a5ea996a749c7e973e",
+   "pk_hex": "041d81e4656393b39e21241ede404d5fd27cd86b460385260b5aeb345d8338fe9f8676bd292b0bc951",
+   "peer_pk_hex": "041e3f956dd36e02d9fe8adb30f5f9f47aea0ea32a18ffb4277ec74c6cfc97cdbf31e515d10bb812b9",
+   "ss_hex": "051db092d7cb21026c37bba165fdeaa4fd3e46dd"
+  },
+  {
+   "id": "reference-3",
+   "seed_hex": "0000000000000000000000000000000024240d8241d5445106c7e3f07e0010842000000c",
+   "sk_hex": "24240d8241d5445106c7e3f07e0010842000000c",
+   "pk_hex": "0424240d8241d5445106c8442084001384e000001224240d8241d5445106c8442084001384e000000f",
+   "peer_pk_hex": "041c307d23deba03dcba5dd90aef08db3e86a5933a075f37aa7971c0cab4d1668ee82032f53b6ae881",
+   "ss_hex": "1c307d23deba03dcba5dd90aef08db3e86a5933a"
+  }
+ ]
+}

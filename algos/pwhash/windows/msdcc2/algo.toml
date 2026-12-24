@@ -1,0 +1,20 @@
+id        = "msdcc2"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "windows"
+aliases   = []
+tier      = "legacy"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "pbkdf2", version = "=0.13.0", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://foss.heptapod.net/python-libs/passlib (1.7.4, BSD-3-Clause); no code taken from it.
+# Microsoft Domain Cached Credentials v2 (MS-Cache v2: PBKDF2-HMAC-SHA1, 10240 rounds, over DCC1). Rust glue over published primitives; the string format follows the upstream named above.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+salt = { min = 1, max = 128 }
+out = { min = 46, max = 173 }

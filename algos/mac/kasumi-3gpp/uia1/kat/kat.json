@@ -1,0 +1,20 @@
+{
+ "algorithm": "uia1",
+ "replay": "registry",
+ "source": "CryptoMobile test/test_CM.py at 0857cbbf140c05c54688bdb2076c25eb8f3ddb89 (3GPP/ETSI SAGE implementors test data)",
+ "independence": "same-source (the test sets accompany the extracted ETSI code)",
+ "vectors": [
+  {
+   "id": "CryptoMobile test_CM.py kasumi_F9_testset_4",
+   "key_hex": "c736c6aab22bfff91e2698d2e22ad57e",
+   "msg_hex": "14793e410397e8fd01d0a7d463df9fb2b278833fa02e235aa172bd970c1473e12907fb648b6599aaa0b24a038665422b20a499276a50427009",
+   "tag_hex": "dd7dfadd"
+  },
+  {
+   "id": "CryptoMobile test_CM.py kasumi_F9_testset_5",
+   "key_hex": "f4ebec69e73eaf2eb2cf6af4b3120ffd",
+   "msg_hex": "296f393c6b2277370110bfff839e0c71658dbb2d1707e145724f41c16f48bf403c3b18e38fd5d1663b6f6d900193e3cea8bb4f1b4f5be822032232a78d7d75238d5e6daecd3b4322cf59bc7ea84ab18811b5bfb7bc553f4fe44478ce287a14879990d18d12ca79d2c855149021cd5ce8ca0371ca04fcce143e3d7cfee94585b5885cac46068b",
+   "tag_hex": "c383839d"
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "algorithm": "bigcrypt",
+ "source": "published vectors: known_correct_hashes of the passlib 1.7.4 test suite; reference: passlib 1.7.4 with random input",
+ "independence": "published-*: from the named source; reference-*: independent implementation",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "op": "pw_verify",
+   "password_hex": "70617373706872617365",
+   "salt_hex": "7169",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "qiyh4XPJGsOZ2MEAyLkfWqeQ"
+  },
+  {
+   "id": "published-1",
+   "op": "pw_verify",
+   "password_hex": "546869732069732076657279206c6f6e6720706173737764",
+   "salt_hex": "6638",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "f8.SVpL2fvwjkAnxn8/rgTkwvrif6bjYB5c"
+  },
+  {
+   "id": "reference-0",
+   "op": "pw_verify",
+   "password_hex": "4846",
+   "salt_hex": "6664",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "fd5DciTmAe/eM"
+  },
+  {
+   "id": "reference-1",
+   "op": "pw_verify",
+   "password_hex": "645a7a6542",
+   "salt_hex": "5647",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "VG/P2f.0Oqb7k"
+  },
+  {
+   "id": "reference-2",
+   "op": "pw_verify",
+   "password_hex": "55",
+   "salt_hex": "5831",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "X1ONGAaGjnij."
+  },
+  {
+   "id": "reference-3",
+   "op": "pw_verify",
+   "password_hex": "7151336a2e717a4559712d7574213f626145623872312b3e6141773d73724b246b63453d572e59",
+   "salt_hex": "4148",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "AH57R6NMBac66obv6A4Ej9SsSgD5q0PWmhAc0PTPJ0geJIfqL2MIHCFds"
+  },
+  {
+   "id": "reference-4",
+   "op": "pw_verify",
+   "password_hex": "704324797959335855776b5278415a346a75732a2b39696e7079687a433a4221",
+   "salt_hex": "3071",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "0qQDc9UPRpdWoOYGWmlKiCOkEmJcJotVjj2m1j5jw6wXHc"
+  },
+  {
+   "id": "reference-5",
+   "op": "pw_verify",
+   "password_hex": "47746d646d4b447a54692d3a76733b4c59636b6e32256255582d26712e5933645747384d777866563c554c3c2d",
+   "salt_hex": "544d",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "TMsy3A7D1XZK2IAt.KQrSeTAY0X61et6FE6OldAKA1GFSM/ep5RtTAsVEeLcKu.GBCso"
+  },
+  {
+   "id": "reference-6",
+   "op": "pw_verify",
+   "password_hex": "745740",
+   "salt_hex": "4e4b",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "NKoDJ.iY4cHVI"
+  },
+  {
+   "id": "reference-7",
+   "op": "pw_verify",
+   "password_hex": "3268407a6c5336697a3a6a56535034",
+   "salt_hex": "7732",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "w2v68nQZTwSvIyRGnwYRe3b."
+  },
+  {
+   "id": "reference-8",
+   "op": "pw_verify",
+   "password_hex": "483151564a70477a66423d682637685976667a6226785534795345656e6635507a6545356e3b6a40",
+   "salt_hex": "774b",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "wKbcmUTBsaJ2ETkACHVHkowgvBKTywBd9DUgHpZ25GaUegQzAIwcYnEEM"
+  },
+  {
+   "id": "reference-9",
+   "op": "pw_verify",
+   "password_hex": "3c743a4046792a793c3f7262243472266b2b58342b525964726a32306835726e3d352b75544f4236732a525577",
+   "salt_hex": "7736",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "w6ZN9w36beqVIkrgMYLk6XJk2Ins9f4XPis6L1sAekS6gYOyYnJEfVPNUBbPpR5Cf0Nw"
+  },
+  {
+   "id": "reference-10",
+   "op": "pw_verify",
+   "password_hex": "6d3d2133493969533669643e457059423f592666794b756c4e6f2d55246d79503545216647653a30793c70562a782e55",
+   "salt_hex": "2f73",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "/sbWaWNEeprRIMzqUpJaIhRw30pu7wO82kUA.UwouSVmskBwRgWw4rikMojNH/Ap0rfE"
+  },
+  {
+   "id": "reference-11",
+   "op": "pw_verify",
+   "password_hex": "4d2b6c512b324d616447716b2155494c2a4b3379443b7a504c56253a6b354b4635",
+   "salt_hex": "3463",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "4cx93WO7m2OjoA34V127NmkEH1ugY4rbk.whOMhgtfTxFcb6k141sXNx2"
+  }
+ ]
+}

@@ -1,5 +1,57 @@
 {
  "algorithm": "gost28147-89-cryptopro-b",
- "vectors": [],
- "note": "no vectors in the gost-engine tree for gostcrypt with this substitution block (tests use OpenSSL EVP); never invented"
+ "source": "gost-engine test_gost2814789.c at af2b7e69e855572202420ffc36bae06ccd70796b; single-block values derived from its ECB/CFB vectors",
+ "independence": "independent (vectors computed by CryptoPro CSP and other implementations, per the comment on each test case)",
+ "gen": "gost_kat_gen.py",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "tcs[7] testcfb2 (Calculated by libcapi10, CryptoPro CSP 3.6R2, Mac OSX): CFB block 0, E(K, previous) = C xor P",
+   "key_hex": "480c741b026b55d5b66dd71d4048056b6deb3c290f848023ee0d4777e3fe61c9",
+   "pt_hex": "1f3f821e0dd81e22",
+   "ct_hex": "af5a3b155acafd1f"
+  },
+  {
+   "id": "tcs[7] testcfb2 (Calculated by libcapi10, CryptoPro CSP 3.6R2, Mac OSX): CFB block 1, E(K, previous) = C xor P",
+   "key_hex": "480c741b026b55d5b66dd71d4048056b6deb3c290f848023ee0d4777e3fe61c9",
+   "pt_hex": "23c67f20a12358bc",
+   "ct_hex": "dbabf37784df185f"
+  },
+  {
+   "id": "tcs[7] testcfb2 (Calculated by libcapi10, CryptoPro CSP 3.6R2, Mac OSX): CFB block 2, E(K, previous) = C xor P",
+   "key_hex": "480c741b026b55d5b66dd71d4048056b6deb3c290f848023ee0d4777e3fe61c9",
+   "pt_hex": "7b05db2115cf9641",
+   "ct_hex": "1533f725dd6ed6e4"
+  },
+  {
+   "id": "tcs[7] testcfb2 (Calculated by libcapi10, CryptoPro CSP 3.6R2, Mac OSX): CFB block 3, E(K, previous) = C xor P",
+   "key_hex": "480c741b026b55d5b66dd71d4048056b6deb3c290f848023ee0d4777e3fe61c9",
+   "pt_hex": "c788ef765c49db42",
+   "ct_hex": "d7aaf6303c3f4300"
+  },
+  {
+   "id": "tcs[7] testcfb2 (Calculated by libcapi10, CryptoPro CSP 3.6R2, Mac OSX): CFB block 4, E(K, previous) = C xor P",
+   "key_hex": "480c741b026b55d5b66dd71d4048056b6deb3c290f848023ee0d4777e3fe61c9",
+   "pt_hex": "bff3c0f5bd5dd98e",
+   "ct_hex": "d26d058b4dea9450"
+  },
+  {
+   "id": "tcs[7] testcfb2 (Calculated by libcapi10, CryptoPro CSP 3.6R2, Mac OSX): CFB block 5, E(K, previous) = C xor P",
+   "key_hex": "480c741b026b55d5b66dd71d4048056b6deb3c290f848023ee0d4777e3fe61c9",
+   "pt_hex": "af3df4e4da88bdbc",
+   "ct_hex": "c70c957aa59b5388"
+  },
+  {
+   "id": "tcs[7] testcfb2 (Calculated by libcapi10, CryptoPro CSP 3.6R2, Mac OSX): CFB block 6, E(K, previous) = C xor P",
+   "key_hex": "480c741b026b55d5b66dd71d4048056b6deb3c290f848023ee0d4777e3fe61c9",
+   "pt_hex": "475d7607c95f541d",
+   "ct_hex": "35097d9aa1fbd897"
+  },
+  {
+   "id": "tcs[7] testcfb2 (Calculated by libcapi10, CryptoPro CSP 3.6R2, Mac OSX): CFB block 7, E(K, previous) = C xor P",
+   "key_hex": "480c741b026b55d5b66dd71d4048056b6deb3c290f848023ee0d4777e3fe61c9",
+   "pt_hex": "1d6aa12e18d66084",
+   "ct_hex": "b31d826b79609c6f"
+  }
+ ]
 }

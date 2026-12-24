@@ -1,0 +1,19 @@
+id        = "iclass-cipher"
+kind      = "mac"
+category  = "mac"
+family    = "iclass"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/RfidResearchGroup/proxmark3", commit = "f9fe6af50ea33d1026917cb50974ff9db7463806", license = "GPL-3.0-or-later", files = ["cipher.c", "cipher.h", "LICENSE"] }
+# HID iCLASS cipher used as MAC, 64-bit diversified key, 32-bit tag. Spec: https://www.cs.bham.ac.uk/~garciaf/publications/dismantling.iClass.pdf
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 8
+tag = 4

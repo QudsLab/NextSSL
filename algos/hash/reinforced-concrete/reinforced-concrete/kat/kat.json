@@ -1,0 +1,38 @@
+{
+ "algorithm": "reinforced-concrete",
+ "source": "; outputs of a Python version whose permutation gives the published vector of reinforced_concrete.rs for fixed inputs",
+ "independence": "reference-*: ; reference-*: a Python version whose permutation gives the published vector of reinforced_concrete.rs, separate from the code under test",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "msg_hex": "08e9dc468133287637ebdcd9e87a1613e443df789558867f5ba91faf7a0242040967d0cae6f4590b9a164106cf6a659eb4862b21fb97d43588561712e8e5216a",
+   "out_hex": "2ba42908029cc6fdc50c4f736f6ef5fa463e8259623ad3142105e0cd588bff37"
+  },
+  {
+   "id": "reference-1",
+   "msg_hex": "078bfae2414c343c1027c4d1c386bbc4cd613e30d8f16adf91b7584a2265b1f50d6fe64bc9e9c616612e7696a6cecc1b78e510617311d8a3c2ce6f447ed4d57b",
+   "out_hex": "06e10abdd4c3228f96ab068e5f08e4f38cf4fe01c339ffaf9479643fde38bffe"
+  },
+  {
+   "id": "reference-2",
+   "msg_hex": "171b90cd15ba2bdd177219d30e7a269fd95bafc8f2a4d27bdcf4bb99f4bea9731019f0d64ee207f8da94e3e8ab73738fcf1822ffbc6887782b491044d5e34124",
+   "out_hex": "21966575a463ee4ce34252499b6c33c79c45cabcf47b908d11dca5d611a3674c"
+  },
+  {
+   "id": "reference-3",
+   "msg_hex": "1e56e4a79a9a80fdea7b5bf55eb561a4216363698b529b4a97b750923ceb3ffd1e07e716d6645fa9e8a8529f035efa259b08923d10c67fd994b2b8fda02f34a6",
+   "out_hex": "15668c767b4c59e8e783b3a56ed8ffb50dc60194658c3429a8374cdeb919d4d2"
+  },
+  {
+   "id": "reference-4",
+   "msg_hex": "05c433d427ac435a7a97c643656412a9b8a1abcd1a6916c74da4f9fc3c6da5d701a4149aed6f0b09f165c8ce36e2f24b43000de01b2ed40ed3addccb2c33be0a",
+   "out_hex": "20b96e9b1bc5f85344d75c5909f65e44c71d0689d88ee53fbf5dc6428e31aa27"
+  },
+  {
+   "id": "reference-5",
+   "msg_hex": "17cb765f1cfb10f62827688de6a16a3b0d464138a62332553fc1ea36f17fd3740ff508d692edcf451a1afe878b33e968617959ce3f1f65a8de5271007814e8a2",
+   "out_hex": "2974d9eba15089fb7bbde393e4d5e5da4f1f2f5a230024e479c94ee22c347b43"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+id        = "pomaranch-v3"
+kind      = "streamcipher"
+category  = "stream"
+family    = "pomaranch"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://www.ecrypt.eu.org/stream/p3ciphers/pomaranch/pomaranch_p3source.zip", sha256 = "2cf269797a03e8f84d5dd4fef23b5613f9f86e106fd664f73e557d53566931a8", license = "NOASSERTION", files = ["Implem_v3.cpp"] }
+# Pomaranch version 3 (eSTREAM phase 3), 128-bit key, 160-bit IV. Spec: https://www.ecrypt.eu.org/stream/pomaranchp3.html
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 20

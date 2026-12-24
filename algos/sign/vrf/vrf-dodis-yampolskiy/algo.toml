@@ -1,0 +1,25 @@
+id        = "vrf-dodis-yampolskiy"
+kind      = "sign"
+category  = "sign"
+family    = "vrf"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# Dodis-Yampolskiy verifiable random function (PKC 2005). Arithmetic: the crate above; the scheme steps follow
+# JHUISI/charm commit bf613cc70f9d, charm/schemes/pk_vrf.py. Spec: Y. Dodis, A. Yampolskiy: A verifiable random function
+# with short proofs and keys. Groups: BLS12-381, hash to curve: RFC 9380, hash: SHA-512. The signature is the proof;
+# `output` gives the random value of a valid proof. The value is unique for a key and an input.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 96
+sk = 32
+sig = 48
+seed = 0
+ctx = 0

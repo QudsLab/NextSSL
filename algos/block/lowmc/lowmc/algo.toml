@@ -1,0 +1,18 @@
+id        = "lowmc"
+kind      = "blockcipher"
+category  = "block"
+family    = "lowmc"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/LowMC/lowmc", commit = "e847fb160ad8ca1f373efd91a55b6d67f7deb425", license = "MIT", files = ["LowMC.cpp", "LowMC.h", "LICENSE"] }
+# LowMC (EUROCRYPT 2015), 256-bit block, 80-bit key, 49 S-boxes, 12 rounds. Spec: https://eprint.iacr.org/2016/687
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 10
+block = 32

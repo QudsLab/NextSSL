@@ -1,0 +1,22 @@
+id        = "ring-tesla"
+kind      = "sign"
+category  = "sign"
+family    = "lattice"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/quantumsafelattices/ringtesla", commit = "ad234156cd433b5939fea66eae2090a0bb1b0246", license = "Unlicense", files = ["tesla.c", "tesla_utils.c", "tesla_rand.c", "tesla_rand_openssl_aes.c", "FFT/FFT_1024_5767169.c", "tesla.h", "tesla_rand_openssl_aes.h", "tesla_utils.h", "tesla_rand.h", "table_stdev28.h", "table_stdev23.h", "table_stdev2.h", "FFT/FFT_includes.h", "FFT/FFT_1024_5767169_constants.h", "tesla_consts.h", "tesla_consts_709.h", "tesla_consts_827.h", "tesla_consts_1024.h", "LICENSE"] }
+# ring-TESLA signature, n = 1024. SHA-256 of the message is signed. The adapter checks the bound on z, which the upstream verify leaves out. Research code, parameters not reviewed. Spec: https://eprint.iacr.org/2016/1099
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk   = 8192
+sk   = 12288
+sig  = 4128
+seed = 0
+ctx  = 0

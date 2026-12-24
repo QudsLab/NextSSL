@@ -1,0 +1,13 @@
+{
+ "algorithm": "acpkm-magma",
+ "source": "gost-engine test_gost89.c at af2b7e69e855572202420ffc36bae06ccd70796b (the R 1323565.1.017-2018 ACPKM-Magma example K1 -> K2)",
+ "vectors": [
+  {
+   "id": "R 1323565.1.017-2018 example: K2 from K1 (gost-engine test_gost89.c)",
+   "key_hex": "8899aabbccddeeff0011223344556677fedcba98765432100123456789abcdef",
+   "salt_hex": "",
+   "info_hex": "",
+   "out_hex": "863ea017842c3d372b18a85a28e2317d74befc107720de0c9e8ab974abd00ca0"
+  }
+ ]
+}

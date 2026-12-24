@@ -1,0 +1,21 @@
+id        = "areion"
+kind      = "blockcipher"
+category  = "permutation"
+family    = "areion"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "aes", version = "=0.9.4", license = "MIT OR Apache-2.0" }
+# Areion-512 permutation (Isobe et al.).
+# Specification / source: https://eprint.iacr.org/2023/794; https://github.com/codahale/areion src/lib.rs
+# A public permutation in the block cipher interface: empty key, block = the whole state.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 0
+block = 64

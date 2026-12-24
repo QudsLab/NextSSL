@@ -1,0 +1,27 @@
+id        = "luks-af-split"
+kind      = "threshold"
+category  = "threshold"
+family    = "disk-encryption"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://gitlab.com/cryptsetup/cryptsetup", commit = "3c3a8210e4927b5ce06481f91468c6ad9779b3aa", license = "GPL-2.0-or-later", files = ["af.c", "LICENSE"] }
+# LUKS anti-forensic splitter. The scheme steps follow cryptsetup. Spec: LUKS1 on-disk
+# format 1.2.3, section 2.4.
+
+smoke = "skip"
+smoke_reason = "every stripe is needed (t = n), not the 2 of 3 of the smoke test"
+
+
+[params.hash]
+type = "enum"
+required = false
+default = "sha256"
+values = ["sha1", "sha256", "sha512"]
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

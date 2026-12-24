@@ -1,0 +1,63 @@
+{
+ "algorithm": "xoodoo",
+ "source": "reference-*: a Python version of the source",
+ "independent": false,
+ "vectors": [
+  {
+   "id": "reference-0",
+   "key_hex": "",
+   "pt_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "ct_hex": "8dd8d589bffc63a9192d231b14a0a5ff0681b136fec1c7afbe7ce5aebd4075a770e8862ec9b7f5fef2ad4f8b62404f5e",
+   "encrypt_only": true
+  },
+  {
+   "id": "reference-1",
+   "key_hex": "",
+   "pt_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+   "ct_hex": "7633aeb55dccbf60d4a6dfd7506d06bfb2ac97ae970d8ad31385117bb775a741b3b1540bb53be96f3b2b8fafa676a3b6",
+   "encrypt_only": true
+  },
+  {
+   "id": "reference-2",
+   "key_hex": "",
+   "pt_hex": "aef685a51e060eadb5dc8a3d7fcc831303c2e3afb216e880b8a3400469f25dfb392cdafef05ea0a5a99b88dcb10dfc9e",
+   "ct_hex": "46f458c3b709511bfa44f7d51bb4794d86c7bcdc46ac7ec3de9197706a57980a759a125db16c30f1cbcb0470cbe888b4",
+   "encrypt_only": true
+  },
+  {
+   "id": "reference-3",
+   "key_hex": "",
+   "pt_hex": "aa258010dc63ce370536a4f9b423f46d531d7830c72292f94c8b8895919c1176c657a25dee31e3f9f8e3ce45b721c506",
+   "ct_hex": "6a1740c79cdfba0c870e91e23ca442c972e9b8a42989fc6ed98f1c33ca5a41cfef6a7cfdb47673f822b357ae46e753dd",
+   "encrypt_only": true
+  },
+  {
+   "id": "reference-4",
+   "key_hex": "",
+   "pt_hex": "bc7dacb5d9b819f228208cc588c6dae1577e30cd09874d766ca76564bc9b11ef6af832fc89dde706c463d30dfed81454",
+   "ct_hex": "259ad24f027913455e3d327f7f4817e130809a05afe1fa84fec3b7f420627827ff31c9da38f06952b6d840703e02ca7d",
+   "encrypt_only": true
+  },
+  {
+   "id": "reference-5",
+   "key_hex": "",
+   "pt_hex": "88b7e0d17c6746e34dfd55307991192678be13cb1a7d18b67b06033a12572d03e6c179f985a57d7651a7783347f8a2e9",
+   "ct_hex": "e10d637e982581f9427479bf425edd0faf27dbcee6bc7dceed0798b14bf5ec455fe1d75a216e224974f916c6b405e92b",
+   "encrypt_only": true
+  },
+  {
+   "id": "reference-6",
+   "key_hex": "",
+   "pt_hex": "220ec0c65536bc2b949825b7cd31621ae9a14ac0684f7b52d73926315cefa76ee373631f0d7be56cc9f86b894b70d429",
+   "ct_hex": "ee6981f6aa272e966341417cc350caaec6203a7dcfa3095d84bed339a4f28f6e2f32850f49223beb52d24469994b3b7e",
+   "encrypt_only": true
+  },
+  {
+   "id": "reference-7",
+   "key_hex": "",
+   "pt_hex": "eb6a43e586686b6af0dd8667546795acfd8a46b5341b83abacaeb52aca32f2d3baa6502877d247e130726c1b6a5e9978",
+   "ct_hex": "59ef962364317fa88f2783fee47118bc05ef6daf408e1666e24ccf82f9ce4a4b918b4e4b5458974c6caab148405fc5af",
+   "encrypt_only": true
+  }
+ ]
+}

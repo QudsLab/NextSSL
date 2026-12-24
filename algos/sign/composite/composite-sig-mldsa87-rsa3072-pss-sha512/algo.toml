@@ -1,0 +1,24 @@
+id        = "composite-sig-mldsa87-rsa3072-pss-sha512"
+kind      = "sign"
+category  = "sign"
+family    = "composite"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["RFC 10073"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "ml-dsa", version = "=0.1.2", license = "Apache-2.0 OR MIT" }
+# id-MLDSA87-RSA3072-PSS-SHA512: ML-DSA-87 with 3072-bit RSASSA-PSS (MGF1-SHA-256, 32-byte salt) with SHA-256. Construction source: RFC 10073 and its reference generator, https://github.com/lamps-wg/draft-composite-sigs
+# commit 7b2bf64dc4a7df710c19ca330adc15a4163100bb (BSD-3-Clause). Our code: message representative, concatenation and DER wrapping only.
+# KAT: the test vectors of the RFC, with and without a context string.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = { min = 2984, max = 3008 }
+sk = { min = 1184, max = 2016 }
+sig = 5011
+seed = 0
+ctx = { min = 0, max = 255 }

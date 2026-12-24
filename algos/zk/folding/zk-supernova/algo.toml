@@ -1,0 +1,23 @@
+id        = "zk-supernova"
+kind      = "zk"
+category  = "zk"
+family    = "folding"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# SuperNova folding of instances of several circuits. Arithmetic: the crate above; the scheme steps follow
+# argumentcomputer/arecibo commit 8997d733aa69, src/supernova/, and microsoft/Nova commit 01b1e2d662a8, src/nifs.rs,
+# over BLS12-381; the folded instances are opened, the recursion over a cycle of curves is left out. Spec:
+# https://eprint.iacr.org/2022/1758. Parameters: a list of rank-1 constraint systems over the scalar field of BLS12-381,
+# or nothing for two small ones; the setup is the same bytes, there is no secret in it. Statement: a list with the
+# number of the circuit (4 bytes, little endian) and the public inputs of every instance. Witness: a list with the
+# private values of every instance. The first thing folded is a random instance, which hides the private values.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

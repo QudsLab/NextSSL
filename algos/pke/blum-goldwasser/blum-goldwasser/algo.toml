@@ -1,0 +1,25 @@
+id        = "blum-goldwasser"
+kind      = "pke"
+category  = "pke"
+family    = "blum-goldwasser"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# Blum-Goldwasser probabilistic encryption (CRYPTO 1984), 2048-bit Blum integer, 8 bits per squaring. Arithmetic: the
+# crate above; the scheme steps follow algorithm 8.56 of the Handbook with h = 8 (at most floor(lg lg n) = 11). Spec: M.
+# Blum, S. Goldwasser; Handbook of Applied Cryptography, algorithm 8.56. No ciphertext integrity, and a decryption
+# oracle reveals the key: for study only. Not constant time.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 256
+sk = 256
+ct = { min = 256, max = 1048832 }
+out = { min = 0, max = 1048576 }
+ctx = 0

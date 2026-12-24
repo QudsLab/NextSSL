@@ -1,0 +1,19 @@
+id        = "swifft"
+kind      = "mac"
+category  = "mac"
+family    = "swifft"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/micciancio/SWIFFT", commit = "f9b3e55e0bb32eb556f97afa18890a9811d04635", license = "GPL-2.0-or-later", files = ["swifft.c", "swifft.h", "setup.c", "LICENSE"] }
+# SWIFFT compression function (Lyubashevsky, Micciancio, Peikert, Rosen, FSE 2008), n = 64, m = 16, p = 257, keyed. Spec: https://eprint.iacr.org/2008/ (FSE 2008, LNCS 5086); https://github.com/micciancio/SWIFFT
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 1024
+tag = 72

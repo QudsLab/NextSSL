@@ -1,0 +1,22 @@
+id        = "kex-sigma"
+kind      = "threshold"
+category  = "kex"
+family    = "sigma"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "x25519-dalek", version = "=3.0.0", license = "BSD-3-Clause" }
+# SIGMA key exchange with X25519 and Ed25519. Arithmetic: the crate above; the scheme steps follow the basic SIGMA
+# protocol of the paper. Spec: H. Krawczyk: SIGMA: the SIGn-and-MAc approach to authenticated Diffie-Hellman (CRYPTO
+# 2003), section 5.1.
+
+smoke = "skip"
+smoke_reason = "a two-party handshake with long-term keys as input, not the secret sharing of the smoke test"
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

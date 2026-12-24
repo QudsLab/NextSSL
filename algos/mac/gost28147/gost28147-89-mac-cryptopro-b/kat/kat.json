@@ -1,5 +1,15 @@
 {
  "algorithm": "gost28147-89-mac-cryptopro-b",
- "vectors": [],
- "note": "not extracted yet"
+ "source": "gost-engine test_gost2814789.c at af2b7e69e855572202420ffc36bae06ccd70796b",
+ "independence": "independent (vectors computed by CryptoPro CSP and other implementations, per the comment on each test case)",
+ "gen": "gost_kat_gen.py",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "tcs[14] testimit5 (Calculated by libcapi10, CryptoPro CSP 3.6R2, Mac OSX): 32-bit MAC, zero IV",
+   "key_hex": "33d3ef0119950e15a16975ae562717796347ab629d4af034d31e6974ec3148fc",
+   "msg_hex": "02f8ec2b4d1fbc7c6e47e387227541a7",
+   "tag_hex": "f5551f28"
+  }
+ ]
 }

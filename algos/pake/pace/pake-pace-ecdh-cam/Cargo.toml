@@ -1,0 +1,25 @@
+[package]
+name = "nextssl-algo-pake-pace-ecdh-cam"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+aes = { version = "=0.9.4", default-features = false }
+cbc = { version = "=0.2.1", default-features = false, features = ["alloc", "block-padding"] }
+cmac = { version = "=0.8.0", default-features = false }
+primeorder = { version = "=0.14.0", default-features = false, features = ["alloc"] }
+primefield = { version = "=0.14.0", default-features = false }
+sha1 = { version = "=0.11.0", default-features = false }
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

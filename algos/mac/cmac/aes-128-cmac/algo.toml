@@ -1,0 +1,19 @@
+id        = "aes-128-cmac"
+kind      = "mac"
+category  = "mac"
+family    = "cmac"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["NIST SP 800-38B", "RFC 4493", "FIPS 197"]
+fips      = true
+copyleft  = false
+upstream  = { crate = "cmac", version = "=0.8.0", license = "MIT OR Apache-2.0" }
+# CMAC over aes::Aes128 with a fixed key size; the generic `aes-cmac` takes any AES key size.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+tag = 16

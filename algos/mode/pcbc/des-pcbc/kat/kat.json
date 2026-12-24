@@ -1,0 +1,26 @@
+{
+ "algorithm": "des-pcbc",
+ "vectors": [
+  {
+   "id": "OpenSSL test/destest.c pcbc_ok (cbc_key, cbc_iv, 29-byte cbc_data zero-padded to 32)",
+   "key_hex": "0123456789abcdef",
+   "nonce_hex": "fedcba9876543210",
+   "pt_hex": "37363534333231204e6f77206973207468652074696d6520666f722000000000",
+   "ct_hex": "ccd173ffab2039f46decb470a0e56b15aea6bf61ed7d9c9ff717463b8ab3cc88"
+  },
+  {
+   "id": "8 bytes: computed with Python cryptography DES-ECB and the PCBC chaining",
+   "key_hex": "f1e0d3c2b5a49786",
+   "nonce_hex": "0001020304050607",
+   "pt_hex": "001d3a577491aecb",
+   "ct_hex": "bbb64d89a86cb582"
+  },
+  {
+   "id": "64 bytes: computed with Python cryptography DES-ECB and the PCBC chaining",
+   "key_hex": "133457799bbcdff1",
+   "nonce_hex": "0001020304050607",
+   "pt_hex": "001d3a577491aecbe805223f5c7996b3d0ed0a2744617e9bb8d5f20f2c496683a0bddaf714314e6b88a5c2dffc193653708daac7e4011e3b587592afcce90623",
+   "ct_hex": "3e63741a453bc04c997eff66da413c9ca91bb4ea72979f47e645ee8e722cac1e5a471946c5d924e304de5d0155e6b6e375582bc2e09dcc2d922acb6c3eca941a"
+  }
+ ]
+}

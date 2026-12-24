@@ -1,5 +1,50 @@
 {
  "algorithm": "hash-drbg-sha256",
- "vectors": [],
- "note": "vectors are unit tests in glue.rs"
+ "source": "NIST CAVP Hash_DRBG (SHA-256, prediction resistance off), as listed in Crypto++ validat3.cpp",
+ "independence": "NIST CAVP vectors",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "cavp-1",
+   "entropy_hex": "f05bab56c7ac6eeb31a0cf8a8a062a49179acf3c5b204d60dd7a3eb78f5d8e3b",
+   "nonce_hex": "a14508534168b688f05f1e419c88cc30",
+   "pers_hex": "a03472f40459e287eacb2132c0b654027da3e66925b4212554c448188c0e8601",
+   "steps": [
+    {
+     "reseed_hex": "72d402a2597b98a3b8f50b716c63c6dba73a07e65489063f02c532f5dac4d418",
+     "add_hex": "b30d28afa4116bbc136e6509b582a693bc91714046aa3c66b677b3eff9adfd49"
+    },
+    {
+     "len": 128,
+     "add_hex": "77fd1d68d6a4ddd5f327252d3f6bdfee8c35ced383beafc93277eff21b6ff41b"
+    },
+    {
+     "len": 128,
+     "add_hex": "59a01ff86a58721e85d2f83f7399f1964e27f87fcd1bf5c1ebf337109b13bd24",
+     "out_hex": "ff2796385c32bf843dfabbf03e705a39cba34cf14faec30563df5addbd2d3583f57e05f940305618f200881403c2d9813639e66755dcfc4e88ea71ddb2252e09914940ebe23d6344a0f4db5ee839e670ec47243fa0fcf51361ce5398aabfb4191bfed500e1033a7654ffd724705e8cb2417d920a2f4f27b845137ffb8790a949"
+    }
+   ]
+  },
+  {
+   "id": "cavp-2",
+   "entropy_hex": "fe615079f1ad2a71ea7f0f5a1434eec84635544a956a4fbd64ffbaf61d346183",
+   "nonce_hex": "9da78756b74917024cd20065119be87e",
+   "pers_hex": "775dbf32f35cf351f4b81cd3fa7f650bcf3188a125570cddacaafea17b3b29bc",
+   "steps": [
+    {
+     "reseed_hex": "18897bd83eff38abb56e82a81b8c5e593c3d85622ae288e5b2c6c5d2ad7dc945",
+     "add_hex": "ef96c79cb1731d82850a6bca9b5c3439bad34e4d826f359f615cf6f2a33e9105"
+    },
+    {
+     "len": 128,
+     "add_hex": "af25c46e21fcc3af1fbbf876b457ab1a940a85164781a4abdac8abcad084daae"
+    },
+    {
+     "len": 128,
+     "add_hex": "595b4494388636ff8e451a0c42c8cc2106383ac5a63096b91481b3a12bc8cdf6",
+     "out_hex": "8b1c9c76c49b3baefd6eeb6cffa3a1033a8caf09febd4400fc0fd3a8269cee01ace3730ebeda9ac623446da1569429ec4bcd01843225ef00910bccf3063b80f546acd2ed5f702b562f210ae9808738adb02aeb27f2d9202a660ef5c9204ab43cced62497dbb1ed94126a2f03984ad4d172f37a66747e2a5bdeef43bcb98c4901"
+    }
+   ]
+  }
+ ]
 }

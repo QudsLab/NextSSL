@@ -1,5 +1,31 @@
 {
  "algorithm": "brng-ctr",
- "vectors": [],
- "note": "vectors are unit tests in glue.rs"
+ "source": "STB 34.101.47 Annex, from bee2 test/crypto (agievich/bee2@4341f7a5c300f8e6dc292559e671eb899d831433)",
+ "independence": "national standard test vectors",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "stb-34.101.47",
+   "entropy_hex": "e9dee72c8f0c0fa62ddb49f46f73964706075316ed247a3739cba38303a98bf6",
+   "nonce_hex": "be32971343fc9a48a02a885f194b09a17ecda4d01544af8ca58450bf66d2e88a",
+   "pers_hex": "",
+   "steps": [
+    {
+     "len": 32,
+     "add_hex": "b194bac80a08f53b366d008e584a5de48504fa9d1bb6c7ac252e72c202fdce0d",
+     "out_hex": "1f66b5b84b7339674533f0329c74f21834281fed0732429e0c79235fc273e269"
+    },
+    {
+     "len": 32,
+     "add_hex": "5be3d61217b96181fe6786ad716b890b5cb0c0ff33c356b835c405aed8e07f99",
+     "out_hex": "4c0e74b2cd5811ad21f23de7e0fa742c3ed6ec483c461ce15c33a77aa308b7d2"
+    },
+    {
+     "len": 32,
+     "add_hex": "e12bdc1ae28257ec703fccf095ee8df1c1ab76389fe678caf7c6f860d5bb9c4f",
+     "out_hex": "0f51d91347617c20bd4ab07aef4f26a1ad1362a8f9a3d42fbe1b8e6f1c88aad5"
+    }
+   ]
+  }
+ ]
 }

@@ -1,0 +1,22 @@
+id        = "zk-ultraplonk"
+kind      = "zk"
+category  = "zk"
+family    = "snark"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# UltraPlonk proof of a circuit with custom gates and a lookup table. Arithmetic: the crate above; the scheme steps
+# follow EspressoSystems/jellyfish commit 33d24682025a, plonk/src/proof_system/prover.rs and verifier.rs (UltraPlonk),
+# with the values of all polynomials in the proof in place of the linearisation. Spec: https://eprint.iacr.org/2020/315.
+# Parameters: a circuit (public inputs, variables, gates with selectors and wires, lookup table), or nothing for a small
+# one. The setup is for this circuit, its trapdoor is dropped; whoever knows it can forge. Statement: the public inputs.
+# Witness: the private variables.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

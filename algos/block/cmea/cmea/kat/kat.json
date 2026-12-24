@@ -1,0 +1,80 @@
+{
+ "algorithm": "cmea",
+ "source": "outputs of the pinned upstream code (https://github.com/Ajaypal91/Cryptoanalysis-of-CMEA-and-RSA@8d9ec16efdd4) for fixed inputs.",
+ "independence": "same package: the vectors were printed by the code under test; not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "upstream-0",
+   "key_hex": "0000000000000000",
+   "pt_hex": "000000",
+   "ct_hex": "d913ee"
+  },
+  {
+   "id": "upstream-1",
+   "key_hex": "ffffffffffffffff",
+   "pt_hex": "ffffff",
+   "ct_hex": "428fb2"
+  },
+  {
+   "id": "upstream-2",
+   "key_hex": "0001020304050607",
+   "pt_hex": "000102",
+   "ct_hex": "e3dcc1"
+  },
+  {
+   "id": "upstream-3",
+   "key_hex": "0112233445566778",
+   "pt_hex": "112233",
+   "ct_hex": "66634e"
+  },
+  {
+   "id": "upstream-4",
+   "key_hex": "03101d2a3744515e",
+   "pt_hex": "05223f",
+   "ct_hex": "64638c"
+  },
+  {
+   "id": "upstream-5",
+   "key_hex": "0a19283746556473",
+   "pt_hex": "103152",
+   "ct_hex": "ff4074"
+  },
+  {
+   "id": "upstream-6",
+   "key_hex": "1122334455667788",
+   "pt_hex": "1b4065",
+   "ct_hex": "b49c04"
+  },
+  {
+   "id": "upstream-7",
+   "key_hex": "182b3e5164778a9d",
+   "pt_hex": "264f78",
+   "ct_hex": "89483b"
+  },
+  {
+   "id": "upstream-8",
+   "key_hex": "1f34495e73889db2",
+   "pt_hex": "315e8b",
+   "ct_hex": "be445a"
+  },
+  {
+   "id": "upstream-9",
+   "key_hex": "263d546b8299b0c7",
+   "pt_hex": "3c6d9e",
+   "ct_hex": "6b6935"
+  },
+  {
+   "id": "upstream-10",
+   "key_hex": "2d465f7891aac3dc",
+   "pt_hex": "477cb1",
+   "ct_hex": "78edf4"
+  },
+  {
+   "id": "upstream-11",
+   "key_hex": "344f6a85a0bbd6f1",
+   "pt_hex": "528bc4",
+   "ct_hex": "0f3ce1"
+  }
+ ]
+}

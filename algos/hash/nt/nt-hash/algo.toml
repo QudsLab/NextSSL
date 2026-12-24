@@ -2,16 +2,18 @@ id        = "nt-hash"
 kind      = "hash"
 category  = "hash"
 family    = "nt"
-aliases   = ["ntlm-hash", "ntowfv1"]
+aliases   = ["ntlm-hash", "ntowfv1", "nthash"]
 tier      = "broken"
 status    = "active"
-standards = ["MS-NLMP 3.3.1 (NTOWFv1)"]
+standards = ["RFC 2759 section 8.3 (NtPasswordHash)", "MS-NLMP 3.3.1 (NTOWFv1)"]
 fips      = false
 copyleft  = false
-upstream  = { crate = "md4", version = "=0.11.0", license = "MIT OR Apache-2.0" }
+upstream  = { repo = "https://w1.fi/cgit/hostap", commit = "0c4d1511cd249a69b014b09d231fd88449dd6a27", license = "BSD-3-Clause", files = ["src/utils/build_config.h", "src/utils/common.h", "src/utils/os.h", "src/utils/wpa_debug.h", "src/utils/wpabuf.h", "src/crypto/crypto.h", "src/crypto/md5.h", "src/crypto/ms_funcs.c", "src/crypto/ms_funcs.h", "src/crypto/md4-internal.c", "src/crypto/des-internal.c", "src/crypto/des_i.h", "src/crypto/rc4.c", "src/crypto/sha1-internal.c", "src/crypto/sha1.h", "src/crypto/sha1_i.h", "COPYING", "README", "LICENSE"] }
+# hostap ms_funcs.c nt_password_hash() compiled verbatim; shim.c and compat/ are ours (see upstream/ORIGIN.md).
+# Input = the password as UTF-8 (at most 256 bytes); output = MD4(UTF-16LE(password)).
 
 [kat]
-files = ["kat/nt-hash.json"]
+files = ["kat/kat.json"]
 
 [sizes]
 out = 16

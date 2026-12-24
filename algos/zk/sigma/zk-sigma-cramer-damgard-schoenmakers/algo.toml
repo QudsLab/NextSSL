@@ -1,0 +1,20 @@
+id        = "zk-sigma-cramer-damgard-schoenmakers"
+kind      = "zk"
+category  = "zk"
+family    = "sigma"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+# Cramer-Damgard-Schoenmakers proof of partial knowledge: one of n discrete logarithms (OR proof). Arithmetic: the crate
+# above; the scheme steps follow cryptobiu/libscapi commit 1f70a8854850, SigmaProtocolOR. Spec: R. Cramer, I. Damgard,
+# B. Schoenmakers: Proofs of partial knowledge and simplified design of witness hiding protocols (CRYPTO 1994). Group:
+# ristretto255, hash: SHA-512. Statement X_1 .. X_n (2 to 64), witness position and logarithm, proof (c_i, s_i).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

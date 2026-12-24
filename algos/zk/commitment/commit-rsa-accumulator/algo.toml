@@ -1,0 +1,22 @@
+id        = "commit-rsa-accumulator"
+kind      = "zk"
+category  = "zk"
+family    = "commitment"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# RSA accumulator with membership proofs. Arithmetic: the crate above; the scheme steps follow the papers, as in
+# johnoliverdriscoll/rsa-acc commit a9d66ae5fdb0. Spec: J. Benaloh, M. de Mare (EUROCRYPT 1993); N. Baric, B. Pfitzmann
+# (EUROCRYPT 1997). Setup: n and g of 256 bytes each; the factors of n must be unknown. The proof starts with the value
+# of the accumulator: the verifier must compare it with the one it trusts. Elements become 256-bit primes by hashing.
+# Lists: 2-byte length before each element, at most 64 elements. Statement: the element. Witness: the other elements of
+# the set. Not constant time.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

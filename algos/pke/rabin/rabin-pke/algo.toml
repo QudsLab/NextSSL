@@ -1,0 +1,24 @@
+id        = "rabin-pke"
+kind      = "pke"
+category  = "pke"
+family    = "rabin"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# Rabin encryption with SAEP padding (Boneh, CRYPTO 2001), 1024-bit Blum-Williams modulus, SHA-384. Arithmetic: the
+# crate above; the scheme steps follow JHUISI/charm commit bf613cc70f9d, charm/schemes/pkenc/pkenc_rabin.py (secparam =
+# 1024, s0 = 128). Spec: D. Boneh: Simplified OAEP for the RSA and Rabin Functions. Not constant time.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 128
+sk = 128
+ct = 128
+out = { min = 0, max = 30 }
+ctx = 0

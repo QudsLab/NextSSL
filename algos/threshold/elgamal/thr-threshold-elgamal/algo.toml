@@ -1,0 +1,22 @@
+id        = "thr-threshold-elgamal"
+kind      = "threshold"
+category  = "threshold"
+family    = "elgamal"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# Threshold ElGamal encryption with public ciphertext check (Baek, Zheng 2003) over BLS12-381. Arithmetic: the crate
+# above; the scheme steps follow poanetwork/threshold_crypto commit a7fbfa452283, src/lib.rs. Spec: J. Baek, Y. Zheng:
+# Simple and efficient threshold cryptosystem from the gap Diffie-Hellman group (GLOBECOM 2003). The secret is a number
+# below the group order: 32 bytes little-endian. `encrypt` is public. Operation Sign is the joint decryption: input
+# `u32be(share_len) || share || ciphertext`, one round between at least t parties, output the plaintext.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32

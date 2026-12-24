@@ -1,0 +1,104 @@
+{
+ "algorithm": "rc2-key-wrap",
+ "source": "outputs of a Python version over pycryptodome that also reproduces the example of RFC 3217 section 4.4 (which uses 40 effective key bits) for fixed inputs",
+ "independence": "reference-*: a Python version over pycryptodome that also reproduces the example of RFC 3217 section 4.4 (which uses 40 effective key bits), separate from the code under test",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "key_hex": "03101d2a3744515e6b7885929facb9c6",
+   "nonce_hex": "00050a0f14191e23282d32373c4146",
+   "aad_hex": "",
+   "pt_hex": "05223f5c7996b3d0ed0a2744617e9bb8",
+   "ct_hex": "ab6c707be9e0c2ac843421404695155ef2412188aba11cddc3aa896d1ed07a4ff2bfcd4ef5892ed5"
+  },
+  {
+   "id": "reference-1",
+   "key_hex": "0a192837465564738291a0afbecddceb",
+   "nonce_hex": "030a11181f262d343b424950575e65",
+   "aad_hex": "",
+   "pt_hex": "1031527394b5d6f718395a7b9cbddeff",
+   "ct_hex": "fc23cfd2209ea3d9fa4d3b564ec308f1ab21b2bb6e34ab6f25c6f92775954a861784ab19853a9b05"
+  },
+  {
+   "id": "reference-2",
+   "key_hex": "112233445566778899aabbccddeeff10",
+   "nonce_hex": "060f18212a333c454e576069727b84",
+   "aad_hex": "",
+   "pt_hex": "1b40658aafd4f91e43688db2d7fc2146",
+   "ct_hex": "257c64b30b0e61611aa784f3d58e4af210aaa5b1da71294c2b79d75fd66a9998d2f45942aee50a79"
+  },
+  {
+   "id": "reference-3",
+   "key_hex": "182b3e5164778a9db0c3d6e9fc0f2235",
+   "nonce_hex": "09141f2a35404b56616c77828d98a3",
+   "aad_hex": "",
+   "pt_hex": "264f78a1caf31c456e97c0e9123b648d",
+   "ct_hex": "884b0b7c796bfb11d18aa650738f074bce37b21067d46a3e7215a2eff966303e3a01f7b9384f9adc"
+  },
+  {
+   "id": "reference-4",
+   "key_hex": "1f34495e73889db2c7dcf1061b30455a",
+   "nonce_hex": "0c192633404d5a6774818e9ba8b5c2",
+   "aad_hex": "",
+   "pt_hex": "315e8bb8e5123f6c99c6f3204d7aa7d4",
+   "ct_hex": "4e0ca146f1961f6c513b8fb28af774a46c804e61eb3414b71303dba1388a807397bd1c059f8546d7"
+  },
+  {
+   "id": "reference-5",
+   "key_hex": "263d546b8299b0c7def50c233a51687f",
+   "nonce_hex": "0f1e2d3c4b5a69788796a5b4c3d2e1",
+   "aad_hex": "",
+   "pt_hex": "3c6d9ecf00316293c4f5265788b9ea1b",
+   "ct_hex": "252c5f11084394a9a4e22ed41cfae420495683d1686496c04ba3402f2d02f90928de3441154fa082"
+  },
+  {
+   "id": "reference-6",
+   "key_hex": "2d465f7891aac3dcf50e274059728ba4",
+   "nonce_hex": "12233445566778899aabbccddeef00",
+   "aad_hex": "",
+   "pt_hex": "477cb1e61b5085baef24598ec3f82d62",
+   "ct_hex": "5c35581bca08cb1f41485583eb4d38b324d1bb995832527465ceff8a31ffdf0993e1b919d898848d"
+  },
+  {
+   "id": "reference-7",
+   "key_hex": "344f6a85a0bbd6f10c27425d7893aec9",
+   "nonce_hex": "15283b4e6174879aadc0d3e6f90c1f",
+   "aad_hex": "",
+   "pt_hex": "528bc4fd366fa8e11a538cc5fe3770a9",
+   "ct_hex": "72b673ab62a591a40515e1fcab0e09ea94b59f878647352ef9a091bc1534947ef4b220648fda5554"
+  },
+  {
+   "id": "reference-8",
+   "key_hex": "3b587592afcce90623405d7a97b4d1ee",
+   "nonce_hex": "182d42576c8196abc0d5eaff14293e",
+   "aad_hex": "",
+   "pt_hex": "5d9ad714518ecb084582bffc3976b3f0",
+   "ct_hex": "834a970bf26ff99f6f0def73a03ddaf325ba6256caafa64eaaee561c37487e9d547f2fe2490a8bb5"
+  },
+  {
+   "id": "reference-9",
+   "key_hex": "4261809fbeddfc1b3a597897b6d5f413",
+   "nonce_hex": "1b324960778ea5bcd3ea01182f465d",
+   "aad_hex": "",
+   "pt_hex": "68a9ea2b6cadee2f70b1f23374b5f637",
+   "ct_hex": "9450e02ba9394a7fbe0a97b699b8f583a34054b3d84cfaa15f4101161da4d18c09fd609ace5d2c6a"
+  },
+  {
+   "id": "reference-10",
+   "key_hex": "496a8baccdee0f30517293b4d5f61738",
+   "nonce_hex": "1e375069829bb4cde6ff18314a637c",
+   "aad_hex": "",
+   "pt_hex": "73b8fd4287cc11569be0256aaff4397e",
+   "ct_hex": "9c499352fd9c2d466c38f923d35693747381b10d0cb6b8b1e0a8d19c2b0cb7193793ef43af9b651a"
+  },
+  {
+   "id": "reference-11",
+   "key_hex": "507396b9dcff2245688baed1f4173a5d",
+   "nonce_hex": "213c57728da8c3def9142f4a65809b",
+   "aad_hex": "",
+   "pt_hex": "7ec71059a2eb347dc60f58a1ea337cc5",
+   "ct_hex": "974194cb4ba948c409b687df5b84c61f4957b3e0065bd1993fab77b5ae4fe693fa27ceb9439df473"
+  }
+ ]
+}

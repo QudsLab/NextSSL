@@ -1,0 +1,27 @@
+id        = "pbes1"
+kind      = "blockmode"
+category  = "mode"
+family    = "pbes"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = ["RFC 8018"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "des", version = "=0.9.0", license = "MIT OR Apache-2.0" }
+# PBES1 of PKCS #5 with MD5 and DES-CBC (pbeWithMD5AndDES-CBC). Spec: https://www.rfc-editor.org/rfc/rfc8018 section 6.1
+# The other PBES1 suites (MD2, SHA-1, RC2) differ only in the hash and the cipher.
+
+[params.iterations]
+type = "u64"
+min = 1
+max = 10000000
+default = 2048
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 1, max = 1024 }
+nonce = 8
+block = 1

@@ -1,0 +1,18 @@
+id        = "fhe-elgamal-exp"
+kind      = "he"
+category  = "fhe"
+family    = "elgamal"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+# Exponential ElGamal encryption over Ristretto255. Arithmetic: the crate above; the scheme steps follow mcl. Spec: R.
+# Cramer, R. Gennaro, B. Schoenmakers: A secure and optimally efficient multi-authority election scheme (1997).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

@@ -1,0 +1,22 @@
+id        = "ecdh-sm9-256"
+kind      = "kex"
+category  = "kex"
+family    = "ecdh"
+aliases   = ["curve-sm9-256"]
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-ec", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# ECDH over the SM9 256-bit curve (GM/T 0044). Parameters (numbers only): https://github.com/relic-toolkit/relic (Apache-2.0 OR LGPL-2.1), relic src/ep/relic_ep_param.c SM9_P256; checked for this import: field and
+# group order are prime, the base point is on the curve and has that order, the cofactor fits the Hasse interval.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk   = 65
+sk   = 32
+ss   = 32
+seed = 48

@@ -1,0 +1,134 @@
+{
+ "algorithm": "g-des",
+ "source": "computed by a separate Python version with the DES tables of FIPS 46-3 (checked against PyCryptodome DES); outputs of the pinned upstream code (https://ftp.nic.funet.fi/pub/crypt/cryptography/symmetric/des/gladman/@c40c742a981d) for fixed inputs. each round: f of the rightmost part is XORed to the other seven parts, then the block is rotated right by one part; no initial or final permutation",
+ "independence": "published-*: computed by a separate Python version with the DES tables of FIPS 46-3 (checked against PyCryptodome DES); upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "key_hex": "0001020304050607",
+   "pt_hex": "000102030405060708090a0b0c0d0e0f0f0e0d0c0b0a09080706050403020100",
+   "ct_hex": "3b47456abccee2b5cf4808e2beff643d9442a6da562b167d6f1f62e5bb1fcf19"
+  },
+  {
+   "id": "published-1",
+   "key_hex": "0001020304050607",
+   "pt_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+   "ct_hex": "9414a2ef3182a196568432e2ae9e10db695645a2b2795840fabe70edeb2c8825"
+  },
+  {
+   "id": "published-2",
+   "key_hex": "0001020304050607",
+   "pt_hex": "4e65787453534c206c61646465722031312072656464616c204c53537478654e",
+   "ct_hex": "8a26cc7cd365845b8b740a6320b8c828bcaa5bcfdfaaa929907770285a3e03d4"
+  },
+  {
+   "id": "published-3",
+   "key_hex": "c8c9cacbcccdcecf",
+   "pt_hex": "000102030405060708090a0b0c0d0e0f0f0e0d0c0b0a09080706050403020100",
+   "ct_hex": "c1fcc251a5a85d3e44d2c18373e3691928f46205055abf800f8a75b227e5e76e"
+  },
+  {
+   "id": "published-4",
+   "key_hex": "c8c9cacbcccdcecf",
+   "pt_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+   "ct_hex": "f160694aff1171a18e93e1f951ceb89f9a73bc1f1dcda18c7875e431fc870760"
+  },
+  {
+   "id": "published-5",
+   "key_hex": "c8c9cacbcccdcecf",
+   "pt_hex": "4e65787453534c206c61646465722031312072656464616c204c53537478654e",
+   "ct_hex": "05120f6368fd1639a07d0468040730bd620fe18555d805c452427b60c4e4d918"
+  },
+  {
+   "id": "published-6",
+   "key_hex": "0000000000000000",
+   "pt_hex": "000102030405060708090a0b0c0d0e0f0f0e0d0c0b0a09080706050403020100",
+   "ct_hex": "38a2bf341ed0d06fc143eeb70a505f9bac8ff0a098e2aa49c817033db4e0adb9"
+  },
+  {
+   "id": "published-7",
+   "key_hex": "0000000000000000",
+   "pt_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+   "ct_hex": "ddd178b3d018e6fb9d45958c7be0f917b67ec5215ea22578b41369fdb8f8faf5"
+  },
+  {
+   "id": "published-8",
+   "key_hex": "0000000000000000",
+   "pt_hex": "4e65787453534c206c61646465722031312072656464616c204c53537478654e",
+   "ct_hex": "fdc148c9f0cfb4a77d2fec8c797cac0d13f4b7dc7168189d25d6e7f36c95b862"
+  },
+  {
+   "id": "upstream-0",
+   "key_hex": "0000000000000000",
+   "pt_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+   "ct_hex": "ddd178b3d018e6fb9d45958c7be0f917b67ec5215ea22578b41369fdb8f8faf5"
+  },
+  {
+   "id": "upstream-1",
+   "key_hex": "ffffffffffffffff",
+   "pt_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "ct_hex": "222e874c2fe7190462ba6a73841f06e849813adea15dda874bec96024707050a"
+  },
+  {
+   "id": "upstream-2",
+   "key_hex": "0001020304050607",
+   "pt_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "ct_hex": "fa8498bd9880427c239e97d69dd6e9da048ffb0782918941a359beb3abbfbe31"
+  },
+  {
+   "id": "upstream-3",
+   "key_hex": "0112233445566778",
+   "pt_hex": "112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f20",
+   "ct_hex": "c199393cf49545e71fd0e357b8f58a1707dfcc9ce68bf0091c4853109f051844"
+  },
+  {
+   "id": "upstream-4",
+   "key_hex": "03101d2a3744515e",
+   "pt_hex": "05223f5c7996b3d0ed0a2744617e9bb8d5f20f2c496683a0bddaf714314e6b88",
+   "ct_hex": "a3908370a2df76ea7ced2ede185a6eb3e40c6a14d2e9d21d99125739b7d60c8d"
+  },
+  {
+   "id": "upstream-5",
+   "key_hex": "0a19283746556473",
+   "pt_hex": "1031527394b5d6f718395a7b9cbddeff20416283a4c5e60728496a8baccdee0f",
+   "ct_hex": "0430bb9c7d743ef3ce2aaf786a4093db2d16c7470e4e1337d55859d52cfeb054"
+  },
+  {
+   "id": "upstream-6",
+   "key_hex": "1122334455667788",
+   "pt_hex": "1b40658aafd4f91e43688db2d7fc21466b90b5daff24496e93b8dd02274c7196",
+   "ct_hex": "e6e5af9fe51b6a153e41310f4595114a30c58434af21dffd502999fedb7d4a7c"
+  },
+  {
+   "id": "upstream-7",
+   "key_hex": "182b3e5164778a9d",
+   "pt_hex": "264f78a1caf31c456e97c0e9123b648db6df08315a83acd5fe275079a2cbf41d",
+   "ct_hex": "0355392f67eb033246d43e459dd2ec25d4410bda1cf925b72472cd1ae7a569dc"
+  },
+  {
+   "id": "upstream-8",
+   "key_hex": "1f34495e73889db2",
+   "pt_hex": "315e8bb8e5123f6c99c6f3204d7aa7d4012e5b88b5e20f3c6996c3f01d4a77a4",
+   "ct_hex": "61c67f0dba809cc2ad495da29346d331182fa4c7b877795069472f37ad7c1a0c"
+  },
+  {
+   "id": "upstream-9",
+   "key_hex": "263d546b8299b0c7",
+   "pt_hex": "3c6d9ecf00316293c4f5265788b9ea1b4c7daedf104172a3d405366798c9fa2b",
+   "ct_hex": "086e81a79c31cfe2d90c4f0b6db56e70fe12fc9e3d641c24761c5c791e52203f"
+  },
+  {
+   "id": "upstream-10",
+   "key_hex": "2d465f7891aac3dc",
+   "pt_hex": "477cb1e61b5085baef24598ec3f82d6297cc01366ba0d50a3f74a9de13487db2",
+   "ct_hex": "cbbd1a9f2730f5e4d4b2b8612537dc4fd2598e3d6ef1f427ff25e6a5d386512e"
+  },
+  {
+   "id": "upstream-11",
+   "key_hex": "344f6a85a0bbd6f1",
+   "pt_hex": "528bc4fd366fa8e11a538cc5fe3770a9e21b548dc6ff3871aae31c558ec70039",
+   "ct_hex": "103d8178a4360ea30778649604280e3522ac0fcbd7e01e283bab9f82b51b177e"
+  }
+ ]
+}

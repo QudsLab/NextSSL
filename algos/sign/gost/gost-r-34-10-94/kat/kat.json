@@ -1,0 +1,7 @@
+{
+ "algorithm": "gost-r-34-10-94",
+ "source": "bcgit/bc-java GOST3410Test GOST3410-TEST1-512 (digest level, in the glue test)",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "registry",
+ "vectors": []
+}

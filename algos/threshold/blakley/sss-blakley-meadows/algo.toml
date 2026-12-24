@@ -1,0 +1,19 @@
+id        = "sss-blakley-meadows"
+kind      = "threshold"
+category  = "threshold"
+family    = "blakley"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "secret-sharing-rs", version = "=0.6.0", license = "BSD-2-Clause" }
+# Blakley-Meadows ramp scheme (CRYPTO 1984): t - 1 secret blocks. Arithmetic: the crate above; the scheme steps follow
+# secret-sharing-rs. Spec: G. R. Blakley, C. Meadows: Security of Ramp Schemes. A ramp scheme: fewer than t shares give
+# partial information. Secrets up to 64 bytes. Test: every subset of the shares for (2,3), (3,5) and (4,4).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

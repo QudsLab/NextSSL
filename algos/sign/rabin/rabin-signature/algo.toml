@@ -1,0 +1,25 @@
+id        = "rabin-signature"
+kind      = "sign"
+category  = "sign"
+family    = "rabin"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# Rabin signature (1979) with a counter in the hash, 2048-bit Blum modulus, SHA-256. Arithmetic: the crate above; the
+# scheme steps follow the report (random string U replaced by a counter, which makes it deterministic). Spec: M. O.
+# Rabin: Digitalized signatures and public-key functions as intractable as factorization, MIT/LCS/TR-212. The signature
+# is the root and the counter. Not constant time.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 256
+sk = 256
+sig = 260
+seed = 0
+ctx = 0

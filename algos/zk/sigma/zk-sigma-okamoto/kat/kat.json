@@ -1,0 +1,29 @@
+{
+ "algorithm": "zk-sigma-okamoto",
+ "source": "separate Python arithmetic (reference-*)",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "setup_hex": "",
+   "statement_hex": "f4c9c57aa3b1c130efb87c44dc89f64fe4922583d23088aaf5b2388385e2d007",
+   "witness_hex": "a37457cab3f9dd054e967c06654ca19f4a4a2c574b830b4062216fc1ede72701f3b4d830329cdf684a4acfd70bf02c12761bbb54f3d138f22678b240f3a3a60a",
+   "proof_hex": "bcc9cebd465974c38ff8d678da854699efea5df5a7891e1186c5f19720f74551e5875c02da150b5cc6ca4e29e08f2c94263391b684f068a99fb2ed71a8841908d6820766ba6582049632d2440b0a963e42202ca7cc4a56d91059bb453106cd08"
+  },
+  {
+   "id": "reference-1",
+   "setup_hex": "",
+   "statement_hex": "0acca2d38f57d0e59527a4f81efda9d5e4e9cfcf98446ed0243b4e53213fae12",
+   "witness_hex": "12480ff866e10050c79750da4e828c39d7bdb9ddb86e375d1912d172a39d3203fe7a4b45572d2a3def99f15eceb6e3c04b09fa9ddb570d11f42f99239fa90205",
+   "proof_hex": "920be96b3e892d86a6fa4ee270bb1b8c189caae1daa9ad1c47a37da902bb442c9e97e920e61c58a06370a6cc109e3fa3fe7cccb7b17a9fed261f590e50b74e0f4b90cfe747588384b04ee5137d859a24f2dc85caad37d977f456740587eed404"
+  },
+  {
+   "id": "reference-2",
+   "setup_hex": "",
+   "statement_hex": "4e44ff1c7aadf7430930b69774fac5f975c7fb6523b1e0bc37fe641b2d5a2c1c",
+   "witness_hex": "d1a2c48c2319cf6e8cc07ac554ada54bb5420fb23c52c68f60b0adce12c2c101f0f21f1070f523dc36135c237d93aabebedfb86680e17ec8e9d00f2d8ec22b09",
+   "proof_hex": "12ba5aca5c9ec36053243e24b8d2f13b8c4c99b10bf6b105d1fad8de1efb543e93a569e254ac2e4dcdc292037c17096e768d710fc6dc922d1834589c5d971304699cdfe186f9deeb37f0ceb61ff8e1d667bfbc62921af88534c3639e7d68a402"
+  }
+ ]
+}

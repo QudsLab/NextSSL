@@ -1,0 +1,20 @@
+id        = "spongewrap"
+kind      = "aead"
+category  = "aead"
+family    = "spongent"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/sancus-tee/libspongent", commit = "6bc8cc5ee557d3a583cafa7162b0b9739bd136ce", license = "LicenseRef-scancode-public-domain", files = ["spongent.cpp", "spongent.h", "config.h"] }
+# SpongeWrap over SPONGENT, 128-bit key, 128-bit tag, no nonce (put it in the associated data). Spec: https://doi.org/10.1007/978-3-642-28496-0_19
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 0
+tag = 16

@@ -1,0 +1,20 @@
+id        = "mcmambo"
+kind      = "aead"
+category  = "aead"
+family    = "caesar"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/wbl/Mambo", commit = "1b8cc87f53e35744c77eb385bd3b92544f90467d", license = "NOASSERTION", files = ["encrypt.c", "impl.c", "impl.h", "crypto_aed.h", "api.h"] }
+# McMambo V1 (CAESAR round 1): 64-byte tweakable block cipher in an MCM-like mode. Spec: https://competitions.cr.yp.to/round1/mcmambov1.pdf
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32
+nonce = 64
+tag = 128

@@ -1,0 +1,21 @@
+[package]
+name = "nextssl-algo-frost-p256-sha256"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+frost-p256 = { version = "=3.0.0" }
+rand_core = { version = "=0.6.4", default-features = false }
+
+[dev-dependencies]
+nextssl-core = { workspace = true, features = ["testing"] }
+
+[lints]
+workspace = true

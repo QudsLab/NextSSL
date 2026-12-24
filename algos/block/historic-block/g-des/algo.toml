@@ -1,0 +1,18 @@
+id        = "g-des"
+kind      = "blockcipher"
+category  = "block"
+family    = "historic-block"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://ftp.nic.funet.fi/pub/crypt/cryptography/symmetric/des/gladman/des.c", sha256 = "c40c742a981d80539acce31c05caf87c9ca724b0d594c527fcbd2bb00056793f", license = "NOASSERTION", files = ["des/des.c", "des/des.h", "des/key.c", "LICENSE"] }
+# G-DES (Schaumueller-Bichl): generalized DES, 256-bit block of eight 32-bit parts, 16 rounds, DES key schedule. Spec: https://en.wikipedia.org/wiki/GDES
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 8
+block = 32

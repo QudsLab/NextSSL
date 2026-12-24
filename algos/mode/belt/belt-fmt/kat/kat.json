@@ -1,0 +1,25 @@
+{
+ "algorithm": "belt-fmt",
+ "source": "STB 34.101.31 test A.26, from bee2 test/crypto/belt_test.c; outputs of the pinned upstream code (https://github.com/agievich/bee2@4341f7a5c300) for fixed inputs. data = one byte per digit, each below the radix (parameter radix, default 10)",
+ "independence": "published-*: STB 34.101.31 test A.26, from bee2 test/crypto/belt_test.c; upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "key_hex": "e9dee72c8f0c0fa62ddb49f46f73964706075316ed247a3739cba38303a98bf6",
+   "nonce_hex": "be32971343fc9a48a02a885f194b09a1",
+   "pt_hex": "00010203040506070809",
+   "ct_hex": "06090304070700030502"
+  },
+  {
+   "id": "stb34.101.31-a26-mod58",
+   "key_hex": "e9dee72c8f0c0fa62ddb49f46f73964706075316ed247a3739cba38303a98bf6",
+   "nonce_hex": "be32971343fc9a48a02a885f194b09a1",
+   "pt_hex": "000102030405060708090a0b0c0d0e0f1011121314",
+   "params": {
+    "radix": 58
+   },
+   "ct_hex": "070406153137181716321b2718181120392b1a051d"
+  }
+ ]
+}

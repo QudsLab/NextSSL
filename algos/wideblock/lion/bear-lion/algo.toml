@@ -1,0 +1,21 @@
+id        = "bear-lion"
+kind      = "blockmode"
+category  = "wideblock"
+family    = "lion"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "rc4", version = "=0.2.0", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://www.cl.cam.ac.uk/~rja14/Papers/bear-lion.pdf; https://github.com/randombit/botan src/lib/block/lion/lion.cpp (spec, MIT OR Apache-2.0); no code taken from it.
+# Lion (Anderson, Biham, FSE 1996): wide-block cipher from SHA-1 and RC4. Spec: https://www.cl.cam.ac.uk/~rja14/Papers/bear-lion.pdf; https://github.com/randombit/botan src/lib/block/lion/lion.cpp
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 2, max = 40 }
+nonce = 0
+block = 1

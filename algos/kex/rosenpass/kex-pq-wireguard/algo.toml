@@ -1,0 +1,23 @@
+id        = "kex-pq-wireguard"
+kind      = "threshold"
+category  = "kex"
+family    = "rosenpass"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "chacha20poly1305", version = "=0.11.0", license = "Apache-2.0 OR MIT" }
+# Rosenpass (protocol version 03), the post-quantum key exchange for WireGuard. Arithmetic: the crate above; the scheme
+# steps follow rosenpass/src/protocol/protocol.rs of https://github.com/rosenpass/rosenpass commit e8356f657b0b (MIT OR
+# Apache-2.0). Spec: https://rosenpass.eu/whitepaper.pdf. Port of the handshake of the Rosenpass program; the primitives
+# are the crates of this library.
+
+smoke = "skip"
+smoke_reason = "a two-party handshake with long-term keys as input, not the secret sharing of the smoke test"
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

@@ -1,0 +1,24 @@
+id        = "qarma-v2"
+kind      = "blockcipher"
+category  = "block"
+family    = "qarma"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/cysecud/crypto-lw", commit = "4606fcfada689dde9880d858c8ede57155ef6b52", license = "NOASSERTION", files = ["qarmav2.c", "ref/qarmav2.h"] }
+# QARMAv2-64-128 (ToSC 2023), 64-bit block, 128-bit key, 128-bit tweak, r = 9. Spec: https://eprint.iacr.org/2023/929
+
+[params.tweak]
+type = "bytes"
+min = 16
+max = 16
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+block = 8

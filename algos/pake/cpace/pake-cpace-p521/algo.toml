@@ -1,0 +1,34 @@
+id        = "pake-cpace-p521"
+kind      = "pake"
+category  = "pake"
+family    = "cpace"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "p521", version = "=0.14.0", license = "MIT OR Apache-2.0" }
+# CPace (P-521, SHA-512). Arithmetic: the crate above; the scheme steps follow the draft. Spec:
+# draft-irtf-cfrg-cpace-21. The context is the channel identifier CI (put the party names into it), parameter `sid` is
+# the session id and `ad` the own associated data, which is sent after the share. Initiator-responder transcript. One
+# message from each side; a wrong password gives different keys, not an error: confirm the key in the protocol above.
+
+[params.sid]
+type     = "bytes"
+min      = 0
+max      = 65536
+required = false
+
+[params.ad]
+type     = "bytes"
+min      = 0
+max      = 65536
+required = false
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 1, max = 65536 }
+ss = 64

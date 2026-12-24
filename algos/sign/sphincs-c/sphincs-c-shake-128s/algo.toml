@@ -1,0 +1,22 @@
+id        = "sphincs-c-shake-128s"
+kind      = "sign"
+category  = "sign"
+family    = "sphincs-c"
+aliases   = ["sphincs-c"]
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/eyalr0/sphincsplusc", commit = "f36a76b208f872aa498ae1e542047276bd7139ec", license = "CC0-1.0", files = ["address.c", "counters.c", "fors.c", "merkle.c", "sign.c", "utils.c", "utilsx1.c", "wots.c", "wotsx1.c", "fips202.c", "hash_shake.c", "thash_shake_simple.c", "params/params-sphincs-shake-128s.h", "utils.h", "address.h", "counters.h", "api.h", "fors.h", "utilsx1.h", "hash.h", "thash.h", "wots.h", "wotsx1.h", "merkle.h", "fips202.h", "shake_offsets.h", "context.h", "LICENSE"] }
+# SPHINCS+C, SHAKE-256 simple, 128s. Parameter set of the 2022 paper (WOTS+C and FORS+C counters). Spec: https://eprint.iacr.org/2022/778
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk   = 32
+sk   = 64
+sig  = 6304
+seed = 0
+ctx  = 0

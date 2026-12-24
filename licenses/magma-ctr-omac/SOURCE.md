@@ -1,0 +1,6 @@
+# magma-ctr-omac
+
+Upstream: Rust crate `magma` =0.10.0 (crates.io)
+License (algo.toml): MIT OR Apache-2.0
+No license file is bundled with this upstream copy; the SPDX id above is what algo.toml records.
+Source in this repository: algos/aead/gost/magma-ctr-omac/

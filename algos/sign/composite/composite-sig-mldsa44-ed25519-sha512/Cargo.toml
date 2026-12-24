@@ -17,5 +17,9 @@ nextssl-algo-ml-dsa-44 = { path = "../../ml-dsa/ml-dsa-44" }
 nextssl-algo-ed25519 = { path = "../../eddsa/ed25519" }
 sha2 = { version = "=0.11.1", default-features = false }
 
+[dev-dependencies]
+nextssl-core = { workspace = true, features = ["testing"] }
+serde_json.workspace = true
+
 [lints]
 workspace = true

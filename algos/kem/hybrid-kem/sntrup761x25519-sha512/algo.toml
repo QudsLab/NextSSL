@@ -1,0 +1,26 @@
+id        = "sntrup761x25519-sha512"
+kind      = "kem"
+category  = "kem"
+family    = "hybrid-kem"
+aliases   = ["kem-sntrup761x25519", "sntrup761x25519-openssh"]
+tier      = "research"
+status    = "active"
+standards = ["draft-ietf-sshm-ntruprime-ssh (sntrup761x25519-sha512)", "OpenSSH kexsntrup761x25519.c"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "sha2", version = "=0.11.1", license = "MIT OR Apache-2.0" }
+# Combiner of the existing sntrup761 (OpenSSH sntrup761.c via liboqs) and x25519-s2n adapters with
+# K = SHA-512(K_sntrup || K_x25519) (RustCrypto sha2 0.11.1), as OpenSSH kexsntrup761x25519.c. Our code: split,
+# concatenation and one hash call. Tier research until the draft is an RFC.
+# Evidence: registry replay of 3 vectors built from the official NIST round-3 sntrup761 KAT and OpenSSL 4.0.3 X25519/SHA-512.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1190
+sk = 1795
+ct = 1071
+ss = 64
+seed = 0
+coins = 0

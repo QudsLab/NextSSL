@@ -13,7 +13,7 @@ upstream  = { repo = "https://github.com/gost-engine/engine", commit = "af2b7e69
 # Wired: gostcrypt/gostdecrypt (GOST 28147-89 byte order, not the Magma one) with Gost28147_CryptoProParamSetA; gost_init + gost_key_nomask on one key schedule.
 # gost89.c includes <openssl/crypto.h> and <openssl/rand.h> only for OPENSSL_cleanse and RAND_priv_bytes: compat/openssl/*.h (ours) provide them;
 # RAND_priv_bytes is unreachable (the masked gost_key/magma_key are never called). Upstream is Apache-2.0 (gost-engine LICENSE); gost89.c says "same license as OpenSSL".
-# No published vector for this substitution block in the gost-engine tree (its tests go through OpenSSL EVP): kat.json is empty, never invented.
+# kat.json: vectors from gost-engine test_gost2814789.c (computed by CryptoPro CSP 3.6R2 per its comments), replayed by the registry KAT test.
 [kat]
 files = ["kat/kat.json"]
 

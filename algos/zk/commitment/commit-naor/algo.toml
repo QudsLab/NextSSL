@@ -1,0 +1,21 @@
+id        = "commit-naor"
+kind      = "zk"
+category  = "zk"
+family    = "commitment"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "chacha20", version = "=0.10.2", license = "MIT OR Apache-2.0" }
+# Naor bit commitment from a pseudorandom generator (ChaCha20), applied to the 256 bits of SHA-256 of the message.
+# Arithmetic: the crate above; the scheme steps follow the paper; the generator is the ChaCha20 keystream under the
+# seed. Spec: M. Naor: Bit commitment using pseudorandomness (CRYPTO 1989). Interface: the statement is the message, the
+# witness is empty, `prove` returns the commitment followed by the opening, and `verify` opens it. Setup: the 96-byte
+# string of the receiver. Statistically binding.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

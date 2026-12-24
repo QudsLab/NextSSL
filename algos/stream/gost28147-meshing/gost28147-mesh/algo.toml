@@ -1,0 +1,19 @@
+id        = "gost28147-mesh"
+kind      = "streamcipher"
+category  = "stream"
+family    = "gost28147-meshing"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/gost-engine/engine", commit = "af2b7e69e855572202420ffc36bae06ccd70796b", license = "Apache-2.0", files = ["gost89.c", "gost89.h", "LICENSE"] }
+# GOST 28147-89 counter mode with CryptoPro key meshing (RFC 4357 section 2.3.2), parameter set CryptoPro-A. Spec: https://www.rfc-editor.org/rfc/rfc4357
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32
+nonce = 8

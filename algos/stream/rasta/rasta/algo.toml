@@ -1,0 +1,20 @@
+id        = "rasta"
+kind      = "streamcipher"
+category  = "stream"
+family    = "rasta"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "keccak", version = "=0.2.2", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://eprint.iacr.org/2018/181; https://github.com/isec-tugraz/hybrid-HE-framework ciphers/agrasta/plain/agrasta_plain.cpp (spec, MIT OR Apache-2.0); no code taken from it.
+# Rasta, instance Agrasta (n = 129 bits, 4 rounds, 128-bit security). Spec: https://eprint.iacr.org/2018/181; https://github.com/isec-tugraz/hybrid-HE-framework ciphers/agrasta/plain/agrasta_plain.cpp
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 17
+nonce = 8

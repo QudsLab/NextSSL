@@ -1,0 +1,19 @@
+id        = "sss-rabin-ida"
+kind      = "threshold"
+category  = "threshold"
+family    = "sss"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "secret-sharing-rs", version = "=0.6.0", license = "BSD-2-Clause" }
+# Rabin information dispersal (IDA). Arithmetic: the crate above; the scheme steps follow secret-sharing-rs. Spec: M. O.
+# Rabin: Efficient dispersal of information for security, load balancing, and fault tolerance (JACM 1989). Not a secrecy
+# scheme.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

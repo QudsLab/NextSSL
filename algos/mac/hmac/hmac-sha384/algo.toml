@@ -1,0 +1,19 @@
+id        = "hmac-sha384"
+kind      = "mac"
+category  = "mac"
+family    = "hmac"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["RFC 2104", "FIPS 198-1", "RFC 4231"]
+fips      = true
+copyleft  = false
+upstream  = { crate = "hmac", version = "=0.13.0", license = "MIT OR Apache-2.0" }
+# HMAC over sha2::Sha384. Key 1..=2^28 bytes (empty key rejected), tag 16..=48 bytes (truncation below 128 bits is refused).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 1, max = 268435456 }
+tag = { min = 16, max = 48 }

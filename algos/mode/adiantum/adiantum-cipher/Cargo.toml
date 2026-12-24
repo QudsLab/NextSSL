@@ -1,0 +1,22 @@
+[package]
+name = "nextssl-algo-adiantum-cipher"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+aes = { version = "=0.9.4", default-features = false, features = ["zeroize"] }
+chacha20 = { version = "=0.10.2", default-features = false, features = ["cipher", "xchacha", "zeroize"] }
+poly1305 = { version = "=0.9.1", default-features = false, features = ["zeroize"] }
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

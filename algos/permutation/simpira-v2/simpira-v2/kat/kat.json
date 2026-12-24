@@ -1,0 +1,55 @@
+{
+ "algorithm": "simpira-v2",
+ "source": "reference-*: a Python version of the source",
+ "independent": false,
+ "vectors": [
+  {
+   "id": "reference-0",
+   "key_hex": "",
+   "pt_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+   "ct_hex": "6b95ca7d8cda46cf97ab4430a8ef27c631b464a6ed106a553e30a83ba08c14c2"
+  },
+  {
+   "id": "reference-1",
+   "key_hex": "",
+   "pt_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "ct_hex": "6034efb1f029e92a407d406d4941d5e8dbd9dfca4643d39b8ea14e40f5722b8f"
+  },
+  {
+   "id": "reference-2",
+   "key_hex": "",
+   "pt_hex": "20370b88b88d936bdaf5e0e0a5c5807415093770868df47a212da98b52509dc8",
+   "ct_hex": "a17bbf929f7a19ebb4d597abb893ce98b0e73be335f1e41799892910c3f09315"
+  },
+  {
+   "id": "reference-3",
+   "key_hex": "",
+   "pt_hex": "47a5c46163de6c32ba91f1c89a707faa3dd46f13a840063018bec2465f73a7f9",
+   "ct_hex": "5b85f8fcf3ffda16ee854cb937383323acf85803d7b36324ce119cadd32a5b6b"
+  },
+  {
+   "id": "reference-4",
+   "key_hex": "",
+   "pt_hex": "8c39d969e4cd0584bd71a3728ddba155daa143f78e347435f36c1af3da1a1348",
+   "ct_hex": "866300bb24faf730c614da1d9184ec7a666e2eb9050fe355f5cb91daf1cbcc8d"
+  },
+  {
+   "id": "reference-5",
+   "key_hex": "",
+   "pt_hex": "b151f2cf7eb283f2e839c785729e40f539997b4528f9c0bb2d9e1222766ff122",
+   "ct_hex": "8626203da30fc9268d563f31505ee1f6eb9fafb679b3582737763bf59eac5491"
+  },
+  {
+   "id": "reference-6",
+   "key_hex": "",
+   "pt_hex": "2bcab6c110450000c50cbacef5c03031a401c50d3b1f13b9ee1b9b87060ad3be",
+   "ct_hex": "3907b524ae07ded4a9be5c17865a6b7b826d1975f673caf770336e5aaa81be8d"
+  },
+  {
+   "id": "reference-7",
+   "key_hex": "",
+   "pt_hex": "135e03c30a899946ae19e8ae7e6c88d7ad22a33aec0c795058a97e71ce2b35d3",
+   "ct_hex": "de28329abbdb6e2771715186accc97f91cf652378e2a029f9c7acb2e0a905899"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+id        = "commit-vector-catalano-fiore"
+kind      = "zk"
+category  = "zk"
+family    = "commitment"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# Vector commitment of Catalano and Fiore under the RSA assumption. Arithmetic: the crate above; the scheme steps follow
+# the paper, section 3.2, as in starzyp/vcs commit 7aa5e29839f2. Spec: D. Catalano, D. Fiore: Vector commitments and
+# their applications (PKC 2013). Setup: n and g of 256 bytes each; the factors of n must be unknown. The proof starts
+# with the commitment: the verifier must compare it with the one it trusts. Statement: length of the vector (1 to 64),
+# position, message. Witness: all messages, each with a 2-byte length in front. Not constant time.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

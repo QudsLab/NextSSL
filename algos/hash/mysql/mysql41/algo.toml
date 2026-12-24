@@ -1,0 +1,20 @@
+id        = "mysql41"
+kind      = "hash"
+category  = "hash"
+family    = "mysql"
+aliases   = ["mysql-native-password-hash", "mysql5-password"]
+tier      = "broken"
+status    = "active"
+standards = ["MySQL 4.1+ PASSWORD() / mysql_native_password stored hash"]
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/MariaDB/server", commit = "fc4c1ae2a13e4c43458a66374525f21c9f9248e8", license = "GPL-2.0-only", files = ["sql/password.c", "COPYING"] }
+# MariaDB sql/password.c my_make_scrambled_password()/get_salt_from_password() verbatim (GPL-2.0: behind the copyleft feature); its my_sha1 is
+# RustCrypto sha1 0.10.6. Broken: unsalted SHA1(SHA1(pw)); kept for legacy database migration and audits. Root API only.
+# Evidence: 16 vectors, differential against passlib 1.7.4 (kat/kat.json).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+out = 20

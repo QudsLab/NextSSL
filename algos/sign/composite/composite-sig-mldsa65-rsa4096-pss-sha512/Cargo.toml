@@ -1,0 +1,26 @@
+[package]
+name = "nextssl-algo-composite-sig-mldsa65-rsa4096-pss-sha512"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+# the pin named in algo.toml: the ML-DSA half is used through the nextssl-algo-ml-dsa adapter
+ml-dsa = { version = "=0.1.2", default-features = false, features = ["alloc", "zeroize", "rand_core"] }
+nextssl-algo-ml-dsa-65 = { path = "../../ml-dsa/ml-dsa-65" }
+rsa = { version = "=0.10.0", default-features = false, features = ["std", "encoding", "pkcs1v15"] }
+sha2 = { version = "=0.11.1", default-features = false, features = ["oid"] }
+rand_core = { version = "=0.10.1", default-features = false }
+
+[dev-dependencies]
+nextssl-core = { workspace = true, features = ["testing"] }
+serde_json.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,80 @@
+{
+ "algorithm": "iso9797-macdes",
+ "source": "outputs of a Python version over pycryptodome DES for fixed inputs",
+ "independence": "reference-*: a Python version over pycryptodome DES, separate from the code under test",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "key_hex": "03101d2a3744515e6b7885929facb9c6",
+   "msg_hex": "05",
+   "tag_hex": "8d60f3b582a43936"
+  },
+  {
+   "id": "reference-1",
+   "key_hex": "0a192837465564738291a0afbecddceb",
+   "msg_hex": "1031527394b5d6",
+   "tag_hex": "958daeeffcb6fe90"
+  },
+  {
+   "id": "reference-2",
+   "key_hex": "112233445566778899aabbccddeeff10",
+   "msg_hex": "1b40658aafd4f91e",
+   "tag_hex": "a794e38df8162fc8"
+  },
+  {
+   "id": "reference-3",
+   "key_hex": "182b3e5164778a9db0c3d6e9fc0f2235",
+   "msg_hex": "264f78a1caf31c456e97c0e9123b64",
+   "tag_hex": "f2c6fc8b85a99920"
+  },
+  {
+   "id": "reference-4",
+   "key_hex": "1f34495e73889db2c7dcf1061b30455a",
+   "msg_hex": "315e8bb8e5123f6c99c6f3204d7aa7d4",
+   "tag_hex": "748d9c0ee85225c7"
+  },
+  {
+   "id": "reference-5",
+   "key_hex": "263d546b8299b0c7def50c233a51687f",
+   "msg_hex": "3c6d9ecf00316293c4f5265788b9ea1b4c",
+   "tag_hex": "7a45459782f84ac6"
+  },
+  {
+   "id": "reference-6",
+   "key_hex": "2d465f7891aac3dcf50e274059728ba4",
+   "msg_hex": "477cb1e61b5085baef24598ec3f82d6297cc01366ba0d50a3f74a9de13487db2",
+   "tag_hex": "9cab80ebade2936b"
+  },
+  {
+   "id": "reference-7",
+   "key_hex": "344f6a85a0bbd6f10c27425d7893aec9",
+   "msg_hex": "528bc4fd366fa8e11a538cc5fe3770a9e21b548dc6ff3871aae31c558ec7003972",
+   "tag_hex": "6a80e93a9db587b0"
+  },
+  {
+   "id": "reference-8",
+   "key_hex": "3b587592afcce90623405d7a97b4d1ee",
+   "msg_hex": "5d9ad714518ecb084582bffc3976b3f02d6aa7e4215e9bd815528fcc094683c0fd3a77b4f12e6ba8e5225f9cd9165390cd0a4784c1fe3b78b5f22f6ca9e62360",
+   "tag_hex": "3782fd1c87a45048"
+  },
+  {
+   "id": "reference-9",
+   "key_hex": "4261809fbeddfc1b3a597897b6d5f413",
+   "msg_hex": "68a9ea2b6cadee2f70b1f23374b5f63778b9fa3b7cbdfe3f80c1024384c5064788c90a4b8ccd0e4f90d1125394d5165798d91a5b9cdd1e5fa0e12263a4e52667a8",
+   "tag_hex": "b3fc30aa88fc74ec"
+  },
+  {
+   "id": "reference-10",
+   "key_hex": "496a8baccdee0f30517293b4d5f61738",
+   "msg_hex": "73b8fd4287cc11569be0256aaff4397ec3084d92d71c61a6eb3075baff4489ce13589de2276cb1f63b80c50a4f94d91e63a8ed3277bc01468bd0155a9fe4296eb3f83d82c70c5196db2065aaef3479be03488dd2175ca1e62b70b5fa3f84c90e5398dd2267acf1367bc0054a8fd4195ea3e82d72b7fc4186cb10559adf2469aef3387dc2074c91d61b60a5ea2f74b9fe4388cd12579ce1266bb0f53a7fc4094e93d81d62a7ec3176bb00458acf14599ee3286db2f73c81c60b5095da1f64a9ee3378bd02478cd116",
+   "tag_hex": "d3d0e9424c44087b"
+  },
+  {
+   "id": "reference-11",
+   "key_hex": "507396b9dcff2245688baed1f4173a5d",
+   "msg_hex": "7e",
+   "tag_hex": "86f3a957045a221f"
+  }
+ ]
+}

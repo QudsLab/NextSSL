@@ -1,0 +1,25 @@
+id        = "fiat-shamir-signature"
+kind      = "sign"
+category  = "sign"
+family    = "feige-fiat-shamir"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# Feige-Fiat-Shamir signature, 2048-bit modulus, 256 secrets, SHA-256. Arithmetic: the crate above; the scheme steps
+# follow ab300819/applied-cryptography commit 3fddc4cda2e1, PATE/ffs.c (with SHA-256 for SHA-1). Spec: Handbook of
+# Applied Cryptography, algorithms 11.39 and 11.40. Keys are the modulus and 256 numbers of 256 bytes. Not constant
+# time.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 65792
+sk = 65792
+sig = 288
+seed = 0
+ctx = 0

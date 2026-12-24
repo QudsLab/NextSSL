@@ -1,0 +1,21 @@
+id        = "rocca-s"
+kind      = "aead"
+category  = "aead"
+family    = "rocca"
+aliases   = ["rocca-s-aead"]
+tier      = "research"
+status    = "active"
+standards = ["draft-nakano-rocca-s-06 (Rocca-S AEAD)"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "rocca", version = "=0.3.2", license = "MIT" }
+# Rocca-S: AES-round based AEAD for 6G, 256-bit key and tag. The crate uses AES-NI when compiled with target_feature
+# aes, else its own software AES rounds. Internal state is not zeroized on drop by the upstream.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32
+nonce = 16
+tag = 32

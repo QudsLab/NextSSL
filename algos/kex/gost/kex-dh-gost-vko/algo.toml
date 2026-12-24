@@ -1,0 +1,29 @@
+id        = "kex-dh-gost-vko"
+kind      = "kex"
+category  = "kex"
+family    = "gost"
+aliases   = []
+tier      = "legacy"
+status    = "active"
+standards = ["RFC 4357"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "primeorder", version = "=0.14.0", license = "MIT OR Apache-2.0" }
+# VKO GOST R 34.10-2001 over id-GostR3410-2001-CryptoPro-A with GOST R 34.11-94. Arithmetic: the crate above; the scheme
+# steps follow the RFC. Spec: RFC 4357, section 5.2. Keys and the UKM are little-endian as in the certificates; the UKM
+# is the parameter `ukm` (default 1).
+
+[params.ukm]
+type     = "bytes"
+min      = 1
+max      = 8
+required = false
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 64
+sk = 32
+ss = 32
+seed = 48

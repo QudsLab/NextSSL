@@ -1,0 +1,5 @@
+{
+ "algorithm": "xoofff-sanse",
+ "vectors": [],
+ "note": "KAT = XKCP tests/UnitTests/testXoofffModes.c selfTestXoofffSANSE: bit-by-bit sweeps of key, nonce/tweak, AD and data lengths absorbed into a Keccak sponge; expected checksum \\x06\\xed\\xf9\\xa6\\x70\\xb3\\xfe\\x83\\x34\\x2c\\xb4\\x18\\x75\\x0d\\xf2\\xcc (from the same file). Replayed by the glue test xkcp_checksum on native targets (compat/selftest.c)."
+}

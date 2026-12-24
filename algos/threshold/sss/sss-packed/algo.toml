@@ -1,0 +1,22 @@
+id        = "sss-packed"
+kind      = "threshold"
+category  = "threshold"
+family    = "sss"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/snipsco/rust-threshold-secret-sharing", commit = "b6d110fba65d632e7dc83a21af56a62f6f2ef624", license = "MIT OR Apache-2.0", files = ["packed.rs", "numtheory.rs", "LICENSE"] }
+# Franklin-Yung packed secret sharing. The scheme steps follow src/packed.rs and
+# src/numtheory.rs of rust-threshold-secret-sharing. Spec: M. Franklin, M. Yung: Communication complexity of secure
+# computation (STOC 1992). Fixed at 7 of 26 shares.
+
+smoke = "skip"
+smoke_reason = "the parameter set is 7 of 26 shares, not the 2 of 3 of the smoke test"
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

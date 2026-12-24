@@ -1,0 +1,22 @@
+id        = "ecdh-bls12-461"
+kind      = "kex"
+category  = "kex"
+family    = "ecdh"
+aliases   = ["curve-bls12-461"]
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-ec", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# ECDH over BLS12-461. Parameters (numbers only): https://github.com/miracl/core (Apache-2.0), miracl/core c/rom_curve_BLS12461.c, c/rom_field_BLS12461.c; checked for this import: field and
+# group order are prime, the base point is on the curve and has that order, the cofactor fits the Hasse interval.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk   = 117
+sk   = 39
+ss   = 58
+seed = 55

@@ -1,0 +1,19 @@
+id        = "geffe-generator"
+kind      = "streamcipher"
+category  = "stream"
+family    = "geffe"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/mikitadaroshkin/geffe-generator", commit = "08166652042af33d54d5e17bac1007e081102575", license = "MIT", files = ["GeffeGenerator.java", "LFSR.java", "Polynomial.java", "Main.java", "LICENSE"] }
+# Geffe generator (1973), three LFSRs of 30, 31 and 32 bits; the key is the three states. Spec: https://en.wikipedia.org/wiki/Correlation_attack
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 12
+nonce = 0

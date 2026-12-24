@@ -1,0 +1,20 @@
+id        = "sss-ito-saito-nishizeki"
+kind      = "threshold"
+category  = "threshold"
+family    = "access-structure"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "secret-sharing-rs", version = "=0.6.0", license = "BSD-2-Clause" }
+# Ito-Saito-Nishizeki secret sharing for general access structures (1987), threshold structure. Arithmetic: the crate
+# above; the scheme steps follow secret-sharing-rs. Spec: M. Ito, A. Saito, T. Nishizeki: Secret sharing scheme
+# realizing general access structure. The number of parts is the number of maximal forbidden sets, so n is limited to 10.
+# Secrets up to 64 bytes. Test: every subset of the shares for (2,3), (3,5) and (4,4).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

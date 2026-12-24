@@ -1,0 +1,7 @@
+{
+ "algorithm": "sss-blakley",
+ "source": "no KAT yet: the glue test checks every subset of the shares",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": []
+}

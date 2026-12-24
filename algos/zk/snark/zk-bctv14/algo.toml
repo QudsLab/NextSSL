@@ -1,0 +1,22 @@
+id        = "zk-bctv14"
+kind      = "zk"
+category  = "zk"
+family    = "snark"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# zk-SNARK of Ben-Sasson, Chiesa, Tromer and Virza (USENIX Security 2014) over BLS12-381. Arithmetic: the crate above;
+# the scheme steps follow scipr-lab/libsnark commit 27993768f4d2,
+# libsnark/zk_proof_systems/ppzksnark/r1cs_ppzksnark/r1cs_ppzksnark.tcc. Spec: https://eprint.iacr.org/2013/879.
+# Parameters: a rank-1 constraint system (public inputs, variables, rows of linear combinations), or nothing for x^3 + x +
+# 5 = y. Statement: the public inputs. Witness: the private values. The toxic waste of the setup is dropped; whoever
+# knows it can forge.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

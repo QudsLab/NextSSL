@@ -1,0 +1,43 @@
+{
+ "algorithm": "hirose-hash",
+ "source": "the original Python code run on fixed inputs; outputs of the pinned upstream code (https://github.com/germancq/hirose_present_hash_function@7d776f319789) for fixed inputs. message = 16-bit words, little-endian, first word first (the least significant word of the Python integer); digest = hl || hr, big-endian; no padding, the length must be even",
+ "independence": "reference-*: the original Python code run on fixed inputs; upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "msg_hex": "0007",
+   "out_hex": "6c57caeb7c416668c8d4172fc901bb0a"
+  },
+  {
+   "id": "reference-1",
+   "msg_hex": "030a1118",
+   "out_hex": "dd09d59c1e92fee888e58d7d13225533"
+  },
+  {
+   "id": "reference-2",
+   "msg_hex": "060d141b22293037",
+   "out_hex": "32834c2cf3d4feeacef415105ff0bb0f"
+  },
+  {
+   "id": "reference-3",
+   "msg_hex": "0910171e252c333a4148",
+   "out_hex": "70da5dd782e7695f2a619113332e2572"
+  },
+  {
+   "id": "reference-4",
+   "msg_hex": "0c131a21282f363d444b525960676e75",
+   "out_hex": "cc30848b6883167554a42c8ee008794a"
+  },
+  {
+   "id": "reference-5",
+   "msg_hex": "0f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8",
+   "out_hex": "61b8e950faf3272b488e54a5ffd1ac77"
+  },
+  {
+   "id": "reference-6",
+   "msg_hex": "121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9",
+   "out_hex": "3dc828c8462f10dc0f57337ed35b4372"
+  }
+ ]
+}

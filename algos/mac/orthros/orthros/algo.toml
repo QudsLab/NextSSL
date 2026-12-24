@@ -1,0 +1,19 @@
+id        = "orthros"
+kind      = "mac"
+category  = "mac"
+family    = "orthros"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/hadipourh/universalattacks", commit = "1ca03e3e3c41a5d1863ef32f4279bc2a9319a848", license = "GPL-3.0-or-later", files = ["attack/orthros.c", "LICENSE"] }
+# Orthros (Banik et al., ToSC 2021): low-latency 128-bit PRF, 12 rounds. Spec: https://eprint.iacr.org/2021/390
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+tag = 16

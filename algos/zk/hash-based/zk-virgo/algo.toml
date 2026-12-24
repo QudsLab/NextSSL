@@ -1,0 +1,23 @@
+id        = "zk-virgo"
+kind      = "zk"
+category  = "zk"
+family    = "hash-based"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# Virgo proof for a layered arithmetic circuit with private inputs, without trusted setup. Arithmetic: the crate above;
+# the scheme steps follow sunblaze-ucb/Virgo commit 89ecb755bafe, src/linear_gkr/ and src/VPD/ (opening through a
+# univariate sumcheck and FRI), without the masking polynomials; the verifier evaluates the weights itself instead of
+# through a second GKR proof, over the scalar field of BLS12-381. Spec: https://eprint.iacr.org/2019/1482. Parameters:
+# number of inputs and layers of addition and multiplication gates from the outputs down, or nothing for a small
+# circuit. Statement: the outputs. Witness: the inputs. The proof is not zero-knowledge: the messages of the sumchecks
+# and the opening are in the clear. 128 queries at rate 1/4.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

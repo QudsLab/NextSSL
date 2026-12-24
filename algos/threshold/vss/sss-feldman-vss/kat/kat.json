@@ -1,0 +1,25 @@
+{
+ "algorithm": "sss-feldman-vss",
+ "source": "separate Python arithmetic (reference-*)",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "secret_hex": "3d136f1a20e6f71971941c1ea7b9d02a69e941f97833928d7b3196a623d4c308",
+   "shares_hex": [
+    "02030268bb3cc464cc00d0303694e56fce59071b24bba7594bdba46d0569f1c464f30bf6774fb5880eef9dec62448d0a89b95307c145d5ae005aeb5f33fa453691832df08c57b9b2ab0b6de1780e8f6a7e14bca63a93cc4eb42572fbb86d7702a0e425",
+    "02030387a5a8eaf90dfc7ea538d4f7e4db2eeb73c1f7fe49d77fb0666fd296152d8b05f6774fb5880eef9dec62448d0a89b95307c145d5ae005aeb5f33fa453691832df08c57b9b2ab0b6de1780e8f6a7e14bca63a93cc4eb42572fbb86d7702a0e425"
+   ]
+  },
+  {
+   "id": "reference-1",
+   "secret_hex": "f8bf091345ffddb645e3a3bbebb3822d5ff19c400f0ee0ae6c5d426c600edb09",
+   "shares_hex": [
+    "030503c1174784cc15f059e8d5130da74f6fa254e98678d4d7cc782f64c5b53b5ff20a844aa4ef8889f71fe22fa4f9ca3224e0e2278f615a093afe1cfee1c5d38ddc4ecea59a258b25b5f3e222d4aea4f0d422a9c64be1361d5da1138582cdf184ea64068407a9a7bbab347ceb806661e1b902c2cf6da7ddb5e18257c4c87133ce4031",
+    "03050497384f5d3d00639ccc1c9ef96eb9b05d6eeae075ffc53f6a572120562192c40b844aa4ef8889f71fe22fa4f9ca3224e0e2278f615a093afe1cfee1c5d38ddc4ecea59a258b25b5f3e222d4aea4f0d422a9c64be1361d5da1138582cdf184ea64068407a9a7bbab347ceb806661e1b902c2cf6da7ddb5e18257c4c87133ce4031",
+    "030505ded324caa96c8ff38023046acbe7e5bb1698ebbd49b4c4324811bd8faafb7b0f844aa4ef8889f71fe22fa4f9ca3224e0e2278f615a093afe1cfee1c5d38ddc4ecea59a258b25b5f3e222d4aea4f0d422a9c64be1361d5da1138582cdf184ea64068407a9a7bbab347ceb806661e1b902c2cf6da7ddb5e18257c4c87133ce4031"
+   ]
+  }
+ ]
+}

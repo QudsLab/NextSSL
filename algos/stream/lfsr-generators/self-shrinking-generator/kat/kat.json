@@ -1,0 +1,92 @@
+{
+ "algorithm": "self-shrinking-generator",
+ "source": "outputs of the pinned upstream code (https://github.com/sagemath/sage@6e43b9df94e9) for fixed inputs. key: per register 16 bytes = connection polynomial (bit j = coefficient of x^j, degree 2 to 63, constant term 1) and state (bit j = j-th output bit, not zero), both big-endian; key stream bits most significant first",
+ "independence": "upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "upstream-0",
+   "key_hex": "43101d2a3744515f6b7885929facb9c6",
+   "nonce_hex": "",
+   "data_hex": "",
+   "out_hex": ""
+  },
+  {
+   "id": "upstream-1",
+   "key_hex": "4a192837465564738291a0afbecddceb",
+   "nonce_hex": "",
+   "data_hex": "10",
+   "out_hex": "fb"
+  },
+  {
+   "id": "upstream-2",
+   "key_hex": "512233445566778999aabbccddeeff10",
+   "nonce_hex": "",
+   "data_hex": "1b40658aafd4f9",
+   "out_hex": "65fe65051fec46"
+  },
+  {
+   "id": "upstream-3",
+   "key_hex": "582b3e5164778a9db0c3d6e9fc0f2235",
+   "nonce_hex": "",
+   "data_hex": "264f78a1caf31c45",
+   "out_hex": "1900da53572a4062"
+  },
+  {
+   "id": "upstream-4",
+   "key_hex": "5f34495e73889db3c7dcf1061b30455a",
+   "nonce_hex": "",
+   "data_hex": "315e8bb8e5123f6c99c6f3204d7aa7",
+   "out_hex": "3765825adc0bd578a90f99bd80e81f"
+  },
+  {
+   "id": "upstream-5",
+   "key_hex": "663d546b8299b0c7def50c233a51687f",
+   "nonce_hex": "",
+   "data_hex": "3c6d9ecf00316293c4f5265788b9ea1b",
+   "out_hex": "dc8a831ff7ad735703f044b4bac4160b"
+  },
+  {
+   "id": "upstream-6",
+   "key_hex": "6d465f7891aac3ddf50e274059728ba4",
+   "nonce_hex": "",
+   "data_hex": "477cb1e61b5085baef24598ec3f82d6297",
+   "out_hex": "27d98723d325ae2a8da2a0da0cfa5a79a3"
+  },
+  {
+   "id": "upstream-7",
+   "key_hex": "744f6a85a0bbd6f10c27425d7893aec9",
+   "nonce_hex": "",
+   "data_hex": "528bc4fd366fa8e11a538cc5fe3770a9e21b548dc6ff3871aae31c558ec70039",
+   "out_hex": "2600d45e4c4b0007e5b006f2ce761ef5ccaba8deee1c290e93856abdb6d0427a"
+  },
+  {
+   "id": "upstream-8",
+   "key_hex": "7b587592afcce90723405d7a97b4d1ee",
+   "nonce_hex": "",
+   "data_hex": "5d9ad714518ecb084582bffc3976b3f02d6aa7e4215e9bd815528fcc094683c0fd",
+   "out_hex": "96beb52301e1eb0b2911d1d868604dfea3b5d47248763811e18a3d0644d8ddbe9d"
+  },
+  {
+   "id": "upstream-9",
+   "key_hex": "4261809fbeddfc1b3a597897b6d5f413",
+   "nonce_hex": "",
+   "data_hex": "68a9ea2b6cadee2f70b1f23374b5f63778b9fa3b7cbdfe3f80c1024384c5064788c90a4b8ccd0e4f90d1125394d5165798d91a5b9cdd1e5fa0e12263a4e52667",
+   "out_hex": "f01bf9385f2e887dc2cc8c3c2f537c3695770127ff4dd69dfbf02b3ef3234135cb861a54ef5b9f0ea17ef92b646fd8356cac97ac51ffc0d87077f5e85b0c171d"
+  },
+  {
+   "id": "upstream-10",
+   "key_hex": "496a8baccdee0f31517293b4d5f61738",
+   "nonce_hex": "",
+   "data_hex": "73b8fd4287cc11569be0256aaff4397ec3084d92d71c61a6eb3075baff4489ce13589de2276cb1f63b80c50a4f94d91e63a8ed3277bc01468bd0155a9fe4296eb3",
+   "out_hex": "b595fecfb71e394aac00831a5544e10f332de979d9f154e8c9b40c1607e65325a76bc82ff05e4308fe3fa0181cfea3c634756305cc0784ce61f43608c4c64ca59d"
+  },
+  {
+   "id": "upstream-11",
+   "key_hex": "507396b9dcff2245688baed1f4173a5d",
+   "nonce_hex": "",
+   "data_hex": "7ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a539ce52e77c009529be42d76bf08519ae32c75be075099e22b74bd064f98e12a73bc054e97e02972bb044d96df2871ba034c95de2770b9024b94dd266fb8014a93dc256eb7004992db246db6ff4891da236cb5fe4790d9226bb4fd468fd8216ab3fc458ed72069b2fb448dd61f68b1fa438cd51e67b0f9428bd41d66aff8418ad31c65aef74089d21b64adf63f88d11a63acf53e87d01962abf43d",
+   "out_hex": "32a0ea73def0eea5317a46edf9f092b02fa01d1ae5093040fc90c799dbbae06ef626351b42a5f038ddb330f492fa9940b4642801351069975afd8fa2e1e4b2780a6f7deaeed31296ea57a77f3d4aabb50d83257aae0b82cb2efede5a196fa91944dc624b6168479aba1437835067698360b505ea68e7cbe6d97e7af4e0946270840f56360ee00ac5da82d12e680e74b997a9b8d4d4ea9e061038a4e664de37a89d234a6bfa882aaca6acc31ff4b8618a0c71be009f91aa22cf5a45d5f096f97c6ac279373abe6ba2"
+  }
+ ]
+}

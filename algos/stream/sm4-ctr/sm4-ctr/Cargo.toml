@@ -1,0 +1,18 @@
+[package]
+name = "nextssl-algo-sm4-ctr"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+ctr = { version = "=0.10.1", default-features = false, features = ["zeroize"] }
+sm4 = { version = "=0.6.0", default-features = false, features = ["zeroize"] }
+
+[lints]
+workspace = true

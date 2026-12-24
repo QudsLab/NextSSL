@@ -1,0 +1,22 @@
+id        = "zk-libra"
+kind      = "zk"
+category  = "zk"
+family    = "snark"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# Libra proof for a layered arithmetic circuit with private inputs. Arithmetic: the crate above; the scheme steps follow
+# sunblaze-ucb/Libra commit 5ffbad560474, src/linear_gkr/ (the two phases of the prover), without the masking
+# polynomials, over BLS12-381. Spec: https://eprint.iacr.org/2019/317. Parameters: number of inputs and layers of
+# addition and multiplication gates from the outputs down, or nothing for a small circuit. Statement: the outputs.
+# Witness: the inputs. The proof is not zero-knowledge: the messages of the sumchecks and the opening are in the clear.
+# The trapdoor of the setup is dropped; whoever knows it can forge.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

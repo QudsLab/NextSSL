@@ -10,6 +10,7 @@ use std::path::PathBuf;
 const SOURCES: &[&str] = &[
     "upstream/lib/high/Xoofff/Xoofff.c",
     "upstream/lib/low/Xoodoo/ref/Xoodoo-reference.c",
+    "compat/selftest.c",
     "shim.c",
 ];
 const CPP_SOURCES: &[&str] = &[];
@@ -19,6 +20,9 @@ const INCLUDES: &[&str] = &[
     "upstream/lib/high/Xoofff",
     "upstream/lib/low/Xoodoo",
     "upstream/lib/low/Xoodoo/ref",
+    "upstream/lib/low/KeccakP-1600/ref-64bits",
+    "upstream/lib/high/Keccak",
+    "upstream/tests/UnitTests",
 ];
 const DEFINES: &[(&str, &str)] = &[];
 const PREFIX: &str = "nextssl__xoofff__";

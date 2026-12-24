@@ -1,0 +1,98 @@
+{
+ "algorithm": "aes-128-gmac",
+ "source": "Wycheproof testvectors_v1/aes_gmac_test.json, valid cases (C2SP/wycheproof@cb2308fa39a7451e03405ef4796d62dc9924d82d)",
+ "independence": "Wycheproof vectors",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "tc1",
+   "key_hex": "98b08a72ffde0ded4bec9d2a8db57235",
+   "msg_hex": "1595248735310eb710519c2b",
+   "tag_hex": "5118cc71501c8273a43662b981191750"
+  },
+  {
+   "id": "tc2",
+   "key_hex": "f0cfce280656fabd93f68ba6b3a3ad6e",
+   "msg_hex": "0a38ca626b430ed84a2a8dfe4b",
+   "tag_hex": "8677a0160a923ce7437ca94b8de97da5"
+  },
+  {
+   "id": "tc3",
+   "key_hex": "fd3c5381f588bfe33270e336a5b02896",
+   "msg_hex": "02d916631fbacf27c274b74c026f",
+   "tag_hex": "ebc6969310510a2eb8acb9ec3d631f29"
+  },
+  {
+   "id": "tc4",
+   "key_hex": "53107d29dc584d32d3ef321a85eec257",
+   "msg_hex": "dd91a33dce809e7bfe68d843039e0f5b",
+   "tag_hex": "8c99cbf28c43f90fc3609126bdf30f4b"
+  },
+  {
+   "id": "tc5",
+   "key_hex": "8e2c0cc624728af2195d46775502ec13",
+   "msg_hex": "e8d43d5646bb7dde8a1e9374f7efb072100cc6",
+   "tag_hex": "2b4e06a558a40542c0fdc7149678c8b8"
+  },
+  {
+   "id": "tc6",
+   "key_hex": "f543fb6a6673e9df998a3058084dccc1",
+   "msg_hex": "0e78b2a2250b5dd1daebcb7b8063719e25c0bc9a",
+   "tag_hex": "d32c12b4b7845adacadabe2387e243d4"
+  },
+  {
+   "id": "tc7",
+   "key_hex": "fe3f266f5f236669582bd80618760543",
+   "msg_hex": "014313723d1860bf8f4b11fddc25f04acfbdbc986a107043286eae",
+   "tag_hex": "60392ad41debec0db43d97dfb3798c91"
+  },
+  {
+   "id": "tc8",
+   "key_hex": "1d4a92394c7356a6f528cfb3adb8f253",
+   "msg_hex": "02194ece3bc50c51c52bdd8319b69d4178d49c20b4ee5846cb440c99",
+   "tag_hex": "3790b32d5cda9f8ef72b643d701077d3"
+  },
+  {
+   "id": "tc9",
+   "key_hex": "c9859c8b39d8d7e811d8ae45d9b85882",
+   "msg_hex": "110d550119d71a0945bfecbb36717076748d9351e5a3cc67b9e8833e07",
+   "tag_hex": "f0b26b17b28ea92708b12b871f3b3071"
+  },
+  {
+   "id": "tc10",
+   "key_hex": "8b4fd3d3055746cb2dcd9b08c298386f",
+   "msg_hex": "1aac5cca3d02d40f57fabecf83e5abbbfed5eeb353b25f36e4adc0f29060c55c08ae4f80",
+   "tag_hex": "2c9c99e071f1d2783a47c7a847a3b76a"
+  },
+  {
+   "id": "tc11",
+   "key_hex": "46c33fff8898c4a4985599ccc05d0571",
+   "msg_hex": "01da1ca72e26f6d6fa9ce281038537bf94e1d7e14f68b8d5458241e34f5158dea6f8052049b9dad8fb66cb6e0ba6cc223f675614e95d1527c746e650e9fc6aca69e682d9e30ac06e0a48c0a0428ec1ae23739d82fc246e4cd6bc27cd1d54c0e630c1624fe3dbd0a8cea3b7c8f2d7c1cca8b8e086cab02153be762d59e49c533cb39e65ab37f6cad2290d0dfe2a",
+   "tag_hex": "feeec6276f89393b5a5222e0ebb160fd"
+  },
+  {
+   "id": "tc12",
+   "key_hex": "d096bed970d17a3400cd60cef57b4e49",
+   "msg_hex": "231854323bc95613a15dd7d530f8a0eea937567bfec3b15d1c58a170b4f8aae949178ad04d8ea46b6e625b50dce252dc380e9eff53ca2057228039edd78ae3e22819af6e3bdc83b1f0736abb76eb4044e4743464fbc61c62b06839e372289aa8218ea0a6e443a37a65c948857380318fe07bd482dfbaef869cdf75fd2d9575f6040f90f20bb41b390d4d1cdaa3b7b6a5d9a947bc71f06a74db8f65135f5982b75b21a0dcc33eaf7c6b26da62bf0fe9074f3f961e739f2292192e3309397d19ded4d44a6ce748f3530c7beec76d65d40c6bc8d281f7c23d56370710d8952d7f68fcac5e8f53b58d0714238a9c79c836d9b791541ed527a9d6ef87bcef1142653e734e66601d2a8a37dd200716",
+   "tag_hex": "014c13da92a0e99329a88c9cc84e08d4"
+  },
+  {
+   "id": "tc13",
+   "key_hex": "6f8b47452ef025028560f61601b64e46",
+   "msg_hex": "c89982a6a787caa38f166ec7f36e4072c2045b8995ed8fb9907bc985606b01d1920b09e393e37926377f89478e6ed55314c54f29ff0bd25ff75e99f1dea9eb7ae0860593e5967c57a8352f135a33c0464b90dd6d5e8f9aefb9428391cefff619f293084dc9592b0b72ad034fad9309001870cc1f5897eb94b68ad18561c83b7fb55536b4be804b4ae8e98005c4f1180badd7e4d98a6e0f62a590c1bfaebb2ef7ca5696245a69b34863f9952696d318b69d14a1ed7ce70464542f3cfda2e93b2286ab3d1a43544a24a491de66043c0e83c699138fa294e6fd293d20b596f9284e755285d36e32d11e3d51830f55405a91cb13cec0ef4eb3683b0c288b72bcc04e8e5359b1ae44c3340c6404426d9a3ba5059cbba0506a3a6987a59e9a0a2eac96f9",
+   "tag_hex": "537a5405ae5dfd3a83ad6e9e4b4d0a1d"
+  },
+  {
+   "id": "tc68",
+   "key_hex": "826ba49b4aff2adc6b22dd4a84f29941",
+   "msg_hex": "ce88be4f89c946027d7c542a32725bc6385949b29875f839e75c0671",
+   "tag_hex": "00000000000000000000000000000000"
+  },
+  {
+   "id": "tc69",
+   "key_hex": "826ba49b4aff2adc6b22dd4a84f29941",
+   "msg_hex": "ce88be4f89c946027d7c542a4a41612eec3b21564ff62391ebae076c",
+   "tag_hex": "ffffffffffffffffffffffffffffffff"
+  }
+ ]
+}

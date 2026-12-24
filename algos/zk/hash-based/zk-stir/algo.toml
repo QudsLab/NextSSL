@@ -1,0 +1,21 @@
+id        = "zk-stir"
+kind      = "zk"
+category  = "zk"
+family    = "hash-based"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# STIR low-degree test over the scalar field of BLS12-381. Arithmetic: the crate above; the scheme steps follow
+# WizardOfMenlo/stir commit 51064ebd4566, src/stir/prover.rs and src/stir/verifier.rs, without proof of work. Spec:
+# https://eprint.iacr.org/2024/390. Statement: root of the Merkle tree over the fibres of the fourth power map, for a
+# polynomial with 1024 coefficients on the subgroup of order 4096. Witness: the coefficients. The proof is not
+# zero-knowledge.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

@@ -1,0 +1,22 @@
+id        = "ecdh-mnt4-298"
+kind      = "kex"
+category  = "kex"
+family    = "ecdh"
+aliases   = ["curve-mnt4-298"]
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-ec", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# ECDH over MNT4-298. Parameters (numbers only): https://github.com/arkworks-rs/curves (MIT OR Apache-2.0), arkworks-rs/curves mnt4_298; checked for this import: field and
+# group order are prime, the base point is on the curve and has that order, the cofactor fits the Hasse interval.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk   = 77
+sk   = 38
+ss   = 38
+seed = 54

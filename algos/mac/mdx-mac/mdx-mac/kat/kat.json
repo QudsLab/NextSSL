@@ -1,0 +1,164 @@
+{
+ "algorithm": "mdx-mac",
+ "source": "MD5-MAC vectors of Crypto++ validat3.cpp (the published ones of the paper); outputs of the pinned upstream code (https://github.com/ab300819/applied-cryptography@3fddc4cda2e1) for fixed inputs. digest words little-endian as in MD5",
+ "independence": "published-*: MD5-MAC vectors of Crypto++ validat3.cpp (the published ones of the paper); upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "key_hex": "00112233445566778899aabbccddeeff",
+   "msg_hex": "",
+   "tag_hex": "1f1ef2375cc0e0844f98e7e811a34da8"
+  },
+  {
+   "id": "published-1",
+   "key_hex": "00112233445566778899aabbccddeeff",
+   "msg_hex": "61",
+   "tag_hex": "7a76ee64ca71ef237e2629ed94527365"
+  },
+  {
+   "id": "published-2",
+   "key_hex": "00112233445566778899aabbccddeeff",
+   "msg_hex": "616263",
+   "tag_hex": "e8013c11f7209d1328c0caa04fd012a6"
+  },
+  {
+   "id": "published-3",
+   "key_hex": "00112233445566778899aabbccddeeff",
+   "msg_hex": "6d65737361676520646967657374",
+   "tag_hex": "c895534f22a174bc3e6a25a2b2efd630"
+  },
+  {
+   "id": "published-4",
+   "key_hex": "00112233445566778899aabbccddeeff",
+   "msg_hex": "6162636465666768696a6b6c6d6e6f707172737475767778797a",
+   "tag_hex": "9172867eb60017884c6fa8cc88ebe7c9"
+  },
+  {
+   "id": "published-5",
+   "key_hex": "00112233445566778899aabbccddeeff",
+   "msg_hex": "4142434445464748494a4b4c4d4e4f505152535455565758595a6162636465666768696a6b6c6d6e6f707172737475767778797a30313233343536373839",
+   "tag_hex": "3bd0e11d5e094cb71e3544aca9b8bfa2"
+  },
+  {
+   "id": "published-6",
+   "key_hex": "00112233445566778899aabbccddeeff",
+   "msg_hex": "3132333435363738393031323334353637383930313233343536373839303132333435363738393031323334353637383930313233343536373839303132333435363738393031323334353637383930",
+   "tag_hex": "9337166444cc9535b7d5b80f91e529cb"
+  },
+  {
+   "id": "published-7",
+   "key_hex": "0123456789abcdeffedcba9876543210",
+   "msg_hex": "",
+   "tag_hex": "2f6e7313bfbbbfcc3a2dde268b59cc4d"
+  },
+  {
+   "id": "published-8",
+   "key_hex": "0123456789abcdeffedcba9876543210",
+   "msg_hex": "61",
+   "tag_hex": "69f6caff402536d17ae138032c0c5ffd"
+  },
+  {
+   "id": "published-9",
+   "key_hex": "0123456789abcdeffedcba9876543210",
+   "msg_hex": "616263",
+   "tag_hex": "56d32b6c347665d974d6f75c3fc6f040"
+  },
+  {
+   "id": "published-10",
+   "key_hex": "0123456789abcdeffedcba9876543210",
+   "msg_hex": "6d65737361676520646967657374",
+   "tag_hex": "b802b2154e598b6f876056c785462c0b"
+  },
+  {
+   "id": "published-11",
+   "key_hex": "0123456789abcdeffedcba9876543210",
+   "msg_hex": "6162636465666768696a6b6c6d6e6f707172737475767778797a",
+   "tag_hex": "5adef4bff804be08587e9441cf6dbd57"
+  },
+  {
+   "id": "published-12",
+   "key_hex": "0123456789abcdeffedcba9876543210",
+   "msg_hex": "4142434445464748494a4b4c4d4e4f505152535455565758595a6162636465666768696a6b6c6d6e6f707172737475767778797a30313233343536373839",
+   "tag_hex": "18e349a52444b30e5eba5adddcd9f18d"
+  },
+  {
+   "id": "published-13",
+   "key_hex": "0123456789abcdeffedcba9876543210",
+   "msg_hex": "3132333435363738393031323334353637383930313233343536373839303132333435363738393031323334353637383930313233343536373839303132333435363738393031323334353637383930",
+   "tag_hex": "f2b906a5b84b9b4bbe95ed32564ee7eb"
+  },
+  {
+   "id": "upstream-0",
+   "key_hex": "03101d2a3744515e6b7885929facb9c6",
+   "msg_hex": "",
+   "tag_hex": "4dba7fb86318639163bc64c8f6a1fa88"
+  },
+  {
+   "id": "upstream-1",
+   "key_hex": "0a192837465564738291a0afbecddceb",
+   "msg_hex": "10",
+   "tag_hex": "dc8715993ab34933af2f57625c766f87"
+  },
+  {
+   "id": "upstream-2",
+   "key_hex": "112233445566778899aabbccddeeff10",
+   "msg_hex": "1b40658aafd4f9",
+   "tag_hex": "8b7c55e9c6cf116f05bc77bb2ad8de8e"
+  },
+  {
+   "id": "upstream-3",
+   "key_hex": "182b3e5164778a9db0c3d6e9fc0f2235",
+   "msg_hex": "264f78a1caf31c45",
+   "tag_hex": "df9aa0cc2333f52c8dec50649de44c9b"
+  },
+  {
+   "id": "upstream-4",
+   "key_hex": "1f34495e73889db2c7dcf1061b30455a",
+   "msg_hex": "315e8bb8e5123f6c99c6f3204d7aa7",
+   "tag_hex": "9c0f127a86bf13a6fb8bfc8a5511a994"
+  },
+  {
+   "id": "upstream-5",
+   "key_hex": "263d546b8299b0c7def50c233a51687f",
+   "msg_hex": "3c6d9ecf00316293c4f5265788b9ea1b",
+   "tag_hex": "551b490af2c5b61f4c5caa20f1abab3c"
+  },
+  {
+   "id": "upstream-6",
+   "key_hex": "2d465f7891aac3dcf50e274059728ba4",
+   "msg_hex": "477cb1e61b5085baef24598ec3f82d6297",
+   "tag_hex": "6d7c2259ff57915391409f3159034bf2"
+  },
+  {
+   "id": "upstream-7",
+   "key_hex": "344f6a85a0bbd6f10c27425d7893aec9",
+   "msg_hex": "528bc4fd366fa8e11a538cc5fe3770a9e21b548dc6ff3871aae31c558ec70039",
+   "tag_hex": "2f951b90d7430ab8775f70343373c6c3"
+  },
+  {
+   "id": "upstream-8",
+   "key_hex": "3b587592afcce90623405d7a97b4d1ee",
+   "msg_hex": "5d9ad714518ecb084582bffc3976b3f02d6aa7e4215e9bd815528fcc094683c0fd",
+   "tag_hex": "07eabc9aefa97fc39ca47fddb2ab7b38"
+  },
+  {
+   "id": "upstream-9",
+   "key_hex": "4261809fbeddfc1b3a597897b6d5f413",
+   "msg_hex": "68a9ea2b6cadee2f70b1f23374b5f63778b9fa3b7cbdfe3f80c1024384c5064788c90a4b8ccd0e4f90d1125394d5165798d91a5b9cdd1e5fa0e12263a4e52667",
+   "tag_hex": "336fa5c4f81dbcebd23cb9afcf90db88"
+  },
+  {
+   "id": "upstream-10",
+   "key_hex": "496a8baccdee0f30517293b4d5f61738",
+   "msg_hex": "73b8fd4287cc11569be0256aaff4397ec3084d92d71c61a6eb3075baff4489ce13589de2276cb1f63b80c50a4f94d91e63a8ed3277bc01468bd0155a9fe4296eb3",
+   "tag_hex": "3c95567c120d77c046fd314a3dcdeb1e"
+  },
+  {
+   "id": "upstream-11",
+   "key_hex": "507396b9dcff2245688baed1f4173a5d",
+   "msg_hex": "7ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a539ce52e77c009529be42d76bf08519ae32c75be075099e22b74bd064f98e12a73bc054e97e02972bb044d96df2871ba034c95de2770b9024b94dd266fb8014a93dc256eb7004992db246db6ff4891da236cb5fe4790d9226bb4fd468fd8216ab3fc458ed72069b2fb448dd61f68b1fa438cd51e67b0f9428bd41d66aff8418ad31c65aef74089d21b64adf63f88d11a63acf53e87d01962abf43d",
+   "tag_hex": "c73b9af5fe7e9cfe16374362c7e4bd6c"
+  }
+ ]
+}

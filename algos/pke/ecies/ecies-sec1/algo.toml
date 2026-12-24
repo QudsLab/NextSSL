@@ -1,0 +1,23 @@
+id        = "ecies-sec1"
+kind      = "pke"
+category  = "pke"
+family    = "ecies"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = ["SEC 1 v2.0 section 5.1"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "p256", version = "=0.14.0", license = "Apache-2.0 OR MIT" }
+# ECIES of SEC 1 over P-256. Arithmetic: the crate above; the scheme steps follow the standard. Spec: SEC 1 v2.0 section
+# 5.1.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 65
+sk = 32
+ct = { min = 97, max = 1048673 }
+out = { min = 0, max = 1048576 }
+ctx = { min = 0, max = 65536 }

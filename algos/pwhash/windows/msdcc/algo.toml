@@ -1,0 +1,20 @@
+id        = "msdcc"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "windows"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "md4", version = "=0.11.0", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://foss.heptapod.net/python-libs/passlib (1.7.4, BSD-3-Clause); no code taken from it.
+# Microsoft Domain Cached Credentials v1 (MS-Cache: MD4(MD4(UTF-16 password) || UTF-16 user)). Rust glue over published primitives; the string format follows the upstream named above.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+salt = { min = 1, max = 128 }
+out = { min = 36, max = 163 }

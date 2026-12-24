@@ -1,0 +1,23 @@
+id        = "ecvrf-p256-sha256-sswu"
+kind      = "sign"
+category  = "sign"
+family    = "ecvrf"
+aliases   = ["vrf-ecvrf-p256-sha256-sswu"]
+tier      = "standard"
+status    = "active"
+standards = ["RFC 9381 (ECVRF-P256-SHA256-SSWU)"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "vrf-rfc9381", version = "=0.0.7", license = "MIT OR Apache-2.0" }
+# Verifiable random function as a signature: sign = ECVRF_prove (pi), verify = ECVRF_verify. beta (the VRF output) is
+# ECVRF_proof_to_hash(pi), listed in the KAT as beta_hex. Public key from p256 0.14.0.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk   = 33
+sk   = 32
+sig  = 81
+seed = 32
+ctx  = 0

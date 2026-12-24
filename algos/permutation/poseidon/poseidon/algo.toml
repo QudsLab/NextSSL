@@ -1,0 +1,21 @@
+id        = "poseidon"
+kind      = "blockcipher"
+category  = "permutation"
+family    = "poseidon"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint", version = "=0.4.8", license = "MIT OR Apache-2.0" }
+# Poseidon permutation over the BN254 scalar field, t = 3, x^5, 8 full and 56 partial rounds.
+# Specification / source: https://eprint.iacr.org/2019/458; constants of https://github.com/HorizenLabs/poseidon2 plain_implementations/src/poseidon (designers' group)
+# A public permutation in the block cipher interface: empty key, block = the whole state; the inverse is not offered (Unsupported).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 0
+block = 96

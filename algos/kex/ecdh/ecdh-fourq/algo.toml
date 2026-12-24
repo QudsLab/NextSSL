@@ -1,0 +1,21 @@
+id        = "ecdh-fourq"
+kind      = "kex"
+category  = "kex"
+family    = "ecdh"
+aliases   = ["curve-fourq", "fourq"]
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/microsoft/FourQlib", commit = "1031567f23278e1135b35cc04e5d74c2ac88c029", license = "MIT", files = ["FourQ_32bit/FourQ.h", "FourQ_32bit/FourQ_api.h", "FourQ_32bit/FourQ_internal.h", "FourQ_32bit/FourQ_params.h", "FourQ_32bit/FourQ_tables.h", "FourQ_32bit/table_lookup.h", "FourQ_32bit/generic/fp.h", "FourQ_32bit/eccp2.c", "FourQ_32bit/crypto_util.c", "FourQ_32bit/kex.c", "random/random.h", "LICENSE"] }
+# FourQ (Costello, Longa 2015): co-factor ECDH with compressed 32-byte public keys, portable 32-bit code. The generic x86 setting selects 32-bit digits in portable C on every target. Spec: https://eprint.iacr.org/2015/565
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk   = 32
+sk   = 32
+ss   = 32
+seed = 0

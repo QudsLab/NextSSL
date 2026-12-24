@@ -1,0 +1,34 @@
+id        = "skey-otp"
+kind      = "kdf"
+category  = "kdf"
+family    = "otp"
+aliases   = []
+tier      = "legacy"
+status    = "active"
+standards = ["RFC 2289"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "sha1", version = "=0.11.0", license = "MIT OR Apache-2.0" }
+# S/KEY one-time password system. Arithmetic: the crate above; the scheme steps follow RFC 2289. Spec: RFC 2289.
+
+
+[params.hash]
+type = "enum"
+required = false
+default = "sha1"
+values = ["md4", "md5", "sha1"]
+
+[params.count]
+type = "u32"
+required = false
+default = 99
+min = 0
+max = 1048576
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 10, max = 63 }
+salt = { min = 1, max = 16 }
+info = 0
+out = 8

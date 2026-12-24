@@ -1,0 +1,23 @@
+id        = "commit-boneh-bunz-fisch-accumulator"
+kind      = "zk"
+category  = "zk"
+family    = "commitment"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# RSA accumulator of Boneh, Bunz and Fisch with batched membership and non-membership proofs. Arithmetic: the crate
+# above; the scheme steps follow the paper, sections 3 and 4, as in cambrian/accumulator commit 8f460270c274,
+# src/accumulator.rs and src/proof. Spec: https://eprint.iacr.org/2018/1188. Setup: n and g of 256 bytes each; the
+# factors of n must be unknown. The proof starts with the value of the accumulator: the verifier must compare it with
+# the one it trusts. Elements become 256-bit primes by hashing. Lists: 2-byte length before each element, at most 64
+# elements. Statement: 1 (members) or 0 (none is a member) and a list of elements. Witness: the other elements. Not
+# constant time.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

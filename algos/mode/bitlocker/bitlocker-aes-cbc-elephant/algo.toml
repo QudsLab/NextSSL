@@ -1,0 +1,22 @@
+id        = "bitlocker-aes-cbc-elephant"
+kind      = "blockmode"
+category  = "mode"
+family    = "bitlocker"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "aes", version = "=0.9.4", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://github.com/libyal/libbde/blob/main/documentation/BitLocker%20Drive%20Encryption%20(BDE)%20format.asciidoc (spec, MIT OR Apache-2.0); no code taken from it.
+# BitLocker AES-128-CBC with the Elephant diffuser (Windows Vista/7 sector encryption). Spec: https://github.com/libyal/libbde/blob/main/documentation/BitLocker%20Drive%20Encryption%20(BDE)%20format.asciidoc
+# The diffuser of the Python reference reproduces both vectors of libbde (tests/bde_test_diffuser.c)
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32
+nonce = 16
+block = 16

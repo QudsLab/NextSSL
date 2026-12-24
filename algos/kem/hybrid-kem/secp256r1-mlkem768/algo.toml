@@ -1,0 +1,26 @@
+id        = "secp256r1-mlkem768"
+kind      = "kem"
+category  = "kem"
+family    = "hybrid-kem"
+aliases   = ["SecP256r1MLKEM768", "kem-secp256r1mlkem768"]
+tier      = "research"
+status    = "active"
+standards = ["draft-ietf-tls-ecdhe-mlkem"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "libcrux-ml-kem", version = "=0.0.13", license = "Apache-2.0" }
+# Construction source: draft-ietf-tls-ecdhe-mlkem (TLS group 0x11EB): P-256 ECDH first, then ML-KEM-768, the same split and
+# concatenation as secp384r1-mlkem1024 (OpenSSL providers/implementations/kem/mlx_kem.c). Combiner of the existing
+# ml-kem-768-native and ecdh-p256-graviola adapters (our code: split and concatenation only). Tier research until the draft is an RFC.
+# Evidence: differential against OpenSSL 4.0.3 (Python cryptography 50): keygen from seed and decapsulation (kat/kat.json).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1249
+sk = 2432
+ct = 1153
+ss = 64
+seed = 96
+coins = 64

@@ -1,0 +1,18 @@
+id        = "madryga"
+kind      = "blockcipher"
+category  = "block"
+family    = "madryga"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/jeffwatts/MadrygaJS", commit = "c8259dcdd8cd469e0279458ec7a5a625fdeeafac", license = "NOASSERTION", files = ["madryga.js"] }
+# Madryga (1984), 64-bit block, 64-bit key, 8 rounds. Spec: https://www.schneier.com/academic/archives/1998/09/cryptanalysis_of_mad.html
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 8
+block = 8

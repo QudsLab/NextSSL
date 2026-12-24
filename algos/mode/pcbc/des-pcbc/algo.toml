@@ -1,0 +1,20 @@
+id        = "des-pcbc"
+kind      = "blockmode"
+category  = "mode"
+family    = "pcbc"
+aliases   = ["pcbc", "des-pcbc-krb4"]
+tier      = "broken"
+status    = "active"
+standards = ["Kerberos v4 (PCBC)"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/openssl/openssl", commit = "a957a4bfc0b9691b20c9036b6ecc110f89f8d15c", license = "Apache-2.0", files = ["crypto/des/pcbc_enc.c", "LICENSE"] }
+# OpenSSL DES_pcbc_encrypt compiled verbatim over the shared nextssl-ossl-min DES; shim.c is ours.
+
+[sizes]
+key   = 8
+nonce = 8
+block = 8
+
+[kat]
+files = ["kat/kat.json"]

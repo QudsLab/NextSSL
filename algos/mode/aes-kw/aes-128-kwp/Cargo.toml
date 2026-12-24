@@ -1,0 +1,18 @@
+[package]
+name = "nextssl-algo-aes-128-kwp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+aes-kw = { version = "=0.3.1", default-features = false, features = ["zeroize"] }
+aes = { version = "=0.9.4", default-features = false, features = ["zeroize"] }
+
+[lints]
+workspace = true

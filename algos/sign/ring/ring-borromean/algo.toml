@@ -1,0 +1,25 @@
+id        = "ring-borromean"
+kind      = "sign"
+category  = "sign"
+family    = "ring"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+# Borromean ring signature: one signer in each of several rings. Arithmetic: the crate above; the scheme steps follow
+# BlockstreamResearch/secp256k1-zkp commit a2c9ab39ce61, src/modules/rangeproof/borromean_impl.h (over ristretto255).
+# Spec: G. Maxwell, A. Poelstra: Borromean ring signatures (2015). Group: ristretto255, hash: SHA-512. Public key: 1 to
+# 32 rings of 4 keys. Private key: position and secret for every ring, then the public key.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = { min = 128, max = 4096 }
+sk = { min = 161, max = 5152 }
+sig = { min = 160, max = 4128 }
+seed = 0
+ctx = 0

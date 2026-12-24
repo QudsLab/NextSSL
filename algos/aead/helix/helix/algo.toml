@@ -1,0 +1,20 @@
+id        = "helix"
+kind      = "aead"
+category  = "aead"
+family    = "helix"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { url = "https://sourceforge.net/projects/xhelix/files/latest/download", sha256 = "f35137f8f21592167bd73b677cbb86585907f957d70b2732a151b330f68d92c1", license = "LGPL-2.1-or-later", files = ["helixmodule.c", "helix_test.py", "LICENSE"] }
+# Helix (Ferguson et al., FSE 2003): stream cipher with authentication. Spec: https://doi.org/10.1007/978-3-540-39887-5_24
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 0, max = 32 }
+nonce = 16
+tag = 16

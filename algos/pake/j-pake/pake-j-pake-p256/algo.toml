@@ -1,0 +1,22 @@
+id        = "pake-j-pake-p256"
+kind      = "pake"
+category  = "pake"
+family    = "j-pake"
+aliases   = ["ecjpake"]
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "p256", version = "=0.14.0", license = "MIT OR Apache-2.0" }
+# J-PAKE over P-256 with SHA-256, as in TLS and Thread. Arithmetic: the crate above; the scheme steps follow Mbed TLS
+# 3.6.2, library/ecjpake.c. Spec: draft-cragie-tls-ecjpake-01; RFC 8236. The initiator is the client. The shared secret
+# is the premaster secret; there is no key confirmation in the protocol itself (TLS does it with Finished), so a wrong
+# password gives different secrets. The context must be empty.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 1, max = 1024 }
+ss = 32

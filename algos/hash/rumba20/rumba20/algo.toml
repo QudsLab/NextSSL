@@ -1,0 +1,18 @@
+id        = "rumba20"
+kind      = "hash"
+category  = "hash"
+family    = "rumba20"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://cr.yp.to/rumba20/newfeatures-20071218.pdf", sha256 = "d64acd8d52afc0e40939ecfa123529e4d478dae3c650d9d9d6354b5c06266744", license = "MIT OR Apache-2.0", files = ["ORIGIN.md", "LICENSE"] }
+# Rumba20 compression function (Bernstein): 192 bytes to 64 bytes. Spec: https://cr.yp.to/rumba20.html; constants: eprint 2007/472 table 3
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+out = 64

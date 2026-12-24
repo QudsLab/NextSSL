@@ -1,0 +1,19 @@
+id        = "sss-karnin-greene-hellman"
+kind      = "threshold"
+category  = "threshold"
+family    = "shamir"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "secret-sharing-rs", version = "=0.6.0", license = "BSD-2-Clause" }
+# Karnin-Greene-Hellman secret sharing (1983) of a vector of two field elements. Arithmetic: the crate above; the scheme
+# steps follow secret-sharing-rs. Spec: E. Karnin, J. Greene, M. Hellman: On secret sharing systems. Secrets up to 64
+# bytes. Test: every subset of the shares for (2,3), (3,5) and (4,4).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

@@ -1,0 +1,36 @@
+{
+ "algorithm": "spake2-edwards448-sha512-hkdf-hmac-rfc9382",
+ "source": "separate Python arithmetic (reference-*), checked against the vectors of the other ciphersuites of the RFC",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "a_hex": "636c69656e74",
+   "b_hex": "736572766572",
+   "aad_hex": "",
+   "w_hex": "07da7c516eced624141f9a3cff635da710f130691fc23abf6a4e6ab1e9bc4152469334eeee8958ea9ab07199b4a45f4a29d7cfdd5abacf59",
+   "x_hex": "2ecd351acbb06987d06e49f9462712d22c60652bb4dfa049053a4ca426732e7548683a5d48b5a146eb69f2c5a41488cefd05b20b7404693d",
+   "y_hex": "0ebb819743125a11b3b4cde43d5da8cb954459c13bae092717d14ecd2b1a96c82d5a814928d6d2a4ced7a129af2bcac174421439d769031f",
+   "pa_hex": "2ca241676b971f1cdbe90a5f7fb904dc7d96ccbf64d09c5751a6ce1d3956465a131e4cc0272e7c2cf1134225f4cfd18886277f510556ac0600",
+   "pb_hex": "b1c81d1f9691b0e4261d2174ba741f27063553baf0f6cfd327ea4f77a6cc016d654f90f3418f67f82a4dd6708562649437917f66ed9922c000",
+   "key_hex": "7757351634ee961866652d48beabf3ad2553a5aac65ee9412d0c187c4487927e",
+   "ca_hex": "8ac504e9827c435215baa1d3787b4379a2c9c115ac6a94c745877bded1d451c6c155a79044b36cb4625ae2545aeeab63684ba804f19b2595217db0e7fd77ff9a",
+   "cb_hex": "a7622b1124e58c7be963a6fa748db6afd9f67f46cfb10c3f58e9a4e5717546c411e2fe6d43abbc8e1751ce72e292789749dabb83f774e72f7a3799404071957f"
+  },
+  {
+   "id": "reference-1",
+   "a_hex": "636c69656e74",
+   "b_hex": "736572766572",
+   "aad_hex": "616164",
+   "w_hex": "186a513a5555a7be6769f16e700e24c4c56cf60ebd4d1ba64177baa44ff26ac7f6c6169a723ed3959b79b84048fa90acec20ff7adb22ebfe",
+   "x_hex": "34f5f1c0798b29dcdd2490ebde13c4bba50bdb603fbe80d345b057afc54141bdbec560dda5e23b0ed84d6f2978edf1abccff587787de01cc",
+   "y_hex": "16b2bbdb3c515c8825702638b9646f62639e0646c951261d4b80965e500ca8736c5dd77f921bb6f3ffa48bc1257580d3843f8e0ac497a4de",
+   "pa_hex": "4fe1aac1456a2582073cc3d6f7ac0a0fa31b812770da59e6bf8dc2161a5680d3bda6bdfedcedc607c07321e5175da9f8f365a45ff410b68200",
+   "pb_hex": "49cd968aa5e27b10adb191fc94c132d6bf34ce9c59f19e4fb30e39ee65eee9619c430288b1e2666b14f7bdea1466b03a57646b45f0890e7580",
+   "key_hex": "208d58e2f194a7b811ca4efd16fa13ad5022b30d141d6d6dc4289f1d84e6547d",
+   "ca_hex": "d6ed8f3de185c449750ef2e5e1c5cd9de12c2d035743b6c595cf898c26f6e5b1d761e84aaa35a8448a3d8336bc76fabf04b480a57630a24342473e1423e0a643",
+   "cb_hex": "42ad1e67e78ee63ff0008aeea278ce4da0efc0cd90bd25ca138d0f34caca63524ad135f69aa722749ae26d1b630f53a66f7355a6fa13c4d4a6769ac2708ca481"
+  }
+ ]
+}

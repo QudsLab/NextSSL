@@ -1,0 +1,21 @@
+id        = "zk-logup"
+kind      = "zk"
+category  = "zk"
+family    = "lookup"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# Logarithmic-derivative proof that committed values are in a table. Arithmetic: the crate above; the scheme steps
+# follow Plonky3/Plonky3 commit 0d803737b681, lookup/src/logup.rs (running sum), with KZG commitments over BLS12-381.
+# Spec: https://eprint.iacr.org/2022/1530. Parameters: the table, or nothing for the squares of 0 to 7. The trapdoor of
+# the setup is dropped; whoever knows it can forge. Statement: KZG commitment to the polynomial with the values on the
+# subgroup. Witness: the values, as many as the table has. The proof is not zero-knowledge.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

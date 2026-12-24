@@ -1,0 +1,68 @@
+{
+ "algorithm": "n-hash",
+ "source": "outputs of the pinned upstream code (https://github.com/ab300819/applied-cryptography@3fddc4cda2e1) for fixed inputs",
+ "independence": "upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "upstream-0",
+   "msg_hex": "05223f5c7996b3d0ed0a2744617e9bb8",
+   "out_hex": "896cef8ad7cf6413ea58159472039343"
+  },
+  {
+   "id": "upstream-1",
+   "msg_hex": "1031527394b5d6f718395a7b9cbddeff20416283a4c5e60728496a8baccdee0f",
+   "out_hex": "9c5ec953c86461c35e71d3f5679830b0"
+  },
+  {
+   "id": "upstream-2",
+   "msg_hex": "1b40658aafd4f91e43688db2d7fc21466b90b5daff24496e93b8dd02274c7196bbe0052a4f7499bee3082d52779cc1e6",
+   "out_hex": "28edbebaa790ee9cd1b33cbade5474d6"
+  },
+  {
+   "id": "upstream-3",
+   "msg_hex": "264f78a1caf31c456e97c0e9123b648db6df08315a83acd5fe275079a2cbf41d466f98c1ea133c658eb7e009325b84add6ff28517aa3ccf51e477099c2eb143d668fb8e10a335c85aed70029527ba4cdf61f48719ac3ec153e6790b9e20b345d86afd8012a537ca5cef72049729bc4ed163f6891bae30c355e87b0d9022b547da6cff8214a739cc5ee17406992bbe40d365f88b1da032c557ea7d0f9224b749d",
+   "out_hex": "f62a5964eb9c83147960f230c196a968"
+  },
+  {
+   "id": "upstream-4",
+   "msg_hex": "315e8bb8e5123f6c99c6f3204d7aa7d4",
+   "out_hex": "b1048538bb9a0ac3ae783cf731d5449e"
+  },
+  {
+   "id": "upstream-5",
+   "msg_hex": "3c6d9ecf00316293c4f5265788b9ea1b4c7daedf104172a3d405366798c9fa2b",
+   "out_hex": "1674e9030a52da105cd3859b24365d9c"
+  },
+  {
+   "id": "upstream-6",
+   "msg_hex": "477cb1e61b5085baef24598ec3f82d6297cc01366ba0d50a3f74a9de13487db2e71c5186bbf0255a8fc4f92e6398cd02",
+   "out_hex": "abaae55a6a37f20ac81a5a8d337acfb8"
+  },
+  {
+   "id": "upstream-7",
+   "msg_hex": "528bc4fd366fa8e11a538cc5fe3770a9e21b548dc6ff3871aae31c558ec7003972abe41d568fc8013a73ace51e5790c9023b74ade61f5891ca033c75aee7205992cb043d76afe8215a93cc053e77b0e9225b94cd063f78b1ea235c95ce074079b2eb245d96cf08417ab3ec255e97d009427bb4ed265f98d10a437cb5ee276099d20b447db6ef28619ad30c457eb7f029629bd40d467fb8f12a639cd50e4780b9",
+   "out_hex": "0fd6e9d14b64b7461bd7336d36d0671b"
+  },
+  {
+   "id": "upstream-8",
+   "msg_hex": "5d9ad714518ecb084582bffc3976b3f0",
+   "out_hex": "6ed6c5018fb6bb66e46770868a25b760"
+  },
+  {
+   "id": "upstream-9",
+   "msg_hex": "68a9ea2b6cadee2f70b1f23374b5f63778b9fa3b7cbdfe3f80c1024384c50647",
+   "out_hex": "2beb2a2bd30c4f088b70f79a275b83d4"
+  },
+  {
+   "id": "upstream-10",
+   "msg_hex": "73b8fd4287cc11569be0256aaff4397ec3084d92d71c61a6eb3075baff4489ce13589de2276cb1f63b80c50a4f94d91e",
+   "out_hex": "414e036abba18426cb0f70c34ac45b88"
+  },
+  {
+   "id": "upstream-11",
+   "msg_hex": "7ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a539ce52e77c009529be42d76bf08519ae32c75be075099e22b74bd064f98e12a73bc054e97e02972bb044d96df2871ba034c95de2770b9024b94dd266fb8014a93dc256eb7004992db246db6ff4891da236cb5fe4790d9226bb4fd468fd8216ab3fc458ed72069b2fb448dd61f68b1fa438cd5",
+   "out_hex": "f81895918e7e4e9edfd2197899591e28"
+  }
+ ]
+}

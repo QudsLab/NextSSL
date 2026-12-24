@@ -1,0 +1,21 @@
+id        = "fhe-benaloh"
+kind      = "he"
+category  = "fhe"
+family    = "benaloh"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# Benaloh dense probabilistic encryption (1994) with block size r = 257. Arithmetic: the crate above; the scheme steps
+# follow serengil/LightPHE commit b7122773f85f, lightphe/cryptosystems/Benaloh.py. Spec: J. Benaloh: Dense Probabilistic
+# Encryption (SAC 1994), key condition of Fousse, Lafourcade and Alnuaimi (2011). Sums are modulo 257. Numbers are
+# big-endian with the byte length of the modulus; the plaintext is a big-endian number, decryption returns it without
+# leading zeros. Not constant time.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

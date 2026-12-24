@@ -1,0 +1,24 @@
+id        = "hpke-x448-sha512-aes256gcm"
+kind      = "pke"
+category  = "pke"
+family    = "hpke"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = ["RFC 9180"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "x448", version = "=0.14.0-pre.12", license = "MIT OR Apache-2.0" }
+# HPKE (RFC 9180) base mode with DHKEM(X448, HKDF-SHA512), HKDF-SHA512 and AES-256-GCM. Arithmetic: the crate above; the
+# scheme steps follow RFC 9180. Spec: RFC 9180. The label is the HPKE info string, the AAD is empty; ciphertext =
+# encapsulated key, then the AEAD output.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 56
+sk = 56
+ct = { min = 72, max = 65608 }
+out = { min = 0, max = 65536 }
+ctx = { min = 0, max = 65536 }

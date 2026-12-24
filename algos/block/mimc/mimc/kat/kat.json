@@ -1,0 +1,79 @@
+{
+ "algorithm": "mimc",
+ "source": "computed with a separate Python version of circomlib circuits/mimc.circom (the round constants were checked against the Keccak-256 chain from the seed \"mimc\")",
+ "independent": false,
+ "vectors": [
+  {
+   "id": "reference-0",
+   "key_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+   "pt_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+   "ct_hex": "19ef1644e8e5e6a0d7db0046d76324d7052eb1dcd7802ef5845f93cfeaa02179"
+  },
+  {
+   "id": "reference-1",
+   "key_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+   "pt_hex": "0000000000000000000000000000000000000000000000000000000000000001",
+   "ct_hex": "1b0fabf651bd238445d7a85e1116146423c24f8bdee62a728e5af969da335353"
+  },
+  {
+   "id": "reference-2",
+   "key_hex": "0000000000000000000000000000000000000000000000000000000000000001",
+   "pt_hex": "0000000000000000000000000000000000000000000000000000000000000002",
+   "ct_hex": "2b836477b5966dad1190451fcab0f51ec8666d88ee9648678f4f2bece8257a42"
+  },
+  {
+   "id": "reference-3",
+   "key_hex": "30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000000",
+   "pt_hex": "30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000000",
+   "ct_hex": "0f697a9a931a6aa7a00c7cef73f175d8d5484323839d5ad9792d9dfdb66a5aba"
+  },
+  {
+   "id": "reference-4",
+   "key_hex": "0678adc9e3e82d13c88a553391c3d4b735e88ff367e025c12563d14c3c402e76",
+   "pt_hex": "0fb71877a99c421654e2eb20b3becf8d2456785f0c89faf5a23e7abfeda872cd",
+   "ct_hex": "2c08f10f1f8d086ee5383baf9a29de24d7a58f3ee52749506057cd157c5193b9"
+  },
+  {
+   "id": "reference-5",
+   "key_hex": "021751d0e4abc555c0683eb7f041dd8b5027057766aee6e2e02901e97e98ccf2",
+   "pt_hex": "2e5eaaf84ca923ac19f9916b3f14508ab20c71c45f2b2f923a69dc7b1209e00f",
+   "ct_hex": "034a9189d7d6665d28a3aab393d64b6ca64a700b5e44a64efe0dcaceb71bdd81"
+  },
+  {
+   "id": "reference-6",
+   "key_hex": "0879654738144f774c0adf316678635c70ade27289666e158f7dfc3e3b83fe16",
+   "pt_hex": "2a9353990810d942ed3fec00c6d0d218a5d463ede4b56104b45d2e2fa7d4bfdb",
+   "ct_hex": "0bb17cdaf9adf7ddddccefe9320be250d7964e76b7c94398f86f0b3cee96c12d"
+  },
+  {
+   "id": "reference-7",
+   "key_hex": "2f8b17c17aa3daf7b519d905ae78435ae5d4e67a740f846843e6a6f96e700ae5",
+   "pt_hex": "0868ee0fcd67f407ff9ef80236650a0af8f7a0f6169a380f05ae72e8c56d7800",
+   "ct_hex": "0e1ea6d9a0d6e1e0e63c1d1c58a29d1ed37afe948df53c5c90774af8acd34f68"
+  },
+  {
+   "id": "reference-8",
+   "key_hex": "0911084dd155ea8834c4caa10ee17ce33e8f542d9b03571a59476bbf01010293",
+   "pt_hex": "01efb89775f55fd93a675a880f8894ff475de424c9c3b2c001e645d9849cbfa6",
+   "ct_hex": "2836293d6d70004a181538c546ad0ee21afff85912972eed1689dda4132a4f8f"
+  },
+  {
+   "id": "reference-9",
+   "key_hex": "2dde67036bdb148478b03bf55f3b55b5332c93c9636e345b32c8cc5637bb11a8",
+   "pt_hex": "0e0ad4350592fcede465183ea28a41a99e31c3cf10a8083cab8d6e4da4b38040",
+   "ct_hex": "0eed91fbdbc671ae0ca606db62f4cf4fcecb7f275900848d9aafbd0451054c84"
+  },
+  {
+   "id": "reference-10",
+   "key_hex": "1b82f673e03447be11cbe369feddaac217753b48d7b3778bd9f666823af9594e",
+   "pt_hex": "2b8baff7e6e7e6dba8334b849be82521add04ed98a9469bde9534c334c0f4b02",
+   "ct_hex": "04a0ac2fccec01fcee5a355c6d8dc4c5580222d27c4237f9cfe75915849ad259"
+  },
+  {
+   "id": "reference-11",
+   "key_hex": "18dbcb849023073c99c9e884c10a179355030905e86b7fffb2e60cfcb82e7532",
+   "pt_hex": "1bcc110fe6ceec326ae9d6978d0de8d9ca6195ea8d3ed701a241e9602169e0c5",
+   "ct_hex": "19c319749e377953c479e7cafa398d26ffa3556f0801ab003a2b3d850142b24f"
+  }
+ ]
+}

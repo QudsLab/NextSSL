@@ -126,3 +126,51 @@ impl Pke for Alg {
 pub fn new(_params: &Params) -> Result<Box<dyn Pke>> {
     Ok(Box::new(Alg))
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// RFC 9180 base-mode vectors, first message of each context. They carry an AAD, which the `Pke` interface
+    /// fixes to empty, so they run on the same upstream call with the published AAD.
+    #[test]
+    #[cfg_attr(miri, ignore)]
+    fn rfc9180_vectors() {
+        let file = include_str!("kat/vectors.json");
+        let hex = |s: &str| -> Vec<u8> {
+            (0..s.len() / 2)
+                .map(|i| u8::from_str_radix(&s[2 * i..2 * i + 2], 16).unwrap())
+                .collect()
+        };
+        let all = |k: &str| -> Vec<Vec<u8>> {
+            file.split(&format!("\"{k}\": \""))
+                .skip(1)
+                .map(|r| hex(&r[..r.find('"').unwrap()]))
+                .collect()
+        };
+        let (sk, ct, info) = (all("sk_hex"), all("ct_hex"), all("label_hex"));
+        let (aad, msg) = (all("aad_hex"), all("msg_hex"));
+        assert!(!sk.is_empty());
+        for i in 0..sk.len() {
+            let k = <M as hpke::Kem>::PrivateKey::from_bytes(&sk[i]).unwrap();
+            let (enc, body) = ct[i].split_at(ENC);
+            let enc = <M as hpke::Kem>::EncappedKey::from_bytes(enc).unwrap();
+            let got = hpke::single_shot_open::<A, K, M>(
+                &OpModeR::Base,
+                &k,
+                &enc,
+                &info[i],
+                body,
+                &aad[i],
+            )
+            .unwrap();
+            assert_eq!(got, msg[i]);
+            // the public interface uses an empty AAD, so the same ciphertext must be refused there
+            let sk = PrivateKey::from_bytes(&sk[i], Len::fixed(SK)).unwrap();
+            assert_eq!(
+                Alg.decrypt(&sk, &ct[i], &info[i]).unwrap_err(),
+                Error::AuthenticationFailed
+            );
+        }
+    }
+}

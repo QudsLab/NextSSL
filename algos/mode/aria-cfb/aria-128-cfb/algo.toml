@@ -1,0 +1,20 @@
+id        = "aria-128-cfb"
+kind      = "blockmode"
+category  = "mode"
+family    = "aria-cfb"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["NIST SP 800-38A", "RFC 5794 (ARIA)"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "cfb-mode", version = "=0.9.1", license = "MIT OR Apache-2.0" }
+# CFB mode over aria::Aria128, any data length, 16-byte IV, no integrity.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 16
+block = 16

@@ -1,0 +1,20 @@
+id        = "aes-192-gmac"
+kind      = "mac"
+category  = "mac"
+family    = "aes-gmac"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["NIST SP 800-38D (GMAC)"]
+fips      = true
+copyleft  = false
+upstream  = { crate = "aes-gcm", version = "=0.11.1", license = "Apache-2.0 OR MIT" }
+# data = 12-byte IV || associated data (the Mac trait has no nonce argument), 16-byte tag. Never reuse an IV under one key.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 24
+tag = 16
+block = 12

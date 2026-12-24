@@ -1,0 +1,80 @@
+{
+ "algorithm": "nmac",
+ "source": "outputs of a Python SHA-256 with a free start value (checked against hashlib) for fixed inputs",
+ "independence": "reference-*: a Python SHA-256 with a free start value (checked against hashlib), separate from the code under test",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "key_hex": "03101d2a3744515e6b7885929facb9c6d3e0edfa0714212e3b4855626f7c8996a3b0bdcad7e4f1fe0b1825323f4c596673808d9aa7b4c1cedbe8f5020f1c2936",
+   "msg_hex": "",
+   "tag_hex": "5e0505fb471574ed71abeb883499104484f4a930dedd9683f8fbc3e84501df97"
+  },
+  {
+   "id": "reference-1",
+   "key_hex": "0a192837465564738291a0afbecddcebfa091827364554637281909faebdccdbeaf90817263544536271808f9eadbccbdae9f807162534435261707f8e9dacbb",
+   "msg_hex": "10",
+   "tag_hex": "146ef7ef51bc7b83f6a3d07f0f54b07b536da6e473cbb68caef440ee83fed033"
+  },
+  {
+   "id": "reference-2",
+   "key_hex": "112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f40",
+   "msg_hex": "1b40658aafd4f9",
+   "tag_hex": "f4307828c452ca9d5e5abae1835571b1d2beae84616ea023b92732092679b8b8"
+  },
+  {
+   "id": "reference-3",
+   "key_hex": "182b3e5164778a9db0c3d6e9fc0f2235485b6e8194a7bacde0f306192c3f5265788b9eb1c4d7eafd102336495c6f8295a8bbcee1f4071a2d405366798c9fb2c5",
+   "msg_hex": "264f78a1caf31c45",
+   "tag_hex": "9a04dee10a3d65c7d3c5ff8b1e40aa9c772680257d478aba50111193f9eb89f2"
+  },
+  {
+   "id": "reference-4",
+   "key_hex": "1f34495e73889db2c7dcf1061b30455a6f8499aec3d8ed02172c41566b8095aabfd4e9fe13283d52677c91a6bbd0e5fa0f24394e63788da2b7cce1f60b20354a",
+   "msg_hex": "315e8bb8e5123f6c99c6f3204d7aa7",
+   "tag_hex": "4e477575454c06f0a6319991ac3cc151cddc576f46cc2b1b736869aef963946b"
+  },
+  {
+   "id": "reference-5",
+   "key_hex": "263d546b8299b0c7def50c233a51687f96adc4dbf20920374e657c93aac1d8ef061d344b627990a7bed5ec031a31485f768da4bbd2e900172e455c738aa1b8cf",
+   "msg_hex": "3c6d9ecf00316293c4f5265788b9ea1b",
+   "tag_hex": "04f433290a86beeca9bb681f910dbc33059b6808a358cbeb43f1e0812a44062e"
+  },
+  {
+   "id": "reference-6",
+   "key_hex": "2d465f7891aac3dcf50e274059728ba4bdd6ef08213a536c859eb7d0e9021b344d667f98b1cae3fc152e47607992abc4ddf60f28415a738ca5bed7f009223b54",
+   "msg_hex": "477cb1e61b5085baef24598ec3f82d6297",
+   "tag_hex": "e1eb006f6904ee0b4038f524b9bb7b6a588017049a7ca1bc21e7b2319044bd73"
+  },
+  {
+   "id": "reference-7",
+   "key_hex": "344f6a85a0bbd6f10c27425d7893aec9e4ff1a35506b86a1bcd7f20d28435e7994afcae5001b36516c87a2bdd8f30e29445f7a95b0cbe6011c37526d88a3bed9",
+   "msg_hex": "528bc4fd366fa8e11a538cc5fe3770a9e21b548dc6ff3871aae31c558ec70039",
+   "tag_hex": "3301a716f8be855069384620066c96ecb7b191ef0fd43c7b5d75f4ac52c1957d"
+  },
+  {
+   "id": "reference-8",
+   "key_hex": "3b587592afcce90623405d7a97b4d1ee0b2845627f9cb9d6f3102d4a6784a1bedbf815324f6c89a6c3e0fd1a3754718eabc8e5021f3c597693b0cdea0724415e",
+   "msg_hex": "5d9ad714518ecb084582bffc3976b3f02d6aa7e4215e9bd815528fcc094683c0fd",
+   "tag_hex": "2f314a1a16d3f75caccbf72ce07ec9474836710367a89ab636c46aad2ad06a0b"
+  },
+  {
+   "id": "reference-9",
+   "key_hex": "4261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a496887a6c5e4032241607f9ebddcfb1a39587796b5d4f31231506f8eadcceb0a29486786a5c4e3",
+   "msg_hex": "68a9ea2b6cadee2f70b1f23374b5f63778b9fa3b7cbdfe3f80c1024384c5064788c90a4b8ccd0e4f90d1125394d5165798d91a5b9cdd1e5fa0e12263a4e52667",
+   "tag_hex": "e1b422572356b05cdc036f07734ec5d895dbe37e136d4377217714ee8dc00eb3"
+  },
+  {
+   "id": "reference-10",
+   "key_hex": "496a8baccdee0f30517293b4d5f61738597a9bbcddfe1f406182a3c4e5062748698aabcced0e2f507192b3d4f5163758799abbdcfd1e3f6081a2c3e405264768",
+   "msg_hex": "73b8fd4287cc11569be0256aaff4397ec3084d92d71c61a6eb3075baff4489ce13589de2276cb1f63b80c50a4f94d91e63a8ed3277bc01468bd0155a9fe4296eb3",
+   "tag_hex": "695f5dd15835877fe47388bf8a517642e461f2aa6a518d4f52bc6b3ead12ff9b"
+  },
+  {
+   "id": "reference-11",
+   "key_hex": "507396b9dcff2245688baed1f4173a5d80a3c6e90c2f527598bbde0124476a8db0d3f6193c5f82a5c8eb0e3154779abde00326496c8fb2d5f81b3e6184a7caed",
+   "msg_hex": "7ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a539ce52e77c009529be42d76bf08519ae32c75be075099e22b74bd064f98e12a73bc054e97e02972bb044d96df2871ba034c95de2770b9024b94dd266fb8014a93dc256eb7004992db246db6ff4891da236cb5fe4790d9226bb4fd468fd8216ab3fc458ed72069b2fb448dd61f68b1fa438cd51e67b0f9428bd41d66aff8418ad31c65aef74089d21b64adf63f88d11a63acf53e87d01962abf43d",
+   "tag_hex": "7af382bfb2fb73bf0f3c2942d0f2191849db695ba4f5ce8d1de57c50db9910fa"
+  }
+ ]
+}

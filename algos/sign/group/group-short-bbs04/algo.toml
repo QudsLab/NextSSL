@@ -1,0 +1,25 @@
+id        = "group-short-bbs04"
+kind      = "sign"
+category  = "sign"
+family    = "group"
+aliases   = ["group-bbs"]
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# Boneh-Boyen-Shacham short group signature (CRYPTO 2004). Arithmetic: the crate above; the scheme steps follow
+# JHUISI/charm commit bf613cc70f9d, charm/schemes/grpsig/groupsig_bgls04.py. Spec: D. Boneh, X. Boyen, H. Shacham: Short
+# group signatures. Groups: BLS12-381, hash to curve: RFC 9380, hash: SHA-512. Any member signs for the group; only the
+# manager can tell who it was (`trace`).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 240
+sk = 320
+sig = 336
+seed = 0
+ctx = 0

@@ -1,0 +1,92 @@
+{
+ "algorithm": "tetra-taa1",
+ "source": "outputs of the pinned upstream code (https://github.com/MidnightBlueLabs/TETRA_crypto@defed030f615) for fixed inputs. key = K, salt = RS, info = RAND1",
+ "independence": "upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "upstream-0",
+   "key_hex": "03101d2a3744515e6b7885929facb9c6",
+   "salt_hex": "00050a0f14191e23282d",
+   "info_hex": "000306090c0f1215181b",
+   "out_hex": "ce68e7ab5f7b2d825edfd938c859"
+  },
+  {
+   "id": "upstream-1",
+   "key_hex": "0a192837465564738291a0afbecddceb",
+   "salt_hex": "030a11181f262d343b42",
+   "info_hex": "01060b10151a1f24292e",
+   "out_hex": "fd35926cc5d9976d3487d6e2a849"
+  },
+  {
+   "id": "upstream-2",
+   "key_hex": "112233445566778899aabbccddeeff10",
+   "salt_hex": "060f18212a333c454e57",
+   "info_hex": "020910171e252c333a41",
+   "out_hex": "bf617a9fcba84eaa506acacdc2a0"
+  },
+  {
+   "id": "upstream-3",
+   "key_hex": "182b3e5164778a9db0c3d6e9fc0f2235",
+   "salt_hex": "09141f2a35404b56616c",
+   "info_hex": "030c151e273039424b54",
+   "out_hex": "625bbb8c629814e52814bbb2ef41"
+  },
+  {
+   "id": "upstream-4",
+   "key_hex": "1f34495e73889db2c7dcf1061b30455a",
+   "salt_hex": "0c192633404d5a677481",
+   "info_hex": "040f1a25303b46515c67",
+   "out_hex": "1458e1f182ae30a1f3d6b87569b7"
+  },
+  {
+   "id": "upstream-5",
+   "key_hex": "263d546b8299b0c7def50c233a51687f",
+   "salt_hex": "0f1e2d3c4b5a69788796",
+   "info_hex": "05121f2c394653606d7a",
+   "out_hex": "e0cbf4b95231baaec1d5815806be"
+  },
+  {
+   "id": "upstream-6",
+   "key_hex": "2d465f7891aac3dcf50e274059728ba4",
+   "salt_hex": "12233445566778899aab",
+   "info_hex": "061524334251606f7e8d",
+   "out_hex": "783243c8999d0ccb56cd6450a9bd"
+  },
+  {
+   "id": "upstream-7",
+   "key_hex": "344f6a85a0bbd6f10c27425d7893aec9",
+   "salt_hex": "15283b4e6174879aadc0",
+   "info_hex": "0718293a4b5c6d7e8fa0",
+   "out_hex": "43bae53aedf630cc4d1226444b84"
+  },
+  {
+   "id": "upstream-8",
+   "key_hex": "3b587592afcce90623405d7a97b4d1ee",
+   "salt_hex": "182d42576c8196abc0d5",
+   "info_hex": "081b2e4154677a8da0b3",
+   "out_hex": "870c85b4e6001d6beabe7f6d0ebd"
+  },
+  {
+   "id": "upstream-9",
+   "key_hex": "4261809fbeddfc1b3a597897b6d5f413",
+   "salt_hex": "1b324960778ea5bcd3ea",
+   "info_hex": "091e33485d72879cb1c6",
+   "out_hex": "432f504e9e3b43f9d5414d776f2d"
+  },
+  {
+   "id": "upstream-10",
+   "key_hex": "496a8baccdee0f30517293b4d5f61738",
+   "salt_hex": "1e375069829bb4cde6ff",
+   "info_hex": "0a21384f667d94abc2d9",
+   "out_hex": "2f618b6c045ce921024095e7789a"
+  },
+  {
+   "id": "upstream-11",
+   "key_hex": "507396b9dcff2245688baed1f4173a5d",
+   "salt_hex": "213c57728da8c3def914",
+   "info_hex": "0b243d566f88a1bad3ec",
+   "out_hex": "7cd8c2ba163a571ca88928d99801"
+  }
+ ]
+}

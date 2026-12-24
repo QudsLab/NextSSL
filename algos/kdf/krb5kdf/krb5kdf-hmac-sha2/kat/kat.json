@@ -1,5 +1,88 @@
 {
  "algorithm": "krb5kdf-hmac-sha2",
- "vectors": [],
- "note": "no vectors replayed"
+ "source": "RFC 8009 Appendix A (key derivation and PRF samples)",
+ "independence": "RFC test vectors",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "rfc8009-sha256-kc",
+   "params": {
+    "hash": "sha256"
+   },
+   "key_hex": "3705d96080c17728a0e800eab6e0d23c",
+   "salt_hex": "0000000299",
+   "info_hex": "",
+   "out_hex": "b31a018a48f54776f403e9a396325dc3"
+  },
+  {
+   "id": "rfc8009-sha256-ke",
+   "params": {
+    "hash": "sha256"
+   },
+   "key_hex": "3705d96080c17728a0e800eab6e0d23c",
+   "salt_hex": "00000002aa",
+   "info_hex": "",
+   "out_hex": "9b197dd1e8c5609d6e67c3e37c62c72e"
+  },
+  {
+   "id": "rfc8009-sha256-ki",
+   "params": {
+    "hash": "sha256"
+   },
+   "key_hex": "3705d96080c17728a0e800eab6e0d23c",
+   "salt_hex": "0000000255",
+   "info_hex": "",
+   "out_hex": "9fda0e56ab2d85e1569a688696c26a6c"
+  },
+  {
+   "id": "rfc8009-sha384-kc",
+   "params": {
+    "hash": "sha384"
+   },
+   "key_hex": "6d404d37faf79f9df0d33568d320669800eb4836472ea8a026d16b7182460c52",
+   "salt_hex": "0000000299",
+   "info_hex": "",
+   "out_hex": "ef5718be86cc84963d8bbb5031e9f5c4ba41f28faf69e73d"
+  },
+  {
+   "id": "rfc8009-sha384-ke",
+   "params": {
+    "hash": "sha384"
+   },
+   "key_hex": "6d404d37faf79f9df0d33568d320669800eb4836472ea8a026d16b7182460c52",
+   "salt_hex": "00000002aa",
+   "info_hex": "",
+   "out_hex": "56ab22bee63d82d7bc5227f6773f8ea7a5eb1c825160c38312980c442e5c7e49"
+  },
+  {
+   "id": "rfc8009-sha384-ki",
+   "params": {
+    "hash": "sha384"
+   },
+   "key_hex": "6d404d37faf79f9df0d33568d320669800eb4836472ea8a026d16b7182460c52",
+   "salt_hex": "0000000255",
+   "info_hex": "",
+   "out_hex": "69b16514e3cd8e56b82010d5c73012b622c4d00ffc23ed1f"
+  },
+  {
+   "id": "rfc8009-sha256-prf",
+   "params": {
+    "hash": "sha256"
+   },
+   "key_hex": "3705d96080c17728a0e800eab6e0d23c",
+   "salt_hex": "707266",
+   "info_hex": "74657374",
+   "out_hex": "9d188616f63852fe86915bb840b4a886ff3e6bb0f819b49b893393d393854295"
+  },
+  {
+   "id": "rfc8009-sha384-prf",
+   "params": {
+    "hash": "sha384"
+   },
+   "key_hex": "6d404d37faf79f9df0d33568d320669800eb4836472ea8a026d16b7182460c52",
+   "salt_hex": "707266",
+   "info_hex": "74657374",
+   "out_hex": "9801f69a368c2bf675e59521e177d9a07f67efe1cfde8d3c8d6f6a0256e3b17db3c1b62ad1b8553360d17367eb1514d2"
+  }
+ ]
 }

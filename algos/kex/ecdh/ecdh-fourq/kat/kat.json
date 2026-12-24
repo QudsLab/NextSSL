@@ -1,0 +1,32 @@
+{
+ "algorithm": "ecdh-fourq",
+ "source": "key pairs and secrets printed by the pinned upstream code (https://github.com/microsoft/FourQlib@1031567f2327)",
+ "independence": "upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "upstream-0",
+   "sk_hex": "14cfa40c3436e7cb6a4f18ed17d7746ad36af2320d3c7175f87e6fab1eb2c217",
+   "peer_pk_hex": "5cfd17638ddfcd371c81c332791fc36268ff5c2f4d839e1cecd75368f855d8ed",
+   "ss_hex": "88d6d3305b03001273812cf8e63b702a1c8a0c7fb82ee1fec8a10071414ca605"
+  },
+  {
+   "id": "upstream-1",
+   "sk_hex": "6c37af079e266181c50f3519d30fc9f7bc035bfd3c771fe3dfd3d94a01fbc0ad",
+   "peer_pk_hex": "eeb9ac2d62281f9a41915ba6206695708535076bffd2809088ffcbd401800bcd",
+   "ss_hex": "0484b7ffc2d4a426f79cf0ef886ba44783b40e55aba8fd1d145fd61816834201"
+  },
+  {
+   "id": "upstream-2",
+   "sk_hex": "c4a0ba020717da3621d052458f471e85a59cc4c86ab2cd52c62942e9e545bd43",
+   "peer_pk_hex": "546442c23ff81f107ee101cb4187fc28cffba7b71e1bf66247232d6ddbf9b973",
+   "ss_hex": "fff6aa96a293dbb8dabddd0e6edb9f563aaf7b5386295b1a46d342e0af181b7c"
+  },
+  {
+   "id": "upstream-3",
+   "sk_hex": "1d08c5fe700854ec7c906f704c7f72128f352d9399ed7bc1ad7fac88c88ebbda",
+   "peer_pk_hex": "1fc5b2cfed5173540ef8ec124977e317db06f00f92583375b92a741949df7361",
+   "ss_hex": "d996346201cfab442050150b54a2d57784c870fe3341be3a2b58e70535399f1a"
+  }
+ ]
+}

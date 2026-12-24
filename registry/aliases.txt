@@ -72,7 +72,7 @@ echo-512-sha3r1 echo-512-sha3r2
 gost-r-34-11-94 gost94 gost94-cryptopro
 lm-hash lanman-hash lmowfv1
 md5 ssl3-md5
-nt-hash ntlm-hash ntowfv1
+nt-hash ntlm-hash ntowfv1 nthash
 photon-hash-128 photon-128
 photon-hash-160 photon-160
 photon-hash-192 photon-192
@@ -113,6 +113,9 @@ dh-modp1024 kex-dh-1024-modp2 kex-ssh-dh-group1
 dh-modp2048 kex-ssh-dh-group14
 dh-modp4096 kex-ssh-dh-group16
 dh-modp8192 kex-ssh-dh-group18
+ecdh-bign-curve256v1 curve-bign-256v1
+ecdh-bign-curve384v1 curve-bign-384v1
+ecdh-bign-curve512v1 curve-bign-512v1
 ecdh-gc256a curve-gost-tc26-256-a
 ecdh-gc256c curve-gost-cryptopro-b
 ecdh-gc256d curve-gost-cryptopro-c curve-gost-cryptopro-xchb
@@ -134,6 +137,10 @@ ecdh-sect571k1 ecdh-k-571
 ecdh-sect571r1 ecdh-b-571
 x25519 curve25519-dh
 x448 curve448-dh
+ecmqv-p256 kex-ecmqv
+fhmqv-p256-sha256 kex-fhmqv
+hmqv-p256-sha256 kex-omqv
+mqv-modp1024 kex-mqv
 aes-gmac gmac aes-gmac-96
 belt-hmac hmac-belt
 belt-mac belt-mac-64
@@ -175,6 +182,9 @@ aes-128-cbc-cs2 aes128-cbc-cs2
 aes-128-cbc-cs3 aes128-cbc-cs3
 oprf-ristretto255-sha512 oprf
 bake-bpace bpace
+spake2-ed25519 pake-spake2
+dlies-2048-sha256 dhies
+sakke ibe-sakai-kasahara-rfc6508 ibe-sakke-mikey
 mt19937 mersenne-twister
 pcg32 pcg-xsh-rr-64-32
 xoshiro256-plusplus xoshiro256
@@ -189,10 +199,13 @@ openpgp-s2k rfc4880-s2k
 pkcs12-kdf pkcs12-pbe-kdf
 sunmd5 sun-md5 sunmd5crypt
 os-entropy os-rng getrandom
+bls12381-sig thr-bls-min-pk
 ecdsa-p256 ecdsa-secp256r1
 ecdsa-p384 ecdsa-secp384r1
 ecdsa-p521 ecdsa-secp521r1
 ecdsa-secp256k1 es256k
+libecc-ecrdsa-gost256-streebog256 gost-3410-2012-256
+libecc-ecrdsa-gost512-streebog512 gost-3410-2012-512
 ed25519 ed25519-pure eddsa-ed25519
 ed448 ed448-pure eddsa-ed448
 falcon512-r2 falcon512-r1
@@ -235,16 +248,53 @@ tetra-tea1 tea1
 tetra-tea2 tea2
 tetra-tea3 tea3
 128-eea3 eea3 128eea3
+shamir sss-shamir
 kangarootwelve k12
 kt256 kangarootwelve-256
 shake256 shake-256
 shake128 shake-128
+bulletproofs-range zk-bulletproofs
+chacha20-poly1305-openssh chacha20-poly1305@openssh.com
+rocca-s rocca-s-aead
+uea1 kasumi-f8 f8-kasumi
+mimc mimc7
+commit-fujisaki-okamoto commit-damgard-fujisaki
+ibe-rfc5091-bf bf-ibe
 ieee80211-kdf-sha256 kdf-sha256-80211 ft-kdf-sha256
 ieee80211-prf ieee80211-prf-sha1 prf-sha1-80211i wpa-prf-sha1
+kem-x448mlkem1024 X448MLKEM1024
+bcns15 kex-ake-lattice-peikert14
+128-eia1 eia1
+128-eia2 eia2
 128-eia3 eia3 128eia3
+uia1 kasumi-f9 f9-kasumi
+uia2 snow-3g-f9
+128-eea2 eea2
+aes-cfb1 aes-128-cfb1 aes-192-cfb1 aes-256-cfb1
+camellia-key-wrap camellia-kw id-camellia128-wrap id-camellia192-wrap id-camellia256-wrap
+srtp-aes-cm aes-cm aes-icm srtp-aes-icm-128 srtp-aes-icm-256
+srtp-aes-f8 aes-f8 aes-128-f8
+ms-chapv2 mschapv2 mschap-v2-nt-response
+ntlmv1 netntlmv1 ntlm-v1-response mschapv1-nt-response
+pake-dragonfly-sae sae
+pake-j-pake-p256 ecjpake
+pake-pace-ecdh-gm pake-pace
+pake-sesp sespake
 eap-fips186-2-prf fips186-2-prf eap-sim-prf eap-aka-prf
-secp384r1-mlkem1024 SecP384r1MLKEM1024
-x25519-mlkem768 X25519MLKEM768
+fortuna fortuna-ltc
+mssql2000 mssql mssql-old sqlserver2000 mssql-2000
+mssql2005 mssql05 sqlserver2005 mssql-2005
+mysql323 mysql-old-password old-password
+mysql41 mysql-native-password-hash mysql5-password
+oracle10 oracle oracle-des oracle7-10
+oracle11 oracle-11g oracle11g oracle-s-hash
+postgres-md5 postgres postgresql-md5 pg-md5 postgres-md5-password
+group-short-bbs04 group-bbs
+sign-blind-okamoto-schnorr sign-blind-pointcheval-stern
+sm9-sign sm9-identity-based-signature-gm-t-0044.2
+uea2 128-eea1 snow-3g-f8 eea1
+secp384r1-mlkem1024 SecP384r1MLKEM1024 kem-secp384r1mlkem1024
+x25519-mlkem768 X25519MLKEM768 kem-x25519mlkem768
 ecdh-brainpoolp192r1 curve-brainpoolp192r1
 ecdh-brainpoolp192t1 curve-brainpoolp192t1
 ecdh-brainpoolp224t1 curve-brainpoolp224t1
@@ -269,3 +319,141 @@ dh-rfc5114-1024-160 kex-dh-modp-1024-160
 dh-rfc5114-2048-224 kex-dh-modp-2048-224
 dh-rfc5114-2048-256 kex-dh-modp-2048-256
 erp-kdf-sha256 rfc5295-kdf-sha256 eap-usrk-kdf
+lrw-aes lrw aes-lrw
+des-pcbc pcbc des-pcbc-krb4
+gost28147-89-gostr3411-94-test gost28147-89-r3411-94-testparamset
+acpkm-magma acpkm-magma-meshing
+ecdh-frp256v1 curve-frp256v1
+ecdh-gc256b curve-gost-cryptopro-a curve-gost-cryptopro-xcha
+ecdh-sm2p256v1 curve-sm2 ecdh-sm2
+ecdh-wei25519 curve-wei25519
+ecdh-wei448 curve-wei448
+eap-fast-tprf t-prf tprf-sha1
+erp-kdf-sha384 rfc5295-kdf-sha384
+erp-kdf-sha512 rfc5295-kdf-sha512
+ieee80211-kdf-sha384 kdf-sha384-80211
+ieee80211-kdf-sha512 kdf-sha512-80211
+secp256r1-mlkem768 SecP256r1MLKEM768 kem-secp256r1mlkem768
+x-wing kem-x-wing xwing
+ecdh-gost2001-test curve-gost-r3410-2001-test
+ecdh-gost2012-512-test curve-gost-r3410-2012-512-test
+ecdh-p224 ecdh-secp224r1
+ecdh-secp256k1 ecdh-k256
+ecdh-sm2p256test curve-sm2-test
+aes-128-hctr2 hctr2
+aes-256-hctr2 hctr2-aes256
+ecvrf-edwards25519-sha512-ell2 vrf-ecvrf-edwards25519-sha512-ell2
+ecvrf-edwards25519-sha512-tai vrf-ecvrf-edwards25519-sha512-tai
+ecvrf-p256-sha256-sswu vrf-ecvrf-p256-sha256-sswu
+ecvrf-p256-sha256-tai vrf-ecvrf-p256-sha256-tai
+mlkem768x25519-sha256 kem-mlkem768x25519-openssh
+sntrup761x25519-sha512 kem-sntrup761x25519 sntrup761x25519-openssh
+x25519kyber768-draft00 kem-x25519kyber768-draft00 X25519Kyber768Draft00
+srp-6a-1024-sha1 pake-srp-6a-sha1 srp-sha1
+frost-ed25519-sha512 thr-frost-ed25519 frost-ed25519
+frost-ed448-shake256 thr-frost-ed448 frost-ed448
+frost-p256-sha256 thr-frost-p256 frost-p256
+frost-ristretto255-sha512 thr-frost-ristretto255 frost-ristretto255 thr-frost-dkg-pedersen
+frost-secp256k1-sha256 thr-frost-secp256k1 frost-secp256k1
+frost-secp256k1-tr thr-frost-secp256k1-taproot frost-secp256k1-taproot thr-frost-secp256k1-tr
+slip39 sss-shamir-gf256 slip-0039
+sm9-kem sm9-identity-based-kem-gm-t-0044.4
+ecdh-babyjubjub curve-babyjubjub
+ecdh-bandersnatch bandersnatch
+ecdh-bls12-377 bls12-377 curve-bls12-377
+ecdh-bls12-381 curve-bls12-381
+ecdh-bls12-383 curve-bls12-383
+ecdh-bls12-443 curve-bls12-443
+ecdh-bls12-446 curve-bls12-446
+ecdh-bls12-455 curve-bls12-455
+ecdh-bls12-461 curve-bls12-461
+ecdh-bls12-638 curve-bls12-638
+ecdh-bls24-315 curve-bls24-315
+ecdh-bls24-317 curve-bls24-317
+ecdh-bls24-479 curve-bls24-479
+ecdh-bls48-286 curve-bls48-286
+ecdh-bls48-556 curve-bls48-556
+ecdh-bls48-581 curve-bls48-581
+ecdh-bn158 curve-bn158
+ecdh-bn190 curve-bn190
+ecdh-bn222 curve-bn222
+ecdh-bn254 bn254 alt-bn128
+ecdh-bn256 curve-bn256 fp254bnb
+ecdh-bn286 curve-bn286
+ecdh-bn318 curve-bn318
+ecdh-bn350 curve-bn350
+ecdh-bn382 curve-bn382
+ecdh-bn414 curve-bn414
+ecdh-bn446 curve-bn446
+ecdh-bn462 curve-bn462
+ecdh-bn478 curve-bn478
+ecdh-bn510 curve-bn510
+ecdh-bn542 curve-bn542
+ecdh-bn574 curve-bn574
+ecdh-bn606 curve-bn606
+ecdh-bn638 curve-bn638
+ecdh-brainpoolp160t1 curve-brainpoolp160t1
+ecdh-bw6-633 curve-bw6-633
+ecdh-bw6-761 curve-bw6-761
+ecdh-bw6-767 curve-bw6-767
+ecdh-cp6-782 curve-cp6-782
+ecdh-curve1174 curve1174
+ecdh-curve22103 curve-curve22103
+ecdh-curve383187 curve-curve383187
+ecdh-curve41417 curve41417 curve-curve3617 curve-curve41417 curve3617
+ecdh-curve4417 curve-curve4417
+ecdh-curve67254 curve-curve67254
+ecdh-curve9767 curve-curve9767 curve9767
+ecdh-decaf448 curve-decaf448
+ecdh-e-222 curve-e-222
+ecdh-e-382 curve-e-382
+ecdh-e-521 curve-e-521
+ecdh-ed3363 ed3363
+ecdh-fourq curve-fourq fourq
+ecdh-fp224bn curve-fp224bn
+ecdh-fp254bna curve-fp254bna
+ecdh-fp256bn curve-fp256bn
+ecdh-fp384bn curve-fp384bn
+ecdh-fp512bn curve-fp512bn
+ecdh-grumpkin curve-grumpkin
+ecdh-jubjub jubjub
+ecdh-kss16-330 curve-kss16-330
+ecdh-kss16-766 curve-kss16-766
+ecdh-kss18-354 curve-kss18-354
+ecdh-kss18-508 curve-kss18-508
+ecdh-kss18-638 curve-kss18-638
+ecdh-m-221 curve-m-221
+ecdh-m-383 curve-m-383
+ecdh-m-511 curve-m-511
+ecdh-mdc201601 curve-mdc201601
+ecdh-mnt4-298 curve-mnt4-298
+ecdh-mnt4-753 curve-mnt4-753
+ecdh-mnt6-298 curve-mnt6-298
+ecdh-mnt6-753 curve-mnt6-753
+ecdh-numsp256d1 curve-numsp256d1
+ecdh-numsp256t1 curve-numsp256t1
+ecdh-numsp384d1 curve-numsp384d1
+ecdh-numsp384t1 curve-numsp384t1
+ecdh-numsp512d1 curve-numsp512d1
+ecdh-numsp512t1 curve-numsp512t1
+ecdh-pallas curve-pallas pallas-vesta
+ecdh-prime192v2 curve-prime192v2
+ecdh-prime192v3 curve-prime192v3
+ecdh-prime239v1 curve-prime239v1
+ecdh-prime239v2 curve-prime239v2
+ecdh-prime239v3 curve-prime239v3
+ecdh-ristretto255 curve-ristretto255
+ecdh-sm9-256 curve-sm9-256
+ecdh-tom-256 curve-tom-256
+ecdh-tweedledee curve-tweedledee
+ecdh-tweedledum curve-tweedledum
+ecdh-vesta curve-vesta
+ecdh-wtls8 curve-wtls8
+ecdh-wtls9 curve-wtls9
+poprf-p256-sha256 pake-poprf poprf
+voprf-p256-sha256 pake-oprf-voprf voprf
+sm9-encrypt sm9-identity-based-encryption-gm-t-0044.1
+gost-r-34-10-94 gost-r-34.10-94
+rsa-fdh-vrf-sha256 vrf-rsa-fdh
+sphincs-c-shake-128s sphincs-c
+sss-sskr sss-bip39-sss

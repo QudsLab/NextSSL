@@ -1,0 +1,25 @@
+id        = "sign-bbs-ietf"
+kind      = "sign"
+category  = "sign"
+family    = "bbs"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# BBS signature scheme of the CFRG draft, ciphersuite BBS_BLS12381G1_XMD:SHA-256_SSWU_RO_. Arithmetic: the crate above;
+# the scheme steps follow cfrg/draft-irtf-cfrg-bbs-signatures commit 140c3a2508dd. Spec: draft-irtf-cfrg-bbs-signatures.
+# `sign` and `verify` of the registry sign one message, with the header as context; `sign_messages`, `prove` and
+# `verify_proof` handle lists of messages and selective disclosure.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 96
+sk = 32
+sig = 80
+seed = 0
+ctx = { min = 0, max = 65536 }

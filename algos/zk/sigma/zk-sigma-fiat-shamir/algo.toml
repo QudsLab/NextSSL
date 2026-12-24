@@ -1,0 +1,20 @@
+id        = "zk-sigma-fiat-shamir"
+kind      = "zk"
+category  = "zk"
+family    = "sigma"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# Fiat-Shamir proof of knowledge of a square root modulo n, 128 parallel rounds, non-interactive. Arithmetic: the crate
+# above; the scheme steps follow cryptobiu/libscapi commit 1f70a8854850 (sigma protocol interface) and the paper. Spec:
+# A. Fiat, A. Shamir: How to prove yourself (CRYPTO 1986). Setup: a 2048-bit modulus whose factors nobody keeps.
+# Statement v = s^2 mod n, witness s, proof: 128 challenge bits and 128 answers. Not constant time.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

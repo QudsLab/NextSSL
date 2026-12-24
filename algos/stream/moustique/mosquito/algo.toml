@@ -1,0 +1,20 @@
+id        = "mosquito"
+kind      = "blockmode"
+category  = "stream"
+family    = "moustique"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/LittleBigBug/QuickBMS", commit = "5315ffe664b88dc09ae783ad17d9dfd252b1c927", license = "NOASSERTION", files = ["ecrypt-config.h", "ecrypt-machine.h", "ecrypt-portable.h", "ecrypt-ssyn.h", "mosquito.c"] }
+# Mosquito (eSTREAM phase 1), self-synchronizing stream cipher, 96-bit key, 104-bit IV. Spec: https://www.ecrypt.eu.org/stream/mosquito.html
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 12
+nonce = 13
+block = 1

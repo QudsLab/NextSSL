@@ -1,0 +1,22 @@
+id        = "ecdh-wtls8"
+kind      = "kex"
+category  = "kex"
+family    = "ecdh"
+aliases   = ["curve-wtls8"]
+tier      = "legacy"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-ec", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# ECDH over wap-wsg-idm-ecid-wtls8. Parameters (numbers only): https://github.com/J08nY/std-curves (MIT), std-curves wap-wsg-idm-ecid-wtls8; checked for this import: field and
+# group order are prime, the base point is on the curve and has that order, the cofactor fits the Hasse interval.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk   = 29
+sk   = 15
+ss   = 14
+seed = 31

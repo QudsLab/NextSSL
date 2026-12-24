@@ -1,0 +1,22 @@
+id        = "eaglesign-v2-5"
+kind      = "sign"
+category  = "sign"
+family    = "eaglesign"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/EagleSignteam/EagleSign_v2", commit = "fde1fd5c88e10f395ecaeb86cdf8ab27c274f5d1", license = "NOASSERTION", files = ["fips202.c", "ntt.c", "packing.c", "poly.c", "polymatrix.c", "polyvec.c", "reduce.c", "sign.c", "symmetric-shake.c", "fips202.h", "params.h", "reduce.h", "ntt.h", "packing.h", "polyvec.h", "poly.h", "symmetric.h", "polymatrix.h", "sign.h", "randombytes.h", "config.h", "LICENSE"] }
+# EagleSign5 (EagleSign, second version). The first version was broken in 2023 (key recovery); this one is not reviewed. Spec: https://eaglesignteam.github.io/
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk   = 6432
+sk   = 8000
+sig  = 5408
+seed = 0
+ctx  = 0

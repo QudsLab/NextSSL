@@ -1,8 +1,7 @@
-//! Adapter: composite signature `id-MLDSA65-ECDSA-P384-SHA512` (draft-ietf-lamps-pq-composite-sigs): ML-DSA-65 with ecdsa-p384,
-//! built on the nextssl component adapters. No primitive is implemented here; this file follows the draft's reference
+//! Adapter: composite signature `id-MLDSA65-ECDSA-P384-SHA512` (RFC 10073): ML-DSA-65 with ecdsa-p384,
+//! built on the nextssl component adapters. No primitive is implemented here; this file follows the RFC's reference
 //! generator: `M' = Prefix || Label || len(ctx) || ctx || PH(M)`; ML-DSA signs `M'` with context `Label`, the other
 //! half signs `M'`; keys and signatures are the concatenation of both halves. A signature is valid only if both are.
-//! Tier research: the draft's test vector has not been replayed.
 
 use nextssl_core::{
     EntropySource, Error, Len, Params, PrivateKey, PublicKey, Result, Seed, Sign, Signature, Sizes,
@@ -31,7 +30,7 @@ fn prehash(msg: &[u8]) -> Vec<u8> {
     Sha512::digest(msg).to_vec()
 }
 
-/// DER `ECPrivateKey` around the scalar, as section 4 of the draft encodes it (fixed length for the curve).
+/// DER `ECPrivateKey` around the scalar, as section 4 of the RFC encodes it (fixed length for the curve).
 const EC_HEAD: [u8; 7] = [0x30, 0x3E, 0x02, 0x01, 0x01, 0x04, 0x30];
 const EC_TAIL: [u8; 9] = [0xA0, 0x07, 0x06, 0x05, 0x2B, 0x81, 0x04, 0x00, 0x22];
 
@@ -228,4 +227,48 @@ pub fn new(_params: &Params) -> Result<Box<dyn Sign>> {
         ml: nextssl_algo_ml_dsa_65::new(&Params::new())?,
         trad: nextssl_algo_ecdsa_p384::new(&Params::new())?,
     }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn unhex(v: &serde_json::Value) -> Vec<u8> {
+        let s = v.as_str().unwrap();
+        (0..s.len())
+            .step_by(2)
+            .map(|i| u8::from_str_radix(&s[i..i + 2], 16).unwrap())
+            .collect()
+    }
+
+    /// The published signatures verify, and the published private key makes signatures that the published public key accepts.
+    #[test]
+    fn rfc_10073_vectors() {
+        let j: serde_json::Value = serde_json::from_str(include_str!("kat/kat.json")).unwrap();
+        let g = new(&Params::new()).unwrap();
+        let sk = unhex(&j["sk_hex"]);
+        let sk = PrivateKey::from_bytes(&sk, Len::fixed(sk.len())).unwrap();
+        for v in j["vectors"].as_array().unwrap() {
+            let pk = unhex(&v["pk_hex"]);
+            let pk = PublicKey::from_bytes(&pk, Len::fixed(pk.len())).unwrap();
+            let (msg, ctx, sig) = (
+                unhex(&v["msg_hex"]),
+                unhex(&v["ctx_hex"]),
+                unhex(&v["sig_hex"]),
+            );
+            let of = |s: &[u8]| Signature::from_vec(s.to_vec(), Len::fixed(s.len())).unwrap();
+            assert!(g.verify(&pk, &msg, &ctx, &of(&sig)).unwrap());
+            assert!(!g.verify(&pk, b"other", &ctx, &of(&sig)).unwrap());
+            assert!(!g.verify(&pk, &msg, b"other", &of(&sig)).unwrap());
+            // damage to either half is noticed
+            for at in [5, MSIG + 20] {
+                let mut bad = sig.clone();
+                bad[at] ^= 1;
+                assert!(!g.verify(&pk, &msg, &ctx, &of(&bad)).unwrap());
+            }
+            let mut rng = nextssl_core::testing::FixedEntropy::new(&[7; 4096]);
+            let own = g.sign(&sk, &msg, &ctx, &mut rng).unwrap();
+            assert!(g.verify(&pk, &msg, &ctx, &own).unwrap());
+        }
+    }
 }

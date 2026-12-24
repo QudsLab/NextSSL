@@ -1,0 +1,22 @@
+id        = "fors"
+kind      = "sign"
+category  = "sign"
+family    = "hash-fts"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/sphincs/sphincsplus", commit = "7ec789ace6874d875f4bb84cb61b81155398167e", license = "CC0-1.0", files = ["address.c", "fors.c", "utils.c", "utilsx1.c", "fips202.c", "hash_shake.c", "thash_shake_simple.c", "params/params-sphincs-shake-128f.h", "address.h", "utils.h", "fors.h", "utilsx1.h", "hash.h", "thash.h", "fips202.h", "shake_offsets.h", "context.h", "LICENSE"] }
+# FORS few-time signature. The few-time part of SPHINCS+-SHAKE-128f simple as a scheme of its own, with a random message hash. A key signs only a few messages: security drops with each signature. Spec: https://sphincs.org/data/sphincs+-r3.1-specification.pdf
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk   = 32
+sk   = 64
+sig  = 3712
+seed = 0
+ctx  = 0

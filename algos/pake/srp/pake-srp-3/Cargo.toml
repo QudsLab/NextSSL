@@ -1,0 +1,21 @@
+[package]
+name = "nextssl-algo-pake-srp-3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+crypto-bigint = { version = "=0.7.11", default-features = false, features = ["alloc", "zeroize"] }
+sha1 = { version = "=0.11.0", default-features = false }
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

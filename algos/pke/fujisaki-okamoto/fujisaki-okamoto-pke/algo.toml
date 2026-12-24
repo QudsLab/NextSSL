@@ -1,0 +1,24 @@
+id        = "fujisaki-okamoto-pke"
+kind      = "pke"
+category  = "pke"
+family    = "fujisaki-okamoto"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# Fujisaki-Okamoto hybrid encryption (CRYPTO 1999): ElGamal in the 2048-bit MODP group 14 with SHA-256 and AES-128-CTR.
+# Arithmetic: the crate above; the scheme steps follow section 3 of the paper. Spec: E. Fujisaki, T. Okamoto: Secure
+# Integration of Asymmetric and Symmetric Encryption Schemes. G and H are separated by a prefix byte. Not constant time.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 256
+sk = 256
+ct = { min = 512, max = 16777728 }
+out = { min = 0, max = 16777216 }
+ctx = { min = 0, max = 65535 }

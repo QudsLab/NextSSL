@@ -1,0 +1,23 @@
+id        = "frodo-ccs16"
+kind      = "kem"
+category  = "kex"
+family    = "frodo"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/lwe-frodo/lwe-frodo", commit = "6f9adeaa69305e518967bddcc12b013e83025d25", license = "MIT", files = ["lwekex.c", "lwekex.h", "lwe.c", "lwe.h", "lwe_noise.c", "lwe_noise.h", "LICENSE"] }
+# Frodo key exchange (Bos et al., CCS 2016), recommended parameters n = 752, q = 2^15. Alice's message is the public key (seed || B), Bob's message (B' || hint) the ciphertext. Passively secure: use every key pair once. Spec: https://eprint.iacr.org/2016/659
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk    = 11296
+sk    = 12032
+ct    = 11288
+ss    = 32
+seed  = 0
+coins = 0

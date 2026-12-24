@@ -1,0 +1,21 @@
+id        = "srp-6a-1024-sha1"
+kind      = "pake"
+category  = "pake"
+family    = "srp"
+aliases   = ["pake-srp-6a-sha1", "srp-sha1"]
+tier      = "legacy"
+status    = "active"
+standards = ["RFC 5054", "RFC 2945"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "srp", version = "=0.6.0", license = "MIT OR Apache-2.0" }
+# RustCrypto PAKEs srp 0.6.0, RFC 5054 1024-bit group, SHA-1 (the RFC 5054 / TLS-SRP test suite). Legacy: SHA-1 and a 1024-bit
+# group; the crate's key is the raw premaster secret S, and big integers are not zeroized.
+# Evidence: full client/server exchange on RFC 5054 Appendix B (A, B, salt message and premaster S on both sides).
+
+[kat]
+files = ["kat/vectors.json"]
+
+[sizes]
+key = { min = 1, max = 256 }
+ss  = { min = 1, max = 128 }

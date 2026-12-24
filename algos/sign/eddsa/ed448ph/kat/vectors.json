@@ -1,5 +1,22 @@
 {
  "algorithm": "ed448ph",
- "vectors": [],
- "note": "no independent vectors imported yet; see algo.toml notes"
+ "source": "RFC 8032 section 7.5",
+ "independence": "RFC test vectors",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "rfc8032-7.5-1",
+   "pk_hex": "259b71c19f83ef77a7abd26524cbdb3161b590a48f7d17de3ee0ba9c52beb743c09428a131d6b1b57303d90d8132c276d5ed3d5d01c0f53880",
+   "msg_hex": "616263",
+   "ctx_hex": "",
+   "sig_hex": "822f6901f7480f3d5f562c592994d9693602875614483256505600bbc281ae381f54d6bce2ea911574932f52a4e6cadd78769375ec3ffd1b801a0d9b3f4030cd433964b6457ea39476511214f97469b57dd32dbc560a9a94d00bff07620464a3ad203df7dc7ce360c3cd3696d9d9fab90f00"
+  },
+  {
+   "id": "rfc8032-7.5-2",
+   "pk_hex": "259b71c19f83ef77a7abd26524cbdb3161b590a48f7d17de3ee0ba9c52beb743c09428a131d6b1b57303d90d8132c276d5ed3d5d01c0f53880",
+   "msg_hex": "616263",
+   "ctx_hex": "666f6f",
+   "sig_hex": "c32299d46ec8ff02b54540982814dce9a05812f81962b649d528095916a2aa481065b1580423ef927ecf0af5888f90da0f6a9a85ad5dc3f280d91224ba9911a3653d00e484e2ce232521481c8658df304bb7745a73514cdb9bf3e15784ab71284f8d0704a608c54a6b62d97beb511d132100"
+  }
+ ]
 }

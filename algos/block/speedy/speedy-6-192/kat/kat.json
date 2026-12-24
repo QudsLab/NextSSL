@@ -1,0 +1,86 @@
+{
+ "algorithm": "speedy-6-192",
+ "source": "Crypto-TII/claasp@f2239d639ae5 unit tests, values of the designers' paper; outputs of the pinned upstream code (https://github.com/antonuxii/Crypto-Benchmark@6c562ac5f1cf) for fixed inputs.",
+ "independence": "published-*: Crypto-TII/claasp@f2239d639ae5 unit tests, values of the designers' paper; upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "key_hex": "764c4f6254e1bff208e95862428faed01584f4207a7e8477",
+   "pt_hex": "a13a632451070e4382a27f26a40682f3fe9ff68028d24fdb",
+   "ct_hex": "88bfd3dc140f38bc53a66687f5307860560ebec41100662d"
+  },
+  {
+   "id": "upstream-0",
+   "key_hex": "000000000000000000000000000000000000000000000000",
+   "pt_hex": "000000000000000000000000000000000000000000000000",
+   "ct_hex": "a6d518a2e57375151593110a161ed7c6278abcd031cbe86c"
+  },
+  {
+   "id": "upstream-1",
+   "key_hex": "ffffffffffffffffffffffffffffffffffffffffffffffff",
+   "pt_hex": "ffffffffffffffffffffffffffffffffffffffffffffffff",
+   "ct_hex": "ffda31025e93e0ff40d628064dcd951f211e773cb14dca5a"
+  },
+  {
+   "id": "upstream-2",
+   "key_hex": "000102030405060708090a0b0c0d0e0f1011121314151617",
+   "pt_hex": "000102030405060708090a0b0c0d0e0f1011121314151617",
+   "ct_hex": "65fb8e8037384dbca8c38833f975d989a677871ea49761e5"
+  },
+  {
+   "id": "upstream-3",
+   "key_hex": "0112233445566778899aabbccddeef001122334455667788",
+   "pt_hex": "112233445566778899aabbccddeeff102132435465768798",
+   "ct_hex": "cd15ce0033c48758e2239e106c35b597a965017af70ea6fe"
+  },
+  {
+   "id": "upstream-4",
+   "key_hex": "03101d2a3744515e6b7885929facb9c6d3e0edfa0714212e",
+   "pt_hex": "05223f5c7996b3d0ed0a2744617e9bb8d5f20f2c496683a0",
+   "ct_hex": "d114b2f3cde983c399d31b0741301741bf780d6b9a144e1f"
+  },
+  {
+   "id": "upstream-5",
+   "key_hex": "0a192837465564738291a0afbecddcebfa09182736455463",
+   "pt_hex": "1031527394b5d6f718395a7b9cbddeff20416283a4c5e607",
+   "ct_hex": "f733d716fdd3131787cd4adfb5a0e23a21c203ed950f5a95"
+  },
+  {
+   "id": "upstream-6",
+   "key_hex": "112233445566778899aabbccddeeff102132435465768798",
+   "pt_hex": "1b40658aafd4f91e43688db2d7fc21466b90b5daff24496e",
+   "ct_hex": "d3fae3661ebdb0a9306f90c4384069f1e94814d40c93e554"
+  },
+  {
+   "id": "upstream-7",
+   "key_hex": "182b3e5164778a9db0c3d6e9fc0f2235485b6e8194a7bacd",
+   "pt_hex": "264f78a1caf31c456e97c0e9123b648db6df08315a83acd5",
+   "ct_hex": "afb33a350636f0a5c93601be63a39ea4146a1789bf9b3761"
+  },
+  {
+   "id": "upstream-8",
+   "key_hex": "1f34495e73889db2c7dcf1061b30455a6f8499aec3d8ed02",
+   "pt_hex": "315e8bb8e5123f6c99c6f3204d7aa7d4012e5b88b5e20f3c",
+   "ct_hex": "d42b37d29f3eadb102b972cbf4ad17db8ca164a9a1c46aba"
+  },
+  {
+   "id": "upstream-9",
+   "key_hex": "263d546b8299b0c7def50c233a51687f96adc4dbf2092037",
+   "pt_hex": "3c6d9ecf00316293c4f5265788b9ea1b4c7daedf104172a3",
+   "ct_hex": "403a949f0568473a6f360b58b8c6ef0af17c54c97612a2cf"
+  },
+  {
+   "id": "upstream-10",
+   "key_hex": "2d465f7891aac3dcf50e274059728ba4bdd6ef08213a536c",
+   "pt_hex": "477cb1e61b5085baef24598ec3f82d6297cc01366ba0d50a",
+   "ct_hex": "12ac8e435fb33e8929775086bb7a687787c307791d16ea6f"
+  },
+  {
+   "id": "upstream-11",
+   "key_hex": "344f6a85a0bbd6f10c27425d7893aec9e4ff1a35506b86a1",
+   "pt_hex": "528bc4fd366fa8e11a538cc5fe3770a9e21b548dc6ff3871",
+   "ct_hex": "365925e61e9a6606ac960498c0b6f70b586c7b98609a5a1b"
+  }
+ ]
+}

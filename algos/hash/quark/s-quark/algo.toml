@@ -1,0 +1,18 @@
+id        = "s-quark"
+kind      = "hash"
+category  = "hash"
+family    = "quark"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/veorq/Quark", commit = "020f860ca7752f59a0e14e4d62d0ba9d7d6fc6b7", license = "CC0-1.0", files = ["quark.c", "LICENSE"] }
+# s-Quark (CHES 2010), 256-bit digest. Spec: https://doi.org/10.1007/s00145-012-9125-6
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+out = 32

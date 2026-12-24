@@ -1,0 +1,29 @@
+id        = "ibe-cocks-id"
+kind      = "pke"
+category  = "pke"
+family    = "ibe"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# Cocks identity-based encryption. Arithmetic: the crate above; the scheme steps follow pycocks. Spec: C. Cocks: An
+# Identity Based Encryption Scheme Based on Quadratic Residues (2001).
+
+[params.id]
+type     = "bytes"
+min      = 1
+max      = 1024
+required = false
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = { min = 257, max = 1280 }
+sk = { min = 513, max = 1536 }
+ct = { min = 4096, max = 262144 }
+out = { min = 1, max = 64 }
+ctx = 0

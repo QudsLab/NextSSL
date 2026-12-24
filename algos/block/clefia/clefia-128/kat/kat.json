@@ -1,5 +1,14 @@
 {
-  "algorithm": "clefia-128",
-  "vectors": [],
-  "note": "no vectors replayed (untested, tier candidate). No .rsp/.kat file found for this row."
+ "algorithm": "clefia-128",
+ "source": "RFC 6114 Appendix A",
+ "independence": "RFC test vectors",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "rfc6114-a",
+   "key_hex": "ffeeddccbbaa99887766554433221100",
+   "pt_hex": "000102030405060708090a0b0c0d0e0f",
+   "ct_hex": "de2bf2fd9b74aacdf1298555459494fd"
+  }
+ ]
 }

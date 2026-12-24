@@ -1,0 +1,24 @@
+id        = "bipbip"
+kind      = "blockcipher"
+category  = "block"
+family    = "bipbip"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://gitlab.science.ru.nl/shahramr/bipbip_tweakable_block_cipher", commit = "6ae3618121bb402a2e0be1cc6c7ba237da35cd8a", license = "NOASSERTION", files = ["BipBip.cpp"] }
+# BipBip (CHES 2022), 24-bit block, 256-bit key, 40-bit tweak, 11 rounds. Spec: https://doi.org/10.46586/tches.v2022.i4.326-368
+
+[params.tweak]
+type = "bytes"
+min = 5
+max = 5
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32
+block = 3

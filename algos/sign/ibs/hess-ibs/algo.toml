@@ -1,0 +1,25 @@
+id        = "hess-ibs"
+kind      = "sign"
+category  = "sign"
+family    = "ibs"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# Hess identity-based signature (SAC 2002). Arithmetic: the crate above; the scheme steps follow JHUISI/charm commit
+# bf613cc70f9d, charm/schemes/pksig/pksig_hess.py. Spec: F. Hess: Efficient identity based signature schemes based on
+# pairings. Groups: BLS12-381, hash to curve: RFC 9380, hash: SHA-512. The public key holds the master public key and
+# the identity; `generate` makes a master key and a random identity, `extract` is the key generation centre.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 128
+sk = 80
+sig = 80
+seed = 0
+ctx = 0

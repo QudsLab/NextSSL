@@ -1,0 +1,80 @@
+{
+ "algorithm": "pmac-plus",
+ "source": "outputs of a Python version over hashlib/hmac and the cryptography package for fixed inputs",
+ "independence": "reference-*: a Python version over hashlib/hmac and the cryptography package, separate from the code under test",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "key_hex": "03101d2a3744515e6b7885929facb9c6d3e0edfa0714212e3b4855626f7c8996a3b0bdcad7e4f1fe0b1825323f4c5966",
+   "msg_hex": "",
+   "tag_hex": "915b0ee949514c69497ce42c94762050"
+  },
+  {
+   "id": "reference-1",
+   "key_hex": "0a192837465564738291a0afbecddcebfa091827364554637281909faebdccdbeaf90817263544536271808f9eadbccb",
+   "msg_hex": "10",
+   "tag_hex": "c83c9cf4bd726c9053e29bef3ed07d8b"
+  },
+  {
+   "id": "reference-2",
+   "key_hex": "112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30",
+   "msg_hex": "1b40658aafd4f9",
+   "tag_hex": "e8f5e6d1c13e7fb540b837512cdd09db"
+  },
+  {
+   "id": "reference-3",
+   "key_hex": "182b3e5164778a9db0c3d6e9fc0f2235485b6e8194a7bacde0f306192c3f5265788b9eb1c4d7eafd102336495c6f8295",
+   "msg_hex": "264f78a1caf31c45",
+   "tag_hex": "2050591cca9e9220b8569a6678deb10e"
+  },
+  {
+   "id": "reference-4",
+   "key_hex": "1f34495e73889db2c7dcf1061b30455a6f8499aec3d8ed02172c41566b8095aabfd4e9fe13283d52677c91a6bbd0e5fa",
+   "msg_hex": "315e8bb8e5123f6c99c6f3204d7aa7",
+   "tag_hex": "ad3ddb20c4d3b6115031d0cd16ffa044"
+  },
+  {
+   "id": "reference-5",
+   "key_hex": "263d546b8299b0c7def50c233a51687f96adc4dbf20920374e657c93aac1d8ef061d344b627990a7bed5ec031a31485f",
+   "msg_hex": "3c6d9ecf00316293c4f5265788b9ea1b",
+   "tag_hex": "bbd42398b990e5577de29372ed4c4317"
+  },
+  {
+   "id": "reference-6",
+   "key_hex": "2d465f7891aac3dcf50e274059728ba4bdd6ef08213a536c859eb7d0e9021b344d667f98b1cae3fc152e47607992abc4",
+   "msg_hex": "477cb1e61b5085baef24598ec3f82d6297",
+   "tag_hex": "7fcde890d7facb94dd9fb5ebce8c13cc"
+  },
+  {
+   "id": "reference-7",
+   "key_hex": "344f6a85a0bbd6f10c27425d7893aec9e4ff1a35506b86a1bcd7f20d28435e7994afcae5001b36516c87a2bdd8f30e29",
+   "msg_hex": "528bc4fd366fa8e11a538cc5fe3770a9e21b548dc6ff3871aae31c558ec70039",
+   "tag_hex": "d78904f6bc6df7479c56628879318f32"
+  },
+  {
+   "id": "reference-8",
+   "key_hex": "3b587592afcce90623405d7a97b4d1ee0b2845627f9cb9d6f3102d4a6784a1bedbf815324f6c89a6c3e0fd1a3754718e",
+   "msg_hex": "5d9ad714518ecb084582bffc3976b3f02d6aa7e4215e9bd815528fcc094683c0fd",
+   "tag_hex": "a70c9ef00760e9d5c62132198966c12d"
+  },
+  {
+   "id": "reference-9",
+   "key_hex": "4261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a496887a6c5e4032241607f9ebddcfb1a39587796b5d4f3",
+   "msg_hex": "68a9ea2b6cadee2f70b1f23374b5f63778b9fa3b7cbdfe3f80c1024384c5064788c90a4b8ccd0e4f90d1125394d5165798d91a5b9cdd1e5fa0e12263a4e52667",
+   "tag_hex": "3539e97f5ec841bb652b08f4c3e4dfe3"
+  },
+  {
+   "id": "reference-10",
+   "key_hex": "496a8baccdee0f30517293b4d5f61738597a9bbcddfe1f406182a3c4e5062748698aabcced0e2f507192b3d4f5163758",
+   "msg_hex": "73b8fd4287cc11569be0256aaff4397ec3084d92d71c61a6eb3075baff4489ce13589de2276cb1f63b80c50a4f94d91e63a8ed3277bc01468bd0155a9fe4296eb3",
+   "tag_hex": "0e9cfd281b6fb8fd0dd21c4d6e94bb68"
+  },
+  {
+   "id": "reference-11",
+   "key_hex": "507396b9dcff2245688baed1f4173a5d80a3c6e90c2f527598bbde0124476a8db0d3f6193c5f82a5c8eb0e3154779abd",
+   "msg_hex": "7ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a539ce52e77c009529be42d76bf08519ae32c75be075099e22b74bd064f98e12a73bc054e97e02972bb044d96df2871ba034c95de2770b9024b94dd266fb8014a93dc256eb7004992db246db6ff4891da236cb5fe4790d9226bb4fd468fd8216ab3fc458ed72069b2fb448dd61f68b1fa438cd51e67b0f9428bd41d66aff8418ad31c65aef74089d21b64adf63f88d11a63acf53e87d01962abf43d",
+   "tag_hex": "29f041a4743d3700712e45302bc9c9c6"
+  }
+ ]
+}

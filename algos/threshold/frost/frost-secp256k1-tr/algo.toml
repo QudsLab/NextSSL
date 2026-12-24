@@ -1,0 +1,22 @@
+id        = "frost-secp256k1-tr"
+kind      = "threshold"
+category  = "threshold"
+family    = "frost"
+aliases   = ["thr-frost-secp256k1-taproot", "frost-secp256k1-taproot", "thr-frost-secp256k1-tr"]
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "frost-secp256k1-tr", version = "=3.0.0", license = "MIT OR Apache-2.0" }
+# FROST(secp256k1, SHA-256) BIP-340 / taproot, ZcashFoundation frost 3.0.0 (git 2016e44ba4a4). Trusted-dealer split/combine, 2-round signing and 3-part DKG
+# as interactive sessions. Replays the frost repo's own vectors (this suite is not in RFC 9591); nonce randomness comes only from the caller's EntropySource.
+# Does not fit the Threshold trait (see glue.rs header): no coordinator role (every signer aggregates), message and share share the
+# one `input`, DKG round-2 records are point-to-point secrets routed by the caller. No identifier derivation, rerandomization, refresh, repair.
+# Tier candidate: upstream crates are not independently audited for this adapter; NOT compiled or run when this file was written.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32

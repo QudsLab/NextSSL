@@ -1,0 +1,80 @@
+{
+ "algorithm": "mibs-80",
+ "source": "outputs of the pinned upstream code (https://github.com/kmarquet/bloc@6e0e50dc58cd) for fixed inputs. key and blocks are big-endian numbers (the upstream arrays are little-endian); the upstream returns the two halves before the final Feistel swap, shim.c swaps them back (checked against an independent implementation)",
+ "independence": "same package: the vectors were printed by the code under test; not independent",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "upstream-0",
+   "key_hex": "00000000000000000000",
+   "pt_hex": "0000000000000000",
+   "ct_hex": "f575004b83aba59f"
+  },
+  {
+   "id": "upstream-1",
+   "key_hex": "ffffffffffffffffffff",
+   "pt_hex": "ffffffffffffffff",
+   "ct_hex": "3185c8a35b51eb23"
+  },
+  {
+   "id": "upstream-2",
+   "key_hex": "00010203040506070809",
+   "pt_hex": "0001020304050607",
+   "ct_hex": "1e659202c2032935"
+  },
+  {
+   "id": "upstream-3",
+   "key_hex": "0112233445566778899a",
+   "pt_hex": "1122334455667788",
+   "ct_hex": "e2573da3672eaa26"
+  },
+  {
+   "id": "upstream-4",
+   "key_hex": "03101d2a3744515e6b78",
+   "pt_hex": "05223f5c7996b3d0",
+   "ct_hex": "5674775293043564"
+  },
+  {
+   "id": "upstream-5",
+   "key_hex": "0a192837465564738291",
+   "pt_hex": "1031527394b5d6f7",
+   "ct_hex": "6c6d194dea72206b"
+  },
+  {
+   "id": "upstream-6",
+   "key_hex": "112233445566778899aa",
+   "pt_hex": "1b40658aafd4f91e",
+   "ct_hex": "e518f2c952c4836d"
+  },
+  {
+   "id": "upstream-7",
+   "key_hex": "182b3e5164778a9db0c3",
+   "pt_hex": "264f78a1caf31c45",
+   "ct_hex": "ec07e290479b815d"
+  },
+  {
+   "id": "upstream-8",
+   "key_hex": "1f34495e73889db2c7dc",
+   "pt_hex": "315e8bb8e5123f6c",
+   "ct_hex": "5b48c14ed0544602"
+  },
+  {
+   "id": "upstream-9",
+   "key_hex": "263d546b8299b0c7def5",
+   "pt_hex": "3c6d9ecf00316293",
+   "ct_hex": "4522b35e68b96886"
+  },
+  {
+   "id": "upstream-10",
+   "key_hex": "2d465f7891aac3dcf50e",
+   "pt_hex": "477cb1e61b5085ba",
+   "ct_hex": "72a0f5468b899774"
+  },
+  {
+   "id": "upstream-11",
+   "key_hex": "344f6a85a0bbd6f10c27",
+   "pt_hex": "528bc4fd366fa8e1",
+   "ct_hex": "5ae47ec35b40d935"
+  }
+ ]
+}

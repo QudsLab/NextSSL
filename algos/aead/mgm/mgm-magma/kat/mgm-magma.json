@@ -1,5 +1,24 @@
 {
  "algorithm": "mgm-magma",
- "vectors": [],
- "note": "no vectors replayed; RFC 9058 vectors not copied (never invented)."
+ "source": "RFC 9058 Appendix A",
+ "independence": "RFC test vectors",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "rfc9058-1",
+   "key_hex": "ffeeddccbbaa99887766554433221100f0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+   "nonce_hex": "12def06b3c130a59",
+   "aad_hex": "01010101010101010202020202020202030303030303030304040404040404040505050505050505ea",
+   "pt_hex": "ffeeddccbbaa998811223344556677008899aabbcceeff0a001122334455667799aabbcceeff0a001122334455667788aabbcceeff0a00112233445566778899aabbcc",
+   "ct_hex": "c795066c5f9ea03b85113342459185ae1f2e00d6bf2b785d940470b8bb9c8e7d9a5dd3731f7ddc70ec27cb0ace6fa57670f65c646abb75d547aa37c3bcb5c34e03bb9ca7928069aa10fd10"
+  },
+  {
+   "id": "rfc9058-2",
+   "key_hex": "99aabbccddeeff0011223344556677fedcba98765432100123456789abcdef88",
+   "nonce_hex": "0077665544332211",
+   "aad_hex": "",
+   "pt_hex": "22334455667700ff",
+   "ct_hex": "6a95e1426b259d4e334ee270450bec9e"
+  }
+ ]
 }

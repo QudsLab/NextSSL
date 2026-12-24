@@ -1,0 +1,19 @@
+id        = "espresso"
+kind      = "streamcipher"
+category  = "stream"
+family    = "espresso"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/jgaztelu/stream_cipher", commit = "97af625084c0e74d1693f45ff1acf9efebd97e81", license = "NOASSERTION", files = ["espresso_FSR.vhdl", "espresso_z.vhdl", "espresso_controller.vhdl", "LICENSE"] }
+# Espresso (Dubrova, Hell, 2015), 128-bit key, 96-bit IV. Spec: E. Dubrova, M. Hell: Espresso: A Stream Cipher for 5G Wireless Communication Systems, https://eprint.iacr.org/2015/241; https://github.com/jgaztelu/stream_cipher espresso_FSR.vhdl, espresso_z.vhdl
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 12

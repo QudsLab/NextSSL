@@ -1,0 +1,25 @@
+[package]
+name = "nextssl-algo-secp256r1-mlkem768"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+# the pin named in algo.toml (the ML-KEM half is used through the adapter below)
+libcrux-ml-kem = { version = "=0.0.13", default-features = false, features = ["mlkem768"] }
+# the halves: the existing adapters (ml-kem-768-native: mlkem-native on x86_64, the libcrux-ml-kem pinned in algo.toml elsewhere)
+nextssl-algo-ml-kem-768-native = { path = "../../ml-kem/ml-kem-768-native" }
+nextssl-algo-ecdh-p256-graviola = { path = "../../../kex/ecdh/ecdh-p256-graviola" }
+
+[dev-dependencies]
+nextssl-core = { workspace = true, features = ["testing"] }
+serde_json.workspace = true
+
+[lints]
+workspace = true

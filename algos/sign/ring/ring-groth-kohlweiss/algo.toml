@@ -1,0 +1,25 @@
+id        = "ring-groth-kohlweiss"
+kind      = "sign"
+category  = "sign"
+family    = "ring"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+# One-out-of-many proof of Groth and Kohlweiss as a ring signature. Arithmetic: the crate above; the scheme steps follow
+# the paper, figure 2 and section 4.1 (over ristretto255). Spec: https://eprint.iacr.org/2014/764. Group: ristretto255,
+# hash: SHA-512. Size of the signature is logarithmic in the ring. Public key: the ring (2 to 64 keys of 32 bytes).
+# Private key: position, secret scalar, ring. `generate` fills the ring with keys of unknown secrets. Not linkable.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = { min = 64, max = 2048 }
+sk = { min = 97, max = 2081 }
+sig = { min = 256, max = 1376 }
+seed = 0
+ctx = 0

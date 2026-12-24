@@ -1,0 +1,19 @@
+id        = "camellia-192-ofb"
+kind      = "streamcipher"
+category  = "stream"
+family    = "camellia-ofb"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["NIST SP 800-38A", "RFC 3713 (Camellia)"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "ofb", version = "=0.7.1", license = "MIT OR Apache-2.0" }
+# OFB mode over camellia::Camellia192; the nonce is the full 16-byte IV. Never reuse it under one key.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 24
+nonce = 16

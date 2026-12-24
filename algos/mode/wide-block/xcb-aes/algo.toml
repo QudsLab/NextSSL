@@ -1,0 +1,21 @@
+id        = "xcb-aes"
+kind      = "blockmode"
+category  = "mode"
+family    = "wide-block"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "aes", version = "=0.9.4", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://eprint.iacr.org/2007/298 (spec, MIT OR Apache-2.0); no code taken from it.
+# XCB-AES-128 (McGrew, Fluhrer; IEEE 1619.2) with a 16-byte tweak and whole blocks. Spec: https://eprint.iacr.org/2007/298
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 16
+block = 16

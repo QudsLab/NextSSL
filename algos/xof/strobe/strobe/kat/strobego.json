@@ -1,0 +1,1261 @@
+{
+ "algorithm": "strobe",
+ "source": "github.com/mimoo/StrobeGo test vectors, as shipped in strobe-rs 0.13.0 kat/*.json",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "strobego-simple",
+   "proto": "custom string",
+   "security": 128,
+   "operations": [
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "303130313031"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "68656c6c6f2c20686f772061726520796f7520676f6f64207369723f"
+    },
+    {
+     "name": "PRF",
+     "meta": false,
+     "stream": false,
+     "input_data": "00000000000000000000000000000000",
+     "output": "5ce86d0815c02a27d8bdd923f2cb0bd8"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "686920686f772061726520796f75",
+     "output": "dc0c857f045d9941fed8acbfd024"
+    },
+    {
+     "name": "recv_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "686920686f772061726520796f75",
+     "output": "aad1a176d7add6ef904f1e1acf53"
+    },
+    {
+     "name": "send_MAC",
+     "meta": false,
+     "stream": false,
+     "input_data": "00000000000000000000000000000000",
+     "output": "a05d94e152949460c67d648e91bc6d53"
+    },
+    {
+     "name": "recv_MAC",
+     "meta": false,
+     "stream": false,
+     "input_data": "686920686f772061726520796f75"
+    },
+    {
+     "name": "send_CLR",
+     "meta": false,
+     "stream": false,
+     "input_data": "686920686f772061726520796f75",
+     "output": "686920686f772061726520796f75"
+    },
+    {
+     "name": "recv_CLR",
+     "meta": false,
+     "stream": false,
+     "input_data": "686920686f772061726520796f75",
+     "output": "686920686f772061726520796f75"
+    },
+    {
+     "name": "RATCHET",
+     "meta": false,
+     "stream": false,
+     "input_data": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+   ]
+  },
+  {
+   "id": "strobego-meta",
+   "proto": "custom string number 2, that's a pretty long string",
+   "security": 128,
+   "operations": [
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "303130313031"
+    },
+    {
+     "name": "AD",
+     "meta": true,
+     "stream": false,
+     "input_data": "68656c6c6f2c20686f772061726520796f7520676f6f64207369723f"
+    },
+    {
+     "name": "PRF",
+     "meta": false,
+     "stream": false,
+     "input_data": "00000000000000000000000000000000",
+     "output": "87e57623d5c80f6d1083473a288ccdd7"
+    },
+    {
+     "name": "send_ENC",
+     "meta": true,
+     "stream": false,
+     "input_data": "686920686f772061726520796f75",
+     "output": "f443f226de75b9f1e5d87c0b3bf0"
+    },
+    {
+     "name": "recv_ENC",
+     "meta": true,
+     "stream": false,
+     "input_data": "686920686f772061726520796f75",
+     "output": "a14f034475e956e83d9d2f4e5c1e"
+    },
+    {
+     "name": "send_MAC",
+     "meta": true,
+     "stream": false,
+     "input_data": "00000000000000000000000000000000",
+     "output": "ea4dcfc763fb0492c94c2d21c3cd8083"
+    },
+    {
+     "name": "recv_MAC",
+     "meta": true,
+     "stream": false,
+     "input_data": "686920686f772061726520796f75"
+    },
+    {
+     "name": "send_CLR",
+     "meta": true,
+     "stream": false,
+     "input_data": "686920686f772061726520796f75",
+     "output": "686920686f772061726520796f75"
+    },
+    {
+     "name": "recv_CLR",
+     "meta": true,
+     "stream": false,
+     "input_data": "686920686f772061726520796f75",
+     "output": "686920686f772061726520796f75"
+    },
+    {
+     "name": "RATCHET",
+     "meta": true,
+     "stream": false,
+     "input_data": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+   ]
+  },
+  {
+   "id": "strobego-streaming",
+   "proto": "custom string number 2, that's a pretty long string",
+   "security": 128,
+   "operations": [
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "30313031303130313030313030313031303130313031303130313031303031303031"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": true,
+     "input_data": "30313031303130313030313030313031303130313031303130313031303031303031"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "68656c6c6f2c20686f772061726520796f7520676f6f64207369723f203f3f3f3f"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": true,
+     "input_data": "68656c6c6f2c20686f772061726520796f7520676f6f64207369723f203f3f3f3f"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "68656c6c6f2c20686f772061726520796f7520676f6f64207369723f203f3f3f3f"
+    }
+   ]
+  },
+  {
+   "id": "strobego-boundary",
+   "proto": "custom string number 2, that's a pretty long string",
+   "security": 128,
+   "operations": [
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "00"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "0001"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102",
+     "output": "00fdec"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "00010203"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "0001020304"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405",
+     "output": "f6c22d0f51f9"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "00010203040506"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "0001020304050607"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708",
+     "output": "b3abbcbebb3c23e4b2"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "00010203040506070809"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b",
+     "output": "2477c260d0926e8d8ec57b90"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e",
+     "output": "639ab57fe676d768140724906017c4"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f10"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f1011",
+     "output": "3d34858c2a22301bc8d494aa638a4c8a962a"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f10111213"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f1011121314",
+     "output": "d88da9b37fbdd35fc96d39c4248685b15596449e02"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f10111213141516"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f1011121314151617",
+     "output": "19382db50a83ca18e73f624dc8ad72d97bb6f194f639c4cb"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f10111213141516171819"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a",
+     "output": "9b24176e161b7527021294b1025e974938e36121a916d931849468"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d",
+     "output": "b019241d5dd2c7af2a686dadd39ee041b9d31f9316fa026198e85d1f38fb"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+     "output": "69f3a799fc4286397f178684cded700d8d6358aa4d44b016f3d16c1b0e1636c922"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2021"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20212223",
+     "output": "6dbbb0a0e9a2c49449685fe25a80fb4312d882d94c81228d731911c37ebb8f53a1457ee1"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2021222324"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20212223242526",
+     "output": "fdb4116c78b27bae923ec8f4e26fea4690f21b975fbabedd050b726dd0e2e75e000e93ba4312c0"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2021222324252627"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20212223242526272829",
+     "output": "454797248a9fa2bf9f51e9409d914d6760a1e0283e696f351cecb65634269862418bae6f692bc779f209"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c",
+     "output": "8fd67ab6feb721931fc9104fd7057b2694adbff8328f70b4dc2969eb5ef62b2fc0089f78f26645fd0fc839616d"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+     "output": "0a5837127baa649cfeaad29976949ba583a934f57def98035d65c1be9a436cf547db984b4cb0fb0f4dba2a549592c771"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f30"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f3031"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132",
+     "output": "6cefaa5f01d7aef0e023783010c3815e17d25552eba6b203e28d1123cb3833fb80ba712e3b35926f436ccabdf9015feadac035"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f30313233"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f3031323334"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435",
+     "output": "ab5f2a7f5c005f4a2b7807c4027baf58db5f35d950a009e4da18e6fe9df40024f678516b0934bf615f5ab535cf18fade418fa7fdd9f4"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f30313233343536"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f3031323334353637"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738",
+     "output": "101d5d64e9328a9af8491961ea6576582066826ae6de6e406ad263c4f2986b3cce01342305622bf381603b376c87b0773b564e5c0b96ce51a6"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f30313233343536373839"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b",
+     "output": "b361d23b3ab5120485fda3bd5c2f70a783e478c5d1f6d45e719a8b79ef2e3623c14eb1a4004dccdae4ec215b28d5d60dee728cba81a35f11f48cb04c"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e",
+     "output": "6d7be5a0fdcb877ef50f1d20d9406cadb044413d6646cf57664d24c1f29afe5410db33118095d9c7d9a4a62d20ed68ab6b43998d5e9698cd77a5143db1b4d1"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f40"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f4041",
+     "output": "9031341dd722d97496eedce0edb5a0bf2d870382984d85bafe69387117dc755c34289ed67b85248d7b8d68d44100f4446401d9b0301aefdb092cd8337b9f13aa45ed"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f40414243"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f4041424344",
+     "output": "d77d0da0e7729de95172dedd024a90d9c8897044bddffe05f2003d6e8a2413389b42e9e8349961ca08deee78ee1c9f9ad15fa83b9069bebb33a509b931a6216b493cf730af"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f40414243444546"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f4041424344454647",
+     "output": "81e054e8c408de31befb92c9203985d43bd2c75ac149e519630784d7d1d70ec56bf734d867519388acc6b6b7986c7ae87a84be8b4c40d9cac6dccbb0406ac2191e60f62464306302"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f40414243444546474849"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a",
+     "output": "c186536fa7a066f3939c6d309f587b5701b72f41bab35dfb7e00d0e05c2bcd7533c92caa4d2d71bcc03823accf34954d13d31a3fa5d37e0c06c33fefe840e5cc773ed69d1932ab48da48d7"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d",
+     "output": "594a7922b63ae033132f07130fb16cb9e176b75c0fb3eb29558ff84faec331ca20c99d778fbd4f89fe6ce4d7cebf4ef1a00ef9a6a5c078c1b432ecb9781b7d1df3ee72767e86027ef1fe2c08dfb0"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f50",
+     "output": "ca606fe4fe1d39357744334fe5cef4e1d63c9ed9c69960b7840f3fa5eb52d009084b5cab25893212aaac812cdddf67b2932b73455b7ef29962ab7f8c532aecc2e5bd990faf1644d14c973d99db92cb5ede"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f5051"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f50515253",
+     "output": "6df53f5ed28394e2da0e04fefcef82107f63c500e7154837d6373c099f0b7925cec4dbef54de9a14e3b32cb494c9d19985efca46cf688d802f65df8c3aefc95515a2717f962d1a741417eb8c425868b42268f3d9"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f5051525354"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f50515253545556",
+     "output": "4a1f2fc077e225b95bfc510fef4d6a58a70a6140e1ba7c33e330654229dfdddb9f007a7536d988d04855f1e121ca55e6a3bbb6ace47aad481df0f665baa8fcdfaa9e22ea759308a554296c4adffe6793ea5141dae30c04"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f5051525354555657"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f50515253545556575859",
+     "output": "486493c7a48ca2d76a69fa79fe3ec269fddf4e58725ca83ff36d5d2076304988043ed192ba6cafca8b570076083794f4749db3d755f11c10cc95dc126d8714c7b3b642fe1c38eb982fdd378174abd0c679ce58b02f122ca5e2b1"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c",
+     "output": "b0bcaa2be297f8ce2b8afe3a8fc83f02e5836982925321044b92e2ab81954d1c09c24782734058f1f6b80a6f5f02f21e6a10f007ab904a1058ad46e07299e3897c447c00cf1c1d85324a7c34c74ff64c0ce6ed8fbd25189cdbf74b7289"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+     "output": "1ed7d9c4fb8219162538d08a53465ce4d9856f8496b77b75241fb7265a2e6179554e9b57e4be09019e47d2270863271f60da2250994b819b222c5913edf142a2d25a3bb291283af2503d16bd5b134db22e2afe04ebc632f9a813826b0f38da1b"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f60"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f6061"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162",
+     "output": "9a99d2238d039ce1e95d8bd42664755d1d632fc97b54e6983814da656f858e07088dd437dadae29e5145bef018d27553ce5dd08080886301cc05fbcf4b8595f349d390e469bb55a7b03a7bab786dc2ec518c1f0e994c65af104b15d3a5e72c229fc949"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f60616263"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f6061626364"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465",
+     "output": "fd7db406054c2cbbf43ef857a7c4a9f42469a8c3bbf90567cc67b6245a4b1c71836784a3a9d7aa7f7d1770787041226318ff3262d12f81255d6f1c9037176a062ae85fe15c359fb11ec341d8fd7083caff779e0fc85cc9604f65d957215f8b6b8f2871c18372"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f60616263646566"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f6061626364656667"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768",
+     "output": "93591eb9031383e2670405faea2f307090f0f7c22e28baf3357d7fd0a854f6d37b8675bb5cc85da32d963265eadf5adfae24f9d1f6e80f812211bcb04fcff25343dfbca55f2e4a119edba98f2eebd063d8d47c94b7bac8aa9ced665f63d95bef6236cb6743d7aaee8a"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f60616263646566676869"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b",
+     "output": "793a4ca0d30a5e832e75ff3fbd525efc62b59eb56b78a2452123eeaee1edd2b24bd09e4cfb9fb9252fba3e933e349bd33f56555e8a329ac1af36275e588de666756a8096273d316b018f55f0cacb7e5a43cec0f32e5b676d520413c5ce12ec137e3c661d2ad5c8b0fc6a9152"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e",
+     "output": "d5b31c9e8a68367f596bd56e912fbeaab55375a9b05ae5d445ba8c20874ab51c17a860b62f251d862cb8b49b65305bdbce65adf5eb24515c15414fbe1f9d231071b6a81198c249e6fbac383196456d8664e08b9f9177c326cf64c90ea2ec30225d6f26349cd466e64fcbc97ded7007"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f70"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f7071",
+     "output": "5039b303cdeea24bb775b267ce00d0fbae618041263bb918096f12fd1a127614b14bb38acd7f1088edf6c6817a1a4668f431b550292e59e7dfcc108855d71bbaeba4e5a06f11a1303d3e93f1eee95b8feb9c0b444fcab607043c042ffd1cbe06af88ab6f9c4e784aa72e033b7e3f06cf7d26"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f70717273"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f7071727374",
+     "output": "a401a13c7f4dd82ca29c64194c21b450f145bf1353e0194301699d78b8dc40f88125a452cad6ed8c4ad43d55fb9b2b906b80fa50fa82fb82b4e7f7582c142f406517cbcedb60b024047b054405d37db92c215ff3900b1cf4573b5041f514b238d4dac1cb2b2249c81c59314e19d14623d9c4594a2c"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f70717273747576"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f7071727374757677",
+     "output": "0e40bc57e80a712d8c771e8d1a839b5359129f4ff6960a18e847a51f4270a580687bfd85885ef1992d0c45a18e57b9539d0f36370d82289c373c63763d64d81d546d16d77062833e169015a9b62b630ba93999e441d29c7de0bd6c425822ef442c802f1276b582e35db85f013a54ef275315c5dccbf8feec"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f70717273747576777879"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a",
+     "output": "94348899b00be9aaa22bc961e2e793533be13059a4df79c4e45380ba03c31cc3a722f1a8c5a8f1cb9a5f1da9dd7d802952cc0e47ebea177f1286f9ec63ccac17165dbcf80a98df7df52d7859211e64480aa13ae616d8bd0ca88cf68ef2ce1d3c3f45851b3c916522d00c7e15833b5c73cead9a6c7610a3eb2d22fc"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d",
+     "output": "683994a1ebd3819cf37badb1f2877ab1f817ecc55e4892384bb6958030fd25fd43d155aa4edb8a909e1267f22feab8c3f34246ea660ac6d3d0ac471aa6af3ac24bf3fa8f66b9fcbd15eead6575af9a5fac25ba3c4cfbac3ec31f529d6d53b64deea08ac67a9548c33bc47dfe91153c6af6dfe24279ff096fb7f55c41c757"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f80",
+     "output": "667dc263ff5593d1d93c15ec378c5751e7e510741835b25a0f956fc5fce0f4b56d7bf4d881547310070f2943373a8ab9696176487e4536dac5a2fb030f08f835a3d9a3aa4bc6fb8f582cbd9ad71dd0becd95aabff756b89aa03ce78aa5f41d199aa911e2ec7a2f2a82f3b255b341c2209ed4c87885af4fd8577b75d30e2c800243"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f8081"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f80818283",
+     "output": "834c451ca2fb891be7e7efc269ac610fac77dfae6ceb8262bf819b90a479b69011de1f9fc61c7018d40a240ad8ab4dc8612ff9770f3be10a3286a261045f0f6ac973867b641225bab0ad52ef262a4680e23c721e9a9764e6e30d1affe3ebe43173ab30a26e4c3e1e9ead5f9d7f4d10e3643fdb30d47f475f571915782d872667738f7de2"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f8081828384"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f80818283848586",
+     "output": "104e51122aa4e2af098319c5fd0cda46aae936fd2e661e5f136289d26d5858515af2798aa1160d0d947c20093a34243323cb631e5c0f68ef61577006e70bb0f0f032669166eb068b21584aef31d6d6fd742316516fcb165eb06abaedfee392e0fe26fa9f0af469b72b1297b5e41180b037af2bb91333f37fe364908a294fba25edee22e3cf55c1"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f8081828384858687"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f80818283848586878889",
+     "output": "51d08bd2747e0b3db8490dadbb8d48e47461f4ff95bf3107cc69d7c84e86c4baa304589bb9d5e45e63105478259c676519e09f1b44d8c9e395ead5782ac2ceaa393f4b14807eede36c8c3fd936e8217c24484ace60fb21b602c1642b27b342e1535753cdb5b3758865f84fa1108b730989a9f6f11a7213dbc1ac1b31dd406b73612e3795b5ce58370472"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c",
+     "output": "25647484c88f270419b3a1654e6e06943be873f0b3925ed8e8d8afdd1a3978d22b31a459374af352a0ad6afd341aa54faf53666f6ebe281265ee6a12448a480d039ecae0394a852b0de24e932d1f6b2c32d15e97f4c59bc4604d33ea19598cf3443a5ddd667f14248542680c3749721acdc6f6ec3c2b4b5a15f834028ec2e4a95e53bdabe00f4e49076f4a2bf6"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f",
+     "output": "5b05f22c1bf25146ac42ce5b4d3a623c491f4b72bb157ae95df9efcb2c77abff9d9b2bb7ca70442486f4e211dff3959e662d1eb37af9fa323e7a7042a8026ad7dec88fcd65bb1543b8b9a16b9abe1f50b18fdf36dc62cccb0867ebb1949ab7587c534da371f39419e3c6cbfbd4df57e73d570a5e3cc307882657ba766f0966a67418c0ba70fc2fdae16c3efdd15fe32e"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f90"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f9091"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192",
+     "output": "b0baa791c5ad2bc1c1788dae031f9b4c037a1c55108fe8ba6b8eb14601f50c11371afcee5adcd38cf063c4c40832ae6f53fb00a044f5e6346a53da11ec74a0aca594b73eea806c400f257bd2dd442c2728f32d327fe51fc3b23d02a553cb0073100074a54b3157db5862bc5f8acf466e2389e4db5dc05d23e2ff4f6ada017c96a6af0f37f1e03b9bded2c2a095a1c691e0b731"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f90919293"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f9091929394"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495",
+     "output": "5d5c639d6cd976b7bf01ca2c25d088de6c4de082ff7b542e4903c6dd379bebc1ab3cd30c49f616b9fb45a1fee6ea50d3a3badb747d6ba75e0f7c63dc2a33483e43eb86360224c85c0ec1cf383ebba45e1fa3a05c9e53ac363a66228b47b37fee247d242a2ca2ce13be2379b815ef6cd68170ff29d30a5e263f79d26d4d94c868c2d76d162f015df2e2a28b411d49c06ce22c10273cb5"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f90919293949596"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f9091929394959697"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798",
+     "output": "68b704466c18d72a7422e17c8619884be1ce9338a1124b5c26d84f34a9ea130700f8062ed30eba82ae05d0e3e40ea2e69beba969cbb84f0371fb7b061c5da5a61a57f202c78c787043f28939207586f0f8dd07a341449a837555c61b2d9275fc971729eaac17cb7d5e9f5b162fec61e8c2cd87cf0eb8941834e9b392ee4b141db35f568edfc43d4f3a79274ff7c984d3dd1878d2483f60612d"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f90919293949596979899"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b",
+     "output": "a5656d80d4124540adfe22d137e225e897a4b2eccae961a313429e685521160228414dfd1920250e2eaaf2e8cef336b1c501b504b84508d1fa5094951691b3889ec02b7dfc5d0db91c7f2320ecf2fe46c3f52a03a276392280c7f8c562d80bd74c647cc8241f8c48c10fd052b4eb58a50fb0859a8afc5efe1f184184d9cebd81e429f1cc2321432f73bb08fabd76c94022f7f4c7413b66e64228cd62"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e",
+     "output": "170596c7b0cf3a8c098da939f8e72de3c6c0b20495cec5c9c268f1e8c7b483b1e560e2d5b4b16c0c68762e8221e3d4ff758c46ab859a2c9a71e4410d4cd8a0f2f28f9d70f011d3cb69df537e90ea1c9fdc2d550ae04a9c15c54c9712185703ab9a0e44d56c2be76fbbe48efab4df88100690de373aad1b0f3a82401518969a22fb085ff4cffb2e4d2bb45259477fc64a20968a8888869469247e73b1c366cd"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1",
+     "output": "26768b7eeec082e83300fad0b91aadb602a1157b30fa35e5bdc2ba0273c46a65b32cabcecfccf82e0b4cd7f1cbf29ab27f0d6c42cde86cd02d99bf267b0a79ccaec93c15f2179a4724354e7059aeaf99ad168b4446e4f354e53a49d4060798f54c17428caeadc7048a5e6465f367f9114a4e71712e4a5d91d64571f9927771f1848ee8b81f02bfcfba07277ea242389625115ed034d30e342666d37322b9a602a77c"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4",
+     "output": "f616f165916649d0a864788d40e2f58d1e028d4bbfbd21318041fa10af3a52c91cdd97fa9e973e866276e17d84395bea324dc01e41a5cc053ae27ca1a2123823323f27cd6c323b063aa2e5ea3369f102f5918d66579005a843dde506223fe0effd8297e121db6620e7a3b2a17b119199eee9f94733ee4b0d7ee93519ea98e4270eb2459a5365721ff86d96241ab7059d9d90919f3f038d549931e8e47a447286f343839cea"
+    },
+    {
+     "name": "KEY",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5"
+    },
+    {
+     "name": "AD",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6"
+    },
+    {
+     "name": "send_ENC",
+     "meta": false,
+     "stream": false,
+     "input_data": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7",
+     "output": "948f9286c1af3ad870bfb7066ada250275410f4ac39d7a4dc99717b79f410dd58d6466752f3db43a0be6c45010f2b62b6b22819358e98740949cde517bba07b2be3e3c7238144ee401bca1f847ceabba57888b87c7efa232ba27b093fb7f1a94ca35b7fccfcea7973958f5e49d27e73150499b7d5c55a52e4c58a3d1066a7d14aebf5824b9f9fe654f1eb1a872efc69ecd8bbb36a476c1c407ff85f5da713be7f2b7936b0a8c75a2"
+    }
+   ]
+  }
+ ]
+}

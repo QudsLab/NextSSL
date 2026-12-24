@@ -1,0 +1,25 @@
+id        = "cramer-shoup"
+kind      = "pke"
+category  = "pke"
+family    = "cramer-shoup"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# Cramer-Shoup encryption (CRYPTO 1998) in the 2048-bit MODP group 14 with SHA-256. Arithmetic: the crate above; the
+# scheme steps follow bcgit/bc-java, CramerShoupCoreEngine. Spec: R. Cramer, V. Shoup: A Practical Public Key
+# Cryptosystem Provably Secure against Adaptive Chosen Ciphertext Attack. The message is encoded with a 1 byte in front.
+# Not constant time.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1280
+sk = 1280
+ct = 1024
+out = { min = 0, max = 254 }
+ctx = { min = 0, max = 65535 }

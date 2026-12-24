@@ -1,0 +1,29 @@
+id        = "abe-gpsw06-kp"
+kind      = "pke"
+category  = "pke"
+family    = "abe"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# Goyal-Pandey-Sahai-Waters key-policy attribute-based encryption (CCS 2006), large universe with a random oracle.
+# Arithmetic: the crate above; the scheme steps follow fentec-project/gofe commit ccc7482d20ef, abe/gpsw.go. Spec: V.
+# Goyal, O. Pandey, A. Sahai, B. Waters: Attribute-based encryption for fine-grained access control of encrypted data.
+# The label is the list of attributes for encryption, and the access formula of the user's key for decryption, such as
+# `(doctor and surgery) or 2 of (a, b, c)`. The private key is the master key of the key authority; `extract` makes the
+# key of one user, and `decrypt` accepts either. The scheme encapsulates a random element of the target group; the data
+# part is a SHA-512 stream with a tag over header and data. Groups: BLS12-381 (the paper uses a symmetric pairing), hash
+# to curve: RFC 9380.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = { min = 1, max = 1048576 }
+sk = { min = 1, max = 1048576 }
+ct = { min = 1, max = 1048576 }
+out = { min = 0, max = 65536 }
+ctx = { min = 1, max = 255 }

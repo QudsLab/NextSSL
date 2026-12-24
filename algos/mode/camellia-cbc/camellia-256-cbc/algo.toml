@@ -1,0 +1,25 @@
+id        = "camellia-256-cbc"
+kind      = "blockmode"
+category  = "mode"
+family    = "camellia-cbc"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["NIST SP 800-38A", "RFC 3713 (Camellia)"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "cbc", version = "=0.2.1", license = "MIT OR Apache-2.0" }
+# CBC mode over camellia::Camellia256, 16-byte IV, no integrity: never expose padding errors on a network, prefer an AEAD.
+
+[params.padding]
+type = "enum"
+values = ["none", "pkcs7"]
+default = "none"
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32
+nonce = 16
+block = 16

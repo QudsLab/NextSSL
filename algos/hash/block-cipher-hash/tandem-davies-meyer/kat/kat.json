@@ -1,0 +1,113 @@
+{
+ "algorithm": "tandem-davies-meyer",
+ "source": "independent Python reference; with the IV of check.ref (De Moliner SAFER package) it gives the two digests published there; outputs of the pinned upstream code (https://github.com/ab300819/applied-cryptography@3fddc4cda2e1) for fixed inputs",
+ "independence": "published-*: independent Python reference; with the IV of check.ref (De Moliner SAFER package) it gives the two digests published there; upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "msg_hex": "",
+   "out_hex": "45c6e5f699435852f67921e81fc421a1"
+  },
+  {
+   "id": "published-1",
+   "msg_hex": "00",
+   "out_hex": "a7dab72e333015e8b77150ce8c534851"
+  },
+  {
+   "id": "published-2",
+   "msg_hex": "00010203040506",
+   "out_hex": "b613a15155e218fe51a9b01860886a8b"
+  },
+  {
+   "id": "published-3",
+   "msg_hex": "0001020304050607",
+   "out_hex": "30cb6af4649ebae13dc0721f90245418"
+  },
+  {
+   "id": "published-4",
+   "msg_hex": "000102030405060708",
+   "out_hex": "558bcdbafdabd4202c683b4bd556d9bb"
+  },
+  {
+   "id": "published-5",
+   "msg_hex": "000102030405060708090a0b0c0d0e0f",
+   "out_hex": "0b8055c6371326de35db2758fbf795de"
+  },
+  {
+   "id": "published-6",
+   "msg_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e",
+   "out_hex": "2787ade28bab38d8c5783a9b34a047ce"
+  },
+  {
+   "id": "published-7",
+   "msg_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+   "out_hex": "311e88a97e5395deaa57991117ba0699"
+  },
+  {
+   "id": "published-8",
+   "msg_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7",
+   "out_hex": "3f4506fba6907841910572cffe635a27"
+  },
+  {
+   "id": "upstream-0",
+   "msg_hex": "",
+   "out_hex": "45c6e5f699435852f67921e81fc421a1"
+  },
+  {
+   "id": "upstream-1",
+   "msg_hex": "10",
+   "out_hex": "1b8fcbc9bd9ab7ed3646307e3e7a58d9"
+  },
+  {
+   "id": "upstream-2",
+   "msg_hex": "1b40658aafd4f9",
+   "out_hex": "27d7f67224d106c714750ec01ccfc8df"
+  },
+  {
+   "id": "upstream-3",
+   "msg_hex": "264f78a1caf31c45",
+   "out_hex": "00ac71277eb658cea80901fb0d3dd686"
+  },
+  {
+   "id": "upstream-4",
+   "msg_hex": "315e8bb8e5123f6c99c6f3204d7aa7",
+   "out_hex": "3ab0e0b212686e4dd82e5598be0f0d29"
+  },
+  {
+   "id": "upstream-5",
+   "msg_hex": "3c6d9ecf00316293c4f5265788b9ea1b",
+   "out_hex": "6504835f3ae66167ee0d15a785895522"
+  },
+  {
+   "id": "upstream-6",
+   "msg_hex": "477cb1e61b5085baef24598ec3f82d6297",
+   "out_hex": "270a0ffaecb953264d365ce6e86a4a2c"
+  },
+  {
+   "id": "upstream-7",
+   "msg_hex": "528bc4fd366fa8e11a538cc5fe3770a9e21b548dc6ff3871aae31c558ec70039",
+   "out_hex": "5476d54985174e3252346c900f2dbd4b"
+  },
+  {
+   "id": "upstream-8",
+   "msg_hex": "5d9ad714518ecb084582bffc3976b3f02d6aa7e4215e9bd815528fcc094683c0fd",
+   "out_hex": "8a8bce0d6b02a71cc6031a0b3b660bf7"
+  },
+  {
+   "id": "upstream-9",
+   "msg_hex": "68a9ea2b6cadee2f70b1f23374b5f63778b9fa3b7cbdfe3f80c1024384c5064788c90a4b8ccd0e4f90d1125394d5165798d91a5b9cdd1e5fa0e12263a4e52667",
+   "out_hex": "8c9273f4f935cdc6b50c7fa1d8a77c67"
+  },
+  {
+   "id": "upstream-10",
+   "msg_hex": "73b8fd4287cc11569be0256aaff4397ec3084d92d71c61a6eb3075baff4489ce13589de2276cb1f63b80c50a4f94d91e63a8ed3277bc01468bd0155a9fe4296eb3",
+   "out_hex": "8cb8acd69078d2b8817215eaf9ba6d50"
+  },
+  {
+   "id": "upstream-11",
+   "msg_hex": "7ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a539ce52e77c009529be42d76bf08519ae32c75be075099e22b74bd064f98e12a73bc054e97e02972bb044d96df2871ba034c95de2770b9024b94dd266fb8014a93dc256eb7004992db246db6ff4891da236cb5fe4790d9226bb4fd468fd8216ab3fc458ed72069b2fb448dd61f68b1fa438cd51e67b0f9428bd41d66aff8418ad31c65aef74089d21b64adf63f88d11a63acf53e87d01962abf43d",
+   "out_hex": "3514b23e9260e3736b13916f43f5e2fe"
+  }
+ ]
+}

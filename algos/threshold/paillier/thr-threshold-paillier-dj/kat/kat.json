@@ -1,0 +1,7 @@
+{
+ "algorithm": "thr-threshold-paillier-dj",
+ "source": "no KAT yet: the glue test runs the protocol on a ciphertext made by a separate Python implementation",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": []
+}

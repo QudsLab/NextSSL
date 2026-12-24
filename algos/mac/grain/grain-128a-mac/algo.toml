@@ -1,0 +1,19 @@
+id        = "grain-128a-mac"
+kind      = "mac"
+category  = "mac"
+family    = "grain"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/rweather/lightweight-crypto", commit = "fa4ec9a021b9233263de77e7dd971de8c9761495", license = "MIT", files = ["internal-grain128.c", "internal-grain128.h", "internal-util.h", "LICENSE"] }
+# Authentication of Grain-128a (Agren, Hell, Johansson, Meier 2011), 32-bit tag. Spec: https://doi.org/10.1504/IJWMC.2011.044106
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 28
+tag = 4

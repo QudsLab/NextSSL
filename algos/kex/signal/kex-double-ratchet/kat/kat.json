@@ -1,0 +1,50 @@
+{
+ "algorithm": "kex-double-ratchet",
+ "source": "separate Python implementation (reference-*)",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "root_hex": "d376a6960935e6a68ab59296ee1891904db6991ea235269ef0e8e3ba30024a20",
+   "client_sk_hex": "c0a8c3aabd8c32d2edfbfe94545ab24a8ebbb3e080a8befe00f450534596944a",
+   "server_sk_hex": "6f84d04adef179449b2c59014e038621ae60239b43be99d499fd6b15ee3df9bd",
+   "server_next_hex": "788a25aba2073095d6f63b4d2725654b0b478dd46ef623484a5bf437e386d747",
+   "client_next_hex": "238853e6ba71136f963a37d3e65ef6946fde19c50c1288f9c588ebbddd889629",
+   "ad_hex": "6164",
+   "ss_hex": "5fca7648df9425a224f10ba704ec4fff46669c37b7a847f1a63e4232323ee2e70fa1a839372084c5fe16516071f0fcc12444e66e147157863363efdc12f7d9f0",
+   "messages": [
+    {
+     "side": "client",
+     "plaintext_hex": "6669727374",
+     "message_hex": "e75c00c5183149a65964fd2bb02a4b4e9dfc0058d2d7998ad433ed34f9436e1000000000000000005a305a750361b1f5ca4d47c23c3704f2ba83f860db3d3af425802990d498b08e7f5c8490fdbf612b717f39882d407778"
+    },
+    {
+     "side": "client",
+     "plaintext_hex": "7365636f6e64206d6573736167652c206c6f6e676572207468616e206f6e6520626c6f636b",
+     "message_hex": "e75c00c5183149a65964fd2bb02a4b4e9dfc0058d2d7998ad433ed34f9436e10000000000000000184bd65fb104ec820f6c8e6d07510296c4b0ca92fc429414bd1b5485c2065d9f19a33707bd7e693ad26de3750405aa661b858bbb46510734aae39a540dd763eb8a9b1834140be779f29c266f42151fffc"
+    },
+    {
+     "side": "server",
+     "plaintext_hex": "616e73776572",
+     "message_hex": "4804c5ba6cd8ec16a5b7a2da2502ccf25d2e03b5f1d76d026e5de21e8eb52f7e0000000000000000e804b66f6c243084239453a2b53736d25319df0594b349c5fc471d7e396a3be9dd89617071e60b67d4b5234e823e8c65"
+    },
+    {
+     "side": "server",
+     "plaintext_hex": "",
+     "message_hex": "4804c5ba6cd8ec16a5b7a2da2502ccf25d2e03b5f1d76d026e5de21e8eb52f7e00000000000000011d38741b94cfc6fa8125037f32a18f68a9119623f61accfcb7a1838fc728fd91c193d5eb7cf8c3732559121e35846b68"
+    },
+    {
+     "side": "client",
+     "plaintext_hex": "7468697264",
+     "message_hex": "e586e173d859531a1a05d471048e925a4bdd659c6bcbc085ac0f6a243b3a15690000000200000000280440d88e55956571a6b3a0325394321714fa902d0a3618e654c0153e85b883b68a535483dd6c1f74eadcca05290e05"
+    },
+    {
+     "side": "client",
+     "plaintext_hex": "666f75727468",
+     "message_hex": "e586e173d859531a1a05d471048e925a4bdd659c6bcbc085ac0f6a243b3a1569000000020000000114a5a257f426a7ffa401c59480f1def8628ff6adde6a260cd103c675129b9cbd5ccf88c7876183f08d9149335e29bc53"
+    }
+   ]
+  }
+ ]
+}

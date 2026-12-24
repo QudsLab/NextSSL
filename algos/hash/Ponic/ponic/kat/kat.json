@@ -1,0 +1,68 @@
+{
+ "algorithm": "ponic",
+ "source": "outputs of the pinned upstream code (https://ehash.isec.tugraz.at/uploads/6/61/PonicReference.zip@zip) for fixed inputs",
+ "independence": "upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "upstream-0",
+   "msg_hex": "",
+   "out_hex": "f936ae82a1dfda84470cc2a14b66702d382effaa2506c0eab3ae18dbbb20fe584b8b718bf1c083d9e5102c526de7fd7667ddab24962ec10efcad7e7b25127585"
+  },
+  {
+   "id": "upstream-1",
+   "msg_hex": "10",
+   "out_hex": "2f2255e60b2204c0ed7029debc29f23f8a2d6007578d0854938035922e1ec768943675d12da9e989ef6213fc2b3b9ee26a45b8245679530dfdec963d7ae4179e"
+  },
+  {
+   "id": "upstream-2",
+   "msg_hex": "1b40658aafd4f9",
+   "out_hex": "1344f91c71d0e3c8f63e9a70983161bfc5da0bf8101867d9f605dba987874e3b321d8e6e1613b117aacf3727de5ab59108d75c0023f48cac2854fd1750b137b3"
+  },
+  {
+   "id": "upstream-3",
+   "msg_hex": "264f78a1caf31c456e97c0e9123b648db6df08315a83acd5fe275079a2cbf4",
+   "out_hex": "6e576c7b9df24b1055233307b2fb7ad01c4270048f03542b385112b0116b7903278127c7fea33c7704da4d43f3f5577d8f5c35c3a0f7b5ad06af027058b11852"
+  },
+  {
+   "id": "upstream-4",
+   "msg_hex": "315e8bb8e5123f6c99c6f3204d7aa7d4012e5b88b5e20f3c6996c3f01d4a77a4",
+   "out_hex": "d5efcb48813f1d44cf264092bbe8f786d4ca955be91e655170f51777cf868275aaf82b9ac1f7e89fd937cf9f17ac5374acd7ce8b41a8f59aa4ef0097e54f7805"
+  },
+  {
+   "id": "upstream-5",
+   "msg_hex": "3c6d9ecf00316293c4f5265788b9ea1b4c7daedf104172a3d405366798c9fa2b5c",
+   "out_hex": "d02296f6510aa50721e78908a7d07d12b9d522ca087b6b0c0a331afa8fe583c98ab7dab859715c4ed63f886c52427007e37721b18cb047f39811a2d8970f49d1"
+  },
+  {
+   "id": "upstream-6",
+   "msg_hex": "477cb1e61b5085baef24598ec3f82d6297cc01366ba0d50a3f74a9de13487db2e71c5186bbf0255a8fc4f92e6398cd02376ca1d60b4075aadf14497eb3e81d52",
+   "out_hex": "de2eeabe0544237f3a43518610c6ddff05517a19496e27a7925c44d54bc7837eed1721af4cedaf6144d5ddbd5f7cc9e3c96186d155aeef33f69c64949df96106"
+  },
+  {
+   "id": "upstream-7",
+   "msg_hex": "528bc4fd366fa8e11a538cc5fe3770a9e21b548dc6ff3871aae31c558ec7003972abe41d568fc8013a73ace51e5790c9023b74ade61f5891ca033c75aee7205992cb043d76afe8215a93cc053e77b0e9225b94cd063f78b1ea235c95ce074079b2eb245d",
+   "out_hex": "9b1a05ca228e09dd53b581518b91e8f17961d41db30d19c23e65ca22ac879ac44e767ec8f74debdd2b5cffcfe4fc65a09fc87a0457fca5cd7bb14bfd7eb983b0"
+  },
+  {
+   "id": "upstream-8",
+   "msg_hex": "",
+   "out_hex": "f936ae82a1dfda84470cc2a14b66702d382effaa2506c0eab3ae18dbbb20fe584b8b718bf1c083d9e5102c526de7fd7667ddab24962ec10efcad7e7b25127585"
+  },
+  {
+   "id": "upstream-9",
+   "msg_hex": "68",
+   "out_hex": "a58e0284bd89680b30c2dbf75a12082f0b67b9743dfb265754872a3d64176440ebbc7bf1fec296fce33833f48218b724e17654f79d62ddb86722519123260365"
+  },
+  {
+   "id": "upstream-10",
+   "msg_hex": "73b8fd4287cc11",
+   "out_hex": "c825252faaa0c76e770ec029849d11108871980fc66e427676b4804ae1a14c37337c6a989c52ad412c412a9a9bcd7d326400eadbe298e5e0c23126369998ab0a"
+  },
+  {
+   "id": "upstream-11",
+   "msg_hex": "7ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c",
+   "out_hex": "83136f1516d2c358cc628894788ba39e460aa7ed570011e942f9440cc78f22837d6b8a8bc20e9b8a43bdef33809537bc2b8286c9d1b521d42fc83c631e0b933e"
+  }
+ ]
+}

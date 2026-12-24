@@ -1,0 +1,24 @@
+id        = "kurosawa-desmedt"
+kind      = "pke"
+category  = "pke"
+family    = "cramer-shoup"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# Kurosawa-Desmedt hybrid encryption (CRYPTO 2004) in the 2048-bit MODP group 14 with SHA-256, AES-128-CTR and
+# HMAC-SHA-256. Arithmetic: the crate above; the scheme steps follow section 3 of the paper. Spec: K. Kurosawa, Y.
+# Desmedt: A New Paradigm of Hybrid Encryption Scheme. Not constant time.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1024
+sk = 1024
+ct = { min = 544, max = 16777760 }
+out = { min = 0, max = 16777216 }
+ctx = { min = 0, max = 65535 }

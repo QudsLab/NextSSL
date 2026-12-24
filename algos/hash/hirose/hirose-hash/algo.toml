@@ -1,0 +1,18 @@
+id        = "hirose-hash"
+kind      = "hash"
+category  = "hash"
+family    = "hirose"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/germancq/hirose_present_hash_function", commit = "7d776f319789743d65914b65b07468841ce7d21f", license = "GPL-3.0", files = ["hirose_present.py", "present.py", "LICENSE"] }
+# Hirose double-block-length hash over PRESENT-80. Spec: Hirose: Some plausible constructions of double-block-length hash functions, FSE 2006
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+out = 16

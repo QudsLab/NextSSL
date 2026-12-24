@@ -3,14 +3,14 @@ kind      = "sign"
 category  = "sign"
 family    = "composite"
 aliases   = []
-tier      = "research"
+tier      = "standard"
 status    = "active"
-standards = ["draft-ietf-lamps-pq-composite-sigs"]
+standards = ["RFC 10073"]
 fips      = false
 copyleft  = false
 upstream  = { crate = "ml-dsa", version = "=0.1.2", license = "Apache-2.0 OR MIT" }
 # Construction source: https://github.com/lamps-wg/draft-composite-sigs commit 7b2bf64dc4a7df710c19ca330adc15a4163100bb (BSD-3-Clause).
-# Combiner of the existing ML-DSA-87 and ecdsa-p521 adapters, following src/generate_test_vectors.py of the draft (our code:
+# Combiner of the existing ML-DSA-87 and ecdsa-p521 adapters, following src/generate_test_vectors.py of RFC 10073 (our code:
 # message representative, concatenation and DER wrapping only).
 
 [kat]

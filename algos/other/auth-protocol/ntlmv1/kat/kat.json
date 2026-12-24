@@ -1,0 +1,33 @@
+{
+ "algorithm": "ntlmv1",
+ "vectors": [
+  {
+   "id": "computed with pycryptodome MD4 and cryptography DES: DESL(MD4(UTF-16LE(password)), challenge)",
+   "key_hex": "636c69656e7450617373",
+   "salt_hex": "0123456789abcdef",
+   "info_hex": "",
+   "out_hex": "efc1423ba3f0a9ae4ef14af4d2dcf349a82b8931758082ef"
+  },
+  {
+   "id": "computed with pycryptodome MD4 and cryptography DES: DESL(MD4(UTF-16LE(password)), challenge)",
+   "key_hex": "50617373776f7264",
+   "salt_hex": "0000000000000000",
+   "info_hex": "",
+   "out_hex": "644140f6edce01a27ac4afb0578f0ff93b0f7d8e5a2aea74"
+  },
+  {
+   "id": "computed with pycryptodome MD4 and cryptography DES: DESL(MD4(UTF-16LE(password)), challenge)",
+   "key_hex": "70c3a47373",
+   "salt_hex": "ffffffffffffffff",
+   "info_hex": "",
+   "out_hex": "63acd25e31d8ac1b47a7f39b0d916b183825d3917545ce01"
+  },
+  {
+   "id": "NTLM response for password \"SecREt01\", challenge 0123456789abcdef (Eric Glass, \"The NTLM Authentication Protocol and Security Support Provider\", NTLM response example)",
+   "key_hex": "5365635245743031",
+   "salt_hex": "0123456789abcdef",
+   "info_hex": "",
+   "out_hex": "25a98c1c31e81847466b29b2df4680f39958fb8c213a9cc6"
+  }
+ ]
+}

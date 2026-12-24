@@ -1,0 +1,22 @@
+id        = "acpkm-magma"
+kind      = "kdf"
+category  = "kdf"
+family    = "acpkm"
+aliases   = ["acpkm-magma-meshing"]
+tier      = "research"
+status    = "active"
+standards = ["R 1323565.1.017-2018", "RFC 8645 section 6.1"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/gost-engine/engine", commit = "af2b7e69e855572202420ffc36bae06ccd70796b", license = "Apache-2.0", files = ["gost89.c", "gost89.h", "LICENSE"] }
+# gost89.c acpkm_magma_key_meshing() with the TC26 Z substitution block; shim.c and compat/ are ours.
+# Key = K1 (32 bytes); out = K2 || K3 || ... One published vector (K2), from gost-engine test_gost89.c.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32
+salt = 0
+info = 0
+out = { min = 1, max = 32768 }

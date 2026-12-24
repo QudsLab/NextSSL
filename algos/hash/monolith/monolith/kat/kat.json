@@ -1,0 +1,43 @@
+{
+ "algorithm": "monolith",
+ "source": "; outputs of a Python version whose permutation gives the published vector kats_8 of monolith_64.rs for fixed inputs",
+ "independence": "reference-*: ; reference-*: a Python version whose permutation gives the published vector kats_8 of monolith_64.rs, separate from the code under test",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "msg_hex": "00000000000000000100000000000000020000000000000003000000000000000400000000000000050000000000000006000000000000000700000000000000",
+   "out_hex": "738812d3f24abe3260cce942830f1a0f158b1640db80510017a62221fc8350c8"
+  },
+  {
+   "id": "reference-1",
+   "msg_hex": "053586cb0581b350053586cb0581b350053586cb0581b350053586cb0581b350053586cb0581b350053586cb0581b350053586cb0581b350053586cb0581b350",
+   "out_hex": "e6575b6077fa793c863a34f1a1b653fbe354b91c6a899ec5f55018aa33e300ce"
+  },
+  {
+   "id": "reference-2",
+   "msg_hex": "548709c805c49db6548709c805c49db6548709c805c49db6548709c805c49db6548709c805c49db6548709c805c49db6548709c805c49db6548709c805c49db6",
+   "out_hex": "1884b417d8c471be5accd66ae98dd41333e638e24607e2c854ba928d2251d731"
+  },
+  {
+   "id": "reference-3",
+   "msg_hex": "abdc12c404370da2abdc12c404370da2abdc12c404370da2abdc12c404370da2abdc12c404370da2abdc12c404370da2abdc12c404370da2abdc12c404370da2",
+   "out_hex": "dcce7bda8a2b84e289d5117e4d7d820f8165c8e29c69e754ac58e44ba89d2546"
+  },
+  {
+   "id": "reference-4",
+   "msg_hex": "35f27f68830e995f35f27f68830e995f35f27f68830e995f35f27f68830e995f35f27f68830e995f35f27f68830e995f35f27f68830e995f35f27f68830e995f",
+   "out_hex": "68e422e1ce320a50f2a0b5d323a9072f3cb4146b1737af2273067a92f06b61f8"
+  },
+  {
+   "id": "reference-5",
+   "msg_hex": "85013aba2fb4f7d685013aba2fb4f7d685013aba2fb4f7d685013aba2fb4f7d685013aba2fb4f7d685013aba2fb4f7d685013aba2fb4f7d685013aba2fb4f7d6",
+   "out_hex": "aa644c7b4b4657a7c0680f39b9c05214b3309b168beb71d7975861797d3d16e3"
+  },
+  {
+   "id": "reference-6",
+   "msg_hex": "b6b9e42c8a08cb47b6b9e42c8a08cb47b6b9e42c8a08cb47b6b9e42c8a08cb47b6b9e42c8a08cb47b6b9e42c8a08cb47b6b9e42c8a08cb47b6b9e42c8a08cb47",
+   "out_hex": "191b3c70e7d1db1b40f9ab3633d6678484e87f9f685e581dbe786e03301639e1"
+  }
+ ]
+}

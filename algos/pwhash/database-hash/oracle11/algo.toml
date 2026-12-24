@@ -1,0 +1,22 @@
+id        = "oracle11"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "database-hash"
+aliases   = ["oracle-11g", "oracle11g", "oracle-s-hash"]
+tier      = "broken"
+status    = "active"
+standards = ["Oracle 11g password hash (S: + SHA-1 + salt)"]
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/openwall/john", commit = "0ec9c550f2e443d200e31ee00134af332e40e733", license = "GPL-2.0-or-later", files = ["src/oracle11_fmt_plug.c", "src/formats.h", "src/common-get-hash.h", "src/common-simd-setkey32.h", "src/johnswap.h", "doc/LICENSE"] }
+# John the Ripper oracle11 plugin verbatim (included by shim.c to reach its static state); compat/ replaces the JtR support headers (scalar).
+# SHA-1 from nextssl-ossl-min (verbatim OpenSSL). Legacy-weak: one salted SHA-1; legacy migration and audits only. Root API only.
+# Salt = 10 bytes; password 0..=30 bytes (raw bytes, UTF-8 works); hash = derive = the 62-character `S:`+digest+salt value.
+# Evidence: 23 vectors, differential against passlib 1.7.4 (kat/kat.json).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+salt = 10
+out = 62

@@ -1,0 +1,25 @@
+id        = "sign-blind-chaum"
+kind      = "sign"
+category  = "sign"
+family    = "blind-rsa"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# Chaum blind signature (1982) over RSA full-domain hash, 2048-bit modulus, SHA-256. Arithmetic: the crate above; the
+# scheme steps follow crate rsa-fdh 0.5.0, src/blind.rs. Spec: D. Chaum: Blind signatures for untraceable payments
+# (CRYPTO 1982). `sign` runs the user and the signer steps (`blind`, `sign_blinded`, `unblind`) in one call; the result
+# is the RSA-FDH signature of the message. Not constant time.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 256
+sk = 512
+sig = 256
+seed = 0
+ctx = 0

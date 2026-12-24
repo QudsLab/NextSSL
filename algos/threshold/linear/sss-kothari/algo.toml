@@ -1,0 +1,19 @@
+id        = "sss-kothari"
+kind      = "threshold"
+category  = "threshold"
+family    = "linear"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "secret-sharing-rs", version = "=0.6.0", license = "BSD-2-Clause" }
+# Kothari linear threshold scheme (CRYPTO 1984). Arithmetic: the crate above; the scheme steps follow secret-sharing-rs.
+# Spec: S. C. Kothari: Generalized Linear Threshold Scheme. The scheme matrix is the Vandermonde matrix of 1..n. Secrets
+# up to 64 bytes. Test: every subset of the shares for (2,3), (3,5) and (4,4).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

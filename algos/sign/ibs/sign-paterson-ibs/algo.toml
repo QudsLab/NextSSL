@@ -1,0 +1,25 @@
+id        = "sign-paterson-ibs"
+kind      = "sign"
+category  = "sign"
+family    = "ibs"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# Paterson identity-based signature (Electronics Letters 2002). Arithmetic: the crate above; the scheme steps follow the
+# paper, section 3. Spec: K. G. Paterson: ID-based signatures from pairings on elliptic curves (ePrint 2002/004).
+# Groups: BLS12-381, hash to curve: RFC 9380, hash: SHA-512. The public key holds the master public key and the
+# identity; `generate` makes a master key and a random identity, `extract` is the key generation centre.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 128
+sk = 80
+sig = 144
+seed = 0
+ctx = 0

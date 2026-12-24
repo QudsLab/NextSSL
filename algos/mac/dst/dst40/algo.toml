@@ -1,0 +1,19 @@
+id        = "dst40"
+kind      = "mac"
+category  = "mac"
+family    = "dst"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/jok40/dst40", commit = "5bb41f7e69c89ec30772681651a57cab8a45c03c", license = "NOASSERTION", files = ["dst40.c", "LICENSE"] }
+# DST40 (Texas Instruments Digital Signature Transponder), 40-bit challenge to 24-bit response. Spec: Bono et al.: Security Analysis of a Cryptographically-Enabled RFID Device (USENIX Security 2005); https://github.com/jok40/dst40 software/dst40test/dst40.c
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 5
+tag = 3

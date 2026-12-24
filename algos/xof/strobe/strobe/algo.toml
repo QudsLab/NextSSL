@@ -1,0 +1,30 @@
+id        = "strobe"
+kind      = "xof"
+category  = "xof"
+family    = "strobe"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "strobe-rs", version = "=0.13.0", license = "MIT OR Apache-2.0" }
+# STROBE v1.0.2 as an extendable-output function. Arithmetic: the crate above; the scheme steps follow the
+# specification: AD(message), then PRF(output). Spec: https://strobe.sourceforge.io/specs/.
+
+[params.protocol]
+type = "str"
+min = 0
+max = 65536
+
+[params.security]
+type = "u32"
+default = 128
+min = 128
+max = 256
+
+[kat]
+files = ["kat/kat.json", "kat/strobego.json"]
+
+[sizes]
+out = 32

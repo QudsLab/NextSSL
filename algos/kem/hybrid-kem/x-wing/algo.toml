@@ -1,0 +1,24 @@
+id        = "x-wing"
+kind      = "kem"
+category  = "kem"
+family    = "hybrid-kem"
+aliases   = ["kem-x-wing", "xwing"]
+tier      = "research"
+status    = "active"
+standards = ["draft-connolly-cfrg-xwing-kem-06 (X-Wing)"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "x-wing", version = "=0.1.1", license = "Apache-2.0 OR MIT" }
+# X-Wing: ML-KEM-768 + X25519, ss = SHA3-256(ss_M || ss_X || ct_X || pk_X || label). Also depends on RustCrypto ml-kem
+# 0.3.4 (the KEM half and the coin array type). Tier research until the draft is an RFC.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1216
+sk = 32
+ct = 1120
+ss = 32
+seed = 32
+coins = 64

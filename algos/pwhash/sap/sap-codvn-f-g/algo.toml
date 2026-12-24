@@ -1,0 +1,19 @@
+id        = "sap-codvn-f-g"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "sap"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/openwall/john", commit = "669fa387858837261ec03187f99ac087f5c8ea45", license = "GPL-2.0-or-later", files = ["sapG_fmt_plug.c", "LICENSE"] }
+# SAP CODVN F (PASSCODE; also the F part of CODVN G) password hash (two SHA-1 calls). Rust glue over published primitives; the string format follows the upstream named above.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+salt = { min = 1, max = 12 }
+out = { min = 42, max = 53 }

@@ -1,0 +1,32 @@
+{
+  "algorithm": "ecdh-gc256b",
+  "replay": "registry",
+  "source": "computed with plain Python affine arithmetic (ECC CDH: x(d_A * Q_B)) from the curve parameters of RFC 4357 section 11.4; scalars derived from SHA-256 of fixed labels",
+  "independence": "independent implementation: Python big-integer arithmetic, not libecc",
+  "vectors": [
+    {
+      "id": "python-0",
+      "sk_hex": "ac8564b2c844b05ceaeaa802fb39c2d556ad9411558230b61a650534af7eb83d",
+      "peer_pk_hex": "041e5a9e8c2d37b61d6149504d5e4a1e9629390503d3133479c072dbd97ece21345f69bc70920aaf1a3cfce5150fe5df4de7d5f7197e504153f1ccef5128d912f7",
+      "ss_hex": "ab2f8438421ac642ddb5523397983f96edffdc88045be2b2e3c20b3806214107"
+    },
+    {
+      "id": "python-1",
+      "sk_hex": "193713f8d607dfddbbdc5c00f35b9ef1893dcb22714b6f73e32aeb756a69ad24",
+      "peer_pk_hex": "04c179a82229c7cd10cb663e98381ff260c270396215e224e8679960c1f66459160add42fe1067ebc03d47df7819d33a786d3193a0d045dbb01de4ca20707ce988",
+      "ss_hex": "070158eafc81d64649a1a437f2f9410a6cc63b2db12cad7c4db80dc46d1a86f6"
+    },
+    {
+      "id": "python-2",
+      "sk_hex": "17c3a00bd9249bb5c4794c761418f2a4fe5664ad738ef0640cc769848ebcd958",
+      "peer_pk_hex": "044e6f3603ab1a41fb1975bd18913abda6dedb06ffce8cb8049379c87d4209b8a4c9eb37444bdbe747263129adf2e889b5a54f2461213dc6fe06411d7e000d0637",
+      "ss_hex": "aa27e974c1ab905686fe5dcc0b01039ca9912e6da4787f6c62151ecc833c3b00"
+    },
+    {
+      "id": "python-3",
+      "sk_hex": "d0338ac2be99de91b57c5f610c26a0721283efa628a6eff8bc7b80ce9c9026d9",
+      "peer_pk_hex": "04f344dd973e690d9554492c4e5a9a60333e7a7eb61e8cd68139ba1eaa1c0a81ec71096338eb01d081deae5983918be468de32d5cfc2f0c061843d9c9c7423b16c",
+      "ss_hex": "4e3eeffe581d76b430b03607d9beab4dff78ea8ca402bafc163efcb5ac401154"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+id        = "pike"
+kind      = "streamcipher"
+category  = "stream"
+family    = "pike"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/ab300819/applied-cryptography", commit = "3fddc4cda2e1874e978608259034d36c60a4dbba", license = "NOASSERTION", files = ["PIKE.C", "LICENSE"] }
+# PIKE (Anderson, FSE 1994) with the key schedule of the Kelsey implementation. Spec: R. Anderson: On Fibonacci Keystream Generators (FSE 1994); PIKE/PIKE.C of the Applied Cryptography source disks
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 1, max = 255 }
+nonce = 0

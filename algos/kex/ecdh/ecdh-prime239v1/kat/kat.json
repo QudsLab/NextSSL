@@ -1,0 +1,40 @@
+{
+ "algorithm": "ecdh-prime239v1",
+ "source": "outputs of a separate Python implementation (affine formulas) for fixed inputs",
+ "independence": "reference-*: Python integers and affine addition, separate from ark-ec",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "seed_hex": "8c998253a36896defb6db688fe7998942d3595fd08a6540722df250c206ad90c1e468a5861b7968396f1e0ebded0",
+   "sk_hex": "0e3b6171716fa8292b80ef29d774930d90c5a59622cf03fd275f9063b7ae",
+   "pk_hex": "0409eaf1873f3cce20055b8dfd0fa221b66ca4e1c284688fb7ad0e6abb94c80a415313e446543237bf9f2982db53ffc2895e5d81ae3a2947367e7d01d0",
+   "peer_pk_hex": "045a59dab3faea2c1c5b37921d410944446cd6d7c2aaf44dcf59ee4e72e3bb50d2be69a97ae0ef48e1a74678b418289f8e760d6a0e57891c7cda603714",
+   "ss_hex": "70d4cf50ca3e1dee9568daeb61f06b8e2ce87a4506bd2ac7dc048f0b7f40"
+  },
+  {
+   "id": "reference-1",
+   "seed_hex": "1a10e25d3c61550c10dd79e10e25d00c01e19c66a5d80118af9b45cbfcd9f441129ebcf46a692ac6415113467137",
+   "sk_hex": "1fec5dd419d7fb1055b3a8e7fed24a987fd0428c79c22f89305aeb05c879",
+   "pk_hex": "046baeae267b6a8a2d9453da493defc56588d46010805e184230d8772502533c9ccbfef5a8d3026c65430e25c7a30b2d3df8102f2b8ce99f0cded93054",
+   "peer_pk_hex": "047be7f5320e373a88dfdba598162efe953fe6901cb36af1cdab92739f569577015e61ccb0ac6660c797f22ced21ea7ab6129107f72e0cfbd4d887dd23",
+   "ss_hex": "68a825c3918a6587789c342aec45e50017d4bd7767d7e03b0fa8f5b3b16b"
+  },
+  {
+   "id": "reference-2",
+   "seed_hex": "e4faa6c7b21633c7c1bee2fcd30e3a788c14d5273834012597548f0ca5e70b6b7c221a0e720cae152a50cfe165c0",
+   "sk_hex": "64d60cb14838d8a5d2889461860beec0b9403a8398010a7d1dee85af7241",
+   "pk_hex": "0435cb90b6a16cb1646cd2bf124755f813c3b51f9373f2e80897b83bdc1e9643a6fd5c10174d4da2168c550bb132ac36e8d83d725b2e75aa57aee684c7",
+   "peer_pk_hex": "0419d2326c5ad3a49ac15b65d5636eedb262fddc45468e505482d1c6591cda645745a50ae4396384f1601a6cae20a8ecfb57b3e226fe559243b5bd74e3",
+   "ss_hex": "3293dcee11ee7dd2246fe677fb184d6d563893e1a3c5b8defd6f65069657"
+  },
+  {
+   "id": "reference-3",
+   "seed_hex": "000000000000000000000000000000007fffffffffffffffffffffff7fffff9e5e9a9f5d9071fbd1522688909d0a",
+   "sk_hex": "7fffffffffffffffffffffff7fffff9e5e9a9f5d9071fbd1522688909d0a",
+   "pk_hex": "040ffa963cdca8816ccc33b8642bedf905c3d358573d3f27fbbd3b3cb9aaaf0214171b16f5a25191bfab352cf45fb9ab4c17e731dd94c6833484fd0e51",
+   "peer_pk_hex": "040935897c714abd8701f87beeda8a2223434e7dfed31dc8c3bc002d718e1b4ff06a486014932ddd864e9846b2a5c8378b2c2ce451f5106cde5e809d30",
+   "ss_hex": "0935897c714abd8701f87beeda8a2223434e7dfed31dc8c3bc002d718e1b"
+  }
+ ]
+}

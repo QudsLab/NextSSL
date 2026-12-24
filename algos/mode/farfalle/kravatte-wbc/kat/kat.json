@@ -1,0 +1,5 @@
+{
+ "algorithm": "kravatte-wbc",
+ "vectors": [],
+ "note": "KAT = XKCP tests/UnitTests/testKravatteModes.c selfTestKravatte_WBC: bit-by-bit sweeps of key, nonce/tweak, AD and data lengths absorbed into a Keccak sponge; expected checksum \\x42\\xae\\xe6\\x1b\\xcf\\x8f\\x06\\x34\\xc6\\xb2\\x11\\x0a\\xf4\\xa0\\xdd\\xc1 (from the same file). Replayed by the glue test xkcp_checksum on native targets (compat/selftest.c)."
+}

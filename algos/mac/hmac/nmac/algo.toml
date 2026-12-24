@@ -1,0 +1,20 @@
+id        = "nmac"
+kind      = "mac"
+category  = "mac"
+family    = "hmac"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "sha2", version = "=0.11.1", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://cseweb.ucsd.edu/~mihir/papers/hmac.html (spec, MIT OR Apache-2.0); no code taken from it.
+# NMAC (Bellare, Canetti, Krawczyk 1996) with SHA-256. Spec: https://cseweb.ucsd.edu/~mihir/papers/hmac.html
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 64
+tag = 32

@@ -1,0 +1,26 @@
+id        = "grub-pbkdf2-sha512"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "pbkdf2-formats"
+aliases   = []
+tier      = "legacy"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "pbkdf2", version = "=0.13.0", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://foss.heptapod.net/python-libs/passlib (1.7.4, BSD-3-Clause); no code taken from it.
+# GRUB2 `grub.pbkdf2.sha512` password hash (PBKDF2-HMAC-SHA512, 64 bytes). Rust glue over published primitives; the string format follows the upstream named above.
+
+[params.rounds]
+type     = "u32"
+min      = 1
+max      = 16777216
+default  = 210000
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+salt = { min = 8, max = 64 }
+out = { min = 165, max = 300 }

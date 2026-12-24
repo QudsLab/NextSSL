@@ -1,0 +1,18 @@
+id        = "puffin"
+kind      = "blockcipher"
+category  = "block"
+family    = "puffin"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/psve/cryptagraph", commit = "87fd6ef887e0666f10992729e568d81b00ac7249", license = "GPL-3.0-only", files = ["puffin.rs", "data/puffin.perm"] }
+# PUFFIN (Cheng, Heys, Wang 2008), 64-bit block, 128-bit key. Spec: https://doi.org/10.1109/DSD.2008.34
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+block = 8

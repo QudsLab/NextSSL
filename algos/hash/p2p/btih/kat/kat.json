@@ -1,0 +1,113 @@
+{
+ "algorithm": "btih",
+ "source": "btih_without_a_filename_tests in librhash/test_lib.c; outputs of the pinned upstream code (https://github.com/rhash/RHash@3f34a07e513b) for fixed inputs",
+ "independence": "published-*: btih_without_a_filename_tests in librhash/test_lib.c; upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "msg_hex": "",
+   "out_hex": "a4a6678b3a933d1d9a182cc38e73124f7672c7eb"
+  },
+  {
+   "id": "published-1",
+   "msg_hex": "61",
+   "out_hex": "827cd89846fc132e2e67e29c2784c65443bb4dc1"
+  },
+  {
+   "id": "published-2",
+   "msg_hex": "616263",
+   "out_hex": "88713704608141f4e86f58c86247ca1e3d91d864"
+  },
+  {
+   "id": "published-3",
+   "msg_hex": "6d65737361676520646967657374",
+   "out_hex": "c654901e82a8fc13c343271520faf52ebeef2183"
+  },
+  {
+   "id": "published-4",
+   "msg_hex": "6162636465666768696a6b6c6d6e6f707172737475767778797a",
+   "out_hex": "4ae72ed186d196d8f117e449d34e216b0941ff61"
+  },
+  {
+   "id": "published-5",
+   "msg_hex": "54686520717569636b2062726f776e20666f78206a756d7073206f76657220746865206c617a7920646f67",
+   "out_hex": "a9328020229c163bbf07181c8df37ce84fc66589"
+  },
+  {
+   "id": "published-6",
+   "msg_hex": "6162636462636465636465666465666765666768666768696768696a68696a6b696a6b6c6a6b6c6d6b6c6d6e6c6d6e6f6d6e6f706e6f7071",
+   "out_hex": "db9a7e577a346ff058d78576102f2eb9dc849018"
+  },
+  {
+   "id": "published-7",
+   "msg_hex": "4142434445464748494a4b4c4d4e4f505152535455565758595a6162636465666768696a6b6c6d6e6f707172737475767778797a30313233343536373839",
+   "out_hex": "7f8feed959e89bb097b5f741c0342b6df0a7864d"
+  },
+  {
+   "id": "published-8",
+   "msg_hex": "3132333435363738393031323334353637383930313233343536373839303132333435363738393031323334353637383930313233343536373839303132333435363738393031323334353637383930",
+   "out_hex": "92d6f01285fda7d43e7d09a5aff01c383ceee610"
+  },
+  {
+   "id": "upstream-0",
+   "msg_hex": "",
+   "out_hex": "a4a6678b3a933d1d9a182cc38e73124f7672c7eb"
+  },
+  {
+   "id": "upstream-1",
+   "msg_hex": "10",
+   "out_hex": "332b6dde513145476f25cf7725f962c5d37280cb"
+  },
+  {
+   "id": "upstream-2",
+   "msg_hex": "1b40658aafd4f9",
+   "out_hex": "8229299e1ccdb56c221ec8d30b9b29fecec07785"
+  },
+  {
+   "id": "upstream-3",
+   "msg_hex": "264f78a1caf31c45",
+   "out_hex": "715b61a20e3f8e9d78cd46aac620c3bbd3600b72"
+  },
+  {
+   "id": "upstream-4",
+   "msg_hex": "315e8bb8e5123f6c99c6f3204d7aa7",
+   "out_hex": "664ed4b5663dc4492bd6627d62b5187b9d119477"
+  },
+  {
+   "id": "upstream-5",
+   "msg_hex": "3c6d9ecf00316293c4f5265788b9ea1b",
+   "out_hex": "b08585203badaf55572f40caf429677a8f93d496"
+  },
+  {
+   "id": "upstream-6",
+   "msg_hex": "477cb1e61b5085baef24598ec3f82d6297",
+   "out_hex": "96b983571b54841d1d0532f6c66862d25230764c"
+  },
+  {
+   "id": "upstream-7",
+   "msg_hex": "528bc4fd366fa8e11a538cc5fe3770a9e21b548dc6ff3871aae31c558ec70039",
+   "out_hex": "61e348966b3388325c6b15114cc7ea1a69ec5ab1"
+  },
+  {
+   "id": "upstream-8",
+   "msg_hex": "5d9ad714518ecb084582bffc3976b3f02d6aa7e4215e9bd815528fcc094683c0fd",
+   "out_hex": "116b0d2a3a97d34a37faa46a7f95a6352405876f"
+  },
+  {
+   "id": "upstream-9",
+   "msg_hex": "68a9ea2b6cadee2f70b1f23374b5f63778b9fa3b7cbdfe3f80c1024384c5064788c90a4b8ccd0e4f90d1125394d5165798d91a5b9cdd1e5fa0e12263a4e52667",
+   "out_hex": "993f6afe31774931733a8a474f7f7ae818a14e56"
+  },
+  {
+   "id": "upstream-10",
+   "msg_hex": "73b8fd4287cc11569be0256aaff4397ec3084d92d71c61a6eb3075baff4489ce13589de2276cb1f63b80c50a4f94d91e63a8ed3277bc01468bd0155a9fe4296eb3",
+   "out_hex": "554e44a04a1f830f81f20f9de5fa1756a66303b5"
+  },
+  {
+   "id": "upstream-11",
+   "msg_hex": "7ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a539ce52e77c009529be42d76bf08519ae32c75be075099e22b74bd064f98e12a73bc054e97e02972bb044d96df2871ba034c95de2770b9024b94dd266fb8014a93dc256eb7004992db246db6ff4891da236cb5fe4790d9226bb4fd468fd8216ab3fc458ed72069b2fb448dd61f68b1fa438cd51e67b0f9428bd41d66aff8418ad31c65aef74089d21b64adf63f88d11a63acf53e87d01962abf43d",
+   "out_hex": "0be964b63382c285e01eb89227754cd3514bc22f"
+  }
+ ]
+}

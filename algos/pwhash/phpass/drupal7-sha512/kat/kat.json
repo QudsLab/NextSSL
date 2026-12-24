@@ -1,0 +1,107 @@
+{
+ "algorithm": "drupal7-sha512",
+ "source": "published vectors: test list of the drupal7 format of John the Ripper; reference: Python hashlib",
+ "independence": "published-*: from the named source; reference-*: independent implementation",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "op": "pw_verify",
+   "password_hex": "7669727475616c616263",
+   "salt_hex": "776b6a67414b6553",
+   "cost": [
+    14,
+    0
+   ],
+   "phc": "$S$CwkjgAKeSx2imSiN3SyBEg8e0sgE2QOx4a/VIfCHN0BZUNAWCr1X"
+  },
+  {
+   "id": "published-1",
+   "op": "pw_verify",
+   "password_hex": "70617373776f7264",
+   "salt_hex": "4655524350612e6b",
+   "cost": [
+    14,
+    0
+   ],
+   "phc": "$S$CFURCPa.k6FAEbJPgejaW4nijv7rYgGc4dUJtChQtV4KLJTPTC/u"
+  },
+  {
+   "id": "published-2",
+   "op": "pw_verify",
+   "password_hex": "4e45575f54454d505f50415353574f5244",
+   "salt_hex": "367832722e615735",
+   "cost": [
+    14,
+    0
+   ],
+   "phc": "$S$C6x2r.aW5Nkg7st6/u.IKWjTerHXscjPtu4spwhCVZlP89UKcbb/"
+  },
+  {
+   "id": "reference-0",
+   "op": "pw_verify",
+   "password_hex": "404d4257504e443065754a6f3f704a4c483d73463e6c2a462a437131243e406a49655a57",
+   "salt_hex": "337a6f4448795675",
+   "cost": [
+    9,
+    0
+   ],
+   "phc": "$S$73zoDHyVuUe1TV1/HOXEAlxM0vK9CCBukp9TdihIhIPNpHhnjGYr"
+  },
+  {
+   "id": "reference-1",
+   "op": "pw_verify",
+   "password_hex": "754c64574555323659566d6e6248714d633a633f66535469705354",
+   "salt_hex": "643173554353496b",
+   "cost": [
+    8,
+    0
+   ],
+   "phc": "$S$6d1sUCSIkqxuyfefLc0qCww7c/hh94rthDmMSJ/C2dnzfnM1PHo1"
+  },
+  {
+   "id": "reference-2",
+   "op": "pw_verify",
+   "password_hex": "26304148304d743024717a3f26653148483d3036342b",
+   "salt_hex": "785945565a59746c",
+   "cost": [
+    9,
+    0
+   ],
+   "phc": "$S$7xYEVZYtlmjd4E/ecSOEZCuY7F7cjtFvUi7Q1z79dcL7PYVl06G8"
+  },
+  {
+   "id": "reference-3",
+   "op": "pw_verify",
+   "password_hex": "5770725251333a43485a57534b38785a393939473a7924512b6a6634513c4e4a6b487839484b6a",
+   "salt_hex": "3559624178795076",
+   "cost": [
+    8,
+    0
+   ],
+   "phc": "$S$65YbAxyPvHvwXaHoMQV1Li1oqYtUQJIYxP0SsEvd9.ADmHzFI1Az"
+  },
+  {
+   "id": "reference-4",
+   "op": "pw_verify",
+   "password_hex": "692452342b40",
+   "salt_hex": "7a444272564c4c33",
+   "cost": [
+    7,
+    0
+   ],
+   "phc": "$S$5zDBrVLL3a.sBriASj59PunQm4MRvxdewovnWLaWqM9M1y.3ViRe"
+  },
+  {
+   "id": "reference-5",
+   "op": "pw_verify",
+   "password_hex": "3d3d73647a404d464165627554705161",
+   "salt_hex": "41526c3343613975",
+   "cost": [
+    7,
+    0
+   ],
+   "phc": "$S$5ARl3Ca9u/BEnoPxwEcGa1eayXAD/u2MHZeGSfkLmC0YrFc9uZXM"
+  }
+ ]
+}

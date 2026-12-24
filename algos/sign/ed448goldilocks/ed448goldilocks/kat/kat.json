@@ -1,5 +1,5 @@
 {
-  "algorithm": "ed448goldilocks",
-  "vectors": [],
-  "note": "no vectors replayed (untested, tier candidate). No .rsp/.kat file found for this row."
+ "algorithm": "ed448goldilocks",
+ "vectors": [],
+ "note": "No published vectors: this SUPERCOP build of Goldilocks predates RFC 8032 (56-byte public keys, other hashing), so the RFC 8032 and Wycheproof Ed448 vectors do not apply."
 }

@@ -1,0 +1,18 @@
+id        = "sc2000"
+kind      = "blockcipher"
+category  = "block"
+family    = "sc2000"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://embeddedsw.net/zip/Sc2000_Original.zip", sha256 = "0621d0a9a8b8fcdc32055ea1de632958b5d0ea4bf7244a1e5dc626361247242c", license = "NOASSERTION", files = ["sc2000.c", "myasnikow_link.txt"] }
+# SC2000 (FSE 2001), 128-bit block, 128-bit key, 6.5 rounds. Spec: https://www.cryptrec.go.jp/en/
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+block = 16

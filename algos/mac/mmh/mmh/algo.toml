@@ -1,0 +1,19 @@
+id        = "mmh"
+kind      = "mac"
+category  = "mac"
+family    = "mmh"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://link.springer.com/content/pdf/10.1007/BFb0052345.pdf", sha256 = "e7b0199fd986050fccb1e4b27f0d945ec7f2be887d18c72601b28ec5aa451fb3", license = "MIT OR Apache-2.0", files = ["ORIGIN.md", "LICENSE"] }
+# MMH (Halevi, Krawczyk, FSE 1997): multilinear modular hash, 32-bit words and output. Spec: S. Halevi, H. Krawczyk: MMH: Software Message Authentication in the Gbit/Second Rates (FSE 1997)
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 4, max = 4096 }
+tag = 4

@@ -1,0 +1,40 @@
+{
+ "algorithm": "ecdh-brainpoolp160t1",
+ "source": "outputs of a separate Python implementation (affine formulas) for fixed inputs",
+ "independence": "reference-*: Python integers and affine addition, separate from ark-ec",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "seed_hex": "cbe8f56e95368008362d23bc8b1b4b78aeb18e94955a6944e022c3426a0328f23634ea66",
+   "sk_hex": "5d485e92f01bf7b86a4eb641c6199de7d79deb7b",
+   "pk_hex": "0460a736ddef1c440ec496b1bcad1d6142864449214a1affc44d5cda7467e1dd484c82cbb52d2170b4",
+   "peer_pk_hex": "04136f4b4ee32c1ebbcb49272bc63caeaa6f8413609af779a4d029eab94cc05680c3d02a3a22d15c76",
+   "ss_hex": "e22a7de866d024c8778b2ab5871c3026c0637bae"
+  },
+  {
+   "id": "reference-1",
+   "seed_hex": "efffb75722c3dafd0d267d5c0219651a96ba066d46e5a394fa876587c7c182b58ce0975f",
+   "sk_hex": "6235c7293f65171a47d64253d0e4afe1887334e1",
+   "pk_hex": "04c76b23ddc9c9f675ae1dfe11325d1d19062c869f6f6c6d190b7c3ae3dbadd3f4c1a14967aca83470",
+   "peer_pk_hex": "04cf23b75b7f9473b8eccc572036c312a75a3aa2f75308f7150907c6b55c0ef03fd0e7b5b72e1fe698",
+   "ss_hex": "34228f6e761c46d6b7e1c7f3f34b1b39162e32e5"
+  },
+  {
+   "id": "reference-2",
+   "seed_hex": "21a6b4752748265f6f814b11706d0c3f82479e15349f9e17d056ac5fade714c1c70c6432",
+   "sk_hex": "102ed4f6c1bc3354de337a1628ed6e70fb172048",
+   "pk_hex": "044979c623243e0d344ef40498e3c387a4ca08d57cb69b5bce8f79057b7a35de2232ea7813eaa058ed",
+   "peer_pk_hex": "04de43400fbb9812d5854afdd0baf283fe5463de480de8237b1bce4ea62465ad422c90a30244894573",
+   "ss_hex": "4bafb8c0996e2e4e2e12218fc422ebd7f26e88de"
+  },
+  {
+   "id": "reference-3",
+   "seed_hex": "00000000000000000000000000000000e95e4a5f737059dc60df5991d45029409e60fc08",
+   "sk_hex": "e95e4a5f737059dc60df5991d45029409e60fc08",
+   "pk_hex": "04b199b13b9b34efc1397e64baeb05acc265ff23783b87d8d3f6f4407a7046ac29717060f2424b8162",
+   "peer_pk_hex": "045fbcd36ae11767de657a5a6e42dcc9652b11ca2288efe1d3a78effd0bf8627d3c2ef9b6a8020e80b",
+   "ss_hex": "5fbcd36ae11767de657a5a6e42dcc9652b11ca22"
+  }
+ ]
+}

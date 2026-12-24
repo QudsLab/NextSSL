@@ -300,9 +300,29 @@ const NO_KEYGEN: &[&str] = &["pqrsa20kem", "pqrsa25kem", "pqrsa20enc", "pqrsa25e
 /// smoke run here is skipped and named in the log.
 const LP64_ONLY: &[&str] = &["ding-key-exchange-r1", "rollo-iii-192", "rollo-iii-256"];
 
+/// Permutations over a prime field: the state bytes must encode elements below the modulus.
+const FIELD_PERM: &[&str] = &[
+    "anemoi",
+    "gmimc",
+    "mimc",
+    "griffin",
+    "neptune",
+    "poseidon",
+    "poseidon2",
+    "rescue",
+];
+
 /// Block ciphers whose upstream publishes no decryption: `decrypt_block` must answer `Unsupported`
 /// (never emulated). Their registry KAT vectors carry `"encrypt_only": true`.
 const ENCRYPT_ONLY: &[&str] = &[
+    "anemoi",
+    "gmimc",
+    "griffin",
+    "neptune",
+    "poseidon",
+    "poseidon2",
+    "rescue",
+    "xoodoo",
     "threefish-256-skein1-0",
     "threefish-512-skein1-0",
     "threefish-1024-skein1-0",
@@ -662,7 +682,11 @@ fn variable_ct(id: &str) -> bool {
 }
 
 const NO_AAD: &[&str] = &[
+    "helix",
+    "tkip",
     "box-curve25519xsalsa20poly1305",
+    // the packet length (first 4 plaintext bytes) is the authenticated header; no separate aad
+    "chacha20-poly1305-openssh",
     "vmpc-mac",
     "ocb1",
     "ocb2-aes128",
@@ -677,6 +701,11 @@ const CPA_PKE: &[&str] = &[
     "kindi-512-2-2-2-pke-r1",
     "kindi-512-2-4-1-pke-r1",
     "kindi-512-3-2-1-pke-r1",
+    // no redundancy at all: deterministic (Naccache-Stern) or explicitly CPA schemes
+    "naccache-stern",
+    "cramer-shoup-lite",
+    "blum-goldwasser",
+    "ibe-cocks-id",
 ];
 
 /// KEMs that are IND-CPA only (no re-encryption check in `crypto_kem_dec`): their decoding absorbs
@@ -687,11 +716,14 @@ fn cpa_kem(id: &str) -> bool {
         && (id.ends_with("cpa") || id.ends_with("cpax") || id.contains("ephem")))
         || [
             "okcn-sec",
+            "frodo-ccs16",
             "okcn-mlwe",
             "kcl-akcn-sec",
             "kcl-akcn-mlwe",
             // CFPKM: rounding-based KEM, crypto_kem_dec only decodes (no re-encryption)
             "cfpkm128-r1",
+            // BCNS (Peikert reconciliation) is an unauthenticated exchange: rounding absorbs small changes
+            "bcns15",
             "cfpkm182-r1",
             // Ouroboros-R: crypto_kem_dec recovers the error support and hashes it (no re-encryption);
             // the rank decoder can absorb a flipped bit (CI run 47733652654: same secret came out)
@@ -712,6 +744,7 @@ fn cpa_kem(id: &str) -> bool {
 /// Memory-encryption AEADs (QAMELEON ME): no associated data, whole memory lines only (line length in
 /// bytes), and the 6464 variants take one nibble (0..=15) per byte, as their C code does.
 const MEMORY_LINE: &[(&str, usize, bool)] = &[
+    ("ciminion", 32, false),
     ("qameleon1286464mev1", 64, false),
     ("qameleon6464nnmev1", 128, true),
     ("qameleon6464tcmev1", 128, true),
@@ -769,13 +802,70 @@ fn no_aad(a: &AlgoInfo, c: &dyn nextssl_core::Aead) {
     assert!(c.seal(&key, &nonce, b"aad", b"x").is_err(), "{ctx}: aad");
 }
 
+/// PAKEs with a password format, a key per side or a fixed context: these come from the first vector.
+const PAKE_FROM_KAT: &[&str] = &["pake-j-pake-p256", "pake-pace-ecdh-cam", "pake-sae-pk"];
+
 /// Key exchanges whose two sides differ (parameter `role`).
-const ROLE_KEX: &[&str] = &["crypto-kx", "hmqv-p256-sha256", "fhmqv-p256-sha256"];
+const ROLE_KEX: &[&str] = &[
+    "crypto-kx",
+    "fhmqv-p256-sha256",
+    "hmqv-p256-sha256",
+    "kex-double-ratchet",
+    "kex-noise-ik",
+    "kex-noise-ik-psk",
+    "kex-noise-kk",
+    "kex-noise-nk",
+    "kex-noise-nn",
+    "kex-noise-xk",
+    "kex-noise-xx",
+    "kex-ntor",
+    "kex-ntorv3",
+    "kex-pqxdh",
+    "kex-ssh-curve25519",
+    "kex-ssh-curve448",
+    "kex-ssh-gss",
+    "kex-unified-model",
+    "kex-x3dh",
+    "sm9-kex",
+];
+
+/// The parameters one side of a two-party protocol has in the first vector: the object `side` when there is one
+/// (byte strings are hex, with or without the suffix `_hex`), else the required parameters from the vector itself.
+fn side_params(a: &AlgoInfo, side: &str) -> (Params, J) {
+    let path = algos_dir().join(a.dir).join(a.kat[0]);
+    let doc: J = serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+    let v = doc["vectors"][0].clone();
+    let mut p = a.smoke_params();
+    if let Some(o) = v.get(side).and_then(J::as_object) {
+        for (k, x) in o {
+            let name = k.strip_suffix("_hex").unwrap_or(k);
+            p = match x {
+                J::Number(n) => p.with(name, Value::U32(n.as_u64().unwrap() as u32)),
+                _ if k == "role" => p,
+                _ => p.with(name, Value::Bytes(unhex(x.as_str().unwrap()))),
+            };
+        }
+    } else {
+        for spec in a.params.iter().filter(|p| p.required) {
+            let name = spec.name;
+            if let Some(x) = v.get(format!("{name}_hex")).and_then(J::as_str) {
+                p = p.with(name, Value::Bytes(unhex(x)));
+            }
+        }
+    }
+    (p, v)
+}
 
 /// `crypto-kx`: the two sides are two instances (parameter `role`) and must agree.
 fn kx_roles(a: &AlgoInfo) {
     let side = |role: &str| {
-        let p = a.smoke_params().with("role", Value::Str(role.to_string()));
+        let from = if role == "client" {
+            "params_a"
+        } else {
+            "params_b"
+        };
+        let p = side_params(a, from).0;
+        let p = p.with("role", Value::Str(role.to_string()));
         match instantiate_in(all(), Policy::Any, a.id, &p).unwrap() {
             Instance::Kex(k) => k,
             _ => panic!("{}: not a key exchange", a.id),
@@ -793,9 +883,185 @@ fn kx_roles(a: &AlgoInfo) {
 }
 
 /// Generic behaviour per kind using only metadata sizes. Returns the kind for coverage.
+/// Algorithms whose inputs have a fixed form (a sector number as nonce, an HOTP counter, odd-parity keys,
+/// field elements, ...): the generic smoke inputs are refused, so the smoke run takes them from their own vectors.
+const FROM_KAT: &[&str] = &[
+    "adiantum-cipher",
+    "bear-lion",
+    "bitlocker-aes-cbc-elephant",
+    "blum-blum-shub",
+    "cryptopro-key-wrap",
+    "eax-prime",
+    "evp-bytestokey",
+    "ewcdm",
+    "fe1-fpe",
+    "ff3-1",
+    "ffx-a10",
+    "ffx-a2",
+    "fish",
+    "hotp",
+    "kexp15",
+    "kexp15-magma",
+    "krb5-aes-cts-hmac-sha1-96",
+    "krb5-aes-cts-hmac-sha2",
+    "krb5-aes256-cts-hmac-sha384-192",
+    "krb5-camellia-cts-cmac",
+    "krb5-rc4-hmac",
+    "ocra",
+    "mmh",
+    "pasta",
+    "pmac-plus",
+    "rasta",
+    "rescue-prime",
+    "square-hash",
+    "swifft",
+    "tip5",
+    "rc2-key-wrap",
+    "tdes-key-wrap",
+    "totp",
+    "wep",
+    "dst40",
+    "dst80",
+    "iacbc",
+    "iapm",
+    "maa",
+    "monolith",
+    "reinforced-concrete",
+];
+
+/// Smoke run on the inputs of the first vector: the operation, its inverse, a changed input, a wrong key length.
+fn smoke_from_kat(a: &AlgoInfo) {
+    let ctx = a.id;
+    let path = algos_dir().join(a.dir).join(a.kat[0]);
+    let doc: J = serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+    let v = &doc["vectors"][0];
+    let hex = |n: &str| {
+        unhex(
+            v[n].as_str()
+                .unwrap_or_else(|| panic!("{ctx}: vector without {n}")),
+        )
+    };
+    let key_of =
+        |b: &[u8]| SymmetricKey::from_bytes(b, nextssl_core::Len::range(b.len(), b.len())).unwrap();
+    let params = if v.get("params").is_some() {
+        typed_params(a, params_of(v))
+    } else {
+        a.smoke_params()
+    };
+    let longer = |b: &[u8]| [b, &vec![1u8; 5000]].concat();
+    match instantiate_in(all(), Policy::Any, a.id, &params).unwrap() {
+        Instance::Hash(h) => {
+            let (msg, want) = (hex("msg_hex"), hex("out_hex"));
+            let mut out = vec![0u8; h.output_len()];
+            h.digest(&msg, &mut out).unwrap();
+            assert_eq!(out, want, "{ctx}");
+            if !msg.is_empty() {
+                assert!(
+                    h.digest(&msg[1..], &mut out).is_err(),
+                    "{ctx}: message length"
+                );
+            }
+            assert!(
+                h.digest(&msg, &mut vec![0u8; want.len() + 1]).is_err(),
+                "{ctx}: output length"
+            );
+        }
+        Instance::Mac(m) => {
+            let (k, msg, tag) = (hex("key_hex"), hex("msg_hex"), hex("tag_hex"));
+            let key = key_of(&k);
+            let mut out = vec![0u8; tag.len()];
+            m.tag(&key, &msg, &mut out).unwrap();
+            assert_eq!(out, tag, "{ctx}");
+            assert!(m.verify(&key, &msg, &tag).unwrap(), "{ctx}");
+            assert!(!m.verify(&key, &msg, &flip(tag)).unwrap_or(false), "{ctx}");
+            let empty = key_of(&[]);
+            assert!(m.tag(&empty, &msg, &mut out).is_err(), "{ctx}: empty key");
+        }
+        Instance::Kdf(k) => {
+            let (ikm, want) = (key_of(&hex("key_hex")), hex("out_hex"));
+            let mut out = vec![0u8; want.len()];
+            k.derive(&ikm, &hex("salt_hex"), &hex("info_hex"), &mut out)
+                .unwrap();
+            assert_eq!(out, want, "{ctx}");
+            assert!(
+                k.derive(&ikm, &hex("salt_hex"), &hex("info_hex"), &mut [])
+                    .is_err(),
+                "{ctx}: empty out"
+            );
+        }
+        Instance::Aead(c) => {
+            let (k, n, ad, pt) = (
+                hex("key_hex"),
+                hex("nonce_hex"),
+                hex("aad_hex"),
+                hex("pt_hex"),
+            );
+            let key = key_of(&k);
+            let ct = c.seal(&key, &n, &ad, &pt).unwrap();
+            assert_eq!(ct, hex("ct_hex"), "{ctx}");
+            assert_eq!(c.open(&key, &n, &ad, &ct).unwrap()[..], pt[..], "{ctx}");
+            assert_eq!(
+                c.open(&key, &n, &ad, &flip(ct.clone())).unwrap_err(),
+                Error::AuthenticationFailed,
+                "{ctx}"
+            );
+            assert!(
+                c.seal(&key, &longer(&n), &ad, &pt).is_err()
+                    || a.sizes.nonce.unwrap().contains(longer(&n).len()),
+                "{ctx}: nonce length"
+            );
+            assert!(
+                c.seal(&key_of(&k[1..]), &n, &ad, &pt).is_err()
+                    || a.sizes.key.unwrap().contains(k.len() - 1),
+                "{ctx}: key length"
+            );
+        }
+        Instance::StreamCipher(c) => {
+            let (k, n) = (hex("key_hex"), hex("nonce_hex"));
+            let (key, orig) = (key_of(&k), hex("data_hex"));
+            let mut d = orig.clone();
+            c.apply_keystream(&key, &n, &mut d).unwrap();
+            assert_eq!(d, hex("out_hex"), "{ctx}");
+            c.apply_keystream(&key, &n, &mut d).unwrap();
+            assert_eq!(d, orig, "{ctx}");
+            assert!(
+                c.apply_keystream(&key, &longer(&n), &mut d).is_err(),
+                "{ctx}: nonce length"
+            );
+            assert_eq!(d, orig, "{ctx}: data untouched on error");
+        }
+        Instance::BlockMode(m) => {
+            let (k, n, pt) = (hex("key_hex"), hex("nonce_hex"), hex("pt_hex"));
+            let key = key_of(&k);
+            let ct = m.encrypt(&key, &n, &pt).unwrap();
+            assert_eq!(ct, hex("ct_hex"), "{ctx}");
+            assert_eq!(m.decrypt(&key, &n, &ct).unwrap()[..], pt[..], "{ctx}");
+            assert!(
+                m.encrypt(&key, &longer(&n), &pt).is_err(),
+                "{ctx}: nonce length"
+            );
+            assert!(
+                m.encrypt(&key_of(&[4; 3]), &n, &pt).is_err() || a.sizes.key.unwrap().contains(3),
+                "{ctx}: short key"
+            );
+        }
+        Instance::Prng(g) => {
+            let (seed, want) = (hex("seed_hex"), hex("out_hex"));
+            let mut out = vec![0u8; want.len()];
+            g.generate(&seed, &mut out).unwrap();
+            assert_eq!(out, want, "{ctx}");
+            assert!(g.generate(&seed, &mut []).is_err(), "{ctx}: empty output");
+        }
+        _ => panic!("{ctx}: this kind has no smoke run from vectors"),
+    }
+}
+
 fn smoke(a: &AlgoInfo, inst: &Instance) {
     let s = a.sizes;
     let ctx = a.id;
+    if FROM_KAT.contains(&a.id) {
+        return smoke_from_kat(a);
+    }
     if let Some(reason) = a.smoke_skip {
         // Declared in algo.toml (`smoke = "skip"`, zk / he / threshold only); named in the log.
         println!("SMOKE SKIP {}: {reason}", a.id);
@@ -804,13 +1070,21 @@ fn smoke(a: &AlgoInfo, inst: &Instance) {
     match inst {
         Instance::Hash(h) => {
             let mut out = vec![0u8; h.output_len()];
-            h.digest(b"abc", &mut out).unwrap();
+            // hashes that define no padding declare a minimum data length (N-Hash: whole blocks)
+            let msg = match h.digest(b"abc", &mut out) {
+                Err(nextssl_core::Error::InvalidLength { min, .. }) if min > 3 => vec![b'a'; min],
+                // whole 2-byte blocks, no padding is defined
+                Err(_) if ctx == "hirose-hash" => b"abcd".to_vec(),
+                r => {
+                    r.unwrap();
+                    b"abc".to_vec()
+                }
+            };
+            h.digest(&msg, &mut out).unwrap();
             let mut again = vec![0u8; h.output_len()];
-            h.digest(b"abc", &mut again).unwrap();
+            h.digest(&msg, &mut again).unwrap();
             assert_eq!(out, again, "{ctx}");
-            assert!(h
-                .digest(b"abc", &mut vec![0u8; h.output_len() + 1])
-                .is_err());
+            assert!(h.digest(&msg, &mut vec![0u8; h.output_len() + 1]).is_err());
         }
         Instance::Xof(x) => {
             let (mut a1, mut a2) = (vec![0u8; 16], vec![0u8; 32]);
@@ -833,16 +1107,41 @@ fn smoke(a: &AlgoInfo, inst: &Instance) {
             // length and (for block-oriented MACs) the message length.
             let sz = m.sizes();
             let key_len = sz.key.map(|k| pick(Some(k), 32)).expect("mac declares key");
-            let key = SymmetricKey::from_bytes(
-                &vec![3u8; key_len],
-                nextssl_core::Len::range(key_len, key_len),
-            )
-            .unwrap();
-            let msg: Vec<u8> = match sz.block {
+            let mut key_bytes = vec![3u8; key_len];
+            if ctx == "iclass-cipher" {
+                // the message only selects key bytes, so they must differ
+                key_bytes = (1..=key_len as u8).collect();
+            }
+            if ctx == "grain-128a-mac" {
+                // authentication needs an IV whose first bit is 1
+                key_bytes[16] = 0x83;
+            }
+            if ctx == "poly1305-aes" {
+                // r = key bytes 16..32 must be clamped (Poly1305: r[4], r[8], r[12] have their low 2 bits clear)
+                for i in [20, 24, 28] {
+                    key_bytes[i] = 0;
+                }
+            }
+            let key =
+                SymmetricKey::from_bytes(&key_bytes, nextssl_core::Len::range(key_len, key_len))
+                    .unwrap();
+            let mut msg: Vec<u8> = match sz.block {
                 // whole blocks only: the algorithm refuses anything else (no padding)
                 Some(b) => (0..2 * pick(Some(b), 16)).map(|i| i as u8).collect(),
                 None => b"msg".to_vec(),
             };
+            if matches!(ctx, "128-eia3" | "128-eia1" | "128-eia2") {
+                // data = COUNT (4) || BEARER (1) || DIRECTION (1, must be 0 or 1) || message
+                msg[5] = 1;
+            }
+            if ctx == "orthros" {
+                // a PRF of exactly one 16-byte block
+                msg = vec![0x5a; 16];
+            }
+            if matches!(ctx, "uia1" | "uia2") {
+                // data = COUNT (4) || FRESH (4) || DIRECTION (1, must be 0 or 1) || message
+                msg[8] = 1;
+            }
             let t = sz.tag.unwrap().max();
             let mut tag = vec![0u8; t];
             m.tag(&key, &msg, &mut tag).unwrap();
@@ -888,7 +1187,12 @@ fn smoke(a: &AlgoInfo, inst: &Instance) {
             let ikm =
                 SymmetricKey::from_bytes(&ikm_bytes, nextssl_core::Len::range(ikm_len, ikm_len))
                     .unwrap();
-            let out_len = pick(sz.out, 42);
+            // FIPS 186-2 writes whole 40-byte blocks only (w_0 || w_1 per step)
+            let out_len = if ctx == "eap-fips186-2-prf" {
+                80
+            } else {
+                pick(sz.out, 42)
+            };
             let salt = vec![b's'; pick(sz.salt, 4)];
             let mut info = vec![b'i'; pick(sz.info, 4)];
             if ctx == "bake-kdf" {
@@ -941,6 +1245,20 @@ fn smoke(a: &AlgoInfo, inst: &Instance) {
         }
         Instance::PwHash(_) => { /* memory-hard; covered by the algorithm crate tests */ }
         Instance::Aead(c) if NO_AAD.contains(&a.id) => no_aad(a, &**c),
+        Instance::Aead(c) if a.id == "mcmambo" => {
+            // whole 64-byte lines only, with associated data
+            let key = SymmetricKey::from_bytes(&[1; 32], nextssl_core::Len::fixed(32)).unwrap();
+            let ct = c.seal(&key, &[2; 64], b"aad", &[7; 64]).unwrap();
+            assert_eq!(ct.len(), 192, "{ctx}");
+            assert_eq!(&c.open(&key, &[2; 64], b"aad", &ct).unwrap()[..], [7; 64]);
+            assert_eq!(
+                c.open(&key, &[2; 64], b"aad", &flip(ct.clone()))
+                    .unwrap_err(),
+                Error::AuthenticationFailed
+            );
+            assert!(c.open(&key, &[2; 64], b"AAD", &ct).is_err(), "{ctx}: aad");
+            assert!(c.seal(&key, &[2; 64], b"aad", b"hello").is_err(), "{ctx}");
+        }
         Instance::Aead(c) if MEMORY_LINE.iter().any(|m| m.0 == a.id) => {
             let &(_, line, nibbles) = MEMORY_LINE.iter().find(|m| m.0 == a.id).unwrap();
             memory_line(a, &**c, line, nibbles)
@@ -1056,7 +1374,9 @@ fn smoke(a: &AlgoInfo, inst: &Instance) {
             let kl = pick(s.key, 32);
             let key =
                 SymmetricKey::from_bytes(&vec![4u8; kl], nextssl_core::Len::fixed(kl)).unwrap();
-            let mut blk = vec![0xA5u8; pick(s.block, 16)];
+            // 0x05 for permutations over a prime field: every element stays below the modulus
+            let fill = if FIELD_PERM.contains(&a.id) { 5 } else { 0xA5 };
+            let mut blk = vec![fill; pick(s.block, 16)];
             let orig = blk.clone();
             b.encrypt_block(&key, &mut blk).unwrap();
             assert_ne!(blk, orig, "{ctx}");
@@ -1073,9 +1393,16 @@ fn smoke(a: &AlgoInfo, inst: &Instance) {
             );
         }
         Instance::StreamCipher(c) => {
-            let kl = pick(s.key, 32);
-            let key =
-                SymmetricKey::from_bytes(&vec![6u8; kl], nextssl_core::Len::fixed(kl)).unwrap();
+            // SRTP AES-CM takes 30 or 46 bytes (AES-128/256 key || 14-byte salt): 32 lies between them
+            let kl = if a.id == "srtp-aes-cm" {
+                30
+            } else {
+                pick(s.key, 32)
+            };
+            // the keys of the shift register generators hold polynomials, which need the constant term 1
+            let lfsr = a.dir.contains("lfsr-generators");
+            let kb = vec![if lfsr { 7u8 } else { 6 }; kl];
+            let key = SymmetricKey::from_bytes(&kb, nextssl_core::Len::fixed(kl)).unwrap();
             // All-zero nonce: valid for every stream cipher, also those whose nonce carries a
             // bounded field (A5/x GSM frame number < 26*51*2048, GEA direction bit 0/1).
             let nonce = vec![0u8; s.nonce.unwrap().min()];
@@ -1110,7 +1437,9 @@ fn smoke(a: &AlgoInfo, inst: &Instance) {
             let key = SymmetricKey::from_bytes(&kb, nextssl_core::Len::fixed(kl)).unwrap();
             let nl = sz.nonce.unwrap().min();
             let nonce = vec![5u8; nl];
-            let n = if ONE_BLOCK.contains(&a.id) { 1 } else { 2 } * fixed(sz.block);
+            // TET takes any number of bytes, but at least 16
+            let n = if a.id == "tet" { 32 } else { 0 }
+                + if ONE_BLOCK.contains(&a.id) { 1 } else { 2 } * fixed(sz.block);
             let pt: Vec<u8> = (0..n).map(|i| ((i * 7) % 10) as u8).collect();
             let ct = m.encrypt(&key, &nonce, &pt).unwrap();
             assert_ne!(ct, pt, "{ctx}");
@@ -1293,7 +1622,10 @@ fn smoke(a: &AlgoInfo, inst: &Instance) {
             assert!(s.pk.unwrap().contains(pk.len()), "{ctx}: pk length");
             assert!(s.sk.unwrap().contains(sk.len()), "{ctx}: sk length");
             let pt = vec![0x42u8; pick(s.out, 16)];
-            let label = vec![0x4Cu8; pick(s.ctx, 5)];
+            // the attributes of this scheme are numbers
+            let numbers = a.id == "abe-lewko-waters-decentralized";
+            let label =
+                vec![if numbers { b'3' } else { 0x4C }; if numbers { 1 } else { pick(s.ctx, 5) }];
             if DATASET_OPTIONAL.contains(&a.id) {
                 assert!(
                     p.encrypt(&pk, &pt, &label, &mut rng()).is_err(),
@@ -1303,6 +1635,15 @@ fn smoke(a: &AlgoInfo, inst: &Instance) {
             }
             let ct = p.encrypt(&pk, &pt, &label, &mut rng()).unwrap();
             assert!(s.ct.unwrap().contains(ct.len()), "{ctx}: ct length");
+            // the label of encryption is the list of revoked users, the one of decryption the user
+            let revocation = a.id == "abe-rabe-sahai-waters-ibe-revocation";
+            let encrypted_for = label.clone();
+            let label = if revocation {
+                assert!(p.decrypt(&sk, &ct, &label).is_err(), "{ctx}: revoked user");
+                b"UUUUU".to_vec()
+            } else {
+                label
+            };
             assert_eq!(&p.decrypt(&sk, &ct, &label).unwrap()[..], &pt[..], "{ctx}");
             // every failure is the one uniform error; the only alternative is implicit rejection
             // (RSA PKCS#1 v1.5): a synthetic plaintext that is never the original. IND-CPA-only
@@ -1323,7 +1664,11 @@ fn smoke(a: &AlgoInfo, inst: &Instance) {
                 }
             }
             if s.ctx.map(|c| c.max()).unwrap_or(0) > 0 {
-                let other = vec![0x4Du8; label.len().max(1)];
+                let other = if revocation {
+                    encrypted_for
+                } else {
+                    vec![if numbers { b'4' } else { 0x4D }; label.len().max(1)]
+                };
                 assert_eq!(
                     p.decrypt(&sk, &ct, &other).err(),
                     Some(Error::AuthenticationFailed),
@@ -1349,8 +1694,23 @@ fn smoke(a: &AlgoInfo, inst: &Instance) {
             }
         }
         Instance::Pake(k) => {
-            let pw = vec![0x70u8; pick(s.key, 13)];
-            let (da, db) = run_pake(&**k, &pw, &pw);
+            let mut pw = vec![0x70u8; pick(s.key, 13)];
+            let mut context = b"ctx".to_vec();
+            let (mut ka, mut kb) = (None, None);
+            if PAKE_FROM_KAT.contains(&a.id) {
+                let mut side = |n: &str| {
+                    let (p, v) = side_params(a, n);
+                    pw = unhex(v["password_hex"].as_str().unwrap());
+                    context = unhex(v["context_hex"].as_str().unwrap());
+                    match instantiate_in(all(), Policy::Any, a.id, &p).unwrap() {
+                        Instance::Pake(k) => Some(k),
+                        _ => unreachable!(),
+                    }
+                };
+                (ka, kb) = (side("params_a"), side("params_b"));
+            }
+            let (ka, kb) = (ka.as_ref().unwrap_or(k), kb.as_ref().unwrap_or(k));
+            let (da, db) = run_pake(&**ka, &**kb, &context, &pw, &pw);
             let (da, db) = (
                 da.expect("initiator finished"),
                 db.expect("responder finished"),
@@ -1360,13 +1720,13 @@ fn smoke(a: &AlgoInfo, inst: &Instance) {
             // a different password never yields equal secrets
             let mut other = pw.clone();
             other[0] ^= 1;
-            let (xa, xb) = run_pake(&**k, &pw, &other);
+            let (xa, xb) = run_pake(&**ka, &**kb, &context, &pw, &other);
             if let (Some(xa), Some(xb)) = (xa, xb) {
                 assert_ne!(xa, xb, "{ctx}: wrong password agreed");
             }
             // a junk first message ends the exchange
-            let (st, _) = k
-                .start(PakeRole::Responder, &pw, b"ctx", &mut rng())
+            let (st, _) = kb
+                .start(PakeRole::Responder, &pw, &context, &mut rng())
                 .unwrap();
             // (SRP accepts any non-zero A and only fails at the proof, so "continues" is allowed;
             // finishing with a secret on junk is not)
@@ -1375,7 +1735,7 @@ fn smoke(a: &AlgoInfo, inst: &Instance) {
                 "{ctx}: junk message finished the exchange"
             );
             assert!(
-                k.start(PakeRole::Initiator, &[], b"ctx", &mut rng())
+                ka.start(PakeRole::Initiator, &[], &context, &mut rng())
                     .is_err()
                     || s.key.unwrap().min() == 0,
                 "{ctx}: empty password"
@@ -1428,7 +1788,14 @@ fn smoke(a: &AlgoInfo, inst: &Instance) {
             assert!(!z.verify(&setup, &[], &[0u8; 8]).unwrap_or(false), "{ctx}");
         }
         Instance::Threshold(t) => {
-            let secret = vec![0x5Au8; 32];
+            // a scalar-sized secret (FROST) must be below the group order in either byte order
+            let mut secret = match s.key {
+                Some(k) => vec![0x05u8; k.min()],
+                None => vec![0x5Au8; 32],
+            };
+            if secret.len() == 57 {
+                secret[56] = 0;
+            }
             let n = 3.min(t.max_parties());
             let th = 2.min(n);
             let shares = t.split(&secret, th, n, &mut rng()).unwrap();
@@ -1463,13 +1830,18 @@ fn smoke(a: &AlgoInfo, inst: &Instance) {
             );
         }
         Instance::Vdf(v) => {
-            let t = 8u64.min(v.max_t());
+            let least = if ctx == "vrf-pietrzak-vdf" { 150 } else { 8u64 };
+            let t = least.min(v.max_t());
+            // chiavdf counts the seed up to the next prime, so seeds a few steps apart share a discriminant
+            // (see the test in that crate); there the other challenge has to differ in a high byte
+            let other: &[u8] = if ctx == "vrf-verifiable-delay" {
+                b"Challenge"
+            } else {
+                b"challengE"
+            };
             let (out, proof) = v.eval(b"challenge", t).unwrap();
             assert!(v.verify(b"challenge", t, &out, &proof).unwrap(), "{ctx}");
-            assert!(
-                !v.verify(b"challengE", t, &out, &proof).unwrap_or(false),
-                "{ctx}"
-            );
+            assert!(!v.verify(other, t, &out, &proof).unwrap_or(false), "{ctx}");
             assert!(
                 !v.verify(b"challenge", t, &out, &flip(proof))
                     .unwrap_or(false),
@@ -1527,17 +1899,23 @@ fn smoke(a: &AlgoInfo, inst: &Instance) {
 /// Runs a two-party exchange with an in-process message queue. Returns each side's secret when
 /// it finished; a rejected message ends the run with whatever finished before.
 fn run_pake(
-    k: &dyn nextssl_core::Pake,
+    ka: &dyn nextssl_core::Pake,
+    kb: &dyn nextssl_core::Pake,
+    context: &[u8],
     pw_a: &[u8],
     pw_b: &[u8],
 ) -> (Option<SharedSecret>, Option<SharedSecret>) {
     use std::collections::VecDeque;
-    let (sa, ma) = k
-        .start(PakeRole::Initiator, pw_a, b"ctx", &mut rng())
+    let (sa, ma) = ka
+        .start(PakeRole::Initiator, pw_a, context, &mut rng())
         .unwrap();
-    let (sb, mb) = k
-        .start(PakeRole::Responder, pw_b, b"ctx", &mut rng())
-        .unwrap();
+    // The responder has its own stream: with equal numbers on both sides PACE and Dragonfly see their own key
+    // reflected and stop, as they must. A password that is not well-formed (SAE-PK) is refused here.
+    let mut other = rng_at(0xA5A5);
+    let Ok((sb, mb)) = kb.start(PakeRole::Responder, pw_b, context, &mut other) else {
+        assert_ne!(pw_a, pw_b, "the password was refused");
+        return (None, None);
+    };
     let (mut sa, mut sb) = (Some(sa), Some(sb));
     let (mut qa, mut qb): (VecDeque<Vec<u8>>, VecDeque<Vec<u8>>) =
         (VecDeque::new(), VecDeque::new());
@@ -1933,6 +2311,22 @@ fn replay_registry_vector(inst: &Instance, v: &J) -> Result<(), String> {
         SymmetricKey::from_bytes(b, nextssl_core::Len::fixed(b.len())).map_err(|e| e.to_string())
     };
     match inst {
+        Instance::PwHash(p) => {
+            if v["op"].as_str() != Some("pw_verify") {
+                return Err("password hash vectors need op pw_verify".into());
+            }
+            let pw = hex("password_hex")?;
+            let phc = v["phc"].as_str().ok_or("missing phc")?;
+            match p.verify(&pw, phc) {
+                Ok(true) => {}
+                Ok(false) => return Err("password rejected".into()),
+                Err(e) => return Err(format!("verify: {e}")),
+            }
+            if p.verify(b"wrong!", phc) != Ok(false) {
+                return Err("wrong password not rejected".into());
+            }
+            Ok(())
+        }
         Instance::Kex(k) => {
             let sk = hex("sk_hex")?;
             let peer = hex("peer_pk_hex")?;
@@ -1987,6 +2381,16 @@ fn replay_registry_vector(inst: &Instance, v: &J) -> Result<(), String> {
             }
             Ok(())
         }
+        Instance::Prng(g) => {
+            let (seed, want) = (hex("seed_hex")?, hex("out_hex")?);
+            let mut out = vec![0u8; want.len()];
+            g.generate(&seed, &mut out)
+                .map_err(|e| format!("generate: {e}"))?;
+            if out != want {
+                return Err("generator output mismatch".into());
+            }
+            Ok(())
+        }
         Instance::BlockCipher(b) => {
             let (key, pt, ct) = (skey(&hex("key_hex")?)?, hex("pt_hex")?, hex("ct_hex")?);
             let mut blk = pt.clone();
@@ -2032,7 +2436,8 @@ fn replay_registry_vector(inst: &Instance, v: &J) -> Result<(), String> {
                 .map_err(|e| e.to_string())?;
             let sig = Signature::from_vec(sig.clone(), nextssl_core::Len::fixed(sig.len()))
                 .map_err(|e| e.to_string())?;
-            match g.verify(&pk, &msg, b"", &sig) {
+            let sctx = hex("ctx_hex").unwrap_or_default();
+            match g.verify(&pk, &msg, &sctx, &sig) {
                 Ok(true) => Ok(()),
                 Ok(false) => Err("verify returned false for a published signature".into()),
                 Err(e) => Err(format!("verify error: {e}")),
@@ -2148,7 +2553,81 @@ fn replay_registry_vector(inst: &Instance, v: &J) -> Result<(), String> {
                 .map_err(|e| format!("decrypt: {e}"))?;
             same("plaintext", &got, &msg)
         }
+        Instance::HashToCurve(h) => {
+            let (msg, dst, want) = (hex("msg_hex")?, hex("dst_hex")?, hex("out_hex")?);
+            let got = match v.get("op").and_then(J::as_str) {
+                Some("hash") => h.hash(&msg, &dst),
+                Some("encode") => h.encode(&msg, &dst),
+                _ => return Err("op must be hash or encode".into()),
+            }
+            .map_err(|e| format!("map: {e}"))?;
+            same("point", &got, &want)
+        }
+        Instance::Oprf(o) => {
+            // base mode: the published evaluation and output, then a fresh blinding of the same input,
+            // which covers hash-to-group and must end in the same output
+            let (sk, input, blind) = (hex("sk_hex")?, hex("input_hex")?, hex("blind_hex")?);
+            let (blinded, want_ev) = (hex("blinded_hex")?, hex("evaluated_hex")?);
+            let want = hex("out_hex")?;
+            let sk = PrivateKey::from_bytes(&sk, nextssl_core::Len::fixed(sk.len()))
+                .map_err(|e| e.to_string())?;
+            let (pk, _) = o.keygen(&mut rng()).map_err(|e| format!("keygen: {e}"))?;
+            let (ev, proof) = o
+                .evaluate(&sk, &blinded, &[], &mut rng())
+                .map_err(|e| format!("evaluate: {e}"))?;
+            same("evaluated element", &ev, &want_ev)?;
+            let got = o
+                .finalize(&blind, &input, &ev, &proof, &pk, &[])
+                .map_err(|e| format!("finalize: {e}"))?;
+            same("output", &got, &want)?;
+            let (st, bl) = o
+                .blind(&input, &mut rng())
+                .map_err(|e| format!("blind: {e}"))?;
+            let (ev, proof) = o
+                .evaluate(&sk, &bl, &[], &mut rng())
+                .map_err(|e| format!("evaluate: {e}"))?;
+            let got = o
+                .finalize(&st, &input, &ev, &proof, &pk, &[])
+                .map_err(|e| format!("finalize: {e}"))?;
+            same("output after a fresh blinding", &got, &want)
+        }
         _ => Err("kind not replayable by the registry harness".into()),
+    }
+}
+
+/// DRBG vectors: instantiate (`entropy_hex`, `nonce_hex`, `pers_hex`), then `steps` in order:
+/// `{"reseed_hex", "add_hex"}` or `{"len", "add_hex", "out_hex"}`; without `out_hex` the output is
+/// not published and only the state moves on.
+fn replay_drbg_vector(id: &str, v: &J) -> Result<(), String> {
+    let hex = |v: &J, k: &str| v.get(k).and_then(J::as_str).map(unhex).unwrap_or_default();
+    let mut g = nextssl_registry::new_drbg_in(all(), Policy::Any, id, &params_of(v))
+        .map_err(|e| e.to_string())?;
+    g.instantiate(
+        &hex(v, "entropy_hex"),
+        &hex(v, "nonce_hex"),
+        &hex(v, "pers_hex"),
+    )
+    .map_err(|e| format!("instantiate: {e}"))?;
+    let mut checked = false;
+    for s in v["steps"].as_array().ok_or("missing steps")? {
+        let add = hex(s, "add_hex");
+        if s.get("reseed_hex").is_some() {
+            g.reseed(&hex(s, "reseed_hex"), &add)
+                .map_err(|e| format!("reseed: {e}"))?;
+            continue;
+        }
+        let mut out = vec![0u8; s["len"].as_u64().ok_or("missing len")? as usize];
+        g.generate(&add, &mut out)
+            .map_err(|e| format!("generate: {e}"))?;
+        if s.get("out_hex").is_some() {
+            same("output", &out, &hex(s, "out_hex"))?;
+            checked = true;
+        }
+    }
+    if checked {
+        Ok(())
+    } else {
+        Err("no published output in this vector".into())
     }
 }
 
@@ -2168,6 +2647,14 @@ fn same(what: &str, got: &[u8], want: &[u8]) -> Result<(), String> {
         h(got),
         h(want)
     ))
+}
+
+/// KAT_TRACE=1 names every file at its start and end: after a crash of C code, the started ones without an end
+/// are the suspects.
+fn trace(what: &str, id: &str, file: &str) {
+    if std::env::var_os("KAT_TRACE").is_some() {
+        println!("[{what}] {id} / {file}");
+    }
 }
 
 #[test]
@@ -2196,6 +2683,7 @@ fn published_kats_replay_through_the_registry() {
     }
     let files = todo.len();
     let run = |(a, f): (&'static AlgoInfo, &'static str)| -> Option<Vec<String>> {
+        trace("start", a.id, f);
         let path = root.join(a.dir).join(f);
         let doc: J = serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
         let vectors = doc["vectors"].as_array().expect("vectors").clone();
@@ -2213,7 +2701,11 @@ fn published_kats_replay_through_the_registry() {
                 };
                 let r = match instantiate_in(all(), Policy::Any, a.id, &params) {
                     Ok(inst) => std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                        replay_registry_vector(&inst, v)
+                        if a.kind == Kind::Drbg {
+                            replay_drbg_vector(a.id, v)
+                        } else {
+                            replay_registry_vector(&inst, v)
+                        }
                     }))
                     .unwrap_or_else(|_| Err("panic".into())),
                     Err(e) => Err(format!("instantiate: {e}")),
@@ -2229,6 +2721,7 @@ fn published_kats_replay_through_the_registry() {
         if r.is_some() {
             join_worker(h);
         }
+        trace("done", a.id, f);
         r
     };
     for ((a, f), r) in run_pool(&todo, jobs(), run) {

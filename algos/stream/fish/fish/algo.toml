@@ -1,0 +1,19 @@
+id        = "fish"
+kind      = "streamcipher"
+category  = "stream"
+family    = "fish"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://www.cl.cam.ac.uk/archive/rja14/Papers/fibonacci.pdf", sha256 = "22616f918d6b3522e6944963f93179f7e3faf330ae06d227132d8e549466ed5a", license = "MIT OR Apache-2.0", files = ["ORIGIN.md", "LICENSE"] }
+# FISH, Fibonacci shrinking generator (Bloecher, Dichtl, FSE 1993). Spec: U. Bloecher, M. Dichtl: Fish: A Fast Software Stream Cipher (FSE 1993); R. Anderson: On Fibonacci Keystream Generators (FSE 1994)
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 428
+nonce = 0

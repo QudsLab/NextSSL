@@ -1,0 +1,25 @@
+id        = "thr-agg-schnorr-cisa"
+kind      = "sign"
+category  = "sign"
+family    = "aggregate"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "k256", version = "=0.14.0", license = "MIT OR Apache-2.0" }
+# Half-aggregation of BIP 340 signatures (cross-input aggregation), with BIP 340 signing. Arithmetic: the crate above;
+# the scheme steps follow BlockstreamResearch/cross-input-aggregation commit e44d77807fd9, hacspec-halfagg. Spec:
+# Half-aggregation of BIP 340 signatures (BlockstreamResearch draft). `aggregate` makes one signature of n + 1 numbers
+# from n BIP 340 signatures, `verify_aggregate` checks it; an aggregate of one signature is that signature.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 32
+sk = 32
+sig = 64
+seed = 0
+ctx = 0

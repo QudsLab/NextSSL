@@ -1,0 +1,21 @@
+id        = "zk-whir"
+kind      = "zk"
+category  = "zk"
+family    = "commitment"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# WHIR multilinear polynomial commitment. Arithmetic: the crate above; the scheme steps follow WizardOfMenlo/whir commit
+# c6512dc06439, src/whir/prover.rs, round.rs and verifier.rs, without proof of work and without the masks for zero
+# knowledge. Spec: https://eprint.iacr.org/2024/1586. Statement: root of the tree, point (10 coordinates; bit k of the
+# index belongs to coordinate k) and value. The tree is over the fibres of the fourth power map on the subgroup of order 4096.
+# Witness: the 1024 values on the corners of the cube.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

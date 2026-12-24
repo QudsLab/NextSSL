@@ -1,0 +1,73 @@
+{
+ "algorithm": "spongent-88",
+ "source": "digest of \"Sponge + Present = Spongent\" from the test file of the SPONGENT designers, as kept in tests/SPONGENT_test.py of github.com/joostrijneveld/readable-crypto and at asecuritysite.com/hash/spongent; outputs of the pinned upstream code (https://github.com/sancus-tee/libspongent@6bc8cc5ee557) for fixed inputs",
+ "independence": "published-*: digest of \"Sponge + Present = Spongent\" from the test file of the SPONGENT designers, as kept in tests/SPONGENT_test.py of github.com/joostrijneveld/readable-crypto and at asecuritysite.com/hash/spongent; upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "msg_hex": "53706f6e6765202b2050726573656e74203d2053706f6e67656e74",
+   "out_hex": "69971bf96def95bfc46822"
+  },
+  {
+   "id": "upstream-0",
+   "msg_hex": "",
+   "out_hex": "a0c6c93510fe871f385a7f"
+  },
+  {
+   "id": "upstream-1",
+   "msg_hex": "10",
+   "out_hex": "987aaddcb8a205a10714d0"
+  },
+  {
+   "id": "upstream-2",
+   "msg_hex": "1b40658aafd4f9",
+   "out_hex": "8f79d831cc517dd0416baf"
+  },
+  {
+   "id": "upstream-3",
+   "msg_hex": "264f78a1caf31c45",
+   "out_hex": "cb6f8f5c7d5208c5b50c4c"
+  },
+  {
+   "id": "upstream-4",
+   "msg_hex": "315e8bb8e5123f6c99c6f3204d7aa7",
+   "out_hex": "b85f04a8cf7e2d08a24811"
+  },
+  {
+   "id": "upstream-5",
+   "msg_hex": "3c6d9ecf00316293c4f5265788b9ea1b",
+   "out_hex": "ff7356e4f0313a5073233b"
+  },
+  {
+   "id": "upstream-6",
+   "msg_hex": "477cb1e61b5085baef24598ec3f82d6297",
+   "out_hex": "41ec7c2af7c9b3aabdf715"
+  },
+  {
+   "id": "upstream-7",
+   "msg_hex": "528bc4fd366fa8e11a538cc5fe3770a9e21b548dc6ff3871aae31c558ec70039",
+   "out_hex": "80da8680dfc95cf36af597"
+  },
+  {
+   "id": "upstream-8",
+   "msg_hex": "5d9ad714518ecb084582bffc3976b3f02d6aa7e4215e9bd815528fcc094683c0fd",
+   "out_hex": "17b90f9609f62d1c7e0c20"
+  },
+  {
+   "id": "upstream-9",
+   "msg_hex": "68a9ea2b6cadee2f70b1f23374b5f63778b9fa3b7cbdfe3f80c1024384c5064788c90a4b8ccd0e4f90d1125394d5165798d91a5b9cdd1e5fa0e12263a4e52667",
+   "out_hex": "0d68875cc4ef1f1f5aac21"
+  },
+  {
+   "id": "upstream-10",
+   "msg_hex": "73b8fd4287cc11569be0256aaff4397ec3084d92d71c61a6eb3075baff4489ce13589de2276cb1f63b80c50a4f94d91e63a8ed3277bc01468bd0155a9fe4296eb3",
+   "out_hex": "a755e986dcf9ad0e04fa8a"
+  },
+  {
+   "id": "upstream-11",
+   "msg_hex": "7ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a539ce52e77c009529be42d76bf08519ae32c75be075099e22b74bd064f98e12a73bc054e97e02972bb044d96df2871ba034c95de2770b9024b94dd266fb8014a93dc256eb7004992db246db6ff4891da236cb5fe4790d9226bb4fd468fd8216ab3fc458ed72069b2fb448dd61f68b1fa438cd51e67b0f9428bd41d66aff8418ad31c65aef74089d21b64adf63f88d11a63acf53e87d01962abf43d",
+   "out_hex": "2df10792eab5956e3269a0"
+  }
+ ]
+}

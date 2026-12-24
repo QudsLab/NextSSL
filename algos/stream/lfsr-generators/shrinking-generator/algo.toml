@@ -1,0 +1,19 @@
+id        = "shrinking-generator"
+kind      = "streamcipher"
+category  = "stream"
+family    = "lfsr-generators"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/sagemath/sage", commit = "6e43b9df94e958975ff6d9286c0cf008123c8cce", license = "GPL-2.0-or-later", files = ["stream_cipher.py"] }
+# Shrinking generator (CRYPTO 1993) over two LFSRs: the first gives the bits, the second selects them. Spec: https://cacr.uwaterloo.ca/hac/about/chap6.pdf
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32
+nonce = 0

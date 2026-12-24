@@ -1,0 +1,30 @@
+{
+ "algorithm": "sss-hashicorp-vault",
+ "source": "separate Python implementation of the format (reference-*); upstream has only random round trips",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "secret_hex": "636f727265637420686f7273652062617474657279",
+   "t": 2,
+   "shares_hex": [
+    "a2b94a8c5b1b5cf55dfaed66298e46e3a5bf76445b07",
+    "e19668222083dd7b5bce323d213975bb451774e331c8",
+    "ed648a1beec5169f1a8e062edd8de605606f4bb48e1f"
+   ]
+  },
+  {
+   "id": "reference-1",
+   "secret_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "t": 5,
+   "shares_hex": [
+    "c570a4c614e17095668d9b94f8ddf89346b7f8cac78f6a00d32fc4ad101c59e5ff",
+    "d132a5b9f443cdb797b2a06d075a6e5f4d6724228acb10a756f3fe79fe52eb5f01",
+    "b9032d0eb6664155bdbfa89501758ce5ff2b46a5ee0e4e333d4cfcdf5e7107ac80",
+    "b1423ee0e2af232c806c2db6ed5faf887e9d963970f228c5b937d5fbfb89d3594d",
+    "e36dac1aacd901ed8dd604a9645e91a9f81f20e6082a3d30b3a49cdd818d6abc03"
+   ]
+  }
+ ]
+}

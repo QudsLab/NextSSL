@@ -1,0 +1,33 @@
+{
+ "algorithm": "ms-chapv2",
+ "vectors": [
+  {
+   "id": "RFC 2759 section 9.2 example (also hostap crypto_module_tests.c)",
+   "key_hex": "636c69656e7450617373",
+   "salt_hex": "5b5d7c7d7b3f2f3e3c2c60213226262821402324255e262a28295f2b3a337c7e",
+   "info_hex": "55736572",
+   "out_hex": "82309ecd8d708b5ea08faa3981cd83544233114a3d85d6df"
+  },
+  {
+   "id": "computed with pycryptodome MD4 and cryptography DES from RFC 2759 8.1-8.5",
+   "key_hex": "50617373776f7264",
+   "salt_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "info_hex": "616c696365",
+   "out_hex": "fb8269f6d754ecf9515fdba5523fa95deb36f84cfd6cd02e"
+  },
+  {
+   "id": "computed with pycryptodome MD4 and cryptography DES from RFC 2759 8.1-8.5",
+   "key_hex": "70c3a47373c3bc77c3b67264",
+   "salt_hex": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa55555555555555555555555555555555",
+   "info_hex": "",
+   "out_hex": "afb342e8e7d1aa8c1e8bbb4cc726b7a91433b101e947105b"
+  },
+  {
+   "id": "computed with pycryptodome MD4 and cryptography DES from RFC 2759 8.1-8.5",
+   "key_hex": "78",
+   "salt_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+   "info_hex": "444f4d41494e5c75736572",
+   "out_hex": "2e78ee910029261719a2d4b9c2e42318b09bc6f0fc52e620"
+  }
+ ]
+}

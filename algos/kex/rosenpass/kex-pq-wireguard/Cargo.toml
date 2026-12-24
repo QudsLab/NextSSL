@@ -1,0 +1,23 @@
+[package]
+name = "nextssl-algo-kex-pq-wireguard"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+nextssl-algo-mceliece460896pc = { path = "../../../kem/mceliece460896pc/mceliece460896pc" }
+nextssl-algo-ml-kem-512 = { path = "../../../kem/ml-kem/ml-kem-512" }
+chacha20poly1305 = { version = "=0.11.0", default-features = false, features = ["alloc"] }
+shake = { version = "=0.1.0", default-features = false }
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

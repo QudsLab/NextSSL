@@ -1,0 +1,22 @@
+id        = "ecdh-bn254"
+kind      = "kex"
+category  = "kex"
+family    = "ecdh"
+aliases   = ["bn254", "alt-bn128"]
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-ec", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# ECDH over alt_bn128 (BN254 of Ethereum and arkworks). Parameters (numbers only): https://github.com/arkworks-rs/curves (MIT OR Apache-2.0), arkworks-rs/curves bn254; checked for this import: field and
+# group order are prime, the base point is on the curve and has that order, the cofactor fits the Hasse interval.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk   = 65
+sk   = 32
+ss   = 32
+seed = 48

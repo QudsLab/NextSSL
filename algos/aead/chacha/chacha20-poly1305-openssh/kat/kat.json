@@ -1,0 +1,45 @@
+{
+ "algorithm": "chacha20-poly1305-openssh",
+ "vectors": [
+  {
+   "id": "computed with Python cryptography (ChaCha20 64-bit counter || nonce, Poly1305) from PROTOCOL.chacha20poly1305",
+   "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+   "nonce_hex": "00000000",
+   "aad_hex": "",
+   "pt_hex": "0000001c000102030405060708090a0b0c0d0e0f101112131415161718191a1b",
+   "ct_hex": "94450e4518b94032a9e3a0d61b68566aa34e4028e8a0e1e6f5b84d4bf4e1e6096944666c68ae1b12d756e8208a905b43"
+  },
+  {
+   "id": "computed with Python cryptography (ChaCha20 64-bit counter || nonce, Poly1305) from PROTOCOL.chacha20poly1305",
+   "key_hex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f",
+   "nonce_hex": "00000001",
+   "aad_hex": "",
+   "pt_hex": "0000000c0b68656c6c6f20776f726c64",
+   "ct_hex": "fe884ec33bd94fdc6880bbeb3dc23dcd857c8a0290e83f61faf49166c8eddbab"
+  },
+  {
+   "id": "computed with Python cryptography (ChaCha20 64-bit counter || nonce, Poly1305) from PROTOCOL.chacha20poly1305",
+   "key_hex": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+   "nonce_hex": "ffffffff",
+   "aad_hex": "",
+   "pt_hex": "0000000403616263",
+   "ct_hex": "47c96c8e41607010b86f95e7d81adb58c4e5528028b204c7"
+  },
+  {
+   "id": "computed with Python cryptography (ChaCha20 64-bit counter || nonce, Poly1305) from PROTOCOL.chacha20poly1305",
+   "key_hex": "fffefdfcfbfaf9f8f7f6f5f4f3f2f1f0efeeedecebeae9e8e7e6e5e4e3e2e1e0dfdedddcdbdad9d8d7d6d5d4d3d2d1d0cfcecdcccbcac9c8c7c6c5c4c3c2c1c0",
+   "nonce_hex": "00000007",
+   "aad_hex": "",
+   "pt_hex": "00000000",
+   "ct_hex": "5c0163b17619c5be0e53bc230554f2f0d5497270"
+  },
+  {
+   "id": "computed with Python cryptography (ChaCha20 64-bit counter || nonce, Poly1305) from PROTOCOL.chacha20poly1305",
+   "key_hex": "00070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9",
+   "nonce_hex": "0001e240",
+   "aad_hex": "",
+   "pt_hex": "000000c8000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7",
+   "ct_hex": "c0d3cd76ed95d5ecd2cef21722755fe75c54d99dd5859f1c249dc77bbf17ef9fac5d99b3416181bec12a242ccd70addb5cf354d2f139f7f0594f26f33e9aec1ded114d603f58df88f95d0ab28749fb999452e84ef71f55488d536c6baa6f2b1c775bae6520afd0e720b8405ae92ab98c923de4a9dd74d6b1952499258dfb8a5037f176a11ab6188c4bfe1ae1294931fbea240c3efa713d567c5024fe3a33140ba80932ca436ed192650232b33e062b9d69e973eb18130ff8142d727903a4a9c2efbbe518b0bc0b25b3407336b6c03b672910005ef567a166e37dbaa8"
+  }
+ ]
+}

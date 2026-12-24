@@ -1,0 +1,231 @@
+{
+ "algorithm": "oracle10",
+ "source": "differential against passlib 1.7.4 passlib.hash.oracle10 (independent Python implementation, BSD) with fixed and seeded-random passwords and user names, plus the vectors printed in the oracle plugin; generator D:/Dev/kat_work/import/dbhash_gen.py",
+ "independence": "independent implementation (passlib) and the upstream plugin's own printed vectors",
+ "vectors": [
+  {
+   "id": "passlib-0",
+   "op": "pw_verify",
+   "password_hex": "7469676572",
+   "salt_hex": "73636f7474",
+   "phc": "O$SCOTT#F894844C34402B67",
+   "stored": "F894844C34402B67"
+  },
+  {
+   "id": "passlib-1",
+   "op": "pw_verify",
+   "password_hex": "",
+   "salt_hex": "61",
+   "phc": "O$A#E4D35BBB40A25750",
+   "stored": "E4D35BBB40A25750"
+  },
+  {
+   "id": "passlib-2",
+   "op": "pw_verify",
+   "password_hex": "61",
+   "salt_hex": "41",
+   "phc": "O$A#AFCC9478DFBF9029",
+   "stored": "AFCC9478DFBF9029"
+  },
+  {
+   "id": "passlib-3",
+   "op": "pw_verify",
+   "password_hex": "5448414c4553",
+   "salt_hex": "53595354454d",
+   "phc": "O$SYSTEM#9EEDFA0AD26C6D52",
+   "stored": "9EEDFA0AD26C6D52"
+  },
+  {
+   "id": "passlib-4",
+   "op": "pw_verify",
+   "password_hex": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+   "salt_hex": "555555555555555555555555555555555555555555555555555555555555",
+   "phc": "O$UUUUUUUUUUUUUUUUUUUUUUUUUUUUUU#C54A85B633549437",
+   "stored": "C54A85B633549437"
+  },
+  {
+   "id": "passlib-5",
+   "op": "pw_verify",
+   "password_hex": "4d697865642043617365",
+   "salt_hex": "4d69586564",
+   "phc": "O$MIXED#02FA3356A287B943",
+   "stored": "02FA3356A287B943"
+  },
+  {
+   "id": "passlib-6",
+   "op": "pw_verify",
+   "password_hex": "25575e6a223b5c5f44743525635f4a2a404f2656326e4e51564577425b377847754f325b",
+   "salt_hex": "737a467a53634f32613046384378764a594e6d75464b665a53",
+   "phc": "O$SZFZSCO2A0F8CXVJYNMUFKFZS#83BC4AE39B72FFFF",
+   "stored": "83BC4AE39B72FFFF"
+  },
+  {
+   "id": "passlib-7",
+   "op": "pw_verify",
+   "password_hex": "5d29746b4a61353d553f252560476e752a652b345269506d342f2d",
+   "salt_hex": "417a6f43784d527a51534667483963",
+   "phc": "O$AZOCXMRZQSFGH9C#60265B5962EFF1F5",
+   "stored": "60265B5962EFF1F5"
+  },
+  {
+   "id": "passlib-8",
+   "op": "pw_verify",
+   "password_hex": "3730435b4736757437375e4d4a583d21667c264b49402b425a546b355260773f20",
+   "salt_hex": "7648585562563441566754755038515961",
+   "phc": "O$VHXUBV4AVGTUP8QYA#7DA784B752D52D46",
+   "stored": "7DA784B752D52D46"
+  },
+  {
+   "id": "passlib-9",
+   "op": "pw_verify",
+   "password_hex": "65525f7a3668592d562521596529274d2c342e6e5b5f",
+   "salt_hex": "5473526d57",
+   "phc": "O$TSRMW#AB0B343E13E67D4C",
+   "stored": "AB0B343E13E67D4C"
+  },
+  {
+   "id": "passlib-10",
+   "op": "pw_verify",
+   "password_hex": "4c7d427a5b574b74636334203f4a7025783a736c6a715e242f465840",
+   "salt_hex": "4974353262765a6d7a79367a7049416655394e6250766e",
+   "phc": "O$IT52BVZMZY6ZPIAFU9NBPVN#2E4CCCD2D3C9DF66",
+   "stored": "2E4CCCD2D3C9DF66"
+  },
+  {
+   "id": "passlib-11",
+   "op": "pw_verify",
+   "password_hex": "4d382b6c39573b2d78485c79",
+   "salt_hex": "586a5253666b5a4448624e37646e643044526351734f736f654334",
+   "phc": "O$XJRSFKZDHBN7DND0DRCQSOSOEC4#61C5CDAC8EC18405",
+   "stored": "61C5CDAC8EC18405"
+  },
+  {
+   "id": "passlib-12",
+   "op": "pw_verify",
+   "password_hex": "2c284d414f5b573971455c7946616061425459724c4d7d445e5a5e",
+   "salt_hex": "553568596a4e6f6a50766e417962516a5f3462",
+   "phc": "O$U5HYJNOJPVNAYBQJ_4B#7A4834EC37F5FAAD",
+   "stored": "7A4834EC37F5FAAD"
+  },
+  {
+   "id": "passlib-13",
+   "op": "pw_verify",
+   "password_hex": "236c4a744a2a20536f50456e383f36482d6827",
+   "salt_hex": "5f6b347851435f5f",
+   "phc": "O$_K4XQC__#550B7DCF37EAEB91",
+   "stored": "550B7DCF37EAEB91"
+  },
+  {
+   "id": "passlib-14",
+   "op": "pw_verify",
+   "password_hex": "6c23533a4c6a3963694a2775796b2725694f534a6d723635306e4d36",
+   "salt_hex": "6a",
+   "phc": "O$J#163480669819437A",
+   "stored": "163480669819437A"
+  },
+  {
+   "id": "passlib-15",
+   "op": "pw_verify",
+   "password_hex": "624d2c53596a4d2833597b5d6f5a7d596e374e574c68625b52392d58733426387272",
+   "salt_hex": "5f527a766e754e",
+   "phc": "O$_RZVNUN#A43160688FC5D12A",
+   "stored": "A43160688FC5D12A"
+  },
+  {
+   "id": "jtr-0",
+   "op": "pw_verify",
+   "password_hex": "5448414c4553",
+   "salt_hex": "53595354454d",
+   "phc": "O$SYSTEM#9EEDFA0AD26C6D52",
+   "stored": "9EEDFA0AD26C6D52"
+  },
+  {
+   "id": "jtr-1",
+   "op": "pw_verify",
+   "password_hex": "41",
+   "salt_hex": "53494d4f4e",
+   "phc": "O$SIMON#4F8BC1809CB2AF77",
+   "stored": "4F8BC1809CB2AF77"
+  },
+  {
+   "id": "jtr-2",
+   "op": "pw_verify",
+   "password_hex": "5448414c455332",
+   "salt_hex": "53494d4f4e",
+   "phc": "O$SIMON#183D72325548EF11",
+   "stored": "183D72325548EF11"
+  },
+  {
+   "id": "jtr-3",
+   "op": "pw_verify",
+   "password_hex": "545354",
+   "salt_hex": "53494d4f4e",
+   "phc": "O$SIMON#C4EB3152E17F24A4",
+   "stored": "C4EB3152E17F24A4"
+  },
+  {
+   "id": "jtr-4",
+   "op": "pw_verify",
+   "password_hex": "4c4150494e",
+   "salt_hex": "424f42",
+   "phc": "O$BOB#B02C8E79ED2E7F46",
+   "stored": "B02C8E79ED2E7F46"
+  },
+  {
+   "id": "jtr-5",
+   "op": "pw_verify",
+   "password_hex": "4c4150494e45",
+   "salt_hex": "424f42",
+   "phc": "O$BOB#6BB4E95898C88011",
+   "stored": "6BB4E95898C88011"
+  },
+  {
+   "id": "jtr-6",
+   "op": "pw_verify",
+   "password_hex": "474c4f55474c4f55",
+   "salt_hex": "626f62",
+   "phc": "O$BOB#CDC6B483874B875B",
+   "stored": "CDC6B483874B875B"
+  },
+  {
+   "id": "jtr-7",
+   "op": "pw_verify",
+   "password_hex": "474c4f55474c4f55544552",
+   "salt_hex": "626f62",
+   "phc": "O$BOB#EF1F9139DB2D5279",
+   "stored": "EF1F9139DB2D5279"
+  },
+  {
+   "id": "jtr-8",
+   "op": "pw_verify",
+   "password_hex": "415a4552545955494f50",
+   "salt_hex": "424f42",
+   "phc": "O$BOB#C0EE5107C9A080C1",
+   "stored": "C0EE5107C9A080C1"
+  },
+  {
+   "id": "jtr-9",
+   "op": "pw_verify",
+   "password_hex": "43414e4152445743",
+   "salt_hex": "424f42",
+   "phc": "O$BOB#99E8B231D33772F9",
+   "stored": "99E8B231D33772F9"
+  },
+  {
+   "id": "jtr-10",
+   "op": "pw_verify",
+   "password_hex": "434f55434f555f434f55434f55",
+   "salt_hex": "424f42",
+   "phc": "O$BOB#DA3224126A67C8ED",
+   "stored": "DA3224126A67C8ED"
+  },
+  {
+   "id": "jtr-11",
+   "op": "pw_verify",
+   "password_hex": "4c4f4e475f4d4f545f44455f50415353455f4f5549",
+   "salt_hex": "424f42",
+   "phc": "O$BOB#EC8147ABB3373D53",
+   "stored": "EC8147ABB3373D53"
+  }
+ ]
+}

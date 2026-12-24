@@ -1,0 +1,151 @@
+{
+ "algorithm": "postgres-md5",
+ "source": "differential against passlib 1.7.4 passlib.hash.postgres_md5 (independent Python implementation, BSD) with fixed and seeded-random passwords and user names; generator D:/Dev/kat_work/import/dbhash_gen.py",
+ "independence": "independent implementation (passlib) and the upstream plugin's own printed vectors",
+ "vectors": [
+  {
+   "id": "passlib-0",
+   "op": "pw_verify",
+   "password_hex": "70617373776f7264",
+   "salt_hex": "706f737467726573",
+   "phc": "$postgres-md5$postgres$md532e12f215ba27cb750c9e093ce4b5127",
+   "stored": "md532e12f215ba27cb750c9e093ce4b5127"
+  },
+  {
+   "id": "passlib-1",
+   "op": "pw_verify",
+   "password_hex": "",
+   "salt_hex": "626f62",
+   "phc": "$postgres-md5$bob$md59f9d51bc70ef21ca5c14f307980a29d8",
+   "stored": "md59f9d51bc70ef21ca5c14f307980a29d8"
+  },
+  {
+   "id": "passlib-2",
+   "op": "pw_verify",
+   "password_hex": "61",
+   "salt_hex": "61",
+   "phc": "$postgres-md5$a$md54124bc0a9335c27f086f24ba207a4912",
+   "stored": "md54124bc0a9335c27f086f24ba207a4912"
+  },
+  {
+   "id": "passlib-3",
+   "op": "pw_verify",
+   "password_hex": "6d6435",
+   "salt_hex": "6d6435",
+   "phc": "$postgres-md5$md5$md53062e1e11c64939824f4f249890f7157",
+   "stored": "md53062e1e11c64939824f4f249890f7157"
+  },
+  {
+   "id": "passlib-4",
+   "op": "pw_verify",
+   "password_hex": "636166c3a9",
+   "salt_hex": "c3bc736572",
+   "phc": "$postgres-md5$\u00fcser$md567a0e771e9c8f25a263a8074bfb92d1c",
+   "stored": "md567a0e771e9c8f25a263a8074bfb92d1c"
+  },
+  {
+   "id": "passlib-5",
+   "op": "pw_verify",
+   "password_hex": "77697468207370616365",
+   "salt_hex": "555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555",
+   "phc": "$postgres-md5$UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU$md5a4e6403d0713381eb9c701da8c2370b0",
+   "stored": "md5a4e6403d0713381eb9c701da8c2370b0"
+  },
+  {
+   "id": "passlib-6",
+   "op": "pw_verify",
+   "password_hex": "345374272a652d4f6b28613c252c5856293f2c67572869303d71716b286a6b53273d26683246563366",
+   "salt_hex": "6a486878",
+   "phc": "$postgres-md5$jHhx$md5b6e1562e4e828bc260e76e629ef65ac4",
+   "stored": "md5b6e1562e4e828bc260e76e629ef65ac4"
+  },
+  {
+   "id": "passlib-7",
+   "op": "pw_verify",
+   "password_hex": "2e6b6a7239502d677c296928703b60786557495c6b5b4f",
+   "salt_hex": "40387a402b6a4764604c",
+   "phc": "$postgres-md5$@8z@+jGd`L$md5ac876f07569890fa5ec87f36b083f0a7",
+   "stored": "md5ac876f07569890fa5ec87f36b083f0a7"
+  },
+  {
+   "id": "passlib-8",
+   "op": "pw_verify",
+   "password_hex": "456e2a306256364c345f5626762a686a494c794d6d606b5b292c435d7a7629287e7a48736a785a457c52764d235c4e366f2f60283c45312040",
+   "salt_hex": "53602b365a546744325867447b",
+   "phc": "$postgres-md5$S`+6ZTgD2XgD{$md5c9eec9732816cd44a89806ebe108420e",
+   "stored": "md5c9eec9732816cd44a89806ebe108420e"
+  },
+  {
+   "id": "passlib-9",
+   "op": "pw_verify",
+   "password_hex": "4e78513e342b37343e753e225f6c38424521335665506f694931796270747720275b7868535354532e5e72542839293b59352f4c6d",
+   "salt_hex": "2e21",
+   "phc": "$postgres-md5$.!$md5528f1837b211eb739e60a7e1193597d4",
+   "stored": "md5528f1837b211eb739e60a7e1193597d4"
+  },
+  {
+   "id": "passlib-10",
+   "op": "pw_verify",
+   "password_hex": "34652d4f6f242a3b6f513472414d6e4f5d302f5f5c5e5e482b332e4c20425e793563233b644f337966246447732c7a42634f364e3d6566614b723d6f393f54203e3a63604e7e2424",
+   "salt_hex": "445d4239796e4d5a7d4d4f2b3d2e3e5d3a4c3b5e706f215e744d",
+   "phc": "$postgres-md5$D]B9ynMZ}MO+=.>]:L;^po!^tM$md533ea097325746ac627079181cbe7b4cf",
+   "stored": "md533ea097325746ac627079181cbe7b4cf"
+  },
+  {
+   "id": "passlib-11",
+   "op": "pw_verify",
+   "password_hex": "7530527c3a5e3758724b",
+   "salt_hex": "7d535c",
+   "phc": "$postgres-md5$}S\\$md5b2bae9ddff358e4b983cdf03a670d8a5",
+   "stored": "md5b2bae9ddff358e4b983cdf03a670d8a5"
+  },
+  {
+   "id": "passlib-12",
+   "op": "pw_verify",
+   "password_hex": "2b7d35363124346c5c74336f6d5d754d3467673123227d742e643258393c24413c46613f6c4a4266563128204e5b756b635661",
+   "salt_hex": "6534646223",
+   "phc": "$postgres-md5$e4db#$md59e7f44c0515fe021d62e7ede8c0a3f02",
+   "stored": "md59e7f44c0515fe021d62e7ede8c0a3f02"
+  },
+  {
+   "id": "passlib-13",
+   "op": "pw_verify",
+   "password_hex": "386e213437335d707d3068284a786364685e2e6828403944262d615a682429594a6f616e623a79445a62655e61407a6342683a5a32563053",
+   "salt_hex": "492a763f572a3c764730347c73754f",
+   "phc": "$postgres-md5$I*v?W*<vG04|suO$md5a5755346a43b03c8ced04302fe34084e",
+   "stored": "md5a5755346a43b03c8ced04302fe34084e"
+  },
+  {
+   "id": "passlib-14",
+   "op": "pw_verify",
+   "password_hex": "41325c3d2d535f35763d357b5862544c563a",
+   "salt_hex": "492c7d4f234c675b597b2352",
+   "phc": "$postgres-md5$I,}O#Lg[Y{#R$md5ec71e88737f7eb9ce05eac8ab60b154d",
+   "stored": "md5ec71e88737f7eb9ce05eac8ab60b154d"
+  },
+  {
+   "id": "passlib-15",
+   "op": "pw_verify",
+   "password_hex": "63704662292f3e2e2b424326384331577742543465626a607a4a2c44287938572a4323722c422b6e3d29",
+   "salt_hex": "305b224c6756437031",
+   "phc": "$postgres-md5$0[\"LgVCp1$md5c6db2d34719c1e01602b70885d040db1",
+   "stored": "md5c6db2d34719c1e01602b70885d040db1"
+  },
+  {
+   "id": "passlib-16",
+   "op": "pw_verify",
+   "password_hex": "647b3f2f35",
+   "salt_hex": "27383a487148643b46",
+   "phc": "$postgres-md5$'8:HqHd;F$md5c5e1dde5342ab899574b86230e1d8c49",
+   "stored": "md5c5e1dde5342ab899574b86230e1d8c49"
+  },
+  {
+   "id": "passlib-17",
+   "op": "pw_verify",
+   "password_hex": "617737434d23412522237e616739625d405a2e757458756066536148793c3e4c3a7b7e7232544d2731222a7120415835282b76516176456d40",
+   "salt_hex": "46265b3835435a21424f4b674a4025483c4e38214b512b",
+   "phc": "$postgres-md5$F&[85CZ!BOKgJ@%H<N8!KQ+$md56cbb3c850d7e4e5a115bacbdba05dae6",
+   "stored": "md56cbb3c850d7e4e5a115bacbdba05dae6"
+  }
+ ]
+}

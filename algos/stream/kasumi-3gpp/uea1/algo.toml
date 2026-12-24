@@ -1,0 +1,19 @@
+id        = "uea1"
+kind      = "streamcipher"
+category  = "stream"
+family    = "kasumi-3gpp"
+aliases   = ["kasumi-f8", "f8-kasumi"]
+tier      = "legacy"
+status    = "active"
+standards = ["3GPP TS 35.201 (f8)", "3GPP TS 35.203 (implementors test data)"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/mitshell/CryptoMobile", commit = "0857cbbf140c05c54688bdb2076c25eb8f3ddb89", license = "NOASSERTION", files = ["C_alg/Kasumi.c", "C_alg/Kasumi.h", "LICENSE"] }
+# KASUMI f8 of the ETSI/SAGE reference code; shim.c and glue are ours. Whole bytes only.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key   = 16
+nonce = 6

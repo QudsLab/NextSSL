@@ -1,0 +1,20 @@
+id        = "iso9797-macdes"
+kind      = "mac"
+category  = "mac"
+family    = "cbc-mac"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = ["ISO/IEC 9797-1"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "des", version = "=0.9.0", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://doi.org/10.1007/3-540-48519-8_3 (spec, MIT OR Apache-2.0); no code taken from it.
+# MacDES (ISO/IEC 9797-1 MAC algorithm 4 with DES, padding method 3). Spec: https://doi.org/10.1007/3-540-48519-8_3
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+tag = 8

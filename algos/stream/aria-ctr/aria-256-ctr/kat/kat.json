@@ -1,0 +1,71 @@
+{
+ "algorithm": "aria-256-ctr",
+ "source": "OpenSSL test/recipes/30-test_evp_data (as in crates/nextssl-compose/kat/openssl-modes.json: OpenSSL 3.5.6 (MSYS2 mingw64) `openssl enc -e -<cipher> -nopad -nosalt -K -iv`, default+legacy provider. Keys/IVs/plaintexts are SHA-256 of fixed labels; CTR also uses IVs 0..0ff..ff and ff..ff to check the full-block counter carry. Generator: kat_work note in README.)",
+ "independence": "OpenSSL test vectors",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "openssl-0",
+   "key_hex": "8d21a832a58eaebabfe8615c1181dcfd1fef8128a2101f1960aaa01acb951ca8",
+   "nonce_hex": "877f5afd18e88fba0ea2b7657074dd64",
+   "data_hex": "e8",
+   "out_hex": "e8"
+  },
+  {
+   "id": "openssl-1",
+   "key_hex": "8d21a832a58eaebabfe8615c1181dcfd1fef8128a2101f1960aaa01acb951ca8",
+   "nonce_hex": "0000000000000000ffffffffffffffff",
+   "data_hex": "e8",
+   "out_hex": "80"
+  },
+  {
+   "id": "openssl-2",
+   "key_hex": "8d21a832a58eaebabfe8615c1181dcfd1fef8128a2101f1960aaa01acb951ca8",
+   "nonce_hex": "ffffffffffffffffffffffffffffffff",
+   "data_hex": "e8",
+   "out_hex": "14"
+  },
+  {
+   "id": "openssl-3",
+   "key_hex": "8d21a832a58eaebabfe8615c1181dcfd1fef8128a2101f1960aaa01acb951ca8",
+   "nonce_hex": "877f5afd18e88fba0ea2b7657074dd64",
+   "data_hex": "802a00ea478a276bf2194c192334a482",
+   "out_hex": "804fd0afbf2f760abd11cf794d3afba8"
+  },
+  {
+   "id": "openssl-4",
+   "key_hex": "8d21a832a58eaebabfe8615c1181dcfd1fef8128a2101f1960aaa01acb951ca8",
+   "nonce_hex": "0000000000000000ffffffffffffffff",
+   "data_hex": "802a00ea478a276bf2194c192334a482",
+   "out_hex": "e8300b910215810599ee74e965dc60bc"
+  },
+  {
+   "id": "openssl-5",
+   "key_hex": "8d21a832a58eaebabfe8615c1181dcfd1fef8128a2101f1960aaa01acb951ca8",
+   "nonce_hex": "ffffffffffffffffffffffffffffffff",
+   "data_hex": "802a00ea478a276bf2194c192334a482",
+   "out_hex": "7c40304eb3dd5b5e45300ffcf6da4602"
+  },
+  {
+   "id": "openssl-6",
+   "key_hex": "8d21a832a58eaebabfe8615c1181dcfd1fef8128a2101f1960aaa01acb951ca8",
+   "nonce_hex": "877f5afd18e88fba0ea2b7657074dd64",
+   "data_hex": "15d2758232b5ec4f548c1e1738205bfc540485f4b39a55ce43ee1f0c99489074e3b272e4ae",
+   "out_hex": "15b7a5c7ca10bd2e1b849d77562e04d66c25f1a41124bb498e03f1a03d24f7e966ceb223fb"
+  },
+  {
+   "id": "openssl-7",
+   "key_hex": "8d21a832a58eaebabfe8615c1181dcfd1fef8128a2101f1960aaa01acb951ca8",
+   "nonce_hex": "0000000000000000ffffffffffffffff",
+   "data_hex": "15d2758232b5ec4f548c1e1738205bfc540485f4b39a55ce43ee1f0c99489074e3b272e4ae",
+   "out_hex": "7dc87ef9772a4a213f7b26e77ec89fc29fbe2b6ee3504c54b5ad50b7f83e7ca48693b6cb9c"
+  },
+  {
+   "id": "openssl-8",
+   "key_hex": "8d21a832a58eaebabfe8615c1181dcfd1fef8128a2101f1960aaa01acb951ca8",
+   "nonce_hex": "ffffffffffffffffffffffffffffffff",
+   "data_hex": "15d2758232b5ec4f548c1e1738205bfc540485f4b39a55ce43ee1f0c99489074e3b272e4ae",
+   "out_hex": "e9b84526c6e2907ae3a55df2edceb97c883e1976c50bca10d597820292cb1983cfd78c68d3"
+  }
+ ]
+}

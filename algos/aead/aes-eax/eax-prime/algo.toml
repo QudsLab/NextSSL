@@ -1,0 +1,21 @@
+id        = "eax-prime"
+kind      = "aead"
+category  = "aead"
+family    = "aes-eax"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = ["ANSI C12.22-2008"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "aes", version = "=0.9.4", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: ANSI C12.22-2008; Moise, Beroset, Phinney, Burns: EAX' cipher mode (NIST submission); wireshark wsutil/eax.c (spec, MIT OR Apache-2.0); no code taken from it.
+# EAX' (EAX-prime) with AES-128, ANSI C12.22 smart metering. Spec: ANSI C12.22-2008; Moise, Beroset, Phinney, Burns: EAX' cipher mode (NIST submission); wireshark wsutil/eax.c
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = { min = 1, max = 65536 }
+tag = 4

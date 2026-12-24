@@ -1,0 +1,18 @@
+id        = "led-128"
+kind      = "blockcipher"
+category  = "block"
+family    = "led"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/kmarquet/bloc", commit = "6e0e50dc58cdd22ddec4a72fe3c9956aa512ee3e", license = "LGPL-2.1-only", files = ["LED128.c", "LICENSE"] }
+# LED-128 (CHES 2011), 64-bit block, 128-bit key, 48 rounds. Spec: https://doi.org/10.1007/978-3-642-23951-9_22
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+block = 8

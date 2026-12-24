@@ -1,0 +1,20 @@
+id        = "aria-256-gcm"
+kind      = "aead"
+category  = "aead"
+family    = "aria-gcm"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["RFC 5794 (ARIA)", "RFC 6209 (ARIA-GCM in TLS)", "NIST SP 800-38D (GCM mode)"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "aes-gcm", version = "=0.11.1", license = "MIT OR Apache-2.0" }
+# Generic GCM mode over aria::Aria256: glue only.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32
+nonce = 12
+tag = 16

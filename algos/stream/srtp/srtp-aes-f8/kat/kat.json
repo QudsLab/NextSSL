@@ -1,0 +1,33 @@
+{
+ "algorithm": "srtp-aes-f8",
+ "vectors": [
+  {
+   "id": "RFC 3711 B.2 (AES-f8, also libtomcrypt f8_test_mode.c)",
+   "key_hex": "234829008467be186c3de14aae72d62c32f2870d",
+   "nonce_hex": "006e5cba50681de55c621599d462564a",
+   "pt_hex": "70736575646f72616e646f6d6e65737320697320746865206e6578742062657374207468696e67",
+   "ct_hex": "019ce7a26e7854014a6366aa95d4eefd1ad4172a14f9faf455b7f1d4b62bd08f562c0eef7c4802"
+  },
+  {
+   "id": "14-byte salt, 100 bytes: computed with Python cryptography AES and RFC 3711 4.1.2.2",
+   "key_hex": "000102030405060708090a0b0c0d0e0fa0a1a2a3a4a5a6a7a8a9aaabacad",
+   "nonce_hex": "1e1f202122232425262728292a2b2c2d",
+   "pt_hex": "00050a0f14191e23282d32373c41464b50555a5f64696e73787d82878c91969ba0a5aaafb4b9bec3c8cdd2d7dce1e6ebf0f5faff04090e13181d22272c31363b40454a4f54595e63686d72777c81868b90959a9fa4a9aeb3b8bdc2c7ccd1d6dbe0e5eaef",
+   "ct_hex": "e15845659a4bd537d9924dd116c8fe2fd11e5a89b5cfd862a551bad7d2cb7f962a8ee343bfb794ac52a175ddf491272c9ad1fe8e0476c141e1470da1b81611b3e54248f3a8f9fb40d7b0ae5f8fc325b5a89e4dfca479b8e27d6a6db54733b0f85b040265"
+  },
+  {
+   "id": "1-byte salt, 16 bytes: computed with Python cryptography AES and RFC 3711 4.1.2.2",
+   "key_hex": "000102030405060708090a0b0c0d0e0fa0",
+   "nonce_hex": "1e1f202122232425262728292a2b2c2d",
+   "pt_hex": "00050a0f14191e23282d32373c41464b",
+   "ct_hex": "8f40c2b494909091fc9dffcb28983b25"
+  },
+  {
+   "id": "16-byte salt, 5 bytes: computed with Python cryptography AES and RFC 3711 4.1.2.2",
+   "key_hex": "000102030405060708090a0b0c0d0e0fa0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+   "nonce_hex": "1e1f202122232425262728292a2b2c2d",
+   "pt_hex": "00050a0f14",
+   "ct_hex": "2d54ba5734"
+  }
+ ]
+}

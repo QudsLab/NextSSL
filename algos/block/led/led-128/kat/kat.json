@@ -1,0 +1,128 @@
+{
+ "algorithm": "led-128",
+ "source": "rzpbcodes/LightWeightBlockCiphers@bdaba0d5cd34 LED-128-4.cpp (an independent implementation, nibbles of each byte swapped); outputs of the pinned upstream code (https://github.com/kmarquet/bloc@6e0e50dc58cd) for fixed inputs. the first nibble of a byte is its high half; nibbles fill the 4x4 state row by row",
+ "independence": "published-*: rzpbcodes/LightWeightBlockCiphers@bdaba0d5cd34 LED-128-4.cpp (an independent implementation, nibbles of each byte swapped); upstream-*: printed by the code under test, not independent",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "published-0",
+   "key_hex": "00000000000000000000000000000000",
+   "pt_hex": "0000000000000000",
+   "ct_hex": "3decb2a0850cdba1"
+  },
+  {
+   "id": "published-1",
+   "key_hex": "254b739dc9f727598dc3fb3571afef31",
+   "pt_hex": "5b90c5fa2f6499ce",
+   "ct_hex": "e484996dba1904e3"
+  },
+  {
+   "id": "published-2",
+   "key_hex": "4a95e23182d52a81da3592f152b51a81",
+   "pt_hex": "b6eb20558abff429",
+   "ct_hex": "37b7aaeb23bdeb5d"
+  },
+  {
+   "id": "published-3",
+   "key_hex": "6fdf51c53bb32da927a729ad33bb45d1",
+   "pt_hex": "11467bb0e51a4f84",
+   "ct_hex": "ae96989e4f513963"
+  },
+  {
+   "id": "published-4",
+   "key_hex": "9429c059f49130d17419c06914c17021",
+   "pt_hex": "6ca1d60b4075aadf",
+   "ct_hex": "2011f62a5ae02805"
+  },
+  {
+   "id": "published-5",
+   "key_hex": "b9732fedad6f33f9c18b5725f5c79b71",
+   "pt_hex": "c7fc31669bd0053a",
+   "ct_hex": "46f2933e61e13d27"
+  },
+  {
+   "id": "published-6",
+   "key_hex": "debd9e81664d36210efdeee1d6cdc6c1",
+   "pt_hex": "22578cc1f62b6095",
+   "ct_hex": "ceb613a2c9311223"
+  },
+  {
+   "id": "published-7",
+   "key_hex": "03070d151f2b39495b6f859db7d3f111",
+   "pt_hex": "7db2e71c5186bbf0",
+   "ct_hex": "3d5c768467dd2fa6"
+  },
+  {
+   "id": "upstream-0",
+   "key_hex": "00000000000000000000000000000000",
+   "pt_hex": "0000000000000000",
+   "ct_hex": "3decb2a0850cdba1"
+  },
+  {
+   "id": "upstream-1",
+   "key_hex": "ffffffffffffffffffffffffffffffff",
+   "pt_hex": "ffffffffffffffff",
+   "ct_hex": "48d2a2c1bd20b2c2"
+  },
+  {
+   "id": "upstream-2",
+   "key_hex": "000102030405060708090a0b0c0d0e0f",
+   "pt_hex": "0001020304050607",
+   "ct_hex": "a353171c6a7696bb"
+  },
+  {
+   "id": "upstream-3",
+   "key_hex": "0112233445566778899aabbccddeef00",
+   "pt_hex": "1122334455667788",
+   "ct_hex": "b5c78ec2d2c0972a"
+  },
+  {
+   "id": "upstream-4",
+   "key_hex": "03101d2a3744515e6b7885929facb9c6",
+   "pt_hex": "05223f5c7996b3d0",
+   "ct_hex": "ce1d1e15f2a51b36"
+  },
+  {
+   "id": "upstream-5",
+   "key_hex": "0a192837465564738291a0afbecddceb",
+   "pt_hex": "1031527394b5d6f7",
+   "ct_hex": "dc8102235b89c88d"
+  },
+  {
+   "id": "upstream-6",
+   "key_hex": "112233445566778899aabbccddeeff10",
+   "pt_hex": "1b40658aafd4f91e",
+   "ct_hex": "1f63a283183353ad"
+  },
+  {
+   "id": "upstream-7",
+   "key_hex": "182b3e5164778a9db0c3d6e9fc0f2235",
+   "pt_hex": "264f78a1caf31c45",
+   "ct_hex": "11310a647fa8a6f8"
+  },
+  {
+   "id": "upstream-8",
+   "key_hex": "1f34495e73889db2c7dcf1061b30455a",
+   "pt_hex": "315e8bb8e5123f6c",
+   "ct_hex": "f8b4ca9c82b0b3e9"
+  },
+  {
+   "id": "upstream-9",
+   "key_hex": "263d546b8299b0c7def50c233a51687f",
+   "pt_hex": "3c6d9ecf00316293",
+   "ct_hex": "6df00b96617d1bdc"
+  },
+  {
+   "id": "upstream-10",
+   "key_hex": "2d465f7891aac3dcf50e274059728ba4",
+   "pt_hex": "477cb1e61b5085ba",
+   "ct_hex": "974901bf0938e536"
+  },
+  {
+   "id": "upstream-11",
+   "key_hex": "344f6a85a0bbd6f10c27425d7893aec9",
+   "pt_hex": "528bc4fd366fa8e1",
+   "ct_hex": "9cc1b5a85923005f"
+  }
+ ]
+}

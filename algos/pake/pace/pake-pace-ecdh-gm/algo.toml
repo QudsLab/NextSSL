@@ -1,0 +1,22 @@
+id        = "pake-pace-ecdh-gm"
+kind      = "pake"
+category  = "pake"
+family    = "pace"
+aliases   = ["pake-pace"]
+tier      = "candidate"
+status    = "active"
+standards = ["ICAO Doc 9303-11", "BSI TR-03110"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "primeorder", version = "=0.14.0", license = "MIT OR Apache-2.0" }
+# PACE ECDH-GM over brainpoolP256r1 with AES-128. Arithmetic: the crate above; the scheme steps follow the ICAO
+# document. Spec: ICAO Doc 9303-11, section 4.4; BSI TR-03110. The initiator is the terminal, the responder the chip.
+# The password is the input of the key derivation: the CAN, or SHA-1 of the MRZ information. The shared secret is KSenc
+# || KSmac; the context is sent and compared in the first message, which is empty in the ICAO protocol.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 1, max = 1024 }
+ss = 32

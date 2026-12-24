@@ -1,0 +1,60 @@
+id        = "kex-ssh-gss"
+kind      = "kex"
+category  = "kex"
+family    = "ssh"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = ["RFC 8732"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# SSH key exchange gss-group14-sha256. Arithmetic: the crate above; the scheme steps follow RFC 8732. Spec: RFC 8732.
+# Parameters: `v_c`, `v_s` identification strings, `i_c`, `i_s` KEXINIT payloads, `k_s` host key of the server (may be
+# empty). The result is the exchange hash followed by the keys C and D of RFC 4253, section 7.2 (`derive` makes the
+# others). The public values are mpints of the group. The GSS-API message integrity code over the exchange hash is
+# checked by the protocol above.
+
+[params.role]
+type    = "enum"
+values  = ["client", "server"]
+default = "client"
+
+[params.v_c]
+type     = "bytes"
+min      = 0
+max      = 1048576
+required = false
+
+[params.v_s]
+type     = "bytes"
+min      = 0
+max      = 1048576
+required = false
+
+[params.i_c]
+type     = "bytes"
+min      = 0
+max      = 1048576
+required = false
+
+[params.i_s]
+type     = "bytes"
+min      = 0
+max      = 1048576
+required = false
+
+[params.k_s]
+type     = "bytes"
+min      = 0
+max      = 1048576
+required = false
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 256
+sk = 32
+ss = 96
+seed = 32

@@ -1,0 +1,92 @@
+{
+ "algorithm": "rc4a",
+ "source": "outputs of the pinned upstream code (https://github.com/slightlyskepticalpotat/rc4-variants@787f9946c4a5) for fixed inputs",
+ "independence": "upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "upstream-0",
+   "key_hex": "03",
+   "nonce_hex": "",
+   "data_hex": "",
+   "out_hex": ""
+  },
+  {
+   "id": "upstream-1",
+   "key_hex": "0a1928374655",
+   "nonce_hex": "",
+   "data_hex": "10",
+   "out_hex": "cf"
+  },
+  {
+   "id": "upstream-2",
+   "key_hex": "112233445566778899aabb",
+   "nonce_hex": "",
+   "data_hex": "1b40658aafd4f9",
+   "out_hex": "96947a668164ee"
+  },
+  {
+   "id": "upstream-3",
+   "key_hex": "182b3e5164778a9db0c3d6e9fc0f2235",
+   "nonce_hex": "",
+   "data_hex": "264f78a1caf31c45",
+   "out_hex": "f68bc7e3bd111df0"
+  },
+  {
+   "id": "upstream-4",
+   "key_hex": "1f34495e73889db2c7dcf1061b30455a6f8499aec3",
+   "nonce_hex": "",
+   "data_hex": "315e8bb8e5123f6c99c6f3204d7aa7",
+   "out_hex": "a5f3a7308a8d82aca26c90bcad8ed6"
+  },
+  {
+   "id": "upstream-5",
+   "key_hex": "263d546b8299b0c7def50c233a51687f96adc4dbf20920374e65",
+   "nonce_hex": "",
+   "data_hex": "3c6d9ecf00316293c4f5265788b9ea1b",
+   "out_hex": "d671242d2fa001f09c8cef8f12b888f2"
+  },
+  {
+   "id": "upstream-6",
+   "key_hex": "2d465f7891aac3dcf50e274059728ba4bdd6ef08213a536c859eb7d0e9021b",
+   "nonce_hex": "",
+   "data_hex": "477cb1e61b5085baef24598ec3f82d6297",
+   "out_hex": "4b8f26184173099d0cebbcb170090ca87e"
+  },
+  {
+   "id": "upstream-7",
+   "key_hex": "344f6a",
+   "nonce_hex": "",
+   "data_hex": "528bc4fd366fa8e11a538cc5fe3770a9e21b548dc6ff3871aae31c558ec70039",
+   "out_hex": "c70afce1ed85dc1b4a37b4ae8f404e74ade4692df5fbe654b7a57b85003b5ad1"
+  },
+  {
+   "id": "upstream-8",
+   "key_hex": "3b587592afcce906",
+   "nonce_hex": "",
+   "data_hex": "5d9ad714518ecb084582bffc3976b3f02d6aa7e4215e9bd815528fcc094683c0fd",
+   "out_hex": "7937427cc3fa7570b63e48a060af35b9e02302de0aecf0207f2c3dd565b4279b2d"
+  },
+  {
+   "id": "upstream-9",
+   "key_hex": "4261809fbeddfc1b3a597897b6",
+   "nonce_hex": "",
+   "data_hex": "68a9ea2b6cadee2f70b1f23374b5f63778b9fa3b7cbdfe3f80c1024384c5064788c90a4b8ccd0e4f90d1125394d5165798d91a5b9cdd1e5fa0e12263a4e52667",
+   "out_hex": "d9f3e5a8cd127ee55099dae6f01897ae468e3b9457cfcc782f8d02210f8bbb2a804e3f091032e942c18d66e7c112fd0bece5533589f136548b52a23e9ca2cf02"
+  },
+  {
+   "id": "upstream-10",
+   "key_hex": "496a8baccdee0f30517293b4d5f61738597a",
+   "nonce_hex": "",
+   "data_hex": "73b8fd4287cc11569be0256aaff4397ec3084d92d71c61a6eb3075baff4489ce13589de2276cb1f63b80c50a4f94d91e63a8ed3277bc01468bd0155a9fe4296eb3",
+   "out_hex": "78af18419cf42382b7299a2104f2eeba330b1569238cf7c3f77500c4210195add933c847affc759a4a3a3b83d338f7104b0464ab9b74adb49ee0ef09458affa084"
+  },
+  {
+   "id": "upstream-11",
+   "key_hex": "507396b9dcff2245688baed1f4173a5d80a3c6e90c2f52",
+   "nonce_hex": "",
+   "data_hex": "7ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a539ce52e77c009529be42d76bf08519ae32c75be075099e22b74bd064f98e12a73bc054e97e02972bb044d96df2871ba034c95de2770b9024b94dd266fb8014a93dc256eb7004992db246db6ff4891da236cb5fe4790d9226bb4fd468fd8216ab3fc458ed72069b2fb448dd61f68b1fa438cd51e67b0f9428bd41d66aff8418ad31c65aef74089d21b64adf63f88d11a63acf53e87d01962abf43d",
+   "out_hex": "186a83dfe870550ce947b4dee51b4d702f5b15b14b8152ba1132e375bb0dde80742d5d612e855080303db03e970d7bc30c3bb5af6ff7f9132fd82d9a5b45fe08537acaf0e8886dbaa88153f8b5afc9b5093bbae496336fd031557343528ddb5b8136b38c6402fb0b923b2750a13a989359f99dccabb34d5cb6165e6eb51fabaf335ee89392c05c8023ee1c9708697491408ea89c948d745f13f7e95fbd9edce2890e2342f4074a7dcf7597f8ef824576c774592ae80c6edb2efc1404d3b720bbccc42466cb89f327"
+  }
+ ]
+}

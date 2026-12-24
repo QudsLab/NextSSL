@@ -1,0 +1,29 @@
+{
+ "algorithm": "thr-aggregate-bls",
+ "source": "separate Python arithmetic (reference-*)",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "pk_hex": "afd6fcf740965323bd8c83a5a5a00e8bb629ce7e9bcccd0bf76c9352d03300b41a33519ca2b23fbf5d0f8ae46e085364",
+   "sk_hex": "2698a148659aa0a788a48b36a178b1e116129287f2868e9e43b4cc961978744e",
+   "msg_hex": "",
+   "sig_hex": "979b0f4db8f64855c1381314b3f08fec88c7dbde89db5e670b53078163d3ef863bf058ea12a62dee9b2e810062b233000fbf1a269e4ce42dbbe882170175fc977f7ef7306143ed21fca6963bfdfd68b363bf914b65f5bd807ec2c2781a08e011"
+  },
+  {
+   "id": "reference-1",
+   "pk_hex": "aab898ea60dcfd67985841e83c7a6d1b9c7ea7cac1bdd4116ede928e0bc4b172a4c0d22a6d6f7adb2ca17d6bc3919a5b",
+   "sk_hex": "6f4f93f3fe78519b0db9d44400566ca1b3f0fd3bad94716344f461a4dc8f2a1c",
+   "msg_hex": "6d657373616765",
+   "sig_hex": "a43f2baf690a359494a1c9caf05cfd6a691caad0644c8b46e1734d89cc03f70520414d1d53c6308406c92b6fd91dba0f11629f6072d63468c7e75c6e71db6507664c857ed2181177e0a5478d871e0759c6bdcf4bb2bec48b14cdec135bd404bf"
+  },
+  {
+   "id": "reference-2",
+   "pk_hex": "a4d26827e11199f8e96bba5c06c53b955d1fae1ed90e9f80baff1b5f63faf9a993ee159e0e048fac2020b80e5fca747b",
+   "sk_hex": "778d98d0cd4263ddf7782df2501f19d788402877106213360dc0b0e53c3f0469",
+   "msg_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f60616263",
+   "sig_hex": "92bc1eb5fea243ad9bb1ca2f212e3400cdfe49d6029841f70774e1255ab89696d0446e2e41393c9e93f7283e0af1f14600216e2165258de0af99a2d991ced32089c8ce5a1125decc0a95194e1349f81517902076bac8054f58eed02c372fbf47"
+  }
+ ]
+}

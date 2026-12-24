@@ -1,0 +1,29 @@
+id        = "vko-gostr3410-2012-256"
+kind      = "kex"
+category  = "kex"
+family    = "gost"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = ["RFC 7836"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "primeorder", version = "=0.14.0", license = "MIT OR Apache-2.0" }
+# VKO GOST R 34.10-2012 with 256-bit output over the 512-bit curve of parameter set A. Arithmetic: the crate above; the
+# scheme steps follow the RFC. Spec: RFC 7836, section 4.3.1. Keys and the UKM are little-endian as in the certificates;
+# the UKM is the parameter `ukm` (default 1).
+
+[params.ukm]
+type     = "bytes"
+min      = 1
+max      = 32
+required = false
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 128
+sk = 64
+ss = 32
+seed = 80

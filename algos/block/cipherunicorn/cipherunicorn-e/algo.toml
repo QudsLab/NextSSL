@@ -1,0 +1,18 @@
+id        = "cipherunicorn-e"
+kind      = "blockcipher"
+category  = "block"
+family    = "cipherunicorn"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "http://www.chrismitchell.net/ISO-register/0019.pdf", sha256 = "5f05acdf39d4d7e52a6e5f87e3b91c2d6f8924c1acf1af9bc3051c8fe6ff9ed0", license = "NOASSERTION", files = ["unicorn_e.c", "unicorn_e.h", "LICENSE"] }
+# CIPHERUNICORN-E (NEC, 1998): 64-bit block, 128-bit key, 16 rounds. Spec: http://www.chrismitchell.net/ISO-register/0019.pdf
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+block = 8

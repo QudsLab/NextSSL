@@ -1,0 +1,25 @@
+id        = "vrf-pietrzak-vdf"
+kind      = "vdf"
+category  = "other"
+family    = "vdf"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# Pietrzak verifiable delay function in the class group of a 1024-bit discriminant. Arithmetic: the crate above; the
+# scheme steps follow poanetwork/vdf commit 719925d8a33c, vdf/src/proof_pietrzak.rs and create_discriminant.rs. Spec:
+# https://eprint.iacr.org/2018/627. The challenge is the seed of the discriminant, the input is the form (2, 1), the
+# output is an encoded form of 130 bytes and the proof one such form for each halving. The delay is an even number from
+# 66 on. Not constant time.
+
+[params.max_t]
+type    = "u64"
+default = 1099511627776
+min     = 1
+max     = 4611686018427387904
+
+[kat]
+files = ["kat/kat.json"]

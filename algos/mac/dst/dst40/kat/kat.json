@@ -1,0 +1,80 @@
+{
+ "algorithm": "dst40",
+ "source": "outputs of a Python version of the C source for fixed inputs",
+ "independence": "reference-*: a Python version of the C source, separate from the code under test",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "key_hex": "03101d2a37",
+   "msg_hex": "05223f5c79",
+   "tag_hex": "b0f96c"
+  },
+  {
+   "id": "reference-1",
+   "key_hex": "0a19283746",
+   "msg_hex": "1031527394",
+   "tag_hex": "5bc9dc"
+  },
+  {
+   "id": "reference-2",
+   "key_hex": "1122334455",
+   "msg_hex": "1b40658aaf",
+   "tag_hex": "5ce204"
+  },
+  {
+   "id": "reference-3",
+   "key_hex": "182b3e5164",
+   "msg_hex": "264f78a1ca",
+   "tag_hex": "2c72a9"
+  },
+  {
+   "id": "reference-4",
+   "key_hex": "1f34495e73",
+   "msg_hex": "315e8bb8e5",
+   "tag_hex": "5f6d2e"
+  },
+  {
+   "id": "reference-5",
+   "key_hex": "263d546b82",
+   "msg_hex": "3c6d9ecf00",
+   "tag_hex": "38f5aa"
+  },
+  {
+   "id": "reference-6",
+   "key_hex": "2d465f7891",
+   "msg_hex": "477cb1e61b",
+   "tag_hex": "7ba7ef"
+  },
+  {
+   "id": "reference-7",
+   "key_hex": "344f6a85a0",
+   "msg_hex": "528bc4fd36",
+   "tag_hex": "8d2510"
+  },
+  {
+   "id": "reference-8",
+   "key_hex": "3b587592af",
+   "msg_hex": "5d9ad71451",
+   "tag_hex": "559ef7"
+  },
+  {
+   "id": "reference-9",
+   "key_hex": "4261809fbe",
+   "msg_hex": "68a9ea2b6c",
+   "tag_hex": "5835c0"
+  },
+  {
+   "id": "reference-10",
+   "key_hex": "496a8baccd",
+   "msg_hex": "73b8fd4287",
+   "tag_hex": "c9b056"
+  },
+  {
+   "id": "reference-11",
+   "key_hex": "507396b9dc",
+   "msg_hex": "7ec71059a2",
+   "tag_hex": "dedb02"
+  }
+ ]
+}

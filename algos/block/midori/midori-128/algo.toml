@@ -1,0 +1,18 @@
+id        = "midori-128"
+kind      = "blockcipher"
+category  = "block"
+family    = "midori"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/Crypto-TII/claasp", commit = "f2239d639ae5c4a013947ce9121c6f4464584758", license = "GPL-3.0-or-later", files = ["midori_block_cipher.py", "LICENSE"] }
+# Midori128 (ASIACRYPT 2015), 128-bit block, 128-bit key, 20 rounds. Spec: https://eprint.iacr.org/2015/1142
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+block = 16

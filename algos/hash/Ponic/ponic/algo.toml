@@ -1,0 +1,18 @@
+id        = "ponic"
+kind      = "hash"
+category  = "hash"
+family    = "Ponic"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://ehash.isec.tugraz.at/uploads/6/61/PonicReference.zip", sha256 = "f195198132197fdb9e08a833a5a1760d351123d5a21610694cf00eb767e9d3f2", license = "NOASSERTION", files = ["Ponic.c", "SHA3api_ref.h"] }
+# PONIC (SHA-3 submission material of the SHA-3 Zoo), 768-bit state, 512-bit digest. Spec: https://ehash.isec.tugraz.at/wiki/Ponic
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+out = 64

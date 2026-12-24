@@ -1,0 +1,21 @@
+id        = "pasta"
+kind      = "blockmode"
+category  = "stream"
+family    = "pasta"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "shake", version = "=0.1.0", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://eprint.iacr.org/2021/731; https://github.com/isec-tugraz/hybrid-HE-framework ciphers/pasta_3/plain/pasta_3_plain.cpp (spec, MIT OR Apache-2.0); no code taken from it.
+# PASTA-3 (Dobraunig et al.) keystream over GF(65537): 256-element key, 128-element blocks. Spec: https://eprint.iacr.org/2021/731; https://github.com/isec-tugraz/hybrid-HE-framework ciphers/pasta_3/plain/pasta_3_plain.cpp
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 1024
+nonce = 8
+block = 4

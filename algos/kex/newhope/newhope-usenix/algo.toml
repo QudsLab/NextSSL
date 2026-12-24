@@ -1,0 +1,23 @@
+id        = "newhope-usenix"
+kind      = "kem"
+category  = "kex"
+family    = "newhope"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/newhopecrypto/newhope-usenix", commit = "554862491dd08ed497d578bba2b40479bd1a0100", license = "CC0-1.0", files = ["newhope.c", "newhope.h", "poly.c", "poly.h", "ntt.c", "ntt.h", "precomp.c", "reduce.c", "reduce.h", "error_correction.c", "error_correction.h", "fips202.c", "fips202.h", "crypto_stream_chacha20.c", "crypto_stream_chacha20.h", "randombytes.h", "params.h", "LICENSE"] }
+# NewHope (USENIX Security 2016), the original key exchange with D4 reconciliation. Passive security: one key pair per exchange. Spec: https://eprint.iacr.org/2015/1092
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk    = 1824
+sk    = 2048
+ct    = 2048
+ss    = 32
+seed  = 0
+coins = 0

@@ -1,0 +1,92 @@
+{
+ "algorithm": "pike",
+ "source": "outputs of a Python version of PIKE.C (reproduces the XOR and SUM the original program prints for its test 1) for fixed inputs",
+ "independence": "reference-*: a Python version of PIKE.C (reproduces the XOR and SUM the original program prints for its test 1), separate from the code under test",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "key_hex": "03",
+   "nonce_hex": "",
+   "data_hex": "",
+   "out_hex": ""
+  },
+  {
+   "id": "reference-1",
+   "key_hex": "0a1928374655",
+   "nonce_hex": "",
+   "data_hex": "10",
+   "out_hex": "91"
+  },
+  {
+   "id": "reference-2",
+   "key_hex": "112233445566778899aabb",
+   "nonce_hex": "",
+   "data_hex": "1b40658aafd4f9",
+   "out_hex": "6608163aad3504"
+  },
+  {
+   "id": "reference-3",
+   "key_hex": "182b3e5164778a9db0c3d6e9fc0f2235",
+   "nonce_hex": "",
+   "data_hex": "264f78a1caf31c45",
+   "out_hex": "bd382f58a42afa14"
+  },
+  {
+   "id": "reference-4",
+   "key_hex": "1f34495e73889db2c7dcf1061b30455a6f8499aec3",
+   "nonce_hex": "",
+   "data_hex": "315e8bb8e5123f6c99c6f3204d7aa7",
+   "out_hex": "10aa1e06159d997b56034b2d61a30e"
+  },
+  {
+   "id": "reference-5",
+   "key_hex": "263d546b8299b0c7def50c233a51687f96adc4dbf20920374e65",
+   "nonce_hex": "",
+   "data_hex": "3c6d9ecf00316293c4f5265788b9ea1b",
+   "out_hex": "39db2cb1c270b016b4af1d611e7149c1"
+  },
+  {
+   "id": "reference-6",
+   "key_hex": "2d465f7891aac3dcf50e274059728ba4bdd6ef08213a536c859eb7d0e9021b",
+   "nonce_hex": "",
+   "data_hex": "477cb1e61b5085baef24598ec3f82d6297",
+   "out_hex": "0a811fb0a98f6605cf1673b5f86e89e71a"
+  },
+  {
+   "id": "reference-7",
+   "key_hex": "344f6a",
+   "nonce_hex": "",
+   "data_hex": "528bc4fd366fa8e11a538cc5fe3770a9e21b548dc6ff3871aae31c558ec70039",
+   "out_hex": "5b347051bee9ba059b92680f658a234024b9bad1c30716004e0dd995ebe656e7"
+  },
+  {
+   "id": "reference-8",
+   "key_hex": "3b587592afcce906",
+   "nonce_hex": "",
+   "data_hex": "5d9ad714518ecb084582bffc3976b3f02d6aa7e4215e9bd815528fcc094683c0fd",
+   "out_hex": "1f5666e361b255f080d3e5759d7e8e1eef0c727cf55e6c0813769c63b3860a5397"
+  },
+  {
+   "id": "reference-9",
+   "key_hex": "4261809fbeddfc1b3a597897b6",
+   "nonce_hex": "",
+   "data_hex": "68a9ea2b6cadee2f70b1f23374b5f63778b9fa3b7cbdfe3f80c1024384c5064788c90a4b8ccd0e4f90d1125394d5165798d91a5b9cdd1e5fa0e12263a4e52667",
+   "out_hex": "ba00803fa4a32b924690b606c455e8e1539102a79734b4bedc11686401ad42268de479c7bfcac45e9b8643f6958ec0d57ad86a69f7198db408d55a89c77e1e76"
+  },
+  {
+   "id": "reference-10",
+   "key_hex": "496a8baccdee0f30517293b4d5f61738597a",
+   "nonce_hex": "",
+   "data_hex": "73b8fd4287cc11569be0256aaff4397ec3084d92d71c61a6eb3075baff4489ce13589de2276cb1f63b80c50a4f94d91e63a8ed3277bc01468bd0155a9fe4296eb3",
+   "out_hex": "0c44f1cf44d574f48acd76b8494ae47059056f3a34e9937809ed15c1db26cb4808d28711783c530e33d56c4a70dbd5ea9ef75288e7c77bb3bce09c2d9849b3cfbe"
+  },
+  {
+   "id": "reference-11",
+   "key_hex": "507396b9dcff2245688baed1f4173a5d80a3c6e90c2f52",
+   "nonce_hex": "",
+   "data_hex": "7ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a539ce52e77c009529be42d76bf08519ae32c75be075099e22b74bd064f98e12a73bc054e97e02972bb044d96df2871ba034c95de2770b9024b94dd266fb8014a93dc256eb7004992db246db6ff4891da236cb5fe4790d9226bb4fd468fd8216ab3fc458ed72069b2fb448dd61f68b1fa438cd51e67b0f9428bd41d66aff8418ad31c65aef74089d21b64adf63f88d11a63acf53e87d01962abf43d",
+   "out_hex": "0c2bb47e7624c9602920251db7fe5ecc8f2b0b3742750142107f0efd2ee41ed053dcc883a6a56f903024e4b8c9e6d2d0b414bab97c86d5888208baaa7483b9bcaf80f6ec016982713779ef6dcf5135a453bed3cfefdc8a6e33189ec8bb4eddf6e46b1bc2b9e77e7e47cecad85cf824da5a3222e6d4aa84f2d5d8602778043182aff569d5d4531908d7c3b90a20f8e6bef2745d6a86a034575f3e3630ff00b7ea36c28bd4f29db4a99ca1b462a745adc25f6f5e4ef5b2a24f6d45e8cdfa4d1a738ee5f017e3552011"
+  }
+ ]
+}

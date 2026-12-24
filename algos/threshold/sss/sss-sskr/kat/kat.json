@@ -1,0 +1,22 @@
+{
+ "algorithm": "sss-sskr",
+ "source": "BCR-2020-011, section \"Example/Test Vector\" (combine)",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "bcr-2020-011",
+   "secret_hex": "7daa851251002874e1a1995f0897e6b1",
+   "shares_hex": [
+    "4bbf1101003e990c1f0435e2b33c721535c74603d0",
+    "4bbf1101010c8ba39a7502a325ed07b8d597d1b80f",
+    "4bbf1101025abd490ee65b6084859854ee67736e75",
+    "4bbf11120044ef453f66923d32653b377de5c94b39",
+    "4bbf1112016ffb1b0cc5ab485f5a67136c802bc67b",
+    "4bbf111202a3763155fcfdb5887abce6ee69c4bbcd",
+    "4bbf11120388626f665fc4c0e545e0c2ff0c26368f",
+    "4bbf1112046334a0db7838a5c6c4d2dcb2e5b65911"
+   ]
+  }
+ ]
+}

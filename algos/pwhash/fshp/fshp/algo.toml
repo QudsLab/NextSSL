@@ -1,0 +1,32 @@
+id        = "fshp"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "fshp"
+aliases   = []
+tier      = "legacy"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "sha2", version = "=0.11.1", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://foss.heptapod.net/python-libs/passlib (1.7.4, BSD-3-Clause); no code taken from it.
+# Fairly Secure Hashed Password `{FSHPv|s|r}` (salted iterated SHA-1/256/384/512). Rust glue over published primitives; the string format follows the upstream named above.
+
+[params.rounds]
+type     = "u32"
+min      = 1
+max      = 16777216
+default  = 480000
+
+[params.variant]
+type     = "u32"
+min      = 0
+max      = 3
+default  = 1
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+salt = { min = 0, max = 64 }
+out = { min = 40, max = 200 }

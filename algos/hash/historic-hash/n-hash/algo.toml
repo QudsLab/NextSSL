@@ -1,0 +1,18 @@
+id        = "n-hash"
+kind      = "hash"
+category  = "hash"
+family    = "historic-hash"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/ab300819/applied-cryptography", commit = "3fddc4cda2e1874e978608259034d36c60a4dbba", license = "NOASSERTION", files = ["NHASH.c.txt"] }
+# N-Hash (NTT, 1990), 8 rounds, 128-bit digest, whole 16-byte blocks. Spec: https://cacr.uwaterloo.ca/hac/about/chap9.pdf
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+out = 16

@@ -1,0 +1,21 @@
+id        = "xoodoo"
+kind      = "blockcipher"
+category  = "permutation"
+family    = "xoodoo"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/XKCP/XKCP", commit = "79847d2922fff4470ca640dfa9de4fd9ea8be43a", license = "CC0-1.0", files = ["Xoodoo-reference.c", "LICENSE"] }
+# Xoodoo[12] permutation (384 bits, 12 rounds).
+# Specification / source: https://eprint.iacr.org/2018/767; https://github.com/XKCP/XKCP lib/low/Xoodoo/ref/Xoodoo-reference.c
+# A public permutation in the block cipher interface: empty key, block = the whole state; the inverse is not offered (Unsupported).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 0
+block = 48

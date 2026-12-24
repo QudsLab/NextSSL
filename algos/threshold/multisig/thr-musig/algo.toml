@@ -1,0 +1,26 @@
+id        = "thr-musig"
+kind      = "threshold"
+category  = "threshold"
+family    = "multisig"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+# MuSig three-round multi-signature with key aggregation (Maxwell, Poelstra, Seurin, Wuille 2018). Arithmetic: the crate
+# above; the scheme steps follow JHUISI/charm commit bf613cc70f9d, charm/schemes/aggrsign_MuSig.py. Spec: G. Maxwell, A.
+# Poelstra, Y. Seurin, P. Wuille: Simple Schnorr multi-signatures with applications to Bitcoin. Group: ristretto255,
+# hash: SHA-512. All n parties sign (t = n). Operation Dkg: everybody makes a key pair and learns all public keys; the
+# output is the share. Operation Sign: input `u32be(share_len) || share || message`, three rounds (commitment to the
+# nonce, nonce, signature share), output `R || s`. A round message is `u16be(party) || payload`; `step` takes the list
+# of `u32be(len) || message` of all parties.
+
+smoke = "skip"
+smoke_reason = "an n-of-n signature scheme has no secret sharing to round-trip; the glue test runs key generation and signing"
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

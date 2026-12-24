@@ -1,0 +1,21 @@
+id        = "essiv"
+kind      = "blockmode"
+category  = "mode"
+family    = "cbc"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "aes", version = "=0.9.4", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://www.kernel.org/doc/html/latest/crypto/index.html (spec, MIT OR Apache-2.0); no code taken from it.
+# AES-CBC-ESSIV:SHA-256 (dm-crypt sector encryption, Linux essiv(cbc(aes),sha256)). Spec: https://www.kernel.org/doc/html/latest/crypto/index.html
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 16, max = 32 }
+nonce = 16
+block = 16

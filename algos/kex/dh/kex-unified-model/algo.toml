@@ -1,0 +1,35 @@
+id        = "kex-unified-model"
+kind      = "kex"
+category  = "kex"
+family    = "dh"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = ["NIST SP 800-56A"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "p256", version = "=0.14.0", license = "MIT OR Apache-2.0" }
+# Full Unified Model, C(2e, 2s, ECC CDH), over P-256 with the one-step SHA-256 key derivation. Arithmetic: the crate
+# above; the scheme steps follow the standard. Spec: NIST SP 800-56A Rev. 3, section 6.1.1.2; SP 800-56C Rev. 2, section
+# 4.1. Keys: static key followed by the ephemeral key. `other_info` is the FixedInfo string of the key derivation; put
+# the identities of both sides into it.
+
+[params.role]
+type    = "enum"
+values  = ["client", "server"]
+default = "client"
+
+[params.other_info]
+type     = "bytes"
+min      = 0
+max      = 65535
+required = false
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 130
+sk = 64
+ss = 32
+seed = 64

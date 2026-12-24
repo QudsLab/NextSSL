@@ -1,0 +1,18 @@
+id        = "coconut98"
+kind      = "blockcipher"
+category  = "block"
+family    = "coconut98"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://gist.github.com/gquere/930d2f15b9a1efab0ac5a06744df5e41", sha256 = "5e10500211ba608878e213dbc732ff30244efb52ba7a6d07113c3392e2b6b9df", license = "NOASSERTION", files = ["coconut98.py"] }
+# COCONUT98 (STACS 1998), 64-bit block, 256-bit key. Spec: https://doi.org/10.1007/BFb0028566
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32
+block = 8

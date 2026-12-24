@@ -1,0 +1,22 @@
+id        = "pake-j-pake"
+kind      = "pake"
+category  = "pake"
+family    = "j-pake"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = ["RFC 8236"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "crypto-bigint", version = "=0.7.11", license = "MIT OR Apache-2.0" }
+# J-PAKE over a 3072-bit field with SHA-256 and key confirmation. Arithmetic: the crate above; the scheme steps follow
+# Bouncy Castle, crypto/agreement/jpake. Spec: RFC 8236. Hash input and confirmation tags as in Bouncy Castle, except
+# that the challenge hash is read as a positive number, as the RFC has it. The names in the proofs are "initiator " and
+# "responder " with the context. Shared secret: SHA-256(K || "JPAKE_KEY").
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 1, max = 1024 }
+ss = 32

@@ -1,0 +1,29 @@
+{
+ "algorithm": "sign-blind-schnorr",
+ "source": "separate Python arithmetic (reference-*)",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "pk_hex": "8cc0c7fa0db5a8e81c557f56a526f6e200af8c6a1bcf4b7de1dd393724a30859",
+   "sk_hex": "45af7f649248440b266beb05ae376edce309528d6e94095f80e7979bf4560807",
+   "msg_hex": "",
+   "sig_hex": "a77a332263e06363b087786e77fb34b6f6211d4165d01b4affa626bdc708dd070b58bab4477cdec117c36f9e35cf0d8e04fad68f055abad9322542a67dff0101"
+  },
+  {
+   "id": "reference-1",
+   "pk_hex": "be5e9a6b7cff3a9c0615199cc7b640f49b909f5a2106c54634717ebd1301f901",
+   "sk_hex": "7b98cd924e4635a30ff88ced6fa56497482917e5a5222b8afb2ae5e81853c00f",
+   "msg_hex": "fd586960fd",
+   "sig_hex": "2c61aae6896d877d78fb02fa200e2537deb2082325d8e95077555a7faf8c97037c602a8fc7fd9dcba5444a4cd5994f5accaed93822fbc068779e0dc7cc7e5d03"
+  },
+  {
+   "id": "reference-2",
+   "pk_hex": "cc05f4cd4bd415460e026a0a915ba08e5d9bc411060882178d8bf15b5f9ba20e",
+   "sk_hex": "3e8f4ef906976ef7fb813b38168f6dafc666b621bf6bc89d65f13e5f9906d80a",
+   "msg_hex": "1443d50f9934466a4bafa503b4f9519a8b71ec02eba8d59c23c1b30476e08af2e5b69e89a0648ebbe9c0fd5a2c53cb273174fb14361c7ade7ccbf844d46064b391dff9fa655a8b836502e674b327ead7ba4039a698f928d2bf72bf19d876c33c251b80e86568c20af48e6fb728220f274b0d08ce9c2c840890a9c991f4d9dee2ae53a8b49fcde4058112c9c3a8574a9520b740b13800c04c0dc4ad83226a9a6eacb9918de6e6e774ba0a6af8936940c457a7075b049c9df04d2e265ce47f2a17b29f20bd6d98b003",
+   "sig_hex": "9ee68445f7e564985809e7413f1988960ad0374a477407f9ae07881ac4b4ba0d61525da2e01c60f6f83f97b511d7e8c58a1e6ab5fc703b3f4883f6d3c7938809"
+  }
+ ]
+}

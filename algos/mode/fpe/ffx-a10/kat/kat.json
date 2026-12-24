@@ -1,0 +1,128 @@
+{
+ "algorithm": "ffx-a10",
+ "source": "reference-*: Python version written from the specification",
+ "independence": "published-*: from the named source; reference-*: second implementation",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "params": {
+    "radix": 10
+   },
+   "key_hex": "ffa0d5c7750ec3c233c5f195aa656741",
+   "nonce_hex": "",
+   "pt_hex": "01050201",
+   "ct_hex": "03000305"
+  },
+  {
+   "id": "reference-1",
+   "params": {
+    "radix": 10
+   },
+   "key_hex": "72a0586cda203eeb73aa09ff09088441",
+   "nonce_hex": "281c4e23a9f116",
+   "pt_hex": "0806000104",
+   "ct_hex": "0209090007"
+  },
+  {
+   "id": "reference-2",
+   "params": {
+    "radix": 10
+   },
+   "key_hex": "fb24a6d041a1f60915738449986cf3b5",
+   "nonce_hex": "20efec05a5383f25",
+   "pt_hex": "030508010903",
+   "ct_hex": "090206090301"
+  },
+  {
+   "id": "reference-3",
+   "params": {
+    "radix": 10
+   },
+   "key_hex": "182abe129ef799a8abf631cfdaa0111d",
+   "nonce_hex": "5c84ff3f2d9eb0e61623fb3786f3593a",
+   "pt_hex": "010200000600030102",
+   "ct_hex": "050903010908010508"
+  },
+  {
+   "id": "reference-4",
+   "params": {
+    "radix": 10
+   },
+   "key_hex": "dffb3dcaee0ea261d2ffb8876524c3d4",
+   "nonce_hex": "118b543fbf80f64e00e0044aefdf92f38ceaca7f4d7f0601449a09d0cf41287dec",
+   "pt_hex": "04060006030202030407",
+   "ct_hex": "00050508070504000701"
+  },
+  {
+   "id": "reference-5",
+   "params": {
+    "radix": 10
+   },
+   "key_hex": "7830f6f0449cab71aab1947fa16aa569",
+   "nonce_hex": "",
+   "pt_hex": "01080504040603000701020101030609",
+   "ct_hex": "03020006000503060106010209090803"
+  },
+  {
+   "id": "reference-6",
+   "params": {
+    "radix": 10
+   },
+   "key_hex": "68e614070c59ddb9e4b33a418780e0a2",
+   "nonce_hex": "2a9cea0fe3a5d7",
+   "pt_hex": "010101010308080406020708040706020909",
+   "ct_hex": "090002070508000904050209020206010101"
+  },
+  {
+   "id": "reference-7",
+   "params": {
+    "radix": 10
+   },
+   "key_hex": "85182fba58bbac20be37034e09f474ea",
+   "nonce_hex": "209dbf741fb1b329",
+   "pt_hex": "05050604070300030209070607080009000100",
+   "ct_hex": "07000308060806000204020904060509080108"
+  },
+  {
+   "id": "reference-8",
+   "params": {
+    "radix": 10
+   },
+   "key_hex": "1d8d5885f080b5cf8a5fa481aac3eeb5",
+   "nonce_hex": "5359453531183eca9d5f047b1b603f10",
+   "pt_hex": "0203010009010508010406020402070006080308",
+   "ct_hex": "0500060304060709000207070900040602080704"
+  },
+  {
+   "id": "reference-9",
+   "params": {
+    "radix": 10
+   },
+   "key_hex": "c20cccfdf3021b8719146c3a92e8e463",
+   "nonce_hex": "873356c0c9bffd7e2b0df4e5093edbafbac35f78675ca9149d2bf78b200c38663b",
+   "pt_hex": "04090004030209010401060601050201090504020101020109",
+   "ct_hex": "03010005000309080602040609080902030306080908000300"
+  },
+  {
+   "id": "reference-10",
+   "params": {
+    "radix": 10
+   },
+   "key_hex": "1aafabb07d9728112ce36cb5f1f200a8",
+   "nonce_hex": "",
+   "pt_hex": "0102020806050509030001010107000701070506080005000909080000070000000304",
+   "ct_hex": "0009020302070508070208080007090901050700020100000500070108040900050700"
+  },
+  {
+   "id": "reference-11",
+   "params": {
+    "radix": 10
+   },
+   "key_hex": "f00184f1462bfe1bbfafe603a357b7f7",
+   "nonce_hex": "ac2f125a60c1e4",
+   "pt_hex": "010506020200050405090403020408090507050508010403030208010101030508020508",
+   "ct_hex": "090109030101040709030604040109070704030500050006010502030401050203050203"
+  }
+ ]
+}

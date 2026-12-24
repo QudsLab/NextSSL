@@ -1,0 +1,26 @@
+id        = "drupal7-sha512"
+kind      = "pwhash"
+category  = "pwhash"
+family    = "phpass"
+aliases   = []
+tier      = "legacy"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "sha2", version = "=0.11.1", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://github.com/hashcat/hashcat (32db01248932d6fc29704ae2a0c144fa7116d6d5, MIT); no code taken from it.
+# Drupal 7 `$S$` password hash (phpass construction with SHA-512). Rust glue over published primitives; the string format follows the upstream named above.
+
+[params.log2_rounds]
+type     = "u32"
+min      = 7
+max      = 30
+default  = 15
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+salt = 8
+out = 55

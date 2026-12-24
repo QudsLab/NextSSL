@@ -1,0 +1,21 @@
+id        = "zk-sigma-guillou-quisquater"
+kind      = "zk"
+category  = "zk"
+family    = "sigma"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# Guillou-Quisquater proof of knowledge of an e-th root modulo n, non-interactive. Arithmetic: the crate above; the
+# scheme steps follow ab300819/applied-cryptography commit 3fddc4cda2e1, PATE. Spec: L. C. Guillou, J.-J. Quisquater: A
+# practical zero-knowledge protocol (EUROCRYPT 1988); Handbook of Applied Cryptography, protocol 10.31. Setup: a
+# 2048-bit modulus whose factors nobody keeps. Statement X = s^e mod n, witness s, proof challenge || answer. Not
+# constant time.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

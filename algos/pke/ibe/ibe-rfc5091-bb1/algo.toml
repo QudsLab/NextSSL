@@ -1,0 +1,30 @@
+id        = "ibe-rfc5091-bb1"
+kind      = "pke"
+category  = "pke"
+family    = "ibe"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = ["RFC 5091"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# Boneh-Boyen BB1 identity-based encryption of RFC 5091 over a supersingular curve. Arithmetic: the crate above; the
+# scheme steps follow RFC 5091. Spec: RFC 5091. The public key is P_1, P_3 and v followed by the identity. The
+# parameters are fixed at the 128-bit level of the RFC (1536-bit p, 256-bit q, SHA-256). Not constant time.
+
+[params.id]
+type     = "bytes"
+min      = 1
+max      = 1024
+required = false
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = { min = 1153, max = 2176 }
+sk = { min = 1921, max = 2944 }
+ct = { min = 800, max = 66336 }
+out = { min = 0, max = 65536 }
+ctx = 0

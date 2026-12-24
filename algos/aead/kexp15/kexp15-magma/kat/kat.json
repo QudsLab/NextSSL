@@ -1,0 +1,16 @@
+{
+ "algorithm": "kexp15-magma",
+ "source": "gost-engine test_kexp15.c (values of the standard R 1323565.1.017-2018); outputs of a Python version over hashlib/hmac and the cryptography package for fixed inputs",
+ "independence": "published-*: gost-engine test_kexp15.c (values of the standard R 1323565.1.017-2018); reference-*: a Python version over hashlib/hmac and the cryptography package, separate from the code under test",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "key_hex": "08090a0b0c0d0e0f0001020304050607101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f38393a3b3c3d3e3f3031323334353637",
+   "nonce_hex": "67bed654",
+   "aad_hex": "",
+   "pt_hex": "8899aabbccddeeff0011223344556677fedcba98765432100123456789abcdef",
+   "ct_hex": "cfd5a12d5b81b6e1e99c916d07900c6ac12703fb3abded55567bf3742c899c755dafe7b42e3a8bd9"
+  }
+ ]
+}

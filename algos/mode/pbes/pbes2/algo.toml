@@ -1,0 +1,27 @@
+id        = "pbes2"
+kind      = "blockmode"
+category  = "mode"
+family    = "pbes"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = ["RFC 8018"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "pbkdf2", version = "=0.13.0", license = "MIT OR Apache-2.0" }
+# PBES2 of PKCS #5 with PBKDF2-HMAC-SHA-256 and AES-256-CBC-Pad. Spec: https://www.rfc-editor.org/rfc/rfc8018 section 6.2
+# Other PBES2 combinations use the same steps with other algorithm identifiers.
+
+[params.iterations]
+type = "u64"
+min = 1
+max = 100000000
+default = 600000
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 1, max = 1024 }
+nonce = 32
+block = 1

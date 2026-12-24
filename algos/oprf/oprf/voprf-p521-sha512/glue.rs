@@ -1,0 +1,316 @@
+//! VOPRF (RFC 9497, mode 1) with P521-SHA512. The scheme steps follow the RFC; the big-number or group arithmetic is
+//! the crate named in algo.toml. The proof is that of one element; the functions for whole batches are internal and
+//! tested.
+
+use hash2curve::ExpandMsgXmd;
+use nextssl_core::{
+    EntropySource, Error, Len, Oprf, Params, PrivateKey, PublicKey, Result, Sizes, Zeroizing,
+};
+use p521::elliptic_curve::consts::U98;
+use p521::elliptic_curve::ff::PrimeField;
+use p521::elliptic_curve::sec1::{FromSec1Point, ToSec1Point};
+use p521::{AffinePoint, NistP521, ProjectivePoint, Scalar, Sec1Point};
+use sha2::Digest as _;
+use sha2::Sha512 as Digest;
+
+type Element = ProjectivePoint;
+/// Length of an element and of a scalar.
+const ELEMENT: usize = 67;
+const SCALAR: usize = 66;
+/// Random bytes behind a random scalar.
+const WIDE: usize = 82;
+
+fn generator() -> Element {
+    ProjectivePoint::GENERATOR
+}
+
+fn hash_to_group(msg: &[u8], dst: &[u8]) -> Result<Element> {
+    hash2curve::hash_from_bytes::<NistP521, ExpandMsgXmd<Digest>>(&[msg], &[dst])
+        .map_err(|_| Error::Backend("hash_to_curve"))
+}
+
+fn hash_to_scalar(msg: &[u8], dst: &[u8]) -> Result<Scalar> {
+    hash2curve::hash_to_scalar::<NistP521, ExpandMsgXmd<Digest>, U98>(&[msg], &[dst])
+        .map_err(|_| Error::Backend("hash_to_field"))
+}
+
+/// Big-endian bytes modulo the order.
+fn reduce(b: &[u8; WIDE]) -> Scalar {
+    let f = Scalar::from(256u32);
+    b.iter()
+        .fold(Scalar::ZERO, |s, b| s * f + Scalar::from(u32::from(*b)))
+}
+
+fn encode(e: &Element) -> Vec<u8> {
+    e.to_affine().to_sec1_point(true).as_bytes().to_vec()
+}
+
+fn decode(b: &[u8]) -> Result<Element> {
+    Len::fixed(ELEMENT).check("element", b.len())?;
+    let p = Sec1Point::from_bytes(b)
+        .ok()
+        .and_then(|p| Option::<AffinePoint>::from(AffinePoint::from_sec1_point(&p)));
+    p.map(Element::from)
+        .filter(|p| *p != Element::IDENTITY)
+        .ok_or(Error::InvalidInput("not an element of the group"))
+}
+
+fn scalar_bytes(s: &Scalar) -> Zeroizing<Vec<u8>> {
+    Zeroizing::new(s.to_repr().to_vec())
+}
+
+fn scalar(b: &[u8]) -> Result<Scalar> {
+    Len::fixed(SCALAR).check("scalar", b.len())?;
+    let r = std::array::from_fn::<u8, SCALAR, _>(|i| b[i]).into();
+    Option::<Scalar>::from(Scalar::from_repr(r)).ok_or(Error::InvalidInput("not a scalar"))
+}
+
+fn invert(s: &Scalar) -> Result<Scalar> {
+    Option::<Scalar>::from(s.invert()).ok_or(Error::InvalidInput("the scalar is 0"))
+}
+
+/// Prefix of the context string: mode VOPRF.
+const CONTEXT: &[u8] = b"OPRFV1-\x01-P521-SHA512";
+
+fn hash(parts: &[&[u8]]) -> Zeroizing<Vec<u8>> {
+    let mut h = Digest::new();
+    parts.iter().for_each(|p| h.update(p));
+    Zeroizing::new(h.finalize().to_vec())
+}
+
+fn dst(label: &[u8]) -> Vec<u8> {
+    [label, CONTEXT].concat()
+}
+
+/// The value with its length in front.
+fn framed(b: &[u8]) -> Zeroizing<Vec<u8>> {
+    Zeroizing::new([&(b.len() as u16).to_be_bytes(), b].concat())
+}
+
+fn random(rng: &mut dyn EntropySource) -> Result<Zeroizing<Scalar>> {
+    let mut b = Zeroizing::new([0u8; WIDE]);
+    rng.fill(&mut b[..])?;
+    let s = Zeroizing::new(reduce(&b));
+    if *s == Scalar::ZERO {
+        return Err(Error::EntropyFailure("no usable scalar"));
+    }
+    Ok(s)
+}
+
+fn input_element(input: &[u8]) -> Result<Element> {
+    Len::range(1, 65535).check("input", input.len())?;
+    let p = hash_to_group(input, &dst(b"HashToGroup-"))?;
+    if encode(&p) == encode(&(generator() * Scalar::ZERO)) {
+        return Err(Error::InvalidInput("the input maps to the identity"));
+    }
+    Ok(p)
+}
+
+/// The combined elements M = sum d_i C_i and Z = sum d_i D_i.
+fn composites(b: &Element, c: &[Element], d: &[Element]) -> Result<(Element, Element)> {
+    let seed = hash(&[&framed(&encode(b)), &framed(&dst(b"Seed-"))]);
+    let (mut m, mut z) = (generator() * Scalar::ZERO, generator() * Scalar::ZERO);
+    for (i, (c, d)) in c.iter().zip(d).enumerate() {
+        let text = [
+            &framed(&seed)[..],
+            &(i as u16).to_be_bytes(),
+            &framed(&encode(c)),
+            &framed(&encode(d)),
+            b"Composite",
+        ];
+        let k = hash_to_scalar(&text.concat(), &dst(b"HashToScalar-"))?;
+        m += *c * k;
+        z += *d * k;
+    }
+    Ok((m, z))
+}
+
+fn challenge(e: [&Element; 5]) -> Result<Scalar> {
+    let mut text = e.map(|e| framed(&encode(e)).to_vec()).concat();
+    text.extend_from_slice(b"Challenge");
+    hash_to_scalar(&text, &dst(b"HashToScalar-"))
+}
+
+/// Proof that log_G(B) = log_C(D) = k for all pairs, with the random number `r`.
+fn prove(k: &Scalar, b: &Element, c: &[Element], d: &[Element], r: &Scalar) -> Result<Vec<u8>> {
+    let (m, z) = composites(b, c, d)?;
+    let h = challenge([b, &m, &z, &(generator() * r), &(m * r)])?;
+    Ok([&scalar_bytes(&h)[..], &scalar_bytes(&(*r - h * k))].concat())
+}
+
+fn verify(b: &Element, c: &[Element], d: &[Element], proof: &[u8]) -> Result<()> {
+    Len::fixed(2 * SCALAR).check("proof", proof.len())?;
+    let (h, s) = (scalar(&proof[..SCALAR])?, scalar(&proof[SCALAR..])?);
+    let (m, z) = composites(b, c, d)?;
+    if challenge([b, &m, &z, &(generator() * s + *b * h), &(m * s + z * h)])? != h {
+        return Err(Error::AuthenticationFailed);
+    }
+    Ok(())
+}
+
+struct Impl;
+
+impl Oprf for Impl {
+    fn sizes(&self) -> Sizes {
+        Sizes {
+            pk: Some(Len::fixed(ELEMENT)),
+            sk: Some(Len::fixed(SCALAR)),
+            ..Sizes::NONE
+        }
+    }
+
+    fn keygen(&self, rng: &mut dyn EntropySource) -> Result<(PublicKey, PrivateKey)> {
+        let sk = random(rng)?;
+        let pk = PublicKey::from_bytes(&encode(&(generator() * *sk)), Len::fixed(ELEMENT))?;
+        Ok((
+            pk,
+            PrivateKey::from_bytes(&scalar_bytes(&sk), Len::fixed(SCALAR))?,
+        ))
+    }
+
+    fn blind(
+        &self,
+        input: &[u8],
+        rng: &mut dyn EntropySource,
+    ) -> Result<(Zeroizing<Vec<u8>>, Vec<u8>)> {
+        let p = input_element(input)?;
+        let blind = random(rng)?;
+        Ok((scalar_bytes(&blind), encode(&(p * *blind))))
+    }
+
+    fn evaluate(
+        &self,
+        sk: &PrivateKey,
+        blinded: &[u8],
+        info: &[u8],
+        rng: &mut dyn EntropySource,
+    ) -> Result<(Vec<u8>, Vec<u8>)> {
+        if !info.is_empty() {
+            return Err(Error::InvalidInput("info is only used by the POPRF mode"));
+        }
+        let k = Zeroizing::new(scalar(sk.as_bytes())?);
+        let blinded = decode(blinded)?;
+        invert(&k)?;
+        let evaluated = blinded * *k;
+        let proof = prove(
+            &k,
+            &(generator() * *k),
+            &[blinded],
+            &[evaluated],
+            &*random(rng)?,
+        )?;
+        Ok((encode(&evaluated), proof))
+    }
+
+    fn finalize(
+        &self,
+        state: &[u8],
+        input: &[u8],
+        evaluated: &[u8],
+        proof: &[u8],
+        pk: &PublicKey,
+        info: &[u8],
+    ) -> Result<Zeroizing<Vec<u8>>> {
+        if !info.is_empty() {
+            return Err(Error::InvalidInput("info is only used by the POPRF mode"));
+        }
+        Len::range(1, 65535).check("input", input.len())?;
+        let blind = Zeroizing::new(scalar(state)?);
+        let inverse = Zeroizing::new(invert(&blind)?);
+        let evaluated = decode(evaluated)?;
+        verify(
+            &decode(pk.as_bytes())?,
+            &[input_element(input)? * *blind],
+            &[evaluated],
+            proof,
+        )?;
+        let n = Zeroizing::new(encode(&(evaluated * *inverse)));
+        Ok(hash(&[&framed(input), &framed(&n), b"Finalize"]))
+    }
+}
+
+/// Registry constructor. No parameters.
+pub fn new(_params: &Params) -> Result<Box<dyn Oprf>> {
+    Ok(Box::new(Impl))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn unhex(v: &serde_json::Value) -> Vec<u8> {
+        let s = v.as_str().unwrap();
+        (0..s.len() / 2)
+            .map(|i| u8::from_str_radix(&s[2 * i..2 * i + 2], 16).unwrap())
+            .collect()
+    }
+
+    /// Gives out the fixed scalar of a vector.
+    struct Fixed(Vec<u8>);
+
+    impl EntropySource for Fixed {
+        fn fill(&mut self, out: &mut [u8]) -> Result<()> {
+            out.fill(0);
+            let n = self.0.len();
+            let at = out.len() - n;
+            out[at..].copy_from_slice(&self.0);
+            Ok(())
+        }
+    }
+
+    #[test]
+    fn kat_json() {
+        let j: serde_json::Value = serde_json::from_str(include_str!("kat/kat.json")).unwrap();
+        for v in j["vectors"].as_array().unwrap() {
+            let h = |n: &str| unhex(&v[format!("{n}_hex")]);
+            let l = |n: &str| {
+                v[n].as_array()
+                    .unwrap()
+                    .iter()
+                    .map(unhex)
+                    .collect::<Vec<_>>()
+            };
+            let (pk, sk) = Impl.keygen(&mut Fixed(h("sk"))).unwrap();
+            assert_eq!(sk.as_bytes(), h("sk"));
+            assert_eq!(pk.as_bytes(), h("pk"));
+            let (info, inputs, blinded, evaluated) =
+                (h("info"), l("inputs"), l("blinded"), l("evaluated"));
+            for (i, input) in inputs.iter().enumerate() {
+                let (state, b) = Impl
+                    .blind(input, &mut Fixed(l("blinds")[i].clone()))
+                    .unwrap();
+                assert_eq!(b, blinded[i]);
+                let (e, proof) = Impl.evaluate(&sk, &b, &info, &mut Fixed(h("r"))).unwrap();
+                assert_eq!(e, evaluated[i]);
+                if inputs.len() == 1 {
+                    assert_eq!(proof, h("proof"));
+                }
+                let out = Impl
+                    .finalize(&state, input, &e, &proof, &pk, &info)
+                    .unwrap();
+                assert_eq!(out[..], l("outputs")[i]);
+                for bit in 0..2 * SCALAR {
+                    let mut p = proof.clone();
+                    p[bit] ^= 1;
+                    assert!(Impl.finalize(&state, input, &e, &p, &pk, &info).is_err());
+                }
+                assert!(Impl
+                    .finalize(&state, input, &b, &proof, &pk, &info)
+                    .is_err());
+            }
+            // one proof for the whole batch
+            let points = |l: &[Vec<u8>]| l.iter().map(|b| decode(b).unwrap()).collect::<Vec<_>>();
+            let (b, e, k) = (
+                points(&blinded),
+                points(&evaluated),
+                scalar(sk.as_bytes()).unwrap(),
+            );
+            let (c, d) = (&b, &e);
+            let public = generator() * k;
+            let proof = prove(&k, &public, c, d, &scalar(&h("r")).unwrap()).unwrap();
+            assert_eq!(proof, h("proof"));
+            verify(&public, c, d, &proof).unwrap();
+            assert!(verify(&generator(), c, d, &proof).is_err());
+        }
+    }
+}

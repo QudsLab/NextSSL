@@ -1,0 +1,25 @@
+id        = "gq-signature"
+kind      = "sign"
+category  = "sign"
+family    = "guillou-quisquater"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# Guillou-Quisquater signature (1988), 2048-bit modulus, 264-bit prime exponent, SHA-256. Arithmetic: the crate above;
+# the scheme steps follow ab300819/applied-cryptography commit 3fddc4cda2e1, PATE/gq.c (with SHA-256 for SHA-1). Spec:
+# Handbook of Applied Cryptography, algorithms 11.47 and 11.48. Public key n, J, e; private key n, e, a with J a^e = 1;
+# 256 bytes each. J is a random redundant identity. Not constant time.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 768
+sk = 768
+sig = 288
+seed = 0
+ctx = 0

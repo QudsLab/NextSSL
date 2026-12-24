@@ -1,0 +1,21 @@
+id        = "aes-256-hctr2"
+kind      = "blockmode"
+category  = "mode"
+family    = "aes-hctr2"
+aliases   = ["hctr2-aes256"]
+tier      = "research"
+status    = "active"
+standards = ["Crowley, Huckleberry, Biggers: Length-preserving encryption with HCTR2 (IACR ePrint 2021/1441)", "Linux fscrypt HCTR2 filenames encryption"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "hctr2-rs", version = "=0.11.3", license = "MIT OR Apache-2.0" }
+# HCTR2 over AES-256: key 32 bytes, nonce = tweak (0..=4096 bytes), data >= 16 bytes, length preserving. Also
+# depends on RustCrypto aes 0.9.4 and polyval 0.7.3. Not authenticated.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32
+nonce = { min = 0, max = 4096 }
+block = 16

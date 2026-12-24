@@ -1,0 +1,73 @@
+{
+ "algorithm": "s-quark",
+ "source": "digest of the empty message in main.c of the reference code; outputs of the pinned upstream code (https://github.com/veorq/Quark@020f860ca775) for fixed inputs",
+ "independence": "published-*: digest of the empty message in main.c of the reference code; upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "msg_hex": "",
+   "out_hex": "03256214b92e811c321ae86bab4b0e7ae9c22c42882fccde8c22bff6a0a1d6f1"
+  },
+  {
+   "id": "upstream-0",
+   "msg_hex": "",
+   "out_hex": "03256214b92e811c321ae86bab4b0e7ae9c22c42882fccde8c22bff6a0a1d6f1"
+  },
+  {
+   "id": "upstream-1",
+   "msg_hex": "10",
+   "out_hex": "24d017619da7ff62628e555072e0ec280f9dad42ff04c2210615f8e346dbcfcf"
+  },
+  {
+   "id": "upstream-2",
+   "msg_hex": "1b40658aafd4f9",
+   "out_hex": "0128584f8d8d3ea46d914e6e60159d6f9d0de57e3e994075dad79e4769bb8221"
+  },
+  {
+   "id": "upstream-3",
+   "msg_hex": "264f78a1caf31c45",
+   "out_hex": "b43fd84ccc5275be1c0fe8e16427b605fb8d8dde2fbc1cddfdbc242d40807745"
+  },
+  {
+   "id": "upstream-4",
+   "msg_hex": "315e8bb8e5123f6c99c6f3204d7aa7",
+   "out_hex": "3a5a59d3fb8900e32e87ca0c2bc001f3a47b5c76944ae37a9a0b9e3d0adbb545"
+  },
+  {
+   "id": "upstream-5",
+   "msg_hex": "3c6d9ecf00316293c4f5265788b9ea1b",
+   "out_hex": "e51119357e7921747575ab78327f03d3a27c81f5533f7c97e4c915e131dfa33a"
+  },
+  {
+   "id": "upstream-6",
+   "msg_hex": "477cb1e61b5085baef24598ec3f82d6297",
+   "out_hex": "cca912f1ab4748a781999a99204a231ce2332e33a3b0902268cfacd49ddc2ed0"
+  },
+  {
+   "id": "upstream-7",
+   "msg_hex": "528bc4fd366fa8e11a538cc5fe3770a9e21b548dc6ff3871aae31c558ec70039",
+   "out_hex": "ac6c2511ffda6dae768226c755418d8d8733a4fbca121b8d42ceb1eee9d1f275"
+  },
+  {
+   "id": "upstream-8",
+   "msg_hex": "5d9ad714518ecb084582bffc3976b3f02d6aa7e4215e9bd815528fcc094683c0fd",
+   "out_hex": "0cf2ca8ec3cf15cc7b5a5f5c729c94a53f6248c29d89b0ada1a54f80ff56f171"
+  },
+  {
+   "id": "upstream-9",
+   "msg_hex": "68a9ea2b6cadee2f70b1f23374b5f63778b9fa3b7cbdfe3f80c1024384c5064788c90a4b8ccd0e4f90d1125394d5165798d91a5b9cdd1e5fa0e12263a4e52667",
+   "out_hex": "cc014753cf5dd32d11b5827e5ce760bc7b7890e72565df4a5697bf7221faf940"
+  },
+  {
+   "id": "upstream-10",
+   "msg_hex": "73b8fd4287cc11569be0256aaff4397ec3084d92d71c61a6eb3075baff4489ce13589de2276cb1f63b80c50a4f94d91e63a8ed3277bc01468bd0155a9fe4296eb3",
+   "out_hex": "d73448c56d2a22e65922f5dc930db767a3e62e99c727ab1ec7ff2f3c2f470ef8"
+  },
+  {
+   "id": "upstream-11",
+   "msg_hex": "7ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a539ce52e77c009529be42d76bf08519ae32c75be075099e22b74bd064f98e12a73bc054e97e02972bb044d96df2871ba034c95de2770b9024b94dd266fb8014a93dc256eb7004992db246db6ff4891da236cb5fe4790d9226bb4fd468fd8216ab3fc458ed72069b2fb448dd61f68b1fa438cd51e67b0f9428bd41d66aff8418ad31c65aef74089d21b64adf63f88d11a63acf53e87d01962abf43d",
+   "out_hex": "e740645f4439708d6edd495d2846ce8efc823e2923c1e0c4a31291c573b9053f"
+  }
+ ]
+}

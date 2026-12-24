@@ -1,0 +1,21 @@
+id        = "zk-plookup"
+kind      = "zk"
+category  = "zk"
+family    = "lookup"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# plookup proof that committed values are in a table. Arithmetic: the crate above; the scheme steps follow
+# kevaundray/plookup commit d848e1c61d2e, src/multiset/ and src/lookup/. Spec: https://eprint.iacr.org/2020/315.
+# Parameters: the table, or nothing for the squares of 0 to 7. The trapdoor of the setup is dropped; whoever knows it
+# can forge. Statement: KZG commitment to the polynomial with the values on the subgroup and zero in the last place.
+# Witness: the values, one less than the table has. The proof is not zero-knowledge.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

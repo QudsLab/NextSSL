@@ -1,0 +1,86 @@
+{
+ "algorithm": "printcipher-48",
+ "source": "PRINTcipher paper, appendix; outputs of the pinned upstream code (https://github.com/bozhu/PRINTcipher-Python@a9a8985be841) for fixed inputs. big-endian numbers; key = round key || permutation key",
+ "independence": "published-*: PRINTcipher paper, appendix; upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "key_hex": "c28895ba327b69d2cdb6",
+   "pt_hex": "4c847555c35b",
+   "ct_hex": "eb4af95e7d37"
+  },
+  {
+   "id": "upstream-0",
+   "key_hex": "00000000000000000000",
+   "pt_hex": "000000000000",
+   "ct_hex": "291c50fbcc3e"
+  },
+  {
+   "id": "upstream-1",
+   "key_hex": "ffffffffffffffffffff",
+   "pt_hex": "ffffffffffff",
+   "ct_hex": "11e2ade05da1"
+  },
+  {
+   "id": "upstream-2",
+   "key_hex": "00010203040506070809",
+   "pt_hex": "000102030405",
+   "ct_hex": "978a52172009"
+  },
+  {
+   "id": "upstream-3",
+   "key_hex": "0112233445566778899a",
+   "pt_hex": "112233445566",
+   "ct_hex": "427805b150ae"
+  },
+  {
+   "id": "upstream-4",
+   "key_hex": "03101d2a3744515e6b78",
+   "pt_hex": "05223f5c7996",
+   "ct_hex": "ed036a7bc074"
+  },
+  {
+   "id": "upstream-5",
+   "key_hex": "0a192837465564738291",
+   "pt_hex": "1031527394b5",
+   "ct_hex": "115b3a3a9c39"
+  },
+  {
+   "id": "upstream-6",
+   "key_hex": "112233445566778899aa",
+   "pt_hex": "1b40658aafd4",
+   "ct_hex": "230c25df2916"
+  },
+  {
+   "id": "upstream-7",
+   "key_hex": "182b3e5164778a9db0c3",
+   "pt_hex": "264f78a1caf3",
+   "ct_hex": "22d6bf985f41"
+  },
+  {
+   "id": "upstream-8",
+   "key_hex": "1f34495e73889db2c7dc",
+   "pt_hex": "315e8bb8e512",
+   "ct_hex": "3c82962eaf9b"
+  },
+  {
+   "id": "upstream-9",
+   "key_hex": "263d546b8299b0c7def5",
+   "pt_hex": "3c6d9ecf0031",
+   "ct_hex": "bba3845b1de6"
+  },
+  {
+   "id": "upstream-10",
+   "key_hex": "2d465f7891aac3dcf50e",
+   "pt_hex": "477cb1e61b50",
+   "ct_hex": "0964595422bd"
+  },
+  {
+   "id": "upstream-11",
+   "key_hex": "344f6a85a0bbd6f10c27",
+   "pt_hex": "528bc4fd366f",
+   "ct_hex": "034c27d6dbf6"
+  }
+ ]
+}

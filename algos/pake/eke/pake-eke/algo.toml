@@ -1,0 +1,22 @@
+id        = "pake-eke"
+kind      = "pake"
+category  = "pake"
+family    = "eke"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "crypto-bigint", version = "=0.7.11", license = "MIT OR Apache-2.0" }
+# Encrypted Key Exchange with ElGamal over a 2048-bit field and AES-128. Arithmetic: the crate above; the scheme steps
+# follow the paper. Spec: S. M. Bellovin, M. Merritt: Encrypted Key Exchange, IEEE S&P 1992, sections 2.1 and 2.3.
+# Encodings, AES-128-CBC and the hash SHA-256 are choices of this library: the paper leaves them open. The generator is
+# a primitive root, which the paper needs against partition attacks.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 1, max = 1024 }
+ss = 32

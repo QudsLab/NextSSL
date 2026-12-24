@@ -1,0 +1,26 @@
+id        = "cramer-shoup-lite"
+kind      = "pke"
+category  = "pke"
+family    = "cramer-shoup"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# Cramer-Shoup "lite" encryption (CRYPTO 1998, section 5.4) in the 2048-bit MODP group 14: secure against lunch-time
+# attacks only. Arithmetic: the crate above; the scheme steps follow cryptobiu/libscapi commit 1f70a8854850,
+# src/mid_layer/CramerShoupEnc.cpp, without the hash. Spec: R. Cramer, V. Shoup: A Practical Public Key Cryptosystem
+# Provably Secure against Adaptive Chosen Ciphertext Attack. The message is encoded with a 1 byte in front. The
+# ciphertext is malleable. Not constant time.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1024
+sk = 768
+ct = 1024
+out = { min = 0, max = 254 }
+ctx = 0

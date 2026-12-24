@@ -1,0 +1,20 @@
+id        = "ars4x32-7"
+kind      = "prng"
+category  = "prng"
+family    = "ars"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "aes", version = "=0.9.4", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://github.com/DEShawResearch/random123 include/Random123/ars.h; Salmon et al., SC 2011 (spec, MIT OR Apache-2.0); no code taken from it.
+# ARS-4x32-7 counter-based generator (simplified AES, Weyl key schedule, 7 rounds). Spec: https://github.com/DEShawResearch/random123 include/Random123/ars.h; Salmon et al., SC 2011
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+seed = 32
+out = { min = 1, max = 1048576 }

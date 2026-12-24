@@ -1,0 +1,18 @@
+id        = "lici"
+kind      = "blockcipher"
+category  = "block"
+family    = "lici"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/SrinjaySarkar/Lici-Cipher", commit = "d0004528ff4746b97174ec4cb514e5556eb3ebaa", license = "NOASSERTION", files = ["lici_for_LPC2148.c", "LiCi_Encryption_Decryption.c"] }
+# LiCi (2017), 64-bit block, 128-bit key, 31 rounds. Spec: https://doi.org/10.1109/ICEI.2017.57
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+block = 8

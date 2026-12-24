@@ -1,0 +1,99 @@
+{
+ "algorithm": "e0",
+ "source": "sample data 4 of the Bluetooth core specification (sampledata4.txt, state_machine_test.py); outputs of the pinned upstream code (https://github.com/edderick/E0_Python@68baff1e8629) for fixed inputs. key: Kc'; nonce: device address (6 bytes) and clock (26 bits, then 6 zero bits), in the byte order of the upstream test; first key stream bit = most significant bit",
+ "independence": "published-*: sample data 4 of the Bluetooth core specification (sampledata4.txt, state_machine_test.py); upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "key_hex": "2187f04aba9031d0780d4c53e0153a63",
+   "nonce_hex": "2c7f94560f1b5f1a0080",
+   "data_hex": "000000000000000000000000",
+   "out_hex": "2999f607fde02ea4cc9c1b85"
+  },
+  {
+   "id": "upstream-0",
+   "key_hex": "03101d2a3744515e6b7885929facb9c6",
+   "nonce_hex": "00050a0f14191e232800",
+   "data_hex": "",
+   "out_hex": ""
+  },
+  {
+   "id": "upstream-1",
+   "key_hex": "0a192837465564738291a0afbecddceb",
+   "nonce_hex": "030a11181f262d343b40",
+   "data_hex": "10",
+   "out_hex": "57"
+  },
+  {
+   "id": "upstream-2",
+   "key_hex": "112233445566778899aabbccddeeff10",
+   "nonce_hex": "060f18212a333c454e40",
+   "data_hex": "1b40658aafd4f9",
+   "out_hex": "78f2c6110c6781"
+  },
+  {
+   "id": "upstream-3",
+   "key_hex": "182b3e5164778a9db0c3d6e9fc0f2235",
+   "nonce_hex": "09141f2a35404b566140",
+   "data_hex": "264f78a1caf31c456e97c0e9123b648d",
+   "out_hex": "185915631c7a596f94f5aacac4a5d890"
+  },
+  {
+   "id": "upstream-4",
+   "key_hex": "1f34495e73889db2c7dcf1061b30455a",
+   "nonce_hex": "0c192633404d5a677480",
+   "data_hex": "315e8bb8e5123f6c99c6f3204d7aa7d4012e5b88b5e20f3c6996c3f01d4a77a4d1",
+   "out_hex": "8595ed7312012b28b147bb1a51f5499407f85085fc2311a872a8da223c95ff58f2"
+  },
+  {
+   "id": "upstream-5",
+   "key_hex": "263d546b8299b0c7def50c233a51687f",
+   "nonce_hex": "0f1e2d3c4b5a69788780",
+   "data_hex": "3c6d9ecf00316293c4f5265788b9ea1b4c7daedf104172a3d405366798c9fa2b5c8dbeef205182b3e41546",
+   "out_hex": "02381ad6a22572c2094212101e7982a36e4cadeb71f2ff555971c0a07f6aa439e774067f8367c84bd70b08"
+  },
+  {
+   "id": "upstream-6",
+   "key_hex": "2d465f7891aac3dcf50e274059728ba4",
+   "nonce_hex": "12233445566778899a80",
+   "data_hex": "477cb1e61b5085baef24598ec3f82d6297cc01366ba0d50a3f74a9de13487db2e71c5186bbf0255a8fc4f92e6398cd02376ca1d60b4075aadf14497eb3e81d5287bcf1265b90c5fa2f6499ce03386da2d70c4176abe0154a7fb4e91e5388bdf2275c91c6fb30659acf04396ea3d80d4277ace1164b80b5ea1f5489bef3285d92c7fc31669bd0053a6fa4d90e4378ade2174c81b6eb20558abff4295e93c8fd32679cd1063b70a5da0f4479aee3184d82b7ec21568bc0f52a5f94c9fe33689dd2073c71a6db10457a",
+   "out_hex": "21035feaef9b8c68200bd0b93b6248c0b7808858b5b023b60c603a968603eefe07ff3c767246ec38027faf08c28a4f77a6a900cd1579e7d2de039d9a8dfe857fbbbdc8fa45739888fce8a64e6422bb0688d6a2343ecb6614a8b3b196507e8a51bd1c24e9fd9c268be7da46eb3ad76e7fd34234ee10eebcee6fb9f69439e332d942840ed5ad1e071446a5a75996f9b0f4623f5e49cfff75e62743b7c909c92c521b53edccab139bf25495008afe4270237a4108c685463e3d7e279424c07c04399972b88d01d36f11"
+  },
+  {
+   "id": "upstream-7",
+   "key_hex": "344f6a85a0bbd6f10c27425d7893aec9",
+   "nonce_hex": "15283b4e6174879aadc0",
+   "data_hex": "",
+   "out_hex": ""
+  },
+  {
+   "id": "upstream-8",
+   "key_hex": "3b587592afcce90623405d7a97b4d1ee",
+   "nonce_hex": "182d42576c8196abc0c0",
+   "data_hex": "5d",
+   "out_hex": "2d"
+  },
+  {
+   "id": "upstream-9",
+   "key_hex": "4261809fbeddfc1b3a597897b6d5f413",
+   "nonce_hex": "1b324960778ea5bcd3c0",
+   "data_hex": "68a9ea2b6cadee",
+   "out_hex": "cb3bb20c51ac35"
+  },
+  {
+   "id": "upstream-10",
+   "key_hex": "496a8baccdee0f30517293b4d5f61738",
+   "nonce_hex": "1e375069829bb4cde6c0",
+   "data_hex": "73b8fd4287cc11569be0256aaff4397e",
+   "out_hex": "ea94e222cae23a9f036e99ed317cffcc"
+  },
+  {
+   "id": "upstream-11",
+   "key_hex": "507396b9dcff2245688baed1f4173a5d",
+   "nonce_hex": "213c57728da8c3def900",
+   "data_hex": "7ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559e",
+   "out_hex": "c15120ac2314341cead3b040a6b707b4d633e011b7f68a74a6eb175909cbd96653"
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "algorithm": "mibs-64",
+ "source": "psve/cryptagraph@87fd6ef887e0 unit tests (an independent implementation); outputs of the pinned upstream code (https://github.com/kmarquet/bloc@6e0e50dc58cd) for fixed inputs. key and blocks are big-endian numbers (the upstream arrays are little-endian); the upstream returns the two halves before the final Feistel swap, shim.c swaps them back (checked against an independent implementation)",
+ "independence": "published-*: psve/cryptagraph@87fd6ef887e0 unit tests (an independent implementation); upstream-*: printed by the code under test, not independent",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "published-0",
+   "key_hex": "0000000000000000",
+   "pt_hex": "0000000000000000",
+   "ct_hex": "6d1d3722e19613d2"
+  },
+  {
+   "id": "published-1",
+   "key_hex": "ffffffffffffffff",
+   "pt_hex": "ffffffffffffffff",
+   "ct_hex": "595263b93ffe6e18"
+  },
+  {
+   "id": "upstream-0",
+   "key_hex": "0000000000000000",
+   "pt_hex": "0000000000000000",
+   "ct_hex": "6d1d3722e19613d2"
+  },
+  {
+   "id": "upstream-1",
+   "key_hex": "ffffffffffffffff",
+   "pt_hex": "ffffffffffffffff",
+   "ct_hex": "595263b93ffe6e18"
+  },
+  {
+   "id": "upstream-2",
+   "key_hex": "0001020304050607",
+   "pt_hex": "0001020304050607",
+   "ct_hex": "47317315828f6e2d"
+  },
+  {
+   "id": "upstream-3",
+   "key_hex": "0112233445566778",
+   "pt_hex": "1122334455667788",
+   "ct_hex": "923482515ee213da"
+  },
+  {
+   "id": "upstream-4",
+   "key_hex": "03101d2a3744515e",
+   "pt_hex": "05223f5c7996b3d0",
+   "ct_hex": "dc6dd4ab0a68c714"
+  },
+  {
+   "id": "upstream-5",
+   "key_hex": "0a19283746556473",
+   "pt_hex": "1031527394b5d6f7",
+   "ct_hex": "60aa5cfba61ba9f5"
+  },
+  {
+   "id": "upstream-6",
+   "key_hex": "1122334455667788",
+   "pt_hex": "1b40658aafd4f91e",
+   "ct_hex": "b96c30c1dee027a7"
+  },
+  {
+   "id": "upstream-7",
+   "key_hex": "182b3e5164778a9d",
+   "pt_hex": "264f78a1caf31c45",
+   "ct_hex": "1094c7449bcd8b58"
+  },
+  {
+   "id": "upstream-8",
+   "key_hex": "1f34495e73889db2",
+   "pt_hex": "315e8bb8e5123f6c",
+   "ct_hex": "b401989d8dab86da"
+  },
+  {
+   "id": "upstream-9",
+   "key_hex": "263d546b8299b0c7",
+   "pt_hex": "3c6d9ecf00316293",
+   "ct_hex": "045a51d7e9e7a1a1"
+  },
+  {
+   "id": "upstream-10",
+   "key_hex": "2d465f7891aac3dc",
+   "pt_hex": "477cb1e61b5085ba",
+   "ct_hex": "a508f6896cfc5483"
+  },
+  {
+   "id": "upstream-11",
+   "key_hex": "344f6a85a0bbd6f1",
+   "pt_hex": "528bc4fd366fa8e1",
+   "ct_hex": "25c216ea43d8915e"
+  }
+ ]
+}

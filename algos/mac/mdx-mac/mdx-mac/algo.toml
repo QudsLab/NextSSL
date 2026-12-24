@@ -1,0 +1,19 @@
+id        = "mdx-mac"
+kind      = "mac"
+category  = "mac"
+family    = "mdx-mac"
+aliases   = []
+tier      = "legacy"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/ab300819/applied-cryptography", commit = "3fddc4cda2e1874e978608259034d36c60a4dbba", license = "NOASSERTION", files = ["md5mac.cpp", "md5mac.h"] }
+# MDx-MAC with MD5 (MD5-MAC, Preneel and van Oorschot; ISO/IEC 9797-2 MAC algorithm 1 construction). Spec: Preneel, van Oorschot: MDx-MAC and building fast MACs from hash functions, CRYPTO 1995
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+tag = 16

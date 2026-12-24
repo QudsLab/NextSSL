@@ -1,0 +1,19 @@
+id        = "gmr-1"
+kind      = "streamcipher"
+category  = "stream"
+family    = "gmr"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/osmocom/osmo-gmr", commit = "2b983638688d0e3db0167672fcab0dd23062563b", license = "AGPL-3.0-or-later", files = ["a5.c", "osmocom/gmr1/l1/a5.h", "LICENSE"] }
+# GMR-1 A5-GMR-1, 64-bit key, 19-bit frame number, downlink key stream. Spec: https://doi.org/10.1109/SP.2012.18
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 8
+nonce = 3

@@ -1,0 +1,23 @@
+id        = "newhope-simple"
+kind      = "kem"
+category  = "kex"
+family    = "newhope"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/newhopecrypto/newhope", commit = "276551a21be7c3c38f80d619ddea2feb2e1572e6", license = "CC0-1.0", files = ["cpakem.c", "cpakem.h", "cpapke.c", "cpapke.h", "poly.c", "poly.h", "ntt.c", "ntt.h", "precomp.c", "reduce.c", "reduce.h", "fips202.c", "fips202.h", "params.h", "verify.c", "verify.h", "LICENSE"] }
+# NewHope-CPA-KEM, n = 1024 (NewHope-Simple: key exchange by encryption instead of reconciliation). Passive security: one key pair per exchange. Spec: https://eprint.iacr.org/2016/1157
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk    = 1824
+sk    = 1792
+ct    = 2176
+ss    = 32
+seed  = 0
+coins = 0

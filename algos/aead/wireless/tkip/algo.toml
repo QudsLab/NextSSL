@@ -1,0 +1,20 @@
+id        = "tkip"
+kind      = "aead"
+category  = "aead"
+family    = "wireless"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://git.w1.fi/hostap.git", commit = "d945ddd368085f255e68328f2d3b020ceea359af", license = "BSD-3-Clause", files = ["tkip.c", "wep.c", "crc32.c", "LICENSE"] }
+# TKIP of IEEE 802.11 (WPA): key mixing, Michael MIC, CRC-32 and RC4. Spec: https://doi.org/10.1109/IEEESTD.2012.6178212
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 24
+nonce = 25
+tag = 12

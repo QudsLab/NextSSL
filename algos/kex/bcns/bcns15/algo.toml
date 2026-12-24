@@ -1,0 +1,24 @@
+id        = "bcns15"
+kind      = "kem"
+category  = "kex"
+family    = "bcns"
+aliases   = ["kex-ake-lattice-peikert14"]
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/dstebila/rlwekex", commit = "189bdbaa27b15f29c001704ab5f06ff0ecd20451", license = "Unlicense", files = ["fft.c", "fft.h", "rlwe.c", "rlwe.h", "rlwe_a.h", "rlwe_kex.c", "rlwe_kex.h", "rlwe_rand.h", "rlwe_table.h", "LICENSE"] }
+# BCNS15 ring-LWE key exchange (Bos, Costello, Naehrig, Stebila), n = 1024, q = 2^32 - 1. Passive security: one key pair per exchange. Spec: https://eprint.iacr.org/2014/599
+
+# Peikert 2014 (https://eprint.iacr.org/2014/070) is the ring-LWE key transport with reconciliation; this is its published instantiation.
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk    = 4096
+sk    = 4096
+ct    = 4224
+ss    = 128
+seed  = 0
+coins = 0

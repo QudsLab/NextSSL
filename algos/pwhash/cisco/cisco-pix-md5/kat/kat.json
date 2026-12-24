@@ -1,0 +1,1009 @@
+{
+ "algorithm": "cisco-pix-md5",
+ "source": "published vectors: known_correct_hashes of the passlib 1.7.4 test suite; reference: passlib 1.7.4 with random input",
+ "independence": "published-*: from the named source; reference-*: independent implementation",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "op": "pw_verify",
+   "password_hex": "636973636f",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": ":2KFQnbNIdI.2KYOU"
+  },
+  {
+   "id": "published-1",
+   "op": "pw_verify",
+   "password_hex": "687363",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": ":YtT8/k6Np8F1yz2c"
+  },
+  {
+   "id": "published-2",
+   "op": "pw_verify",
+   "password_hex": "",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": ":8Ry2YjIyt7RRXU24"
+  },
+  {
+   "id": "published-3",
+   "op": "pw_verify",
+   "password_hex": "636973636f",
+   "salt_hex": "6a6f686e",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "john:hN7LzeyYjw12FSIU"
+  },
+  {
+   "id": "published-4",
+   "op": "pw_verify",
+   "password_hex": "636973636f",
+   "salt_hex": "6a61636b",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "jack:7DrfeZ7cyOj/PslD"
+  },
+  {
+   "id": "published-5",
+   "op": "pw_verify",
+   "password_hex": "726970706572",
+   "salt_hex": "616c6578",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "alex:h3mJrcH0901pqX/m"
+  },
+  {
+   "id": "published-6",
+   "op": "pw_verify",
+   "password_hex": "636973636f",
+   "salt_hex": "636973636f",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "cisco:3USUcOPFUiMCO4Jk"
+  },
+  {
+   "id": "published-7",
+   "op": "pw_verify",
+   "password_hex": "636973636f",
+   "salt_hex": "636973636f31",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "cisco1:3USUcOPFUiMCO4Jk"
+  },
+  {
+   "id": "published-8",
+   "op": "pw_verify",
+   "password_hex": "43736346772d49544321",
+   "salt_hex": "61646d636f6d",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "admcom:lZt7HSIXw3.QP7.R"
+  },
+  {
+   "id": "published-9",
+   "op": "pw_verify",
+   "password_hex": "63616e676574696e",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": ":TynyB./ftknE77QP"
+  },
+  {
+   "id": "published-10",
+   "op": "pw_verify",
+   "password_hex": "63616e676574696e",
+   "salt_hex": "7272616d736579",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "rramsey:jgBZqYtsWfGcUKDi"
+  },
+  {
+   "id": "published-11",
+   "op": "pw_verify",
+   "password_hex": "70686f6e65686f6d65",
+   "salt_hex": "72686172726973",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "rharris:zyIIMSYjiPm0L7a6"
+  },
+  {
+   "id": "published-12",
+   "op": "pw_verify",
+   "password_hex": "7465737431",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": ":TRPEas6f/aa6JSPL"
+  },
+  {
+   "id": "published-13",
+   "op": "pw_verify",
+   "password_hex": "7465737432",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": ":OMT6mXmAvGyzrCtp"
+  },
+  {
+   "id": "published-14",
+   "op": "pw_verify",
+   "password_hex": "7465737433",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": ":gTC7RIy1XJzagmLm"
+  },
+  {
+   "id": "published-15",
+   "op": "pw_verify",
+   "password_hex": "7465737434",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": ":oWC1WRwqlBlbpf/O"
+  },
+  {
+   "id": "published-16",
+   "op": "pw_verify",
+   "password_hex": "70617373776f7264",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": ":NuLKvvWGg.x9HEKO"
+  },
+  {
+   "id": "published-17",
+   "op": "pw_verify",
+   "password_hex": "30313233343536373839616263646566",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": ":.7nfVBEIEu4KbF/1"
+  },
+  {
+   "id": "published-18",
+   "op": "pw_verify",
+   "password_hex": "31323334353637383930313233343536",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": ":feCkwUGktTCAgIbD"
+  },
+  {
+   "id": "published-19",
+   "op": "pw_verify",
+   "password_hex": "776174616730307331616d",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": ":jMorNbK0514fadBh"
+  },
+  {
+   "id": "published-20",
+   "op": "pw_verify",
+   "password_hex": "636973636f31",
+   "salt_hex": "636973636f31",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "cisco1:jmINXNH6p1BxUppp"
+  },
+  {
+   "id": "published-21",
+   "op": "pw_verify",
+   "password_hex": "31323334",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": ":RLPMUQ26KL4blgFN"
+  },
+  {
+   "id": "published-22",
+   "op": "pw_verify",
+   "password_hex": "3031323334353637",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": ":0T52THgnYdV1tlOF"
+  },
+  {
+   "id": "published-23",
+   "op": "pw_verify",
+   "password_hex": "3031323334353637",
+   "salt_hex": "33",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "3:.z0dT9Alkdc7EIGS"
+  },
+  {
+   "id": "published-24",
+   "op": "pw_verify",
+   "password_hex": "3031323334353637",
+   "salt_hex": "3336",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "36:CC3Lam53t/mHhoE7"
+  },
+  {
+   "id": "published-25",
+   "op": "pw_verify",
+   "password_hex": "3031323334353637",
+   "salt_hex": "333635",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "365:8xPrWpNnBdD2DzdZ"
+  },
+  {
+   "id": "published-26",
+   "op": "pw_verify",
+   "password_hex": "3031323334353637",
+   "salt_hex": "33333333",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "3333:.z0dT9Alkdc7EIGS"
+  },
+  {
+   "id": "published-27",
+   "op": "pw_verify",
+   "password_hex": "3031323334353637",
+   "salt_hex": "33363336",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "3636:CC3Lam53t/mHhoE7"
+  },
+  {
+   "id": "published-28",
+   "op": "pw_verify",
+   "password_hex": "3031323334353637",
+   "salt_hex": "33363533",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "3653:8xPrWpNnBdD2DzdZ"
+  },
+  {
+   "id": "published-29",
+   "op": "pw_verify",
+   "password_hex": "3031323334353637",
+   "salt_hex": "61646d",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "adm:dfWs2qiao6KD/P2L"
+  },
+  {
+   "id": "published-30",
+   "op": "pw_verify",
+   "password_hex": "3031323334353637",
+   "salt_hex": "61646d61",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "adma:dfWs2qiao6KD/P2L"
+  },
+  {
+   "id": "published-31",
+   "op": "pw_verify",
+   "password_hex": "3031323334353637",
+   "salt_hex": "61646d6164",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "admad:dfWs2qiao6KD/P2L"
+  },
+  {
+   "id": "published-32",
+   "op": "pw_verify",
+   "password_hex": "3031323334353637",
+   "salt_hex": "75736572",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "user:PNZ4ycbbZ0jp1.j1"
+  },
+  {
+   "id": "published-33",
+   "op": "pw_verify",
+   "password_hex": "3031323334353637",
+   "salt_hex": "7573657231323334",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "user1234:PNZ4ycbbZ0jp1.j1"
+  },
+  {
+   "id": "published-34",
+   "op": "pw_verify",
+   "password_hex": "303132333435363738396162",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": ":S31BxZOGlAigndcJ"
+  },
+  {
+   "id": "published-35",
+   "op": "pw_verify",
+   "password_hex": "303132333435363738396162",
+   "salt_hex": "3336",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "36:wFqSX91X5.YaRKsi"
+  },
+  {
+   "id": "published-36",
+   "op": "pw_verify",
+   "password_hex": "303132333435363738396162",
+   "salt_hex": "333635",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "365:qjgo3kNgTVxExbno"
+  },
+  {
+   "id": "published-37",
+   "op": "pw_verify",
+   "password_hex": "303132333435363738396162",
+   "salt_hex": "33333333",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "3333:mcXPL/vIZcIxLUQs"
+  },
+  {
+   "id": "published-38",
+   "op": "pw_verify",
+   "password_hex": "303132333435363738396162",
+   "salt_hex": "33363336",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "3636:wFqSX91X5.YaRKsi"
+  },
+  {
+   "id": "published-39",
+   "op": "pw_verify",
+   "password_hex": "303132333435363738396162",
+   "salt_hex": "33363533",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "3653:qjgo3kNgTVxExbno"
+  },
+  {
+   "id": "published-40",
+   "op": "pw_verify",
+   "password_hex": "303132333435363738396162",
+   "salt_hex": "75736572",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "user:f.T4BKdzdNkjxQl7"
+  },
+  {
+   "id": "published-41",
+   "op": "pw_verify",
+   "password_hex": "303132333435363738396162",
+   "salt_hex": "7573657231323334",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "user1234:f.T4BKdzdNkjxQl7"
+  },
+  {
+   "id": "published-42",
+   "op": "pw_verify",
+   "password_hex": "30313233343536373839616263",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": ":eacOpB7vE7ZDukSF"
+  },
+  {
+   "id": "published-43",
+   "op": "pw_verify",
+   "password_hex": "30313233343536373839616263",
+   "salt_hex": "33",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "3:ylJTd/qei66WZe3w"
+  },
+  {
+   "id": "published-44",
+   "op": "pw_verify",
+   "password_hex": "30313233343536373839616263",
+   "salt_hex": "3336",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "36:hDx8QRlUhwd6bU8N"
+  },
+  {
+   "id": "published-45",
+   "op": "pw_verify",
+   "password_hex": "30313233343536373839616263",
+   "salt_hex": "333635",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "365:vYOOtnkh1HXcMrM7"
+  },
+  {
+   "id": "published-46",
+   "op": "pw_verify",
+   "password_hex": "30313233343536373839616263",
+   "salt_hex": "33333333",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "3333:ylJTd/qei66WZe3w"
+  },
+  {
+   "id": "published-47",
+   "op": "pw_verify",
+   "password_hex": "30313233343536373839616263",
+   "salt_hex": "33363336",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "3636:hDx8QRlUhwd6bU8N"
+  },
+  {
+   "id": "published-48",
+   "op": "pw_verify",
+   "password_hex": "30313233343536373839616263",
+   "salt_hex": "33363533",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "3653:vYOOtnkh1HXcMrM7"
+  },
+  {
+   "id": "published-49",
+   "op": "pw_verify",
+   "password_hex": "30313233343536373839616263",
+   "salt_hex": "75736572",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "user:f4/.SALxqDo59mfV"
+  },
+  {
+   "id": "published-50",
+   "op": "pw_verify",
+   "password_hex": "30313233343536373839616263",
+   "salt_hex": "7573657231323334",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "user1234:f4/.SALxqDo59mfV"
+  },
+  {
+   "id": "published-51",
+   "op": "pw_verify",
+   "password_hex": "3031323334353637383961626364",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": ":6r8888iMxEoPdLp4"
+  },
+  {
+   "id": "published-52",
+   "op": "pw_verify",
+   "password_hex": "3031323334353637383961626364",
+   "salt_hex": "33",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "3:f5lvmqWYj9gJqkIH"
+  },
+  {
+   "id": "published-53",
+   "op": "pw_verify",
+   "password_hex": "3031323334353637383961626364",
+   "salt_hex": "3336",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "36:OJJ1Khg5HeAYBH1c"
+  },
+  {
+   "id": "published-54",
+   "op": "pw_verify",
+   "password_hex": "3031323334353637383961626364",
+   "salt_hex": "333635",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "365:OJJ1Khg5HeAYBH1c"
+  },
+  {
+   "id": "published-55",
+   "op": "pw_verify",
+   "password_hex": "3031323334353637383961626364",
+   "salt_hex": "33333333",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "3333:f5lvmqWYj9gJqkIH"
+  },
+  {
+   "id": "published-56",
+   "op": "pw_verify",
+   "password_hex": "3031323334353637383961626364",
+   "salt_hex": "33363336",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "3636:OJJ1Khg5HeAYBH1c"
+  },
+  {
+   "id": "published-57",
+   "op": "pw_verify",
+   "password_hex": "3031323334353637383961626364",
+   "salt_hex": "33363533",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "3653:OJJ1Khg5HeAYBH1c"
+  },
+  {
+   "id": "published-58",
+   "op": "pw_verify",
+   "password_hex": "3031323334353637383961626364",
+   "salt_hex": "61646d",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "adm:DbPLCFIkHc2SiyDk"
+  },
+  {
+   "id": "published-59",
+   "op": "pw_verify",
+   "password_hex": "3031323334353637383961626364",
+   "salt_hex": "61646d61",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "adma:DbPLCFIkHc2SiyDk"
+  },
+  {
+   "id": "published-60",
+   "op": "pw_verify",
+   "password_hex": "3031323334353637383961626364",
+   "salt_hex": "75736572",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "user:WfO2UiTapPkF/FSn"
+  },
+  {
+   "id": "published-61",
+   "op": "pw_verify",
+   "password_hex": "3031323334353637383961626364",
+   "salt_hex": "7573657231323334",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "user1234:WfO2UiTapPkF/FSn"
+  },
+  {
+   "id": "published-62",
+   "op": "pw_verify",
+   "password_hex": "303132333435363738396162636465",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": ":al1e0XFIugTYLai3"
+  },
+  {
+   "id": "published-63",
+   "op": "pw_verify",
+   "password_hex": "303132333435363738396162636465",
+   "salt_hex": "33",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "3:lYbwBu.f82OIApQB"
+  },
+  {
+   "id": "published-64",
+   "op": "pw_verify",
+   "password_hex": "303132333435363738396162636465",
+   "salt_hex": "3336",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "36:lYbwBu.f82OIApQB"
+  },
+  {
+   "id": "published-65",
+   "op": "pw_verify",
+   "password_hex": "303132333435363738396162636465",
+   "salt_hex": "333635",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "365:lYbwBu.f82OIApQB"
+  },
+  {
+   "id": "published-66",
+   "op": "pw_verify",
+   "password_hex": "303132333435363738396162636465",
+   "salt_hex": "33333333",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "3333:lYbwBu.f82OIApQB"
+  },
+  {
+   "id": "published-67",
+   "op": "pw_verify",
+   "password_hex": "303132333435363738396162636465",
+   "salt_hex": "33363336",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "3636:lYbwBu.f82OIApQB"
+  },
+  {
+   "id": "published-68",
+   "op": "pw_verify",
+   "password_hex": "303132333435363738396162636465",
+   "salt_hex": "33363533",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "3653:lYbwBu.f82OIApQB"
+  },
+  {
+   "id": "published-69",
+   "op": "pw_verify",
+   "password_hex": "303132333435363738396162636465",
+   "salt_hex": "61646d",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "adm:KgKx1UQvdR/09i9u"
+  },
+  {
+   "id": "published-70",
+   "op": "pw_verify",
+   "password_hex": "303132333435363738396162636465",
+   "salt_hex": "61646d61",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "adma:KgKx1UQvdR/09i9u"
+  },
+  {
+   "id": "published-71",
+   "op": "pw_verify",
+   "password_hex": "303132333435363738396162636465",
+   "salt_hex": "75736572",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "user:qLopkenJ4WBqxaZN"
+  },
+  {
+   "id": "published-72",
+   "op": "pw_verify",
+   "password_hex": "303132333435363738396162636465",
+   "salt_hex": "7573657231323334",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "user1234:qLopkenJ4WBqxaZN"
+  },
+  {
+   "id": "published-73",
+   "op": "pw_verify",
+   "password_hex": "30313233343536373839616263646566",
+   "salt_hex": "3336",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "36:.7nfVBEIEu4KbF/1"
+  },
+  {
+   "id": "published-74",
+   "op": "pw_verify",
+   "password_hex": "30313233343536373839616263646566",
+   "salt_hex": "333635",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "365:.7nfVBEIEu4KbF/1"
+  },
+  {
+   "id": "published-75",
+   "op": "pw_verify",
+   "password_hex": "30313233343536373839616263646566",
+   "salt_hex": "33333333",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "3333:.7nfVBEIEu4KbF/1"
+  },
+  {
+   "id": "published-76",
+   "op": "pw_verify",
+   "password_hex": "30313233343536373839616263646566",
+   "salt_hex": "33363336",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "3636:.7nfVBEIEu4KbF/1"
+  },
+  {
+   "id": "published-77",
+   "op": "pw_verify",
+   "password_hex": "30313233343536373839616263646566",
+   "salt_hex": "33363533",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "3653:.7nfVBEIEu4KbF/1"
+  },
+  {
+   "id": "published-78",
+   "op": "pw_verify",
+   "password_hex": "30313233343536373839616263646566",
+   "salt_hex": "75736572",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "user:.7nfVBEIEu4KbF/1"
+  },
+  {
+   "id": "published-79",
+   "op": "pw_verify",
+   "password_hex": "30313233343536373839616263646566",
+   "salt_hex": "7573657231323334",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "user1234:.7nfVBEIEu4KbF/1"
+  },
+  {
+   "id": "reference-0",
+   "op": "pw_verify",
+   "password_hex": "4b",
+   "salt_hex": "547869663d4373",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "Txif=Cs:r8jvQblQH7jNTh9Q"
+  },
+  {
+   "id": "reference-1",
+   "op": "pw_verify",
+   "password_hex": "",
+   "salt_hex": "2e2d2a5559586d6364",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": ".-*UYXmcd:a6k4BCvvKbN5tCuQ"
+  },
+  {
+   "id": "reference-2",
+   "op": "pw_verify",
+   "password_hex": "6f",
+   "salt_hex": "21",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "!:zCE17QJ0s0e2RrlI"
+  },
+  {
+   "id": "reference-3",
+   "op": "pw_verify",
+   "password_hex": "55",
+   "salt_hex": "7059337466736930",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "pY3tfsi0:2lxONBot58wMxvpQ"
+  },
+  {
+   "id": "reference-4",
+   "op": "pw_verify",
+   "password_hex": "344f",
+   "salt_hex": "37625a48",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "7bZH:XH5LZl7lOO/Kyn98"
+  },
+  {
+   "id": "reference-5",
+   "op": "pw_verify",
+   "password_hex": "70723a543f3d33244a3646257671",
+   "salt_hex": "3e",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": ">:i6v0o2uFNbr2gfRs"
+  },
+  {
+   "id": "reference-6",
+   "op": "pw_verify",
+   "password_hex": "623f55544b623b7247786b4e3c",
+   "salt_hex": "3631336e3c3e",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "613n<>:pzlABqhTiSv0Xu0N"
+  },
+  {
+   "id": "reference-7",
+   "op": "pw_verify",
+   "password_hex": "39324d4572574a6f4f64",
+   "salt_hex": "3b53656a714a7636",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": ";SejqJv6:F.63DjqkC/dJQBgq"
+  },
+  {
+   "id": "reference-8",
+   "op": "pw_verify",
+   "password_hex": "44786f306975434d74546c21366d21",
+   "salt_hex": "476b254a4e6e556c",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "Gk%JNnUl:l6FB.2OSPPm.pcMO"
+  },
+  {
+   "id": "reference-9",
+   "op": "pw_verify",
+   "password_hex": "",
+   "salt_hex": "3f4a6c493b2e68",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "?JlI;.h:I4RTKe4lu4z83nIj"
+  },
+  {
+   "id": "reference-10",
+   "op": "pw_verify",
+   "password_hex": "",
+   "salt_hex": "366b6c38",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "6kl8:aDiLfuxWMNVYAQhW"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+id        = "ecdh-fp256bn"
+kind      = "kex"
+category  = "kex"
+family    = "ecdh"
+aliases   = ["curve-fp256bn"]
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-ec", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# ECDH over Fp256BN. Parameters (numbers only): https://github.com/J08nY/std-curves (MIT), std-curves Fp256BN; checked for this import: field and
+# group order are prime, the base point is on the curve and has that order, the cofactor fits the Hasse interval.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk   = 65
+sk   = 32
+ss   = 32
+seed = 48

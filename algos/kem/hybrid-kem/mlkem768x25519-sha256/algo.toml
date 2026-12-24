@@ -1,0 +1,25 @@
+id        = "mlkem768x25519-sha256"
+kind      = "kem"
+category  = "kem"
+family    = "hybrid-kem"
+aliases   = ["kem-mlkem768x25519-openssh"]
+tier      = "research"
+status    = "active"
+standards = ["draft-ietf-sshm-mlkem-hybrid-kex (mlkem768x25519-sha256)", "OpenSSH 9.9 kexmlkem768x25519.c"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "libcrux-ml-kem", version = "=0.0.13", license = "Apache-2.0" }
+# Combiner of the existing ml-kem-768-native and x25519-s2n adapters with K = SHA-256(K_PQ || K_CL) (RustCrypto sha2
+# 0.11.1), as OpenSSH computes it. Tier research until the draft is an RFC.
+# Evidence: differential against OpenSSL 4.0.3 (Python cryptography 50): keygen from seed and decapsulation (kat/kat.json).
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 1216
+sk = 2432
+ct = 1120
+ss = 32
+seed = 96
+coins = 64

@@ -1,0 +1,15 @@
+{
+ "algorithm": "thr-agg-schnorr-cisa",
+ "source": "separate Python arithmetic (reference-*)",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "pk_hex": "1b84c5567b126440995d3ed5aaba0565d71e1834604819ff9c17f5e9d5dd078f",
+   "sk_hex": "0101010101010101010101010101010101010101010101010101010101010101",
+   "msg_hex": "0202020202020202020202020202020202020202020202020202020202020202",
+   "sig_hex": "b070aafcea439a4f6f1bbfc2eb66d29d24b0cab74d6b745c3cfb009cc8fe4aa80e066c34819936549ff49b6fd4d41edfc401a367b87ddd59fee38177961c225f"
+  }
+ ]
+}

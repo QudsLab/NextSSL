@@ -1,0 +1,184 @@
+{
+ "algorithm": "lotus-domino-5",
+ "source": "published vectors: test list of src/lotus5_fmt_plug.c of John the Ripper; reference: tools/test_modules/lib/lotus.py of hashcat",
+ "independence": "published-*: from the named source; reference-*: independent implementation",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "op": "pw_verify",
+   "password_hex": "736563726574",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "06E0A50B579AD2CD5FFDC48564627EE7"
+  },
+  {
+   "id": "published-1",
+   "op": "pw_verify",
+   "password_hex": "70617373776f7264",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "355E98E7C7B59BD810ED845AD0FD2FC4"
+  },
+  {
+   "id": "published-2",
+   "op": "pw_verify",
+   "password_hex": "6c6f747573",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "CD2D90E8E00D8A2A63A81F531EA8A9A3"
+  },
+  {
+   "id": "published-3",
+   "op": "pw_verify",
+   "password_hex": "6469727479646f67",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "69D90B46B1AC0912E5CCF858094BBBFC"
+  },
+  {
+   "id": "reference-0",
+   "op": "pw_verify",
+   "password_hex": "3658",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "92D1E83E1CE2D6B780F579F1ADA62764"
+  },
+  {
+   "id": "reference-1",
+   "op": "pw_verify",
+   "password_hex": "4e6a674f",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "691C231D79EA2FD502A22BB5C1C5E588"
+  },
+  {
+   "id": "reference-2",
+   "op": "pw_verify",
+   "password_hex": "4745572e3e37653e3474575141754f6a5959484768712e4756452b",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "709FA59EE544F193A09DE187F5A6770E"
+  },
+  {
+   "id": "reference-3",
+   "op": "pw_verify",
+   "password_hex": "6d52626c593d4442623a6e37506e4557303f506c252b3321706a6564413467414a4940473a356733793c3172677566423e264f72307a",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "8493A81542315655FF4F1738F3F1474A"
+  },
+  {
+   "id": "reference-4",
+   "op": "pw_verify",
+   "password_hex": "55674b67644162354657557767415734783e4e386b61452e73383b4873325762656e4d582d725536",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "13E836C3A5A119BEE93E16BD79456982"
+  },
+  {
+   "id": "reference-5",
+   "op": "pw_verify",
+   "password_hex": "2d795175414e333a36396a732b21373d4f647371344f6d62754c347078354b624f59472d6d516544773c317744426b49",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "7D6A35724314A1ACB8B0E9A23DA21E6B"
+  },
+  {
+   "id": "reference-6",
+   "op": "pw_verify",
+   "password_hex": "4f583a2e4e784e3547466a3b583c52645961335573513b652a2d",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "D4B70CBAAE7E1A364746A3733CC7A25A"
+  },
+  {
+   "id": "reference-7",
+   "op": "pw_verify",
+   "password_hex": "31523b266b4d62722b736e2538476f723b573945687446613d48516c7a7377",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "03C3F962457711FFD89453B8DD799D8B"
+  },
+  {
+   "id": "reference-8",
+   "op": "pw_verify",
+   "password_hex": "2b5561",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "3AF9D748062420ACB31E242D55ABFFDF"
+  },
+  {
+   "id": "reference-9",
+   "op": "pw_verify",
+   "password_hex": "722e35316a4c3b723e523b583c3e36303d6e4a4730516d4636253c3433693d5458",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "96B0CC0E73D2291E30A41428BBA6A2A5"
+  },
+  {
+   "id": "reference-10",
+   "op": "pw_verify",
+   "password_hex": "7552793334772146363365765a4f4b4738656146307159523a4f66464058343271253b4453413d",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "3D967530159F8406FC27F0AB3AD6E6A2"
+  },
+  {
+   "id": "reference-11",
+   "op": "pw_verify",
+   "password_hex": "782e2b6d526b403c464d7a31266f45474a74264e32434d6e4f2d6c554c2e617440363c6f2630614d5a526e3955332b6a3d39264f796a3f",
+   "salt_hex": "",
+   "cost": [
+    0,
+    0
+   ],
+   "phc": "70FE6DAACAB64F9D4D4D81BBF70D64C7"
+  }
+ ]
+}

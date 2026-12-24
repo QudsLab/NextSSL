@@ -1,0 +1,25 @@
+id        = "hors"
+kind      = "sign"
+category  = "sign"
+family    = "hors"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "sha2", version = "=0.11.1", license = "MIT OR Apache-2.0" }
+# HORS few-time signature, t = 8192, k = 32, SHA-256 (index hash: SHA-512). Arithmetic: the crate above; the scheme
+# steps follow the paper, section 4. Spec: L. Reyzin, N. Reyzin: Better than BiBa (ACISP 2002). FEW-TIME: every
+# signature reveals 32 of the 8192 secrets, so after a few signatures forging becomes possible; the caller must limit
+# them.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 262144
+sk = 32
+sig = 1024
+seed = 32
+ctx = 0

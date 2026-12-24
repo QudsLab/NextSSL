@@ -1,0 +1,19 @@
+id        = "abc-v2"
+kind      = "streamcipher"
+category  = "stream"
+family    = "abc"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/LittleBigBug/QuickBMS", commit = "5315ffe664b88dc09ae783ad17d9dfd252b1c927", license = "NOASSERTION", files = ["ecrypt-config.h", "ecrypt-machine.h", "ecrypt-portable.h", "ecrypt-sync.h", "abc.h", "abc-tables.h", "abc-v2.c"] }
+# ABC version 2 (eSTREAM phase 1 tweak), 128-bit key, 128-bit IV. Spec: https://www.ecrypt.eu.org/stream/abc.html
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 16

@@ -1,5 +1,14 @@
 {
  "algorithm": "hmac-gostr3411-2012-256",
- "vectors": [],
- "note": "RFC 7836 appendix vectors not extracted yet"
+ "source": "RFC 7836 Appendix B",
+ "independence": "RFC test vectors",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "rfc7836-b",
+   "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "msg_hex": "0126bdb87800af214341456563780100",
+   "tag_hex": "a1aa5f7de402d7b3d323f2991c8d4534013137010a83754fd0af6d7cd4922ed9"
+  }
+ ]
 }

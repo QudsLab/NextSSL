@@ -1,0 +1,20 @@
+id        = "camellia-key-wrap"
+kind      = "blockmode"
+category  = "mode"
+family    = "camellia-kw"
+aliases   = ["camellia-kw", "id-camellia128-wrap", "id-camellia192-wrap", "id-camellia256-wrap"]
+tier      = "standard"
+status    = "active"
+standards = ["RFC 3657", "RFC 3394"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/openssl/openssl", commit = "a957a4bfc0b9691b20c9036b6ecc110f89f8d15c", license = "Apache-2.0", files = ["crypto/modes/wrap128.c", "crypto/camellia/camellia.c", "crypto/camellia/cmll_misc.c", "crypto/camellia/cmll_local.h", "include/openssl/camellia.h", "LICENSE"] }
+# OpenSSL wrap128.c and Camellia compiled verbatim; shim.c is ours.
+
+[sizes]
+key   = { min = 16, max = 32 }
+nonce = 0
+block = 16
+
+[kat]
+files = ["kat/kat.json"]

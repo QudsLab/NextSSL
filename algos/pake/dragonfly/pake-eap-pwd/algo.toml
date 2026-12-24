@@ -1,0 +1,28 @@
+id        = "pake-eap-pwd"
+kind      = "pake"
+category  = "pake"
+family    = "dragonfly"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = ["RFC 5931"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "p256", version = "=0.14.0", license = "MIT OR Apache-2.0" }
+# EAP-pwd over P-256 (group 19) with SHA-256. Arithmetic: the crate above; the scheme steps follow wpa_supplicant 2.11,
+# src/eap_common/eap_pwd_common.c. Spec: RFC 5931. The initiator is the EAP server and the context its identity; the
+# parameter `identity` is that of the peer. The first message is ciphersuite, token and commit in one. The shared secret
+# is the MSK.
+
+[params.identity]
+type     = "bytes"
+min      = 0
+max      = 65535
+required = false
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 1, max = 1024 }
+ss = 64

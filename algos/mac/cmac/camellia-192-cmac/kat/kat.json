@@ -1,0 +1,134 @@
+{
+ "algorithm": "camellia-192-cmac",
+ "source": "Wycheproof testvectors_v1/camellia_cmac_test.json, valid cases (C2SP/wycheproof@cb2308fa39a7451e03405ef4796d62dc9924d82d)",
+ "independence": "Wycheproof vectors",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "tc103",
+   "key_hex": "3d6bf9edae6d881eade0ff8c7076a4835b71320c1f36b631",
+   "msg_hex": "",
+   "tag_hex": "3bbc055e1ae504eda8f8de515c8722e2"
+  },
+  {
+   "id": "tc104",
+   "key_hex": "915429743435c28997a33b33b6574a953d81dae0e7032e6a",
+   "msg_hex": "58",
+   "tag_hex": "1a8134648f772188af771515aed264fa"
+  },
+  {
+   "id": "tc105",
+   "key_hex": "f0c288ba26b284f9fb321b444a6517b3cdda1a799d55fdff",
+   "msg_hex": "0f7e",
+   "tag_hex": "572a45ee8c01d449ac0c58b33e52dfb6"
+  },
+  {
+   "id": "tc106",
+   "key_hex": "6b55e4d4fd6847a80a6bfb0dcc0aa93f9fd797fc5c50292e",
+   "msg_hex": "33f530",
+   "tag_hex": "03ca755abf3cf358069ed9210245204f"
+  },
+  {
+   "id": "tc107",
+   "key_hex": "1eb21a9e995a8e45c9e71ecbd6fe615b3e0318007c64b644",
+   "msg_hex": "3aa73c48",
+   "tag_hex": "b59bcbd7a0dfa8c69a5b9cd982c89bef"
+  },
+  {
+   "id": "tc108",
+   "key_hex": "710e2d5d4a9f0bc7e50796655e046a18cc5769d7764355da",
+   "msg_hex": "7e4c690a88",
+   "tag_hex": "0fd45353732150bc21b535fd131979a0"
+  },
+  {
+   "id": "tc109",
+   "key_hex": "d8c09ea400779b63e774bdacd0cb7b5dd6f736ca23d52acf",
+   "msg_hex": "e9520280973b",
+   "tag_hex": "3dda1cbabb51d27294a456b185b51c54"
+  },
+  {
+   "id": "tc110",
+   "key_hex": "8e67e9a0863b55bed408866f1cbc05357abe3f9d79f406f2",
+   "msg_hex": "4880b412287a0b",
+   "tag_hex": "26f8b17930f64e8a96f474d3b370a970"
+  },
+  {
+   "id": "tc111",
+   "key_hex": "28d8da67806410e5565bcc5a9d7ab9fb357413fa0158378c",
+   "msg_hex": "004e3f4a4e6db955",
+   "tag_hex": "e0f0085ffb73be6a4cab113591ddec9e"
+  },
+  {
+   "id": "tc112",
+   "key_hex": "dc968dd89fd602bb7eca6f3a8a13e4f59c08d02a514b1934",
+   "msg_hex": "41a25354efeb1bc3b8",
+   "tag_hex": "89b50b28140148887d826b19f146a09d"
+  },
+  {
+   "id": "tc113",
+   "key_hex": "7658951c0f620d82afd92756cc2d7983b79da3e56fdd1b78",
+   "msg_hex": "f0e82fb5c5666f4af49f",
+   "tag_hex": "76a9aa761b5154e7cea2085102892ba6"
+  },
+  {
+   "id": "tc114",
+   "key_hex": "d9574c3a221b986690931faac5258d9d3c52362b2cb9b054",
+   "msg_hex": "178ea8404ba54ee4e4522c",
+   "tag_hex": "8a038c021f524fde7e2caca08831a9fc"
+  },
+  {
+   "id": "tc115",
+   "key_hex": "704409bab28085c44981f28f75dd143a4f747106f63f262e",
+   "msg_hex": "cda5709e7f115624e74ab031",
+   "tag_hex": "47c0252ce17ca9b8c9b53d5be403c642"
+  },
+  {
+   "id": "tc116",
+   "key_hex": "d8d06ef6a53bbff5c8f12d791b8f4c67e574bf440736d1cc",
+   "msg_hex": "a1171eae1979f48345dd9485a0",
+   "tag_hex": "99e448211fe5e495dfdcbeed6a1092df"
+  },
+  {
+   "id": "tc117",
+   "key_hex": "71129e781613f39d9ac39fbde2628b44c250c14deb5ef9e2",
+   "msg_hex": "967593cc64bcbf7f3c58d04cb82b",
+   "tag_hex": "b395e808cf396c5029fe4a027b04f817"
+  },
+  {
+   "id": "tc118",
+   "key_hex": "850fc859e9f7b89a367611dee6698f33962d8245ca8dc331",
+   "msg_hex": "586f4f171af116519061a8e0e77940",
+   "tag_hex": "08f1fe65f54e131b412b780c24b1bda3"
+  },
+  {
+   "id": "tc119",
+   "key_hex": "f4bfa5aa4f0f4d62cf736cd2969c43d580fdb92f2753bedb",
+   "msg_hex": "0e239f239705b282ce2200fe20de1165",
+   "tag_hex": "04e9d2191ff57707afeb2b2013445017"
+  },
+  {
+   "id": "tc120",
+   "key_hex": "cfd3f68873d81a27d2bfce876c79f6e609074dec39e34614",
+   "msg_hex": "b1973cb25aa87ef9d1a8888b0a0f5c04c6",
+   "tag_hex": "27d3eb290761c8c9b2bff2f2d4eb7526"
+  },
+  {
+   "id": "tc121",
+   "key_hex": "b7f165bced1613da5e747fdf9255832d30c07f2deeb5a326",
+   "msg_hex": "289647ea8d0ff31375a82aa1c620903048bb1d0e",
+   "tag_hex": "f23895af8bb92ba523de00cace777c6a"
+  },
+  {
+   "id": "tc122",
+   "key_hex": "9bbe6e004fb260dadb02b68b78954f1da5e6a2d02e0aeefe",
+   "msg_hex": "665423092ce95b927e98b8082030f58e33f3ec1b0c29532c2f421855f00f97",
+   "tag_hex": "7620100028331233d44794ab00e9d6a4"
+  },
+  {
+   "id": "tc123",
+   "key_hex": "9d11abc1fcb248a436598e695be12c3c2ed90a18ba09d62c",
+   "msg_hex": "aa5182cae2a8fb068c0b3fb2be3e57ae523d13dffd1a944587707c2b67447f3f",
+   "tag_hex": "8fbe081359a31c7030fd8d5a1510036c"
+  }
+ ]
+}

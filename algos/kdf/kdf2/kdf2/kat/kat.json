@@ -1,5 +1,88 @@
 {
  "algorithm": "kdf2",
- "vectors": [],
- "note": "independent vectors not fetched yet"
+ "source": "Botan src/tests/data/kdf/kdf2.vec (randombit/botan@7845bafd7460ec9e225b54e753af2c19152c4aa8); only the SHA-256 vector (the others use SHA-1, not in this build); reference-*: Python hashlib",
+ "independence": "vectors of the P1363 KDF",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "79",
+   "params": {
+    "hash": "sha256"
+   },
+   "key_hex": "032e45326fa859a72ec235acff929b15d1372e30b207255f0611b8f785d764374152e0ac009e509e7ba30cd2f1778e113b64e135cf4e2292c75efe5288edfda4",
+   "salt_hex": "",
+   "info_hex": "",
+   "out_hex": "10a2403db42a8743cb989de86e668d168cbe6046e23ff26f741e87949a3bba1311ac179f819a3d18412e9eb45668f2923c087c1299005f8d5fd42ca257bc93e8fee0c5a0d2a8aa70185401fbbd99379ec76c663e9a29d0b70f3fe261a59cdc24875a60b4aacb1319fa11c3365a8b79a44669f26fba933d012db213d7e3b16349"
+  },
+  {
+   "id": "reference-sha256",
+   "params": {
+    "hash": "sha256"
+   },
+   "key_hex": "d6d2182264e481b5a22352bacd61",
+   "salt_hex": "",
+   "info_hex": "",
+   "out_hex": "9d702282ef716cd048fcc33ac8f12dd5f130ffb7163744e45a4726bc98fa3f2169623a67bd6d5efda009cf0b6c68dbb9787a48a81e0a2324775e79d33f5be1b0b466460de7adcbddbb4a0d441fed4e245933c9df2190dccd42646ba55c76e7c4b726a6df4a8fb2db367a0f7e34"
+  },
+  {
+   "id": "reference-sha224",
+   "params": {
+    "hash": "sha224"
+   },
+   "key_hex": "fb2ce793607507b56a3f1c5f828ac3085ec3c3461f1b70b01f43f551bfbb4109111b82cffcbe1ea51b2bf3a2d70269e1ad00c344127e6c",
+   "salt_hex": "",
+   "info_hex": "",
+   "out_hex": "38240730d429791a4611fe6815857fa38faa33676c40d2656fca73d5870d0c3484a7341b4a4b1df7"
+  },
+  {
+   "id": "reference-sha384",
+   "params": {
+    "hash": "sha384"
+   },
+   "key_hex": "27ece71febe73173baf221c77e4e0cc739d549e5de6467a44c433f84bd8d5867d66485465b91d2fdc77a17d15fdec3755a4885a3409ea61f93f2220215ff4f08d909b369ea96525cbae40b83bff6330f9e978e",
+   "salt_hex": "7128db0e49d92eb51728280f1a94e663eb33d147",
+   "info_hex": "",
+   "out_hex": "ea00f3f63f0328ebd60bedd2eede9594123e3c089977ebd8a2f3299b376d346b413b4edbe0bdd99bb6ec70c49baa581b4430b9edc538bd0eb0d622d45e2e64e0399796adb0be9547b3443850894cd840832542171dd26891db9dd75090c184dcde8a390ffee9e2beaabd04d6192b3e859352adddcf57435cd2f399b266e25ed630f86465a374f8b6c3bb9cd631bdf0d6e5bd075a6b3d4dc6a2ace8744e738be75b33f9fcb09741de6726510c39bf49"
+  },
+  {
+   "id": "reference-sha512",
+   "params": {
+    "hash": "sha512"
+   },
+   "key_hex": "ae28ec98c861bf0bff98d17a223961bf4a4586",
+   "salt_hex": "34ced7469ad83dbf7711497c8e293748376d229d",
+   "info_hex": "",
+   "out_hex": "a4a5823f9b3e75039367efb7e93d47f68cbf58cff5ab797441751789b17867ed"
+  },
+  {
+   "id": "reference-sha3-256",
+   "params": {
+    "hash": "sha3-256"
+   },
+   "key_hex": "ef569119807bdbc04d6e82d9730240ceef1dd76cb2a6407595d8d5cd821ca560bf8fa96ede97152a38efcf1616081fab4eb8f1d97cf3507e86681b165fe8a57dd566fc2be9583a727c4661c5e117d50c1f6cbec01f3e",
+   "salt_hex": "c5471095e4f3fbe08f092bfabed429fd6d162d31",
+   "info_hex": "",
+   "out_hex": "16b31c02025216648356f8ad7d87c64f4fc6cecb616727c8827f951feabe14ac104f7289b1b78efd1196e42d05ad8c15d0ed52d77c267fa17b1095f98c85f85b04ee761bde62b7cbf5902d29bd42241e188b5b8eb8a783e54176460b1f46315fd5ca7d8ce18451a91f3cfeacfeb27eabdda04d45bcf69ee958e8a17d9d7e14e939c5"
+  },
+  {
+   "id": "reference-sha3-384",
+   "params": {
+    "hash": "sha3-384"
+   },
+   "key_hex": "0bf0621d56bbebec9a3db9ce0e72a044c04aec68c8ed09cc4b",
+   "salt_hex": "5db1cecad599f7ceef259d78dcb362a93f77f63b",
+   "info_hex": "",
+   "out_hex": "6af3fbfe529f5914c35b068eaf59fe112d31ca19716d62715867bf43c7c45b3a4192030c45a97b7b862fbef9e5dc1883c05c65f0ee10177845a5744e5ccaa54a5f506dcbeab013a2c31bd43a48b9ff7693b2e1e71d22e4b8190761f081"
+  },
+  {
+   "id": "reference-sha3-512",
+   "params": {
+    "hash": "sha3-512"
+   },
+   "key_hex": "2e61ed335de5044c3586c7834dce7bb002a6e01e557340b88cfeb56c2065d06813",
+   "salt_hex": "b4f4607c1071c7d96fedd22da66448c63b6050d6",
+   "info_hex": "",
+   "out_hex": "4155819cd8ac72caf9715a2fa42f2cfee3a5cb72ae06282af50e05f7d0224d1fa252966535463eef8df53f829f1b2c412464bfb75bafebf711e6c8815863ef431a4e86f027c4de8b9f216ed8e7529312ac820cbeec84620013affb4951c90557d013e2b9097a34ad35e37f33b192f2819d2243b64c82413630235a81c7c90e6fd05dee892ff579"
+  }
+ ]
 }

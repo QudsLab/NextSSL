@@ -1,0 +1,1 @@
+#define crypto_hash crypto_hash_sha256

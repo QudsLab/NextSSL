@@ -1,0 +1,110 @@
+{
+ "algorithm": "sc2000",
+ "source": "CRYPTREC specification appendix A and NESSIE testvectors128.txt, as quoted in Hawkynt/Hawkynt.github.io@da15587af295 Cipher/algorithms/block/sc2000.js; outputs of the pinned upstream code (https://embeddedsw.net/zip/Sc2000_Original.zip@zip) for fixed inputs. big-endian 32-bit words",
+ "independence": "published-*: CRYPTREC specification appendix A and NESSIE testvectors128.txt, as quoted in Hawkynt/Hawkynt.github.io@da15587af295 Cipher/algorithms/block/sc2000.js; upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "key_hex": "00000000000000000000000000000000",
+   "pt_hex": "00000000000000000000000000000000",
+   "ct_hex": "fae4baa3bb72c4c060b9a4a5c4b2ab32"
+  },
+  {
+   "id": "published-1",
+   "key_hex": "80000000000000000000000000000000",
+   "pt_hex": "00000000000000000000000000000000",
+   "ct_hex": "3fcb3bc9dbe00a8bf28d69d7f67102a7"
+  },
+  {
+   "id": "published-2",
+   "key_hex": "00000000000000000000000000000000",
+   "pt_hex": "80000000000000000000000000000000",
+   "ct_hex": "b75cd863b9cb21c7cebd9e1014bf774f"
+  },
+  {
+   "id": "published-3",
+   "key_hex": "01010101010101010101010101010101",
+   "pt_hex": "01010101010101010101010101010101",
+   "ct_hex": "ee5c548ea5ef353b896a780e324be38d"
+  },
+  {
+   "id": "published-4",
+   "key_hex": "09090909090909090909090909090909",
+   "pt_hex": "09090909090909090909090909090909",
+   "ct_hex": "8839d41b099a817ef8f9ffe6b88455ce"
+  },
+  {
+   "id": "upstream-0",
+   "key_hex": "00000000000000000000000000000000",
+   "pt_hex": "00000000000000000000000000000000",
+   "ct_hex": "fae4baa3bb72c4c060b9a4a5c4b2ab32"
+  },
+  {
+   "id": "upstream-1",
+   "key_hex": "ffffffffffffffffffffffffffffffff",
+   "pt_hex": "ffffffffffffffffffffffffffffffff",
+   "ct_hex": "a64e6310905ea5b0af136cf0539898bc"
+  },
+  {
+   "id": "upstream-2",
+   "key_hex": "000102030405060708090a0b0c0d0e0f",
+   "pt_hex": "000102030405060708090a0b0c0d0e0f",
+   "ct_hex": "5fa17cd6c8e97ab470db384c7211aa73"
+  },
+  {
+   "id": "upstream-3",
+   "key_hex": "0112233445566778899aabbccddeef00",
+   "pt_hex": "112233445566778899aabbccddeeff10",
+   "ct_hex": "8303cbdae20ac254653c29e46db42961"
+  },
+  {
+   "id": "upstream-4",
+   "key_hex": "03101d2a3744515e6b7885929facb9c6",
+   "pt_hex": "05223f5c7996b3d0ed0a2744617e9bb8",
+   "ct_hex": "1a915271270a29189c45171f402f07d9"
+  },
+  {
+   "id": "upstream-5",
+   "key_hex": "0a192837465564738291a0afbecddceb",
+   "pt_hex": "1031527394b5d6f718395a7b9cbddeff",
+   "ct_hex": "4617e03bbae1d3870ca2c0c050ec1515"
+  },
+  {
+   "id": "upstream-6",
+   "key_hex": "112233445566778899aabbccddeeff10",
+   "pt_hex": "1b40658aafd4f91e43688db2d7fc2146",
+   "ct_hex": "3870879edfd4523143f04cdbc69c9809"
+  },
+  {
+   "id": "upstream-7",
+   "key_hex": "182b3e5164778a9db0c3d6e9fc0f2235",
+   "pt_hex": "264f78a1caf31c456e97c0e9123b648d",
+   "ct_hex": "2e5f0a326d9055610ca047c275eb0105"
+  },
+  {
+   "id": "upstream-8",
+   "key_hex": "1f34495e73889db2c7dcf1061b30455a",
+   "pt_hex": "315e8bb8e5123f6c99c6f3204d7aa7d4",
+   "ct_hex": "f8bbfab2847c87e2c15f75032075a5e3"
+  },
+  {
+   "id": "upstream-9",
+   "key_hex": "263d546b8299b0c7def50c233a51687f",
+   "pt_hex": "3c6d9ecf00316293c4f5265788b9ea1b",
+   "ct_hex": "0c0dc56a2284bde4ed2613272ea68530"
+  },
+  {
+   "id": "upstream-10",
+   "key_hex": "2d465f7891aac3dcf50e274059728ba4",
+   "pt_hex": "477cb1e61b5085baef24598ec3f82d62",
+   "ct_hex": "4059d88ce1f2ed0b87dffd3f705f524c"
+  },
+  {
+   "id": "upstream-11",
+   "key_hex": "344f6a85a0bbd6f10c27425d7893aec9",
+   "pt_hex": "528bc4fd366fa8e11a538cc5fe3770a9",
+   "ct_hex": "59d4cd9e6720c19db4aa50a80eb036d4"
+  }
+ ]
+}

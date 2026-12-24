@@ -1,0 +1,22 @@
+id        = "srtp-kdf"
+kind      = "kdf"
+category  = "kdf"
+family    = "srtp"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = ["RFC 3711", "RFC 6188"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "aes", version = "=0.9.4", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://www.rfc-editor.org/rfc/rfc3711 (spec, MIT OR Apache-2.0); no code taken from it.
+# SRTP key derivation (RFC 3711 section 4.3, AES-CM PRF). Spec: https://www.rfc-editor.org/rfc/rfc3711
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 16, max = 32 }
+salt = 14
+info = 7
+out = { min = 1, max = 1048576 }

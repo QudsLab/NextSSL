@@ -1,5 +1,15 @@
 {
  "algorithm": "gost28147-89-cryptopro-d",
- "vectors": [],
- "note": "no vectors in the gost-engine tree for gostcrypt with this substitution block (tests use OpenSSL EVP); never invented"
+ "source": "gost-engine test_gost2814789.c at af2b7e69e855572202420ffc36bae06ccd70796b; single-block values derived from its ECB/CFB vectors",
+ "independence": "independent (vectors computed by CryptoPro CSP and other implementations, per the comment on each test case)",
+ "gen": "gost_kat_gen.py",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "tcs[9] testcfb4 (Calculated by libcapi10, CryptoPro CSP 3.6R2, Mac OSX): CFB block 0, E(K, previous) = C xor P",
+   "key_hex": "389fe837ff9c5d29fc4855a087eae84020875bb2011555a7e32dcb3dd6590473",
+   "pt_hex": "c5a2d21f2fdfb8eb",
+   "ct_hex": "429535c3bca899c3"
+  }
+ ]
 }

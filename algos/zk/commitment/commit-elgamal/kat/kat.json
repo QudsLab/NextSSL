@@ -1,0 +1,29 @@
+{
+ "algorithm": "commit-elgamal",
+ "source": "separate Python arithmetic (reference-*)",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "setup_hex": "",
+   "statement_hex": "29",
+   "witness_hex": "",
+   "proof_hex": "9a36d7decb4b85c3f84a7acf7fc9d70a6465d1c0d1fd8ef5e63373ed17408d10e46c56cc9f897c9b717301c6f2e268e566db303e8920bb2c6835d2b43603200e1b0135c1ff0a0d48dae2ce3bebb242ede897c3f30794955f675f09f6ff521e08"
+  },
+  {
+   "id": "reference-1",
+   "setup_hex": "",
+   "statement_hex": "4ee0884b2c62386687328d2c6e3e822ff2c5b7b7fd3ef31a6ec70629fc72c099",
+   "witness_hex": "",
+   "proof_hex": "16320b5d1b8f0c7228ff7fcf19400807ea1e81cc7c90f675cdd8c4a337a8fd12bce04d74ffa2a64f4fbf87f6ceadc736da32fb9d6927c1bd6911cfdfcf791f16a4e9f82b52694415c8bae4ee84786d82f41fa7d0459de3ed44ba1caedbe95405"
+  },
+  {
+   "id": "reference-2",
+   "setup_hex": "",
+   "statement_hex": "6501f5f19c2d1dfeffb566a3aee401fb55d81ce5831c7c0728cc43756b8c08c6f7ed5c28cb051457e1b342e2917ee3fd50e8f292f05eaa5a401241cd4182539abbea68cf580cba4e62e3bad04102caf0b7305e3a18c88c00b52e992ca866af26d26f091c9d4e7331264503f17ccae9db19e32d59960e759e524b265e83c0f3055b5fcc5e515f591a3708fd4ed7b0f1b7f48f6dceb4e53fdc393be87f5344e7f44121767f8732959348abfa3287297d20e1479ed3431c41ab2790094a53aace3fb0a41583afe0bddb",
+   "witness_hex": "",
+   "proof_hex": "b269bc893238a2c0abfc5070e72281d761d80259a26b3023d22b11fc2965987330009bc157c33713ac9f46c37b745af3d5b3d63408febd1b5ccfb8be033d8974a9b8284fd42169b57f96f82b62cb6e4821f5948403b80207d9ba27d03f39e60a"
+  }
+ ]
+}

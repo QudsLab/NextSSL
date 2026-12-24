@@ -1,0 +1,20 @@
+id        = "zk-ipa-pc"
+kind      = "zk"
+category  = "zk"
+family    = "commitment"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# Polynomial commitment from the inner product argument over BLS12-381 G1. Arithmetic: the crate above; the scheme steps
+# follow arkworks-rs/poly-commit commit 1eaec5090ba5, poly-commit/src/ipa_pc/mod.rs, without hiding. Spec:
+# https://eprint.iacr.org/2019/1021. No trusted setup. Statement: commitment, point (one coordinate) and value. Witness:
+# the coefficients, lowest first. The opening does not hide the polynomial.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

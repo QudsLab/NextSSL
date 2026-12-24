@@ -1,5 +1,33 @@
 {
  "algorithm": "gost28147-89-cryptopro-a",
- "vectors": [],
- "note": "no vectors in the gost-engine tree for gostcrypt with this substitution block (tests use OpenSSL EVP); never invented"
+ "source": "gost-engine test_gost2814789.c at af2b7e69e855572202420ffc36bae06ccd70796b; single-block values derived from its ECB/CFB vectors",
+ "independence": "independent (vectors computed by CryptoPro CSP and other implementations, per the comment on each test case)",
+ "gen": "gost_kat_gen.py",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "tcs[3] testecb1 (Calculated by libcapi10, CryptoPro CSP 3.6R2, Mac OSX): ECB block 0",
+   "key_hex": "bbf1edd320af8a628e11c8a951ccbe81477b41a16af67f05e8512f9e01f8cf49",
+   "pt_hex": "743d76f91bee353c",
+   "ct_hex": "c373909535580863"
+  },
+  {
+   "id": "tcs[3] testecb1 (Calculated by libcapi10, CryptoPro CSP 3.6R2, Mac OSX): ECB block 1",
+   "key_hex": "bbf1edd320af8a628e11c8a951ccbe81477b41a16af67f05e8512f9e01f8cf49",
+   "pt_hex": "a25c3b10eb64cff5",
+   "ct_hex": "cb68859677e8fba9"
+  },
+  {
+   "id": "tcs[4] testcfb1 (Calculated by libcapi10, CryptoPro CSP 3.6R2, Mac OSX): CFB block 0, E(K, previous) = C xor P",
+   "key_hex": "8d5a2c83a7c70a61d61b34b51fdf42686671a35d874cfd84993663b61ed60dad",
+   "pt_hex": "46606f0d8834235a",
+   "ct_hex": "5a4a8d2cb511d70e"
+  },
+  {
+   "id": "tcs[4] testcfb1 (Calculated by libcapi10, CryptoPro CSP 3.6R2, Mac OSX): CFB block 1, E(K, previous) = C xor P",
+   "key_hex": "8d5a2c83a7c70a61d61b34b51fdf42686671a35d874cfd84993663b61ed60dad",
+   "pt_hex": "88b7751674a5ee2d",
+   "ct_hex": "3a545dffda5e1673"
+  }
+ ]
 }

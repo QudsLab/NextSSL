@@ -1,0 +1,26 @@
+id        = "belt-fmt"
+kind      = "blockmode"
+category  = "mode"
+family    = "belt"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/agievich/bee2", commit = "4341f7a5c300f8e6dc292559e671eb899d831433", license = "Apache-2.0", files = ["src/crypto/belt/belt_fmt.c", "src/crypto/belt/belt_block.c", "src/crypto/belt/belt_lcl.c", "src/crypto/belt/belt_wbl.c", "src/crypto/belt/belt_compr.c", "src/crypto/belt/belt_ecb.c", "src/core/blob.c", "src/core/mem.c", "src/core/u16.c", "src/core/u32.c", "src/core/u64.c", "src/core/word.c", "src/core/util.c", "src/core/mt.c", "src/core/tm.c", "src/math/ww.c", "src/math/pp/pp_mul.c", "src/math/pp/pp_red.c", "src/math/zz/zz_add.c", "src/math/zz/zz_etc.c", "src/math/zz/zz_gcd.c", "src/math/zz/zz_mod.c", "src/math/zz/zz_mul.c", "src/math/zz/zz_red.c", "include/bee2/core/blob.h", "include/bee2/core/err.h", "include/bee2/core/mem.h", "include/bee2/core/u16.h", "include/bee2/core/u32.h", "include/bee2/core/util.h", "include/bee2/crypto/belt.h", "include/bee2/math/ww.h", "include/bee2/math/zz.h", "src/crypto/belt/belt_lcl.h", "include/bee2/math/pp.h", "include/bee2/defs.h", "include/bee2/core/word.h", "include/bee2/core/u64.h", "include/bee2/info.h", "include/bee2/core/mt.h", "include/bee2/core/tm.h", "src/math/zz/zz_lcl.h", "include/bee2/core/safe.h", "LICENSE"] }
+# belt-fmt format-preserving encryption (STB 34.101.31-2020). Spec: https://apmi.bsu.by/assets/files/std/belt-spec372.pdf
+
+[params.radix]
+type = "u64"
+min = 2
+max = 256
+default = 10
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32
+nonce = 16
+block = 1

@@ -1,0 +1,26 @@
+{
+ "algorithm": "pake-pace-ecdh-im",
+ "source": "ICAO Doc 9303-11, worked example (the messages between the published values recomputed in Python)",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "icao9303-11",
+   "password_hex": "7e2d2a41c74ea0b38cd36f863939bfa8e9032aad",
+   "context_hex": "",
+   "rng_a_hex": "00000000000000000000000000000000a73fb703ac1436a18e0cfa5abb3f7bec7a070e7a6788486bee230c4a227625955dd4cbfc96f5453b130d890a1cdbae32",
+   "rng_b_hex": "00000000000000000000000000000000107cf58696ef6155053340fd633392ba81909df7b9706f226f32086c7aff974a2923be84e16cd6ae529049f1f1bbe9eb",
+   "messages": [
+    "04007f00070202040402",
+    "58934977e13bb15341e1822abb1a8e95",
+    "5dd4cbfc96f5453b130d890a1cdbae32",
+    "8200",
+    "0489cba23ffe96aa18d824627c3e934e54a9fd0b87a95d1471dc1c0abfdcd640d46755de9b7b778280b6bebd57439adfeb0e21fd4ed6df42578c13418a59b34c37",
+    "0467f78e5f7f7686082b293e8d087e056916d0f74bc01a5f8957d0de45691e51e8932b69a962b52a0985ad2c0a271ee6a13a8adddcd1a3a994b9ded257f4d22753",
+    "450f02b86f6a0909",
+    "75d4d96e8d5b0308"
+   ],
+   "ss_hex": "0d3feb33251a6370893d62ae8daaf51bb01e89e3d9e8719e586b50b4a7506e0b"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+id        = "wep"
+kind      = "aead"
+category  = "aead"
+family    = "wifi"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = ["IEEE 802.11-1997"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "rc4", version = "=0.2.0", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: IEEE 802.11-1997 section 8.2; BROKEN (spec, MIT OR Apache-2.0); no code taken from it.
+# WEP frame body encryption (RC4 with IV || key, CRC-32 ICV). Spec: IEEE 802.11-1997 section 8.2; BROKEN
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 5, max = 13 }
+nonce = 3
+tag = 4

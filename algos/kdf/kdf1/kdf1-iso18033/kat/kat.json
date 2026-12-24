@@ -1,5 +1,28 @@
 {
  "algorithm": "kdf1-iso18033",
- "vectors": [],
- "note": "independent vectors not fetched yet"
+ "source": "ISO/IEC 18033-2 Annex C test vectors, in Botan src/tests/data/kdf/kdf1_iso18033.vec (randombit/botan@7845bafd7460ec9e225b54e753af2c19152c4aa8)",
+ "independence": "ISO/IEC 18033-2 Annex C test vectors",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "0",
+   "params": {
+    "hash": "sha256"
+   },
+   "key_hex": "d6e168c5f256a2dcff7ef12facd390f393c7a88d",
+   "salt_hex": "",
+   "info_hex": "",
+   "out_hex": "0742ba966813af75536bb6149cc44fc256fd6406"
+  },
+  {
+   "id": "1",
+   "params": {
+    "hash": "sha256"
+   },
+   "key_hex": "09248da92dcf5ca8360ae7f18533a19c6ba8e99adf79665bc31dc5a62f70535e52c53015b9d37d412ff3c1193439599e1b628774c50d9ccb78d82c425e4521ee47b8c36a4bcffe8b8112a89312fc04432a6db6f05118f9946c80230cd9222e0146f2cbd5251cc388a62359",
+   "salt_hex": "",
+   "info_hex": "",
+   "out_hex": "6f0195f38eed2417aa6eb7a365245073e58711db"
+  }
+ ]
 }

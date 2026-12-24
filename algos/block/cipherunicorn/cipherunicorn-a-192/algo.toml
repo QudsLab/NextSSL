@@ -1,0 +1,18 @@
+id        = "cipherunicorn-a-192"
+kind      = "blockcipher"
+category  = "block"
+family    = "cipherunicorn"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://embeddedsw.net/zip/UnicornA_Original.zip", sha256 = "71429c8daf5afb6162ab76af5f5844608e7daf921cd2ec3752b479e8e48a8f8c", license = "NOASSERTION", files = ["unicorn-a.c", "LICENSE"] }
+# CIPHERUNICORN-A (NEC, 2000): 128-bit block, 192-bit key, 16 rounds. Spec: https://www.cryptrec.go.jp/en/cryptrec_03_spec_cypherlist_files/PDF/07_02espec.pdf
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 24
+block = 16

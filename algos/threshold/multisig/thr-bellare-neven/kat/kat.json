@@ -1,0 +1,7 @@
+{
+ "algorithm": "thr-bellare-neven",
+ "source": "no KAT yet: the glue test runs key generation and signing between parties, and a signature of a separate Python implementation",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": []
+}

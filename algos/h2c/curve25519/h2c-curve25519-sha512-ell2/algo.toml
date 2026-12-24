@@ -1,0 +1,18 @@
+id        = "h2c-curve25519-sha512-ell2"
+kind      = "h2c"
+category  = "h2c"
+family    = "curve25519"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = ["RFC 9380 curve25519_XMD:SHA-512_ELL2_RO_ / _NU_"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# curve25519_XMD:SHA-512_ELL2_RO_. Arithmetic: the crate above; the scheme steps follow RFC 9380. Spec: RFC 9380.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+out = 64

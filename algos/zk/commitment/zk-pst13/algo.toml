@@ -1,0 +1,21 @@
+id        = "zk-pst13"
+kind      = "zk"
+category  = "zk"
+family    = "commitment"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# Multilinear polynomial commitment of Papamanthou, Shi and Tamassia over BLS12-381. Arithmetic: the crate above; the
+# scheme steps follow arkworks-rs/poly-commit commit 1eaec5090ba5, poly-commit/src/multilinear_pc/mod.rs. Spec:
+# https://eprint.iacr.org/2011/587. Statement: commitment, point (1 to 4 coordinates) and value. Witness: the values of
+# the polynomial on the corners of the cube; bit k of the index belongs to coordinate k. The opening does not hide the
+# polynomial. The trapdoor of the setup is dropped; whoever knows it can forge.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

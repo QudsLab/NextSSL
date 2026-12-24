@@ -1,0 +1,21 @@
+id        = "ecdh-curve9767"
+kind      = "kex"
+category  = "kex"
+family    = "ecdh"
+aliases   = ["curve-curve9767", "curve9767"]
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/pornin/curve9767", commit = "58f46524005ad09bc706c2443b37d41284a0ea09", license = "MIT", files = ["src/curve9767.c", "src/ecdh.c", "src/keygen.c", "src/ops_ref.c", "src/scalar_ref.c", "src/sha3.c", "src/hash.c", "src/curve9767.h", "src/inner.h", "src/sha3.h", "LICENSE"] }
+# Curve9767 (Pornin 2020), a prime-order curve over GF(9767^19): ECDH with SHAKE256.  Spec: https://eprint.iacr.org/2020/295
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk   = 32
+sk   = 32
+ss   = 32
+seed = 0

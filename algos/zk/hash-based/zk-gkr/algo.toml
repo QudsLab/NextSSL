@@ -1,0 +1,23 @@
+id        = "zk-gkr"
+kind      = "zk"
+category  = "zk"
+family    = "hash-based"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# GKR proof for a layered arithmetic circuit. Arithmetic: the crate above; the scheme steps follow
+# Consensys/gnark-crypto commit b7834396a808, ecc/bls12-381/fr/gkr/gkr.go, with addition and multiplication gates
+# between neighbouring layers. Spec:
+# https://www.microsoft.com/en-us/research/publication/delegating-computation-interactive-proofs-muggles/. Parameters:
+# number of inputs and layers of addition and multiplication gates, or nothing for a small circuit; the setup is the
+# same bytes. Statement: inputs and outputs. There is no witness: the proof lets the verifier skip the evaluation of the
+# inner layers.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

@@ -1,0 +1,20 @@
+id        = "aria-192-ccm"
+kind      = "aead"
+category  = "aead"
+family    = "aria-ccm"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["RFC 5794 (ARIA)", "RFC 6209 / RFC 6367 (TLS)", "NIST SP 800-38C (CCM mode)"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "ccm", version = "=0.6.1", license = "Apache-2.0 OR MIT" }
+# Generic CCM mode over aria::Aria192: glue only. 12-byte nonce (messages below 2^24 bytes), 16-byte tag.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 24
+nonce = 12
+tag = 16

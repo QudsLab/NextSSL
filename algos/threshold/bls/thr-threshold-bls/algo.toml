@@ -1,0 +1,23 @@
+id        = "thr-threshold-bls"
+kind      = "threshold"
+category  = "threshold"
+family    = "bls"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# Threshold BLS signature (Boldyreva, PKC 2003) over BLS12-381. Arithmetic: the crate above; the scheme steps follow
+# drand/kyber commit 3a8c7fdaf54a, sign/tbls. Spec: A. Boldyreva: Threshold signatures, multisignatures and blind
+# signatures based on the gap-Diffie-Hellman-group signature scheme. The secret is a number below the group order: 32
+# bytes little-endian. Operation Sign: input `u32be(share_len) || share || message`, one round between at least t
+# parties; the output is a BLS signature (ciphersuite NUL, public key in G1) that `verify` and every BLS library check
+# under the group key.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32

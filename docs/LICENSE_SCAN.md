@@ -5,8 +5,8 @@ file states the same one, or a license text in the tree states one and no source
 
 | Result | Rows |
 |---|---:|
-| still NOASSERTION | 1772 |
-| **Sum** | **1772** |
+| still NOASSERTION | 1835 |
+| **Sum** | **1835** |
 
 ## Rows
 
@@ -78,6 +78,7 @@ file states the same one, or a license text in the tree states one and no source
 | aes192avalanchev1 | NOASSERTION | - | no license statement in any file |
 | aes256avalanchev1 | NOASSERTION | - | no license statement in any file |
 | bleep64 | NOASSERTION | - | no license statement in any file |
+| mcmambo | NOASSERTION | - | no license statement in any file |
 | calico | NOASSERTION | - | no license statement in any file |
 | cba1 | NOASSERTION | - | no license statement in any file |
 | cba10 | NOASSERTION | - | no license statement in any file |
@@ -395,10 +396,18 @@ file states the same one, or a license text in the tree states one and no source
 | xsalsa20poly1305 | NOASSERTION | - | 7 of 19 source files state CC0-1.0, LicenseRef-Public-Domain; 1 larger files state nothing |
 | yaes128v2 | NOASSERTION | - | 2 of 5 source files state LicenseRef-Public-Domain; 1 larger files state nothing |
 | yarara128v1 | NOASSERTION | - | no license statement in any file |
+| akelarre | NOASSERTION | - | no license statement in any file |
+| bipbip | NOASSERTION | - | no license statement in any file |
 | block-tea | NOASSERTION | - | no license statement in any file |
+| cipherunicorn-a-128 | NOASSERTION | - | no license statement in any file |
+| cipherunicorn-a-192 | NOASSERTION | - | no license statement in any file |
+| cipherunicorn-a | NOASSERTION | - | no license statement in any file |
+| cipherunicorn-e | NOASSERTION | - | no license statement in any file |
 | clefia-128 | NOASSERTION | - | no license statement in any file |
 | clefia-192 | NOASSERTION | - | no license statement in any file |
 | clefia-256 | NOASSERTION | - | no license statement in any file |
+| cmea | NOASSERTION | - | no license statement in any file |
+| coconut98 | NOASSERTION | - | no license statement in any file |
 | crypton-v1 | NOASSERTION | - | no license statement in any file |
 | crypton | NOASSERTION | - | no license statement in any file |
 | deal | NOASSERTION | - | no license statement in any file |
@@ -410,15 +419,28 @@ file states the same one, or a license text in the tree states one and no source
 | frog | NOASSERTION | - | no license statement in any file |
 | hierocrypt-3 | NOASSERTION | - | no license statement in any file |
 | hierocrypt-l1 | NOASSERTION | - | no license statement in any file |
+| g-des | NOASSERTION | - | no license statement in any file |
+| ladder-des | NOASSERTION | - | no license statement in any file |
 | hpc | NOASSERTION | - | no license statement in any file |
+| khufu-and-khafre | NOASSERTION | - | no source files |
+| kn-cipher | NOASSERTION | - | no license statement in any file |
+| lici | NOASSERTION | - | no license statement in any file |
 | loki89 | NOASSERTION | - | no license statement in any file |
 | loki91 | NOASSERTION | - | no license statement in any file |
 | loki97 | NOASSERTION | - | no license statement in any file |
 | lucifer-sorkin | NOASSERTION | - | no license statement in any file |
 | macguffin | NOASSERTION | - | no license statement in any file |
+| madryga | NOASSERTION | - | no source files |
 | magenta | NOASSERTION | - | no license statement in any file |
 | newdes-scott-1996 | NOASSERTION | - | no license statement in any file |
 | newdes | NOASSERTION | - | no source files |
+| printcipher-48 | NOASSERTION | - | no license statement in any file |
+| printcipher-96 | NOASSERTION | - | no license statement in any file |
+| qarma-v2 | NOASSERTION | - | no license statement in any file |
+| redoc-iii | NOASSERTION | - | no source files |
+| sc2000-256 | NOASSERTION | - | no license statement in any file |
+| sc2000 | NOASSERTION | - | no license statement in any file |
+| speedy-6-192 | NOASSERTION | - | no license statement in any file |
 | threefish-1024-skein1-0 | NOASSERTION | - | no license statement in any file |
 | threefish-1024-skein1-2 | NOASSERTION | - | no license statement in any file |
 | threefish-256-skein1-0 | NOASSERTION | - | no license statement in any file |
@@ -426,6 +448,8 @@ file states the same one, or a license text in the tree states one and no source
 | threefish-512-skein1-0 | NOASSERTION | - | no license statement in any file |
 | threefish-512-skein1-2 | NOASSERTION | - | no license statement in any file |
 | xxtea | NOASSERTION | - | no license statement in any file |
+| ponic-1280 | NOASSERTION | - | no license statement in any file |
+| ponic | NOASSERTION | - | no license statement in any file |
 | abacus-224-sha3r1 | NOASSERTION | - | no license statement in any file |
 | abacus-256-sha3r1 | NOASSERTION | - | no license statement in any file |
 | abacus-384-sha3r1 | NOASSERTION | - | no license statement in any file |
@@ -469,6 +493,10 @@ file states the same one, or a license text in the tree states one and no source
 | blender-256-sha3r1 | NOASSERTION | - | no license statement in any file |
 | blender-384-sha3r1 | NOASSERTION | - | no license statement in any file |
 | blender-512-sha3r1 | NOASSERTION | - | no license statement in any file |
+| abreast-davies-meyer | NOASSERTION | - | no license statement in any file |
+| matyas-meyer-oseas | NOASSERTION | - | no license statement in any file |
+| mdc-4 | NOASSERTION | - | no license statement in any file |
+| tandem-davies-meyer | NOASSERTION | - | no license statement in any file |
 | bluemidnightwish-224-sha3r1 | NOASSERTION | - | no license statement in any file |
 | bluemidnightwish-256-sha3r1 | NOASSERTION | - | no license statement in any file |
 | bluemidnightwish-384-sha3r1 | NOASSERTION | - | no license statement in any file |
@@ -573,6 +601,7 @@ file states the same one, or a license text in the tree states one and no source
 | hamsi-384-sha3r2 | NOASSERTION | - | no license statement in any file |
 | hamsi-512-sha3r2 | NOASSERTION | - | no license statement in any file |
 | heron256v1 | NOASSERTION | - | no license statement in any file |
+| n-hash | NOASSERTION | - | no source files |
 | jh-224-sha3r1 | NOASSERTION | - | no license statement in any file |
 | jh-256-sha3r1 | NOASSERTION | - | no license statement in any file |
 | jh-384-sha3r1 | NOASSERTION | - | no license statement in any file |
@@ -642,6 +671,7 @@ file states the same one, or a license text in the tree states one and no source
 | meshhash-384-sha3r1 | NOASSERTION | - | no license statement in any file |
 | meshhash-512-sha3r1 | NOASSERTION | - | no license statement in any file |
 | mgrostl256 | NOASSERTION | - | license texts in the tree state different licenses: CC0-1.0, LicenseRef-Public-Domain |
+| monolith | NOASSERTION | - | no license statement in any file |
 | nasha-224-sha3r1 | NOASSERTION | - | no license statement in any file |
 | nasha-256-sha3r1 | NOASSERTION | - | no license statement in any file |
 | nasha-384-sha3r1 | NOASSERTION | - | no license statement in any file |
@@ -977,6 +1007,9 @@ file states the same one, or a license text in the tree states one and no source
 | round5-r5nd-1kem-0d | NOASSERTION | - | 15 of 59 source files state CC0-1.0; 25 larger files state nothing |
 | round5-r5nd-3kem-0d | NOASSERTION | - | 15 of 59 source files state CC0-1.0; 25 larger files state nothing |
 | round5-r5nd-5kem-0d | NOASSERTION | - | 15 of 59 source files state CC0-1.0; 25 larger files state nothing |
+| rqc-128-r1 | NOASSERTION | - | no license statement in any file |
+| rqc-192-r1 | NOASSERTION | - | no license statement in any file |
+| rqc-256-r1 | NOASSERTION | - | no license statement in any file |
 | rqc-128-r2-2019 | NOASSERTION AND LGPL-2.1-or-later | - | no license statement in any file |
 | rqc-192-r2-2019 | NOASSERTION AND LGPL-2.1-or-later | - | no license statement in any file |
 | rqc-256-r2-2019 | NOASSERTION AND LGPL-2.1-or-later | - | no license statement in any file |
@@ -1065,8 +1098,16 @@ file states the same one, or a license text in the tree states one and no source
 | k277taa | NOASSERTION | - | no license statement in any file |
 | k298 | NOASSERTION | - | no license statement in any file |
 | nist521gs | NOASSERTION | - | no license statement in any file |
+| dst40 | NOASSERTION | - | no license statement in any file |
+| dst80 | NOASSERTION | - | no license statement in any file |
 | hmacsha512256 | NOASSERTION | - | 1 of 9 source files state CC0-1.0, LicenseRef-Public-Domain; 2 larger files state nothing |
+| uia1 | NOASSERTION | - | no license statement in any file |
+| lightmac | NOASSERTION | - | no license statement in any file |
+| mdx-mac | NOASSERTION | - | no license statement in any file |
 | pyrhash | NOASSERTION | - | license texts in the tree state different licenses: CC0-1.0, LicenseRef-Public-Domain |
+| 128-eia1 | NOASSERTION | - | no license statement in any file |
+| uia2 | NOASSERTION | - | no license statement in any file |
+| hummingbird-2 | NOASSERTION | - | no license statement in any file |
 | compact-lwe-public-key-enc-r1 | NOASSERTION AND LGPL-3.0-or-later | - | copyleft grant in 2 of 7 source files; 3 larger files state nothing |
 | giophantus-iec1134-pke-r1 | NOASSERTION | - | no license statement in any file |
 | giophantus-iec602-pke-r1 | NOASSERTION | - | no license statement in any file |
@@ -1195,6 +1236,9 @@ file states the same one, or a license text in the tree states one and no source
 | dme-3rnds-8vars-48bits-sign-r1 | NOASSERTION | - | no license statement in any file |
 | dme-sign | NOASSERTION | - | no license statement in any file |
 | drs-r1 | NOASSERTION | - | 1 of 12 source files state CC0-1.0; 6 larger files state nothing |
+| eaglesign-v2-5 | NOASSERTION | - | 1 of 21 source files state LicenseRef-Public-Domain; 11 larger files state nothing |
+| eaglesign-v2-52 | NOASSERTION | - | 1 of 21 source files state LicenseRef-Public-Domain; 11 larger files state nothing |
+| eaglesign-v2 | NOASSERTION | - | 1 of 21 source files state LicenseRef-Public-Domain; 11 larger files state nothing |
 | eaglesign3-r1 | NOASSERTION | - | 1 of 23 source files state LicenseRef-Public-Domain; 12 larger files state nothing |
 | eaglesign5-r1 | NOASSERTION | - | 1 of 23 source files state LicenseRef-Public-Domain; 12 larger files state nothing |
 | ed448goldilocks | NOASSERTION | - | no license statement in any file |
@@ -1563,6 +1607,8 @@ file states the same one, or a license text in the tree states one and no source
 | qtesla3p | NOASSERTION | - | 1 of 11 source files state LicenseRef-Public-Domain; 4 larger files state nothing |
 | qtesla3s | NOASSERTION | - | 1 of 11 source files state LicenseRef-Public-Domain; 4 larger files state nothing |
 | racoss-r1 | NOASSERTION | - | no license statement in any file |
+| rainbow | NOASSERTION | - | no license statement in any file |
+| rainbow181212 | NOASSERTION | - | no license statement in any file |
 | rainbow1a | NOASSERTION | - | 1 file(s) state more than one license (Apache-2.0, Apache-2.0 AND MIT, LicenseRef-Public-Domain, MIT, Public domain) |
 | rainbow1b | NOASSERTION | - | 1 file(s) state more than one license (Apache-2.0, Apache-2.0 AND MIT, LicenseRef-Public-Domain, MIT, Public domain) |
 | rainbow1c | NOASSERTION | - | 1 file(s) state more than one license (Apache-2.0, Apache-2.0 AND MIT, LicenseRef-Public-Domain, MIT, Public domain) |
@@ -1721,6 +1767,7 @@ file states the same one, or a license text in the tree states one and no source
 | walnutdsa-256-srnd | NOASSERTION | - | no license statement in any file |
 | xifrat1-sign-i | NOASSERTION | - | no license statement in any file |
 | abc-v1 | NOASSERTION | - | no license statement in any file |
+| abc-v2 | NOASSERTION | - | no license statement in any file |
 | abc | NOASSERTION | - | no license statement in any file |
 | achterbahn-128 | NOASSERTION | - | no license statement in any file |
 | achterbahn-80 | NOASSERTION | - | no license statement in any file |
@@ -1728,6 +1775,8 @@ file states the same one, or a license text in the tree states one and no source
 | amastrid | NOASSERTION | - | license texts in the tree state different licenses: CC0-1.0, LicenseRef-Public-Domain |
 | chacha12-djb | NOASSERTION | - | 1 of 5 source files state CC0-1.0, LicenseRef-Public-Domain; 3 larger files state nothing |
 | chacha8-djb | NOASSERTION | - | 1 of 5 source files state CC0-1.0, LicenseRef-Public-Domain; 3 larger files state nothing |
+| cryptmt-v1 | NOASSERTION | - | no license statement in any file |
+| cryptmt-v2 | NOASSERTION | - | no license statement in any file |
 | cryptmt | NOASSERTION | - | license texts in the tree state different licenses: CC0-1.0, LicenseRef-Public-Domain |
 | decim-128 | NOASSERTION | - | no license statement in any file |
 | decim-v1 | NOASSERTION | - | no license statement in any file |
@@ -1736,6 +1785,7 @@ file states the same one, or a license text in the tree states one and no source
 | dragon-128 | NOASSERTION | - | no license statement in any file |
 | edon80-p3source | NOASSERTION | - | no license statement in any file |
 | edon80 | NOASSERTION | - | no license statement in any file |
+| espresso | NOASSERTION | - | no source files |
 | nls | NOASSERTION | - | no license statement in any file |
 | fubuki | NOASSERTION | - | 1 of 6 source files state BSD-2-Clause; 4 larger files state nothing |
 | sfinks | NOASSERTION | - | no license statement in any file |
@@ -1748,12 +1798,22 @@ file states the same one, or a license text in the tree states one and no source
 | hermes8-128 | NOASSERTION | - | no license statement in any file |
 | hermes8-80 | NOASSERTION | - | no license statement in any file |
 | hitag2 | NOASSERTION | - | no license statement in any file |
+| uea1 | NOASSERTION | - | no license statement in any file |
+| lizard | NOASSERTION | - | no license statement in any file |
+| mag-v2 | NOASSERTION | - | no license statement in any file |
+| mag-v3 | NOASSERTION | - | no license statement in any file |
+| mag | NOASSERTION | - | no license statement in any file |
 | mickey-128-v2 | NOASSERTION | - | no license statement in any file |
 | mickey-v2-80 | NOASSERTION | - | no license statement in any file |
 | mir-1 | NOASSERTION | - | no license statement in any file |
+| mosquito | NOASSERTION | - | no license statement in any file |
+| moustique | NOASSERTION | - | no license statement in any file |
 | ocelot1 | NOASSERTION | - | license texts in the tree state different licenses: CC0-1.0, LicenseRef-Public-Domain |
 | ocelot2 | NOASSERTION | - | license texts in the tree state different licenses: CC0-1.0, LicenseRef-Public-Domain |
+| pike | NOASSERTION | - | no source files |
+| plantlet | NOASSERTION | - | no source files |
 | polar-bear | NOASSERTION | - | license texts in the tree state different licenses: CC0-1.0, LicenseRef-Public-Domain |
+| pomaranch-v3 | NOASSERTION | - | no license statement in any file |
 | pomaranch | NOASSERTION | - | no license statement in any file |
 | py | NOASSERTION | - | no license statement in any file |
 | py6 | NOASSERTION | - | no license statement in any file |
@@ -1763,6 +1823,7 @@ file states the same one, or a license text in the tree states one and no source
 | tpypy | NOASSERTION | - | license texts in the tree state different licenses: CC0-1.0, LicenseRef-Public-Domain |
 | seal-2-0 | NOASSERTION | - | no license statement in any file |
 | seal | NOASSERTION | - | no license statement in any file |
+| uea2 | NOASSERTION | - | no license statement in any file |
 | snow-3g | NOASSERTION | - | no license statement in any file |
 | speck128128ctr | NOASSERTION | - | no license statement in any file |
 | speck128192ctr | NOASSERTION | - | no license statement in any file |
@@ -1770,6 +1831,7 @@ file states the same one, or a license text in the tree states one and no source
 | speck64128ctr | NOASSERTION | - | no license statement in any file |
 | speck6496ctr | NOASSERTION | - | no license statement in any file |
 | tango642 | NOASSERTION | - | no license statement in any file |
+| trbdk3-yaea | NOASSERTION | - | no license statement in any file |
 | trivium | NOASSERTION | - | no license statement in any file |
 | tsc-3 | NOASSERTION | - | no license statement in any file |
 | tsc-4 | NOASSERTION | - | no license statement in any file |
@@ -1784,3 +1846,4 @@ file states the same one, or a license text in the tree states one and no source
 | wg-stream-small-iv | NOASSERTION | - | no license statement in any file |
 | yamb-256 | NOASSERTION | - | no license statement in any file |
 | yamb-4 | NOASSERTION | - | no license statement in any file |
+| zk-crypt | NOASSERTION | - | no license statement in any file |

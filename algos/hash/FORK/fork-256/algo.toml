@@ -1,0 +1,18 @@
+id        = "fork-256"
+kind      = "hash"
+category  = "hash"
+family    = "FORK"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/randombit/botan", commit = "b158a23eb8495b442eaa70bdde077355c77bca7b", license = "BSD-2-Clause", files = ["fork256.cpp", "LICENSE"] }
+# FORK-256 (Hong et al., FSE 2006), 256-bit digest. Spec: https://doi.org/10.1007/11799313_13
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+out = 32

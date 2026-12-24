@@ -1,0 +1,25 @@
+id        = "lamport"
+kind      = "sign"
+category  = "sign"
+family    = "lamport"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "sha2", version = "=0.11.1", license = "MIT OR Apache-2.0" }
+# Lamport one-time signature (1979) with SHA-256. Arithmetic: the crate above; the scheme steps follow JHUISI/charm
+# commit bf613cc70f9d, charm/schemes/pksig/pksig_lamport.py; the secrets come from a 32-byte seed. Spec: L. Lamport:
+# Constructing digital signatures from a one way function, SRI-CSL-98. ONE-TIME: a second signature under the same key
+# lets anybody forge; the caller must keep track of it.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 16384
+sk = 32
+sig = 8192
+seed = 32
+ctx = 0

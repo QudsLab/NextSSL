@@ -1,0 +1,19 @@
+id        = "aria-128-cmac"
+kind      = "mac"
+category  = "mac"
+family    = "cmac"
+aliases   = []
+tier      = "standard"
+status    = "active"
+standards = ["NIST SP 800-38B", "RFC 5794 (ARIA)"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "cmac", version = "=0.8.0", license = "MIT OR Apache-2.0" }
+# CMAC over aria::Aria128.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+tag = 16

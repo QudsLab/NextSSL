@@ -1,0 +1,68 @@
+{
+ "algorithm": "ars4x32-7",
+ "source": "outputs of a Python version that also gives the 3 published 10-round ARS-4x32 vectors of Random123 for fixed inputs",
+ "independence": "reference-*: a Python version that also gives the 3 published 10-round ARS-4x32 vectors of Random123, separate from the code under test",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "seed_hex": "05223f5c7996b3d0ed0a2744617e9bb8d5f20f2c496683a0bddaf714314e6b88",
+   "out_hex": "2fa4e1019a507e079d6b463880f5d5ce"
+  },
+  {
+   "id": "reference-1",
+   "seed_hex": "1031527394b5d6f718395a7b9cbddeff20416283a4c5e60728496a8baccdee0f",
+   "out_hex": "84eb3cd36b68a83fe8be71fcb053d764f335e8de6ffc12d6d2ad08351194140c"
+  },
+  {
+   "id": "reference-2",
+   "seed_hex": "1b40658aafd4f91e43688db2d7fc21466b90b5daff24496e93b8dd02274c7196",
+   "out_hex": "7a5850ea09c8f3e3e77ab2d280e040e8636d29b614d13d22f05bc79db25da0bdf576916e39c9f00608ac1c438f02890259f2421dce617291948bd2f084b28212"
+  },
+  {
+   "id": "reference-3",
+   "seed_hex": "264f78a1caf31c456e97c0e9123b648db6df08315a83acd5fe275079a2cbf41d",
+   "out_hex": "c7"
+  },
+  {
+   "id": "reference-4",
+   "seed_hex": "315e8bb8e5123f6c99c6f3204d7aa7d4012e5b88b5e20f3c6996c3f01d4a77a4",
+   "out_hex": "2e0566b7e223f585970b0e34c8c3617afb9fa7c75121c2ec1551cefc643c8f8a81ca5398f6789dba640e04403194541c1db2a28f9ec5e80ccc0d3c80a6df621fd93b47aaa59d307e5aae40305b1202f92254754d92fb8a6d5a58023b84df906afe8fa789"
+  },
+  {
+   "id": "reference-5",
+   "seed_hex": "3c6d9ecf00316293c4f5265788b9ea1b4c7daedf104172a3d405366798c9fa2b",
+   "out_hex": "0122e45f6eca67401f9d7dbd329c5723"
+  },
+  {
+   "id": "reference-6",
+   "seed_hex": "477cb1e61b5085baef24598ec3f82d6297cc01366ba0d50a3f74a9de13487db2",
+   "out_hex": "17ed0f717a6cd4d3ff3be93645c3304c7bb11efe4c9bc5de8d4331a6ddd65c22"
+  },
+  {
+   "id": "reference-7",
+   "seed_hex": "528bc4fd366fa8e11a538cc5fe3770a9e21b548dc6ff3871aae31c558ec70039",
+   "out_hex": "a8d513085e1f1875f36170edc7aecd032168eff5f1821faff3129c7d7d64d779c7aaf5518111e9ea4d5b87c1b77c0ee1a270d75a46fbac36433b828265c78e1f"
+  },
+  {
+   "id": "reference-8",
+   "seed_hex": "5d9ad714518ecb084582bffc3976b3f02d6aa7e4215e9bd815528fcc094683c0",
+   "out_hex": "9b"
+  },
+  {
+   "id": "reference-9",
+   "seed_hex": "68a9ea2b6cadee2f70b1f23374b5f63778b9fa3b7cbdfe3f80c1024384c50647",
+   "out_hex": "3b24b277273909352835726f7526c9b61cc538bc328ea02c6bc62cccff03db91a93794c062401fd6a624c615078b112a6759531048258ed8601ffa38e9a67c539307aa50a6429aa696cc93f85f2340df40cf5d6cc0ed95af080c35bf04c38c358c976c32"
+  },
+  {
+   "id": "reference-10",
+   "seed_hex": "73b8fd4287cc11569be0256aaff4397ec3084d92d71c61a6eb3075baff4489ce",
+   "out_hex": "b9ceb652aa76cf269d9a3ae1eca8ab82"
+  },
+  {
+   "id": "reference-11",
+   "seed_hex": "7ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c55",
+   "out_hex": "aebe2b64d6037b2f10324e6b95042ca716cc88e3f3c72af0af9bb6787cf0a709"
+  }
+ ]
+}

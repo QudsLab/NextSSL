@@ -1,0 +1,18 @@
+id        = "redoc-iii"
+kind      = "blockcipher"
+category  = "block"
+family    = "redoc"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/ab300819/applied-cryptography", commit = "3fddc4cda2e1874e978608259034d36c60a4dbba", license = "NOASSERTION", files = ["REDOC3"] }
+# REDOC III (Wood 1990), 64-bit block, variable key (128 bits here), 2 passes. Spec: https://patents.google.com/patent/US5003596A/en
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+block = 8

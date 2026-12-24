@@ -1,5 +1,68 @@
 {
  "algorithm": "lea-128",
- "vectors": [],
- "note": "no published vectors matched; never invented."
+ "source": "LEA reference test vectors (lea_vs.c) from Crypto++ TestVectors/lea.txt, first ECB block of each entry (weidai11/cryptopp@a0156e22fa567099de09778cc7a0a16019db0941)",
+ "independence": "KISA reference vectors",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "lea-vs-0",
+   "key_hex": "07ab6305b025d83f79addaa63ac8ad00",
+   "pt_hex": "f28ae3256aad23b415e028063b610c60",
+   "ct_hex": "64d908fcb7ebfef90fd670106de7c7c5"
+  },
+  {
+   "id": "lea-vs-1",
+   "key_hex": "56cec76dbd39f3eb7f7ad2a492c991a0",
+   "pt_hex": "2d8cce99726d59af50b0375da8c3edac",
+   "ct_hex": "381d0bdbc808c408d1bd0c791fb08469"
+  },
+  {
+   "id": "lea-vs-2",
+   "key_hex": "54068dd268a46b55ca03fcd4f4c62b1c",
+   "pt_hex": "d72e069a7a307910e5cb5c8c3d98b19b",
+   "ct_hex": "6c83d52a769b4146f77efb6f64193d9a"
+  },
+  {
+   "id": "lea-vs-3",
+   "key_hex": "8908a3383d1544419ad5c4c34d4de40d",
+   "pt_hex": "bb64c14fa0f2a151f51aec6518da799b",
+   "ct_hex": "1bb3eb3eefb15cb8b846714332dee057"
+  },
+  {
+   "id": "lea-vs-4",
+   "key_hex": "42af3bcd6cbeaaeff1a7c26e61cd2bde",
+   "pt_hex": "5183be45fd2047ce315189c269b483b3",
+   "ct_hex": "f3b6bf4afba7103e32b2ac2e7b46ff91"
+  },
+  {
+   "id": "lea-vs-5",
+   "key_hex": "6a677fbc647f6aa5f04cf093ed4577e0",
+   "pt_hex": "9bb4f63948c6b9502dde5ed1932f2498",
+   "ct_hex": "5c1f5be78be59b992ebbc2c049fdef3e"
+  },
+  {
+   "id": "lea-vs-6",
+   "key_hex": "8253258bb93ff1bca6331b6963f81db1",
+   "pt_hex": "dcd5f13978a4d4dafc2b4a96acaa62d1",
+   "ct_hex": "c59436538731dff170276d0c2b4cb368"
+  },
+  {
+   "id": "lea-vs-7",
+   "key_hex": "e27301498aac03789dd1bb199b714c55",
+   "pt_hex": "5a1bd857a97343ff348439dba8587253",
+   "ct_hex": "131f71b1ff2593741530236c37ecc177"
+  },
+  {
+   "id": "lea-vs-8",
+   "key_hex": "e63a3415f8eab6169956bd61e14fa766",
+   "pt_hex": "c8f5e36ad3ccb338f3132f13aa518ef0",
+   "ct_hex": "f4e15bcf683501b1d3432cd57d246d89"
+  },
+  {
+   "id": "lea-vs-9",
+   "key_hex": "9b6f9fba56e96aea538bf8272a9f392d",
+   "pt_hex": "f6decfabfd89cef493b5c0f73be7ed71",
+   "ct_hex": "98d85d7d0d136a80ce74864469d77a03"
+  }
+ ]
 }

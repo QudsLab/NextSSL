@@ -1,0 +1,25 @@
+id        = "winternitz-ots"
+kind      = "sign"
+category  = "sign"
+family    = "winternitz"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "blake2", version = "=0.11.0", license = "MIT OR Apache-2.0" }
+# Winternitz one-time signature, w = 16, BLAKE2b-256. Arithmetic: the crate above; the scheme steps follow crate
+# winternitz-ots 0.3.0 with two corrections: chains of 15 steps, and the whole checksum is signed (the crate drops its
+# top bits). Spec: R. C. Merkle: A certified digital signature (CRYPTO 1989), section 5. ONE-TIME: a second signature
+# under the same key lets anybody forge; the caller must keep track of it.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 2144
+sk = 32
+sig = 2144
+seed = 32
+ctx = 0

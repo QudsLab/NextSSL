@@ -1,0 +1,18 @@
+id        = "bulletproofs-plusplus"
+kind      = "zk"
+category  = "zk"
+family    = "bulletproofs"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/distributed-lab/bp-pp", commit = "da202240a230eebe4e59475a179ed0a76f9f7b5d", license = "MIT", files = ["src/circuit.rs", "src/transcript.rs", "src/util.rs", "src/wnla.rs", "src/range_proof/reciprocal.rs", "src/range_proof/u64_proof.rs", "LICENSE"] }
+# Bulletproofs++ range proof for 64-bit values over secp256k1. Arithmetic: the crate above; the scheme steps follow the
+# crate itself (distributed-lab/bp-pp). Spec: https://eprint.iacr.org/2022/510.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

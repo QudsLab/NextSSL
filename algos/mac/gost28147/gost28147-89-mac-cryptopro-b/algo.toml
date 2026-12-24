@@ -12,7 +12,7 @@ upstream  = { repo = "https://github.com/gost-engine/engine", commit = "af2b7e69
 # Wired: gost_init(Gost28147_CryptoProParamSetB) + gost_key_nomask + gost_mac(32 bits), zero IV.
 # gost89.c includes <openssl/crypto.h> and <openssl/rand.h> only for OPENSSL_cleanse and RAND_priv_bytes: compat/openssl/*.h (ours) provide them;
 # RAND_priv_bytes is unreachable (the masked gost_key/magma_key are never called). Upstream is Apache-2.0 (gost-engine LICENSE); gost89.c says "same license as OpenSSL".
-# KAT empty: gost-engine's MAC tests go through OpenSSL EVP (not extracted yet); never invented. Not compiled yet.
+# kat.json: vectors from gost-engine test_gost2814789.c (computed by CryptoPro CSP 3.6R2 per its comments), replayed by the registry KAT test.
 [kat]
 files = ["kat/kat.json"]
 

@@ -1,0 +1,22 @@
+id        = "rainbow"
+kind      = "sign"
+category  = "sign"
+family    = "rainbow"
+aliases   = []
+tier      = "broken"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { url = "https://bench.cr.yp.to/supercop/supercop-20261018.tar.xz", sha256 = "9a44c3e619632d140cbad436f5cebbea5f2b8d6efe752946c3e367c4c2ac8288", license = "NOASSERTION", files = ["Compose.cpp", "Gauss.cpp", "GFpow.cpp", "sizes.h", "api.h", "usehash.c", "rainbow.h", "short.h", "GFpow.h", "LICENSE"] }
+# Rainbow signature of SUPERCOP (rainbow). The variant with 43 variables over GF(256); SHA-256 of the message is signed. Rainbow is broken (Beullens 2022). Spec: https://doi.org/10.1007/11496137_12
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk   = 31680
+sk   = 20107
+sig  = 43
+seed = 0
+ctx  = 0

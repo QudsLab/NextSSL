@@ -1,0 +1,52 @@
+{
+ "algorithm": "kex-ssh-gss",
+ "source": "separate Python implementation (reference-*)",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "client_sk_hex": "77c7bd4bb73890d235f7d62834ae09b9a4ffd072ca483d2b5d1dde8b25ad1f0c",
+   "server_sk_hex": "d29acc3b11b5c0db82b9e0aecac9488c8df0b90867d4c576ef32d8cb3203feb3",
+   "v_c_hex": "",
+   "v_s_hex": "",
+   "i_c_hex": "",
+   "i_s_hex": "",
+   "k_s_hex": "",
+   "ss_hex": "c894cbaf912de865d8b3ea5e2e84e1f10ac7154149b8f49848880feee3678f22f6b2987fc569e5afa2e4cdcd0bf2b04044c6fee25c098e03add3028835321cb5e51e2a58e8ff837f736060ca1a4ddcb44a301307c3cd2173169513d73b33d49d"
+  },
+  {
+   "id": "reference-1",
+   "client_sk_hex": "443dac1b33cfbd5268602310f987d4586fca182ebd414b3e903fb3fbd6b11168",
+   "server_sk_hex": "69acded6bd10ed522ab90d0429569e185080dd55cdf5e86ddaab5e016887fb9e",
+   "v_c_hex": "5353482d322e302d636c69656e74",
+   "v_s_hex": "5353482d322e302d736572766572",
+   "i_c_hex": "655e91085e87dcd8bbd70035fe464d9f1f0bea2a4398517f7d8bb188fcf6d18bcfa2119a9e33d805",
+   "i_s_hex": "0b3d8a0b2848712dbd54b2c67ceedd91564c389cd7907d22be24713ebcd51b06fcdcabeed67821bb43",
+   "k_s_hex": "4799aea0cb556d92ac1c499a4905112f57e139367f34cc607e2630d848cb678ee85b5e27ee572fb9d5d6c72d25081cbfcf33ac",
+   "ss_hex": "1e33163ed920bdc29f93a9d74c2758be795eb4893e9b7673686574c910bef61bdc2dbed5a6c8318de4cd544106da5ec1c03e6c9974b26f3ee683d862a6986bda167982e8f63b67a82bf5ade1c59b8698754b3d5d463099c04540c803bb9bdaca"
+  },
+  {
+   "id": "reference-2",
+   "client_sk_hex": "c25a55c46e3111fa0ad285aad70b817440ca1bef42f3d794cda766ac0aa4050c",
+   "server_sk_hex": "86c5f5f28a03c9832a7382510a4663b468444e8157ed3887f65697427c75c256",
+   "v_c_hex": "5353482d322e302d636c69656e74",
+   "v_s_hex": "5353482d322e302d736572766572",
+   "i_c_hex": "0191b89ebeac45a871a79c7528fedb9685c5657e56b467907740453210c185f2c173e9735b79312d",
+   "i_s_hex": "8c26a6fe8e087af7d7a6d76ab0eb06a64f113ff280a880f4cbe02ecaa2eb0a306754e35604053b879b",
+   "k_s_hex": "075a6810f9395c0d2aa01a593e4463f0e6c7e00fce886c6308f50f422135bc9fee2ddbc3837ad2aa4caf52ce8ecb424e8495d2",
+   "ss_hex": "bca35a1cba7ae1bd2243c7042e99bb7d71bcb45912b6468d36d2917ea017c717adb603026a475acf1abe1c70402acc6eb913191ad78d942084fb25df1acc5ed89e6c032969d4f43af5710777b5bdf95af2929618d3b1b458ab008987e51cad93"
+  },
+  {
+   "id": "reference-3",
+   "client_sk_hex": "c4d6af08812db863a3b72ab6dc932e564786c47a6934907ca1b6cb62734f4dfa",
+   "server_sk_hex": "4eef838d7f5a6e06fd978a3dd91bc22546e9469bfd289b4ca444d83d0441f4ae",
+   "v_c_hex": "5353482d322e302d636c69656e74",
+   "v_s_hex": "5353482d322e302d736572766572",
+   "i_c_hex": "5c6bc8f019d86a67b927a9820818b62ed5c9c5c8eda15118478a52043560c239daf58da0610be6ac",
+   "i_s_hex": "0ffbfa26127fd7a0abb981ba781ee5244564f284b30fada0f693b76af354b712b346fa220b2c7ed532",
+   "k_s_hex": "eafd29a7de25a3ea9f01dd79eb35321f841ed1dca899662def68ef2c8c3633d57d42aa53ff0907466807c7ace9d6fd5b775ad1",
+   "ss_hex": "da469709aab8878ed29cf102a16dba9bdbd881bdf069ec42c285c28b033575f908936af73c9ffdb544d2b5e88243bb7aa92ced8470e696114140217d347905baff48d45a03d91ae150e8156c8fbc2779c5468b03f4998423edafd41f6813710a"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+id        = "commit-bilinear-accumulator"
+kind      = "zk"
+category  = "zk"
+family    = "commitment"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# Accumulator from bilinear pairings (Nguyen) with membership and non-membership proofs over BLS12-381. Arithmetic: the
+# crate above; the scheme steps follow the papers; the equations are those of coinbase/kryptology,
+# pkg/accumulator/witness.go, with public powers in place of the secret key. Spec: L. Nguyen: Accumulators from bilinear
+# pairings and applications (CT-RSA 2005); I. Damgard, N. Triandopoulos, https://eprint.iacr.org/2008/538. Statement: 1
+# (member) or 0 (not a member) and the element. Witness: the other elements, at most 16 in all. The proof starts with
+# the value of the accumulator: the verifier must compare it with the one it trusts. The trapdoor of the setup is
+# dropped; whoever knows it can forge.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

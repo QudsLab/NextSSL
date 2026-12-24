@@ -1,0 +1,24 @@
+id        = "craft"
+kind      = "blockcipher"
+category  = "block"
+family    = "craft"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/hadipourh/craftanalysis", commit = "58d800df5b09ec9b990c5b82438cd1f91d7e974f", license = "GPL-3.0-or-later", files = ["craft4r.cpp"] }
+# CRAFT (ToSC 2019/1), 64-bit block, 128-bit key, 64-bit tweak, 32 rounds. Spec: https://doi.org/10.13154/tosc.v2019.i1.5-45
+
+[params.tweak]
+type = "bytes"
+min = 8
+max = 8
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+block = 8

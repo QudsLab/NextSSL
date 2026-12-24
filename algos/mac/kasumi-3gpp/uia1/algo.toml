@@ -1,0 +1,20 @@
+id        = "uia1"
+kind      = "mac"
+category  = "mac"
+family    = "kasumi-3gpp"
+aliases   = ["kasumi-f9", "f9-kasumi"]
+tier      = "legacy"
+status    = "active"
+standards = ["3GPP TS 35.201 (f9)", "3GPP TS 35.204"]
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/mitshell/CryptoMobile", commit = "0857cbbf140c05c54688bdb2076c25eb8f3ddb89", license = "NOASSERTION", files = ["C_alg/Kasumi.c", "C_alg/Kasumi.h", "LICENSE"] }
+# KASUMI f9 of the ETSI/SAGE reference code; shim.c and glue are ours. Whole bytes only.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key   = 16
+tag   = 4
+block = 9

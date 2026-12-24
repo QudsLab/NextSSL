@@ -1,0 +1,68 @@
+{
+ "algorithm": "pbes1",
+ "source": "reference-*: Python version written from the specification",
+ "independence": "published-*: from the named source; reference-*: second implementation",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "params": {
+    "iterations": 1
+   },
+   "key_hex": "70617373776f7264",
+   "nonce_hex": "f93fcb0805559a65",
+   "pt_hex": "",
+   "ct_hex": "0e61bad3b65ff4d5"
+  },
+  {
+   "id": "reference-1",
+   "params": {
+    "iterations": 1
+   },
+   "key_hex": "78",
+   "nonce_hex": "868c2637ad7cf591",
+   "pt_hex": "d053440b0a0509",
+   "ct_hex": "9dd56a18ac240e53"
+  },
+  {
+   "id": "reference-2",
+   "params": {
+    "iterations": 2
+   },
+   "key_hex": "636f727265637420686f727365206261747465727920737461706c65",
+   "nonce_hex": "295cc2cb35e93cef",
+   "pt_hex": "7e49d50936e10906",
+   "ct_hex": "6747ec8e45b33bba3beb49d3ae706b30"
+  },
+  {
+   "id": "reference-3",
+   "params": {
+    "iterations": 1000
+   },
+   "key_hex": "ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00",
+   "nonce_hex": "2b1695dd93e4bc76",
+   "pt_hex": "a6deffec7de269de1a",
+   "ct_hex": "5c1079a184a8295c532e615ebf74af15"
+  },
+  {
+   "id": "reference-4",
+   "params": {
+    "iterations": 2048
+   },
+   "key_hex": "70617373776f7264",
+   "nonce_hex": "7c7ebfee62b82095",
+   "pt_hex": "cba0da11886b258ae85bb97ad7030d511d776e38c2197c612017d525bb85e003d3e7e2fd234fd171de36da409121ef5bf95c6cef8f027c3ac827a2d92c8c8d2f",
+   "ct_hex": "3ddb978c86b8235cc8a8ce25c476921cf57a609c235ceea0954e533d2071ecb7c7d48358028823b3bb55b19f684df10a111290cb7aa6ee3f54e296d0ec419df4bba6e521d4fb1f21"
+  },
+  {
+   "id": "reference-5",
+   "params": {
+    "iterations": 3
+   },
+   "key_hex": "78",
+   "nonce_hex": "887671f939593a6b",
+   "pt_hex": "231c8bf7c51dcd6ce0e1bffecbacf8c6a7ef6f553f31550a9bf9981b12794dd55cd5e704c8bfe257dcf25168a5b3000fb9d1834ba2b0495eee7ac588ff16c3622d43edf0c6d0dda1e5b40c3ebb443d6c8645f27249c01b236871a2d679146ec85a60fda3e311a5bda860ce6027b8b1e058005267bd1a9c4e4a2c4fccd17460500b1892fd0e5ce4bd1694fb960c3b9c656dfbbe0587cd5a9380793330d39f14637dac284e22cf2c49fb2a5770f9d8f634e8a6d92ac4a4fb1b50436ac14c7e66536d9c09ed6d912649",
+   "ct_hex": "93614d5619245bba3408d98ae514ef68344bc27939aad1ed582faa6d3524dba12183afe1443a031f1536e5dc52086a4ac638b7b540cd93876ab0775e2ce7b6f66c6c00efcaa9263ef99a98005abfd026bed7aac4b51f7771d4993367982687d9c7cb5a78a8153b647b2eeadfe7d0252a2b90eca0f84ed14bb42fc4231e51874c9f0ded79e1f0c66f0b3bc38f828f1e25dc8a25444dbb1f2fb3f445d1accd8648908210d43f5bb4407361a4dcca41be4ee8ca4cf35e8f3c739cd2cd5b5dd4764f0c26d8676ae969ada782a736d17b8db1"
+  }
+ ]
+}

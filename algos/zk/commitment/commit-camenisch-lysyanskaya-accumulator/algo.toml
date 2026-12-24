@@ -1,0 +1,23 @@
+id        = "commit-camenisch-lysyanskaya-accumulator"
+kind      = "zk"
+category  = "zk"
+family    = "commitment"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# Dynamic RSA accumulator of Camenisch and Lysyanskaya with membership and non-membership proofs. Arithmetic: the crate
+# above; the scheme steps follow the papers, as in oleiba/RSA-accumulator commit 4d7c6c32cf7f, main.py. Spec: J.
+# Camenisch, A. Lysyanskaya (CRYPTO 2002); J. Li, N. Li, R. Xue: Universal accumulators with efficient nonmembership
+# proofs (ACNS 2007). Setup: n and g of 256 bytes each; the factors of n must be unknown. The proof starts with the
+# value of the accumulator: the verifier must compare it with the one it trusts. Elements become 256-bit primes by
+# hashing. Lists: 2-byte length before each element, at most 64 elements. Statement: 1 (member) or 0 (not a member) and
+# the element. Witness: the other elements. Not constant time.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

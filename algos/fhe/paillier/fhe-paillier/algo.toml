@@ -1,0 +1,20 @@
+id        = "fhe-paillier"
+kind      = "he"
+category  = "fhe"
+family    = "paillier"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# Paillier encryption (EUROCRYPT 1999), g = n + 1. Arithmetic: the crate above; the scheme steps follow
+# mikeivanov/paillier commit ebb76d1c237d. Spec: P. Paillier: Public-Key Cryptosystems Based on Composite Degree
+# Residuosity Classes. Numbers are big-endian with the byte length of the modulus; the plaintext is a big-endian number,
+# decryption returns it without leading zeros. Not constant time.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

@@ -1,5 +1,18 @@
 {
  "algorithm": "x942-kdf",
- "vectors": [],
- "note": "independent vectors not fetched yet"
+ "source": "RFC 2631 section 2.1.6 example, as listed in Botan src/tests/data/kdf/x942_prf.vec (randombit/botan@7845bafd7460ec9e225b54e753af2c19152c4aa8)",
+ "independence": "RFC example",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "0",
+   "params": {
+    "kek": "3des"
+   },
+   "key_hex": "000102030405060708090a0b0c0d0e0f10111213",
+   "salt_hex": "",
+   "info_hex": "",
+   "out_hex": "a09661392376f7044d9052a397883246b67f5f1ef63eb5fb"
+  }
+ ]
 }

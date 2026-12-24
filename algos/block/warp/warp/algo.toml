@@ -1,0 +1,18 @@
+id        = "warp"
+kind      = "blockcipher"
+category  = "block"
+family    = "warp"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/hadipourh/mpt", commit = "05a81395d0c3790de0f63e3c4dfcde9075bda4fe", license = "MIT", files = ["warp.c", "LICENSE"] }
+# WARP (SAC 2020), 128-bit block, 128-bit key, 41 rounds. Spec: https://eprint.iacr.org/2020/1320
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+block = 16

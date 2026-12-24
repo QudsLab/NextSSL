@@ -1,0 +1,184 @@
+{
+ "algorithm": "gcm-sst",
+ "source": "draft-mattsson-cfrg-aes-gcm-sst-19 appendix A (cases with a 96-bit tag); outputs of a Python version over hashlib/hmac and the cryptography package for fixed inputs",
+ "independence": "published-*: draft-mattsson-cfrg-aes-gcm-sst-19 appendix A (cases with a 96-bit tag); reference-*: a Python version over hashlib/hmac and the cryptography package, separate from the code under test",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "key_hex": "000102030405060708090a0b0c0d0e0f",
+   "nonce_hex": "303132333435363738393a3b",
+   "aad_hex": "",
+   "pt_hex": "",
+   "ct_hex": "9b1d49ea42b00aecb0bceb8d"
+  },
+  {
+   "id": "published-1",
+   "key_hex": "000102030405060708090a0b0c0d0e0f",
+   "nonce_hex": "303132333435363738393a3b",
+   "aad_hex": "4041424344",
+   "pt_hex": "",
+   "ct_hex": "7ff3cba4d5f308a5704e2fd5"
+  },
+  {
+   "id": "published-2",
+   "key_hex": "000102030405060708090a0b0c0d0e0f",
+   "nonce_hex": "303132333435363738393a3b",
+   "aad_hex": "",
+   "pt_hex": "606162636465666768696a6b",
+   "ct_hex": "64f05bae1ed2403a71255eddf8de1785fd1a90d9818fcb7b"
+  },
+  {
+   "id": "published-3",
+   "key_hex": "000102030405060708090a0b0c0d0e0f",
+   "nonce_hex": "303132333435363738393a3b",
+   "aad_hex": "404142434445464748494a4b4c4d4e4f",
+   "pt_hex": "606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e",
+   "ct_hex": "64f05bae1ed2403a71255edd53495ce17dc0cbc785a7a920db4228ff633210934356140b84482cd014c740"
+  },
+  {
+   "id": "published-4",
+   "key_hex": "000102030405060708090a0b0c0d0e0f",
+   "nonce_hex": "303132333435363738393a3b",
+   "aad_hex": "404142434445464748494a4b4c4d4e",
+   "pt_hex": "606162636465666768696a6b6c6d6e6f70",
+   "ct_hex": "64f05bae1ed2403a71255edd53495ce17df850b7971143abe9315ad7eb"
+  },
+  {
+   "id": "published-5",
+   "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "nonce_hex": "303132333435363738393a3b",
+   "aad_hex": "",
+   "pt_hex": "",
+   "ct_hex": "b33531c0e96f4a032a338eec"
+  },
+  {
+   "id": "published-6",
+   "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "nonce_hex": "303132333435363738393a3b",
+   "aad_hex": "4041424344",
+   "pt_hex": "",
+   "ct_hex": "63acca4d209fb39028ffc317"
+  },
+  {
+   "id": "published-7",
+   "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "nonce_hex": "303132333435363738393a3b",
+   "aad_hex": "",
+   "pt_hex": "606162636465666768696a6b",
+   "ct_hex": "fc462d34a75b22624fd73b27e1debffd5f3a85e348bd6fcc"
+  },
+  {
+   "id": "published-8",
+   "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "nonce_hex": "303132333435363738393a3b",
+   "aad_hex": "404142434445464748494a4b4c4d4e4f",
+   "pt_hex": "606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e",
+   "ct_hex": "fc462d34a75b22624fd73b2784de105133117e1758b5edd0d65d683206bbadc35ed7839f21f7bba5a8a28e"
+  },
+  {
+   "id": "published-9",
+   "key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+   "nonce_hex": "303132333435363738393a3b",
+   "aad_hex": "404142434445464748494a4b4c4d4e",
+   "pt_hex": "606162636465666768696a6b6c6d6e6f70",
+   "ct_hex": "fc462d34a75b22624fd73b2784de105133497c147767a53d5764cefd03"
+  },
+  {
+   "id": "reference-0",
+   "key_hex": "03101d2a3744515e6b7885929facb9c6",
+   "nonce_hex": "00050a0f14191e23282d3237",
+   "aad_hex": "",
+   "pt_hex": "",
+   "ct_hex": "5fd4165e04b4f533ea5a419a"
+  },
+  {
+   "id": "reference-1",
+   "key_hex": "0a192837465564738291a0afbecddceb",
+   "nonce_hex": "030a11181f262d343b424950",
+   "aad_hex": "01060b1015",
+   "pt_hex": "10",
+   "ct_hex": "af286d281961f9d19d3cfda387"
+  },
+  {
+   "id": "reference-2",
+   "key_hex": "112233445566778899aabbccddeeff10",
+   "nonce_hex": "060f18212a333c454e576069",
+   "aad_hex": "020910171e252c333a41",
+   "pt_hex": "1b40658aafd4f9",
+   "ct_hex": "bc8f3ca0e6b29ab3ecb8d678640e095262b621"
+  },
+  {
+   "id": "reference-3",
+   "key_hex": "182b3e5164778a9db0c3d6e9fc0f2235",
+   "nonce_hex": "09141f2a35404b56616c7782",
+   "aad_hex": "030c151e273039424b545d666f7881",
+   "pt_hex": "264f78a1caf31c45",
+   "ct_hex": "ce12b59c5dfc06f2a3ce5ddd7596fc1e09801813"
+  },
+  {
+   "id": "reference-4",
+   "key_hex": "1f34495e73889db2c7dcf1061b30455a6f8499aec3d8ed02172c41566b8095aa",
+   "nonce_hex": "0c192633404d5a6774818e9b",
+   "aad_hex": "040f1a25303b46515c67727d88939ea9b4bfcad5",
+   "pt_hex": "315e8bb8e5123f6c99c6f3204d7aa7",
+   "ct_hex": "9dcf266a4aedb3392cdf74157fa18da71ca8efa6ff0a9809c60e14"
+  },
+  {
+   "id": "reference-5",
+   "key_hex": "263d546b8299b0c7def50c233a51687f96adc4dbf20920374e657c93aac1d8ef",
+   "nonce_hex": "0f1e2d3c4b5a69788796a5b4",
+   "aad_hex": "05121f2c394653606d7a8794a1aebbc8d5e2effc091623303d",
+   "pt_hex": "3c6d9ecf00316293c4f5265788b9ea1b",
+   "ct_hex": "6b4e1afc385886607b3a91f532a7282d435ee89fbc342f5a7a934857"
+  },
+  {
+   "id": "reference-6",
+   "key_hex": "2d465f7891aac3dcf50e274059728ba4bdd6ef08213a536c859eb7d0e9021b34",
+   "nonce_hex": "12233445566778899aabbccd",
+   "aad_hex": "061524334251606f7e8d9cabbac9d8e7f60514233241505f6e7d8c9baab9",
+   "pt_hex": "477cb1e61b5085baef24598ec3f82d6297",
+   "ct_hex": "02a73409cd78f6bfbc14fb9150b710363a90405a1d7ba157e36cead36f"
+  },
+  {
+   "id": "reference-7",
+   "key_hex": "344f6a85a0bbd6f10c27425d7893aec9",
+   "nonce_hex": "15283b4e6174879aadc0d3e6",
+   "aad_hex": "0718",
+   "pt_hex": "528bc4fd366fa8e11a538cc5fe3770a9e21b548dc6ff3871aae31c558ec70039",
+   "ct_hex": "50d8e673ec8c2441695bde003af53105ea24c386b4019b9a8a3b9b3af2376654be4f771f0871131759b0cc31"
+  },
+  {
+   "id": "reference-8",
+   "key_hex": "3b587592afcce90623405d7a97b4d1ee",
+   "nonce_hex": "182d42576c8196abc0d5eaff",
+   "aad_hex": "081b2e4154677a",
+   "pt_hex": "5d9ad714518ecb084582bffc3976b3f02d6aa7e4215e9bd815528fcc094683c0fd",
+   "ct_hex": "132c392f7531e30f9ccb43054c25f4a066e4ce8cdb355db631978a50121cd9775e04f57e641e82a9d311757925"
+  },
+  {
+   "id": "reference-9",
+   "key_hex": "4261809fbeddfc1b3a597897b6d5f413",
+   "nonce_hex": "1b324960778ea5bcd3ea0118",
+   "aad_hex": "091e33485d72879cb1c6dbf0",
+   "pt_hex": "68a9ea2b6cadee2f70b1f23374b5f63778b9fa3b7cbdfe3f80c1024384c5064788c90a4b8ccd0e4f90d1125394d5165798d91a5b9cdd1e5fa0e12263a4e52667",
+   "ct_hex": "54e4c0ee03889acec46be7476794ffb4c9088f129a82e7c6005727c33cf430c3b3e4eb45f09f3bd4af7e55236ae492c4d9877a4cb4bb39bb97856e92c3f13aa83cacbe48fbed447c2fd79d69"
+  },
+  {
+   "id": "reference-10",
+   "key_hex": "496a8baccdee0f30517293b4d5f61738597a9bbcddfe1f406182a3c4e5062748",
+   "nonce_hex": "1e375069829bb4cde6ff1831",
+   "aad_hex": "0a21384f667d94abc2d9f0071e354c637a",
+   "pt_hex": "73b8fd4287cc11569be0256aaff4397ec3084d92d71c61a6eb3075baff4489ce13589de2276cb1f63b80c50a4f94d91e63a8ed3277bc01468bd0155a9fe4296eb3",
+   "ct_hex": "3d65afd0204761e8abde5b180b2321a057bbf3ebe89f34cd9a1c41a0c70e276ffbe3ce154a80553e18134632d5ab224b0608f101eba9c4be186675d5b48bd5d113070880341d5e5e7f8998ccc4"
+  },
+  {
+   "id": "reference-11",
+   "key_hex": "507396b9dcff2245688baed1f4173a5d80a3c6e90c2f527598bbde0124476a8d",
+   "nonce_hex": "213c57728da8c3def9142f4a",
+   "aad_hex": "0b243d566f88a1bad3ec051e375069829bb4cde6ff18",
+   "pt_hex": "7ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a539ce52e77c009529be42d76bf08519ae32c75be075099e22b74bd064f98e12a73bc054e97e02972bb044d96df2871ba034c95de2770b9024b94dd266fb8014a93dc256eb7004992db246db6ff4891da236cb5fe4790d9226bb4fd468fd8216ab3fc458ed72069b2fb448dd61f68b1fa438cd51e67b0f9428bd41d66aff8418ad31c65aef74089d21b64adf63f88d11a63acf53e87d01962abf43d",
+   "ct_hex": "c268ea659c30c674281be37eaf9ba71a055c25d241a7e56853cd83cef85b587c6bb4054a68ef70fda992d67d2d228c3de08605dae5fe93196fafc1dc1f2bc5fa298c093cfae7e8ac750d999324df223bfca595943a0ab350ee95924cae5e975a9da20fb2eda697dfbdfd455bcc68898aa3df1fd0b7ac483fbe71bff3d9dc65d836fd2ff98d02549c7d18177ad1fe5d50a7036e2512b5aefb4b9c7fbc44f68affca8b6e2ee4e0e20afa16405ea1b98d60556f4b937cfc44f7f78e79e3feec1d4c913f88136a1c03e65b0801d25b9473a0bad60b19"
+  }
+ ]
+}

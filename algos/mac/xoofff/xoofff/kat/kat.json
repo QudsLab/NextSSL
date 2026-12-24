@@ -1,5 +1,5 @@
 {
  "algorithm": "xoofff",
  "vectors": [],
- "note": "no vectors replayed"
+ "note": "KAT = XKCP tests/UnitTests/testXoofff.c selfTestXoofff: bit-by-bit sweeps of key, input and output lengths absorbed into a Keccak sponge; expected checksum \\xca\\x8e\\x19\\x14\\xb6\\xe2\\x8f\\xeb\\x5f\\xcb\\xd2\\x7d\\xc2\\x39\\x2b\\xd5 (from the same file). Replayed by the glue test xkcp_checksum on native targets (compat/selftest.c)."
 }

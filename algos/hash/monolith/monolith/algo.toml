@@ -1,0 +1,18 @@
+id        = "monolith"
+kind      = "hash"
+category  = "hash"
+family    = "monolith"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/Al-Kindi-0/mono", commit = "1bf235706b2365bdeafcb5ad832dc9abb0622b60", license = "NOASSERTION", files = ["mds_12.rs", "mds_8.rs", "mod.rs", "monolith_64.rs", "monolith_64_instances.rs", "monolith_64_params.rs", "LICENSE"] }
+# Monolith-64 (Goldilocks, t = 8): 2-to-1 compression of two 32-byte digests. Spec: https://eprint.iacr.org/2023/1025; https://github.com/Al-Kindi-0/mono plain_impls/src/monolith_64 (designers' code)
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+out = 32

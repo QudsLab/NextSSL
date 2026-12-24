@@ -1,0 +1,22 @@
+id        = "krb5-camellia-cts-cmac"
+kind      = "aead"
+category  = "aead"
+family    = "kerberos"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = ["RFC 6803"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "camellia", version = "=0.2.1", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://www.rfc-editor.org/rfc/rfc6803 (spec, MIT OR Apache-2.0); no code taken from it.
+# Kerberos 5 encryption types camellia128-cts-cmac and camellia256-cts-cmac (RFC 6803). Spec: https://www.rfc-editor.org/rfc/rfc6803
+# Nonce: the random confounder that Kerberos encrypts in front of the message (it is not sent; a different one on open fails). AAD: the key usage number, 4 bytes big-endian
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = { min = 16, max = 32 }
+nonce = 16
+tag = 32

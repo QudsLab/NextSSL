@@ -1,0 +1,40 @@
+{
+ "algorithm": "ecdh-wtls8",
+ "source": "outputs of a separate Python implementation (affine formulas) for fixed inputs",
+ "independence": "reference-*: Python integers and affine addition, separate from ark-ec",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "seed_hex": "057cce6973016cb187830a66073905e8d70fea18eb8c34aa2d7028839a439e",
+   "sk_hex": "00ee6b4d8338fb06bdd4c401a58921",
+   "pk_hex": "048846aae7d4445e82896d08cd5fc63a39ab31716046753141fa119626",
+   "peer_pk_hex": "0452704c9431917c73137d7cb515968edc9d6729475d92ffb155889129",
+   "ss_hex": "95e254a481e159fb26f243f52bd9"
+  },
+  {
+   "id": "reference-1",
+   "seed_hex": "20124202c967bb0ab7b11576721f5436b9abae0a1651e8f8fbc821d4f7b52a",
+   "sk_hex": "007dc747cfeb1b6fad60196b57e5b4",
+   "pk_hex": "042f2aae2dcd925c6aa2c3aab7c4172bc7f7e91fc3bfa1d7f0e69b579c",
+   "peer_pk_hex": "04ff57eef7ece7c706d9c63f2df7f8b69ca2d5544df6a7fea319e41ee3",
+   "ss_hex": "9cc050e6685ba68fbf15b1762b3e"
+  },
+  {
+   "id": "reference-2",
+   "seed_hex": "a8ca8cda7f48c17bf6052e55acea844362c90e339fa49a28d97793cf70329c",
+   "sk_hex": "00ae1b758ebbc4b75bf168d5fac434",
+   "pk_hex": "04a76af64280979eac8be3db30568548846cbf4bcaaaa883a30a262393",
+   "peer_pk_hex": "04ccd5c0c7d618f9ae6b49fd97095e17683dafb13bc2e7c56b1870b9f4",
+   "ss_hex": "c30c97f8e040347d0d04061a9a0c"
+  },
+  {
+   "id": "reference-3",
+   "seed_hex": "000000000000000000000000000000000100000000000001ecea551ad837e8",
+   "sk_hex": "0100000000000001ecea551ad837e8",
+   "pk_hex": "040000000000000000000000000001fffffffffffffffffffffffffde5",
+   "peer_pk_hex": "04b8eed773d886a610e5c5a5fae64812dd83fc2e48c7b79f9ebc28f98a",
+   "ss_hex": "b8eed773d886a610e5c5a5fae648"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+id        = "hummingbird-2"
+kind      = "blockmode"
+category  = "mode"
+family    = "hummingbird"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/bozhu/Hummingbird2-Python", commit = "141e3e653153f34d2706b8bd46f316a453f464f7", license = "NOASSERTION", files = ["hb2.py"] }
+# Hummingbird-2 (Engels, Saarinen, Schweitzer, Smith 2011). Spec: https://doi.org/10.1007/978-3-642-25286-0_2
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+nonce = 8
+block = 2

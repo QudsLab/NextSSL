@@ -1,0 +1,65 @@
+id        = "sm9-kex"
+kind      = "kex"
+category  = "kex"
+family    = "sm9"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = ["GM/T 0044.3-2016"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "sm9_core", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# SM9 identity-based key exchange with key confirmation. Arithmetic: the crate above; the scheme steps follow the crate
+# sm9 0.4.0 (MIT OR Apache-2.0) and the standard. Spec: GM/T 0044.3-2016. `hid` is the function identifier: 2 in the
+# text of the standard and in GmSSL (default), 3 in the printed example of GM/T 0044.5-2016. The parameters are the
+# role, both identities, the master public key and the own user key (from the function `extract` of the key generation
+# centre). The shared secret is the 16-byte key, the tag S_B of the responder and the tag S_A of the initiator; send the
+# own tag and compare that of the peer. The arithmetic of sm9_core is not constant-time.
+
+[params.role]
+type    = "enum"
+values  = ["client", "server"]
+default = "client"
+
+[params.hid]
+type    = "u32"
+min     = 2
+max     = 3
+default = 2
+
+[params.id]
+type     = "bytes"
+min      = 1
+max      = 8192
+required = true
+test_value = "416c696365"
+
+[params.peer_id]
+type     = "bytes"
+min      = 1
+max      = 8192
+required = true
+test_value = "416c696365"
+
+[params.master_public]
+type     = "bytes"
+min      = 64
+max      = 64
+required = true
+test_value = "9174542668e8f14ab273c0945c3690c66e5dd09678b86f734c4350567ed0628354e598c6bf749a3dacc9fffedd9db6866c50457cfc7aa2a4ad65c3168ff74210"
+
+[params.user_key]
+type     = "bytes"
+min      = 128
+max      = 128
+required = true
+test_value = "4c5ec9c8ca8deba238cc3e500458f5147911f2251a4bd0aa903bb5f8d5fd23b40360dbbdd69a05730775bb3f8ad799cc571dcb883d417b8d239302bd90097c6b21f05a64f659287400f2d20272329f2a80eb60767c9ff9d23ce8046af5c950d068afffd503c768a765731f62fc3cb7b7705456d40830e868cc17a7f951855678"
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 64
+sk = 32
+ss = 80
+seed = 64

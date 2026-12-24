@@ -1,0 +1,16 @@
+{
+ "algorithm": "sm9-encrypt",
+ "source": "GM/T 0044.5-2016, annex C",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "GMT0044.5-D",
+   "seed_hex": "00000000000000000000000000000000000000000000000000000000000000000001edee3778f441f8dea3d9fa0acc4e07ee36c93f9a08618af4ad85cede1c22",
+   "identity_hex": "426f62",
+   "r_hex": "00000000000000000000000000000000000000000000000000000000000000000000aac0541779c8fc45e3e2cb25c12b5d2576b2129ae8bb5ee2cbe5ec9e785c",
+   "pt_hex": "4368696e65736520494245207374616e64617264",
+   "ct_hex": "2445471164490618e1ee20528ff1d545b0f14c8bcaa44544f03dab5dac07d8ff42ffca97d57cddc05ea405f2e586feb3a6930715532b8000759f13059ed59ac0ba672387bcd6de5016a158a52bb2e7fc429197bcab70b25afee37a2b9db9f3671b5f5b0e951489682f3e64e1378cdd5da9513b1c"
+  }
+ ]
+}

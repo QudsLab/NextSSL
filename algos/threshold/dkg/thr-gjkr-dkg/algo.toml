@@ -1,0 +1,24 @@
+id        = "thr-gjkr-dkg"
+kind      = "threshold"
+category  = "threshold"
+family    = "dkg"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+# Gennaro-Jarecki-Krawczyk-Rabin distributed key generation (EUROCRYPT 1999). Arithmetic: the crate above; the scheme
+# steps follow coinbase/kryptology commit eef703320df4, pkg/dkg/gennaro. Spec: R. Gennaro, S. Jarecki, H. Krawczyk, T.
+# Rabin: Secure distributed key generation for discrete-log based cryptosystems. Group: ristretto255, hash: SHA-512. The
+# secret is a scalar: 32 bytes little-endian below the group order. `split` and `combine` are dealer sharing with
+# Feldman commitments in the same share format. DKG: `start` returns `party || commitments || share pairs for parties
+# 1..n`; the pairs are SECRET, so this message must travel over channels that show each party only its own pair (blank
+# the others). Any complaint aborts the run.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32

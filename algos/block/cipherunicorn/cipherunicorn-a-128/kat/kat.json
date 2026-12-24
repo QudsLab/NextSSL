@@ -1,0 +1,116 @@
+{
+ "algorithm": "cipherunicorn-a-128",
+ "source": "computed with a separate Python version of the NEC specification (Cryptographic Techniques Specifications CIPHERUNICORN-A, Ver.2, CRYPTREC); no published test vector was found; outputs of the pinned upstream code (https://embeddedsw.net/zip/UnicornA_Original.zip@71429c8daf5a) for fixed inputs.",
+ "independence": "published-*: computed with a separate Python version of the NEC specification (Cryptographic Techniques Specifications CIPHERUNICORN-A, Ver.2, CRYPTREC); no published test vector was found; upstream-*: printed by the code under test, not independent",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "key_hex": "00000000000000000000000000000000",
+   "pt_hex": "00000000000000000000000000000000",
+   "ct_hex": "68056f5561958f32d6242ef2313536b7"
+  },
+  {
+   "id": "published-1",
+   "key_hex": "00000000000000000000000000000000",
+   "pt_hex": "000102030405060708090a0b0c0d0e0f",
+   "ct_hex": "0b3737c1cde9dc8b9d4d4a5e78dc9dd8"
+  },
+  {
+   "id": "published-2",
+   "key_hex": "000102030405060708090a0b0c0d0e0f",
+   "pt_hex": "00000000000000000000000000000000",
+   "ct_hex": "83b11c722781796c0bdff5bf731f5500"
+  },
+  {
+   "id": "published-3",
+   "key_hex": "000102030405060708090a0b0c0d0e0f",
+   "pt_hex": "000102030405060708090a0b0c0d0e0f",
+   "ct_hex": "104a0b766055dab0588839cc6694cb3d"
+  },
+  {
+   "id": "published-4",
+   "key_hex": "c8c9cacbcccdcecfd0d1d2d3d4d5d6d7",
+   "pt_hex": "00000000000000000000000000000000",
+   "ct_hex": "0aabebc5f66d2c439fc1cec7a8f8fd28"
+  },
+  {
+   "id": "published-5",
+   "key_hex": "c8c9cacbcccdcecfd0d1d2d3d4d5d6d7",
+   "pt_hex": "000102030405060708090a0b0c0d0e0f",
+   "ct_hex": "54593d27665626a9c7917290fb8ba6db"
+  },
+  {
+   "id": "upstream-0",
+   "key_hex": "00000000000000000000000000000000",
+   "pt_hex": "00000000000000000000000000000000",
+   "ct_hex": "68056f5561958f32d6242ef2313536b7"
+  },
+  {
+   "id": "upstream-1",
+   "key_hex": "ffffffffffffffffffffffffffffffff",
+   "pt_hex": "ffffffffffffffffffffffffffffffff",
+   "ct_hex": "621c8efbe4a185060f6c4012686ea9fb"
+  },
+  {
+   "id": "upstream-2",
+   "key_hex": "000102030405060708090a0b0c0d0e0f",
+   "pt_hex": "000102030405060708090a0b0c0d0e0f",
+   "ct_hex": "104a0b766055dab0588839cc6694cb3d"
+  },
+  {
+   "id": "upstream-3",
+   "key_hex": "0112233445566778899aabbccddeef00",
+   "pt_hex": "112233445566778899aabbccddeeff10",
+   "ct_hex": "bc13c4fa34cf29fb11ab3b559006621d"
+  },
+  {
+   "id": "upstream-4",
+   "key_hex": "03101d2a3744515e6b7885929facb9c6",
+   "pt_hex": "05223f5c7996b3d0ed0a2744617e9bb8",
+   "ct_hex": "5f4f34eb611749f7abf9ca6b19d5ebc8"
+  },
+  {
+   "id": "upstream-5",
+   "key_hex": "0a192837465564738291a0afbecddceb",
+   "pt_hex": "1031527394b5d6f718395a7b9cbddeff",
+   "ct_hex": "8dade30a86a8f3fa9d4175677b6a9e9a"
+  },
+  {
+   "id": "upstream-6",
+   "key_hex": "112233445566778899aabbccddeeff10",
+   "pt_hex": "1b40658aafd4f91e43688db2d7fc2146",
+   "ct_hex": "dc6bc9f920807390d08226b9f14bb30a"
+  },
+  {
+   "id": "upstream-7",
+   "key_hex": "182b3e5164778a9db0c3d6e9fc0f2235",
+   "pt_hex": "264f78a1caf31c456e97c0e9123b648d",
+   "ct_hex": "9caf4f7198746cb40cd18d613f3a580e"
+  },
+  {
+   "id": "upstream-8",
+   "key_hex": "1f34495e73889db2c7dcf1061b30455a",
+   "pt_hex": "315e8bb8e5123f6c99c6f3204d7aa7d4",
+   "ct_hex": "db6f3a3a2eb1c289426cdcef1de22690"
+  },
+  {
+   "id": "upstream-9",
+   "key_hex": "263d546b8299b0c7def50c233a51687f",
+   "pt_hex": "3c6d9ecf00316293c4f5265788b9ea1b",
+   "ct_hex": "e041dd342792c14eec4aa57d2de8eced"
+  },
+  {
+   "id": "upstream-10",
+   "key_hex": "2d465f7891aac3dcf50e274059728ba4",
+   "pt_hex": "477cb1e61b5085baef24598ec3f82d62",
+   "ct_hex": "794fc31492d16cd0447bd3ebd6d38a86"
+  },
+  {
+   "id": "upstream-11",
+   "key_hex": "344f6a85a0bbd6f10c27425d7893aec9",
+   "pt_hex": "528bc4fd366fa8e11a538cc5fe3770a9",
+   "ct_hex": "4558c50ff5fbd73de0c590aa25819888"
+  }
+ ]
+}

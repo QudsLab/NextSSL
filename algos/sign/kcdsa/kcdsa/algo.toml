@@ -1,0 +1,25 @@
+id        = "kcdsa"
+kind      = "sign"
+category  = "sign"
+family    = "kcdsa"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = ["TTAK.KO-12.0001", "ISO/IEC 14888-3"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "num-bigint-dig", version = "=0.8.6", license = "MIT OR Apache-2.0" }
+# KCDSA (Korean Certificate-based Digital Signature Algorithm), 2048-bit p, 256-bit q, SHA-256. Arithmetic: the crate
+# above; the scheme steps follow RyuaNerin/go-krypto commit e2f264f3314f, internal/kcdsa/sign_verify.go. Spec:
+# TTAK.KO-12.0001; ISO/IEC 14888-3. Keys carry their domain parameters, which are checked for size and order; new keys
+# use the parameters of the KISA vectors. Not constant time.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 800
+sk = 832
+sig = 64
+seed = 0
+ctx = 0

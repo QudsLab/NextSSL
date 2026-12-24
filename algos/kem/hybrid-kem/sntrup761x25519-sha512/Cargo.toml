@@ -1,0 +1,25 @@
+[package]
+name = "nextssl-algo-sntrup761x25519-sha512"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+path = "glue.rs"
+
+[dependencies]
+nextssl-core.workspace = true
+# the combiner hash (the pin named in algo.toml)
+sha2 = { version = "=0.11.1", default-features = false }
+# the halves: the existing adapters (sntrup761: OpenSSH's sntrup761.c via liboqs; X25519: s2n-bignum)
+nextssl-algo-sntrup761 = { path = "../../ntruprime/sntrup761" }
+nextssl-algo-x25519-s2n = { path = "../../../kex/ecdh/x25519-s2n" }
+
+[dev-dependencies]
+nextssl-core = { workspace = true, features = ["testing"] }
+serde_json.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,88 @@
+{
+ "algorithm": "mysql41",
+ "replay": "registry",
+ "source": "differential against passlib 1.7.4 passlib.hash.mysql41 (independent Python implementation, BSD; stored form \"*\"+HEX, the 20 bytes here); fixed and seeded-random passwords; generator D:/Dev/kat_work/import/mysql41_gen.py",
+ "independence": "independent implementation (passlib)",
+ "vectors": [
+  {
+   "id": "passlib-0",
+   "msg_hex": "6d7970617373",
+   "out_hex": "6c8989366eaf75bb670ad8ea7a7fc1176a95cef4"
+  },
+  {
+   "id": "passlib-1",
+   "msg_hex": "70617373776f7264",
+   "out_hex": "2470c0c06dee42fd1618bb99005adca2ec9d1e19"
+  },
+  {
+   "id": "passlib-2",
+   "msg_hex": "",
+   "out_hex": "be1bdec0aa74b4dcb079943e70528096cca985f8"
+  },
+  {
+   "id": "passlib-3",
+   "msg_hex": "61",
+   "out_hex": "667f407de7c6ad07358fa38daed7828a72014b4e"
+  },
+  {
+   "id": "passlib-4",
+   "msg_hex": "7769746820737061636509616e6420746162",
+   "out_hex": "9e02d615bf1432f86c174687a1e19cd2e28f1168"
+  },
+  {
+   "id": "passlib-5",
+   "msg_hex": "55c3bc6265722de282ac",
+   "out_hex": "ea76c2f85b1381e758701f76ed29deec9c7e7fd6"
+  },
+  {
+   "id": "passlib-6",
+   "msg_hex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+   "out_hex": "1a36ef2d1abc2a9e69b39128d629b2dabc963c6c"
+  },
+  {
+   "id": "passlib-7",
+   "msg_hex": "aa7655c5918dc4047f09e04f4ca355831e3d10dd906e25b8f340093f32495b1b88a2730d5dde1d9acc4a362fd00bfcca75",
+   "out_hex": "d6b81bc5ca1bea1f0230d3527ce90526b0d24629"
+  },
+  {
+   "id": "passlib-8",
+   "msg_hex": "2b4527",
+   "out_hex": "b5533d93b66f39debb86e0826451e709a4851f43"
+  },
+  {
+   "id": "passlib-9",
+   "msg_hex": "cdd98f0e07eda45a4721143741d32bd6327b70dfb9ebd2e62a8d6c7f8dc1a6c296e1296d546d0f735cf07b20794ffca83e74c43ce462fec9b68ab5",
+   "out_hex": "53c91fa68acaa8b8460da8b5e74bc1a9e7c45330"
+  },
+  {
+   "id": "passlib-10",
+   "msg_hex": "5b4e4e5a",
+   "out_hex": "cba4c071534919424b0d3253efb0da93ee730ec7"
+  },
+  {
+   "id": "passlib-11",
+   "msg_hex": "2415b46dcc9d914d84c2763e8fd59bcefb7a31f0e177f75df295247efdf1c01b0d64d3ffa5bb58da087154cd4c0dc00d778a0c7ec5",
+   "out_hex": "2f5b50b1326d2f7edfc7d5cbe470322d1e7bd0bc"
+  },
+  {
+   "id": "passlib-12",
+   "msg_hex": "5f16a75efa201461bd5c8df82ce0089e369bc722a3e0be5b2b24bdc7b352ea5887512d2107a19da0a508631ad83c084c8d8cb156f1cef7818b527d0d8d1b62a4909180958a922f22879c4fcf06bf77bfd4e6d67113671f97bd0a58fdd7",
+   "out_hex": "487d577ee8cc93daeac4a801aec8d65550afc0e1"
+  },
+  {
+   "id": "passlib-13",
+   "msg_hex": "2df1183dcfea2a2e082c8ce7dcc68a114e2ccfc5b5f066bd2c5194695e8a8af8fc2d7d72520d292c89a67e5941814b57b303fc29292539b44b2e668fba7c264a992a52225fea7b6c80f46f952ab2d4feb3e4f5b1c59b4b300b",
+   "out_hex": "b0dd3344f065a0aaf342234204d03ad257a2a5de"
+  },
+  {
+   "id": "passlib-14",
+   "msg_hex": "4d94ddf3ea4ef7a3762db12a399493857aaa6d03ecd923ee7532db4fcf423009e17e63d1aecc78d4ec948dcb11dd9b66b05e5711a7cd1df019f0",
+   "out_hex": "b8ed2a39bacd1a3aa24247c10d8e26fde4c8a44a"
+  },
+  {
+   "id": "passlib-15",
+   "msg_hex": "d78e55e347e4dc3a79f60a2e624b9d1a1db610baecac80a5be7423680c05ddcd072bea410350fbca19352f43ee616a5e36c64550182f5a10083dcdaa2787841c5fb38de63feee4b17896e3002213dff3d5ac64850a8704e74b845f70e55457f66422204c894e",
+   "out_hex": "d4f5f22c01de3c7d4548c4458aff0c24fea17b28"
+  }
+ ]
+}

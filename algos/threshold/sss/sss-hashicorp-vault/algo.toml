@@ -1,0 +1,19 @@
+id        = "sss-hashicorp-vault"
+kind      = "threshold"
+category  = "threshold"
+family    = "sss"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/hashicorp/vault", commit = "a4cf0dc4437de35fce4860857b64569d092a9b5a", license = "MPL-2.0", files = ["shamir.go", "shamir_test.go", "LICENSE"] }
+# Shamir secret sharing in the share format of HashiCorp Vault. The scheme steps follow
+# shamir/shamir.go of Vault 1.13.0. Spec: https://github.com/hashicorp/vault/tree/v1.13.0/shamir. The threshold is not
+# in the shares: too few of them give a wrong secret.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]

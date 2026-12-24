@@ -1,0 +1,22 @@
+id        = "ecdh-curve41417"
+kind      = "kex"
+category  = "kex"
+family    = "ecdh"
+aliases   = ["curve41417", "curve-curve3617", "curve-curve41417", "curve3617"]
+tier      = "candidate"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-ec", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# ECDH over Curve41417 (also named Curve3617). Parameters (numbers only): https://github.com/J08nY/std-curves (MIT), std-curves Curve41417; checked for this import: field and
+# group order are prime, the base point is on the curve and has that order, the cofactor fits the Hasse interval.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk   = 105
+sk   = 52
+ss   = 104
+seed = 68

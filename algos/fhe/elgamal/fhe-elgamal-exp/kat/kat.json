@@ -1,0 +1,41 @@
+{
+ "algorithm": "fhe-elgamal-exp",
+ "source": "separate Python arithmetic (reference-*)",
+ "independence": "reference-*: computed by a separate Python implementation of the same description, not published vectors",
+ "replay": "glue",
+ "vectors": [
+  {
+   "id": "reference-0",
+   "sk_hex": "62cd784df572e77593e4a6e33a22aa4c70895d7e9af1e56a6798a9f419446a0e",
+   "pk_hex": "882fb56b0370a2e7ff4619f78f59603db7f57d47e2dc42b7230e60be1f239061",
+   "pt_hex": "00",
+   "ct_hex": "5c5ea65df956f554e8bd7331f31201b2d94bb0e18cce18665ce7c62dfedfa5682a8e085e1970cb8bfeb12b9507b7863cd60b4cd35f931bddc1716198a390793b",
+   "pt2_hex": "01",
+   "ct2_hex": "eed39ebbe395b337173b183fa7bd9f18db85d9be5924d638aa898f54fbba960e3aba1891a8a131f6f98b5425a955262ba2912f6777a47fa8a04f93ea9c637816",
+   "sum_ct_hex": "1a2a9f2bc16349f9d510f97ee33a04bf7d1ba57518dcd3e6f69ae8252b379c26803b4c6c7c40d85870e06ac082c0bacca98de541b092251952c90671ccc9bc16",
+   "sum_hex": "01"
+  },
+  {
+   "id": "reference-1",
+   "sk_hex": "b1331e1fac1722a4d55138936132e826b8fc7b198974ff223edfd62780234c0c",
+   "pk_hex": "3246efda9561b24b8149435baa0019baa5907f7c4d8af8a408402ae77a88cb24",
+   "pt_hex": "012c",
+   "ct_hex": "a03cc122ccb9ae5a08e9ac6002c228b83eefb42e12480d29ab9e5f8cca1ce855baad63e3763589848aaca193e1571f03edcf40bf26b59bcfbc01933f53474d5c",
+   "pt2_hex": "011170",
+   "ct2_hex": "3c6a86b2b254fd3447ad1643ebd71707a8bff62498583fae5972470eb5916a372648be1709b75093c3fd07ea767b3179fc72e75f8922217015d6de0fbc653829",
+   "sum_ct_hex": "a43b16b151bc08aae01509ffc7aa20c3b5bdae6406017ba2cb6327a356e59e41aea292072bbe0181e1e7eea592716bff3375e285438b6fa50f52b1bafbe26e38",
+   "sum_hex": "01129c"
+  },
+  {
+   "id": "reference-2",
+   "sk_hex": "2482203ad568e146522df1ff4a9033416e30652c143c0869e160bd05e4110a0d",
+   "pk_hex": "20e906dda488506eb01902374aa829c67c51dc7c5fb03758274e91b8ed2da864",
+   "pt_hex": "fffffffe",
+   "ct_hex": "58650f6af21a981e978e4957fe18164a6028786faccb5ae14013e254ac32265ac6bc9dbe4caf31ae5d96c9ad28cad052b56ff9d510b67740c12ff205daa61318",
+   "pt2_hex": "01",
+   "ct2_hex": "f2ab33adffafaa79720b0d8653b7aee0332f2240f3ca8de78cad2b301f86375b961e1f4c33a642661336d5b508f40327436ed9f7d294c614a7e9c4f3acb1cd46",
+   "sum_ct_hex": "1eed4d49bd93ecc0e55efcf541b56402fb2f51fd192cbcb540710ca779149506f2488c04cde3f033ea443bb2ccd8d6da7e7c39855b5351cc50d4c4fa59c7d607",
+   "sum_hex": "ffffffff"
+  }
+ ]
+}

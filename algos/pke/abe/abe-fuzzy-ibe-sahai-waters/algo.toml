@@ -1,0 +1,28 @@
+id        = "abe-fuzzy-ibe-sahai-waters"
+kind      = "pke"
+category  = "pke"
+family    = "abe"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "ark-bls12-381", version = "=0.5.0", license = "MIT OR Apache-2.0" }
+# Sahai-Waters fuzzy identity-based encryption (EUROCRYPT 2005). Arithmetic: the crate above; the scheme steps follow
+# JHUISI/charm commit bf613cc70f9d, charm/schemes/ibenc/ibenc_sw05.py. Spec: A. Sahai, B. Waters: Fuzzy identity-based
+# encryption, section 6 (large universe). The label is the noisy identity (such as a biometric template): decryption
+# works when at least four fifths of the bytes agree and the length is equal. The private key is the master key of the
+# key authority; `extract` makes the key of one user, and `decrypt` accepts either. The scheme encapsulates a random
+# element of the target group; the data part is a SHA-512 stream with a tag over header and data. Groups: BLS12-381 (the
+# paper uses a symmetric pairing), hash to curve: RFC 9380.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = { min = 1, max = 1048576 }
+sk = { min = 1, max = 1048576 }
+ct = { min = 1, max = 1048576 }
+out = { min = 0, max = 65536 }
+ctx = { min = 1, max = 255 }

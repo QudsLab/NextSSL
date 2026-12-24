@@ -1,0 +1,26 @@
+id        = "sign-blind-schnorr"
+kind      = "sign"
+category  = "sign"
+family    = "blind-schnorr"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "curve25519-dalek", version = "=5.0.0", license = "BSD-3-Clause" }
+# Blind Schnorr signature. Arithmetic: the crate above; the scheme steps follow arnaucube/go-blindsecp256k1 commit
+# 644e7408753f (over ristretto255 instead of secp256k1). Spec: D. Chaum, T. P. Pedersen: Wallet databases with observers
+# (CRYPTO 1992). Group: ristretto255, hash: SHA-512. `sign` runs the signer and the user in one call; the public
+# functions are the single moves of the protocol. Never answer several sessions at once: the ROS attack forges
+# signatures from parallel sessions.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+pk = 32
+sk = 32
+sig = 64
+seed = 0
+ctx = 0

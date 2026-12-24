@@ -1,0 +1,21 @@
+id        = "emac"
+kind      = "mac"
+category  = "mac"
+family    = "cbc-mac"
+aliases   = []
+tier      = "candidate"
+status    = "active"
+standards = ["ISO/IEC 9797-1"]
+fips      = false
+copyleft  = false
+upstream  = { crate = "aes", version = "=0.9.4", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://doi.org/10.1007/s001450010009 (spec, MIT OR Apache-2.0); no code taken from it.
+# EMAC with AES-128 (encrypted CBC-MAC; ISO/IEC 9797-1 MAC algorithm 2, padding method 2). Spec: https://doi.org/10.1007/s001450010009
+# The two keys are independent; the Perl module Digest::EMAC derives them from one key, that step is left to the caller
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 32
+tag = 16

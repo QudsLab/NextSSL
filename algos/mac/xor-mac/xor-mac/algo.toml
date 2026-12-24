@@ -1,0 +1,20 @@
+id        = "xor-mac"
+kind      = "mac"
+category  = "mac"
+family    = "xor-mac"
+aliases   = []
+tier      = "legacy"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "md-5", version = "=0.11.0", license = "MIT OR Apache-2.0" }
+# Reference for the construction or string format: https://github.com/ab300819/applied-cryptography crypto32/xormac.h; CRYPTO 1995 (spec, MIT OR Apache-2.0); no code taken from it.
+# XMACC: counter-based XOR MAC (Bellare, Guerin, Rogaway) over the MD5 compression function, Crypto++ format. Spec: https://github.com/ab300819/applied-cryptography crypto32/xormac.h; CRYPTO 1995
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 16
+tag = 20

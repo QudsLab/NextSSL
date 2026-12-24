@@ -1,0 +1,21 @@
+id        = "simpira-v2"
+kind      = "blockcipher"
+category  = "permutation"
+family    = "simpira-v2"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { crate = "aes", version = "=0.9.4", license = "MIT OR Apache-2.0" }
+# Simpira v2 permutation with b = 2 (256 bits, 15 rounds).
+# Specification / source: https://eprint.iacr.org/2016/122; https://github.com/yukihito-hiraga/aespoly python/impl/blockcipher/simpira.py
+# A public permutation in the block cipher interface: empty key, block = the whole state.
+
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 0
+block = 32

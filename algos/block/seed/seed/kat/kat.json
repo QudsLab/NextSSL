@@ -1,5 +1,32 @@
 {
-  "algorithm": "seed",
-  "vectors": [],
-  "note": "no vectors replayed (untested, tier candidate). No .rsp/.kat file found for this row."
+ "algorithm": "seed",
+ "source": "RFC 4269 Appendix B (B.1 to B.4), as listed in Botan src/tests/data/block/seed.vec (randombit/botan@7845bafd7460ec9e225b54e753af2c19152c4aa8)",
+ "independence": "RFC test vectors",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "rfc4269-b1",
+   "key_hex": "00000000000000000000000000000000",
+   "pt_hex": "000102030405060708090a0b0c0d0e0f",
+   "ct_hex": "5ebac6e0054e166819aff1cc6d346cdb"
+  },
+  {
+   "id": "rfc4269-b2",
+   "key_hex": "000102030405060708090a0b0c0d0e0f",
+   "pt_hex": "00000000000000000000000000000000",
+   "ct_hex": "c11f22f20140505084483597e4370f43"
+  },
+  {
+   "id": "rfc4269-b3",
+   "key_hex": "4706480851e61be85d74bfb3fd956185",
+   "pt_hex": "83a2f8a288641fb9a4e9a5cc2f131c7d",
+   "ct_hex": "ee54d13ebcae706d226bc3142cd40d4a"
+  },
+  {
+   "id": "rfc4269-b4",
+   "key_hex": "28dbc3bc49ffd87dcfa509b11d422be7",
+   "pt_hex": "b41e6be2eba84a148e2eed84593c5ec7",
+   "ct_hex": "9b9b7bfcd1813cb95d0b3618f40f5122"
+  }
+ ]
 }

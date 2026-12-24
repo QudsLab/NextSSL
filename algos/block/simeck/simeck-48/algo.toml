@@ -1,0 +1,18 @@
+id        = "simeck-48"
+kind      = "blockcipher"
+category  = "block"
+family    = "simeck"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = false
+upstream  = { repo = "https://github.com/bozhu/Simeck", commit = "c48011a37a84792afff20b415fffa817e7b0212e", license = "MIT", files = ["simeck48.h", "LICENSE"] }
+# Simeck48/96 (CHES 2015), 48-bit block, 96-bit key, 36 rounds. Spec: https://eprint.iacr.org/2015/612
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 12
+block = 6

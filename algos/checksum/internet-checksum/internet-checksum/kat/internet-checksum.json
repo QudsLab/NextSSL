@@ -1,5 +1,13 @@
 {
  "algorithm": "internet-checksum",
- "vectors": [],
- "note": "no published vectors collected for this crate"
+ "source": "RFC 1071 section 3 (sum ddf2, transmitted as its complement)",
+ "independence": "RFC example",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "rfc1071-3",
+   "data_hex": "0001f203f4f5f6f7",
+   "out_hex": "220d"
+  }
+ ]
 }

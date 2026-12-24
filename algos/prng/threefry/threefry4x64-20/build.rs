@@ -238,7 +238,12 @@ fn main() {
 fn build_main() {
     let out = PathBuf::from(std::env::var("OUT_DIR").unwrap());
     let sets = [
-        (false, SOURCES.is_empty(), "probe", "nextssl_threefry4x64_20"),
+        (
+            false,
+            SOURCES.is_empty(),
+            "probe",
+            "nextssl_threefry4x64_20",
+        ),
         (
             true,
             CPP_SOURCES.is_empty(),

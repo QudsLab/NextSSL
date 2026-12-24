@@ -1,0 +1,18 @@
+id        = "shacal-1"
+kind      = "blockcipher"
+category  = "block"
+family    = "shacal1"
+aliases   = []
+tier      = "research"
+status    = "active"
+standards = []
+fips      = false
+copyleft  = true
+upstream  = { repo = "https://github.com/cantora/avr-crypto-lib", commit = "b14938245d00969fde184d6c8490ff0d1a7ab7e1", license = "GPL-3.0-or-later", files = ["shacal1_enc.c", "shacal1_enc.h", "sha1.c", "sha1.h", "LICENSE"] }
+# SHACAL-1 (NESSIE), 160-bit block, 512-bit key, 80 steps. Spec: https://www.cosic.esat.kuleuven.be/nessie/
+[kat]
+files = ["kat/kat.json"]
+
+[sizes]
+key = 64
+block = 20

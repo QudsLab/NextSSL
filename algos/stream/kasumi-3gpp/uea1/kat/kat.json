@@ -1,0 +1,43 @@
+{
+ "algorithm": "uea1",
+ "replay": "registry",
+ "source": "CryptoMobile test/test_CM.py at 0857cbbf140c05c54688bdb2076c25eb8f3ddb89 (3GPP/ETSI SAGE implementors test data)",
+ "independence": "same-source (the test sets accompany the extracted ETSI code)",
+ "vectors": [
+  {
+   "id": "CryptoMobile test_CM.py kasumi_F8_testset_1 (first 99 whole bytes of 798 bits)",
+   "key_hex": "2bd6459f82c5b300952c49104881ff48",
+   "nonce_hex": "72a4f20f0c01",
+   "data_hex": "7ec61272743bf1614726446a6c38ced166f6ca76eb5430044286346cef130f92922b03450d3a9975e5bd2ea0eb55ad8e1b199e3ec4316020e9a1b285e762795359b7bdfd39bef4b2484583d5afe082aee638bf5fd5a606193901a08f4ab41aab9b1348",
+   "out_hex": "d1e2de70eef86c6964fb542bc2d460aabfaa10a4a093262b7d199e706fc2d4891553296910f3a973012682e41c4e2b02be2017b7253bbf9309de5819cb42e81956f4c99bc9765caf53b1d0bb8279826adbbc5522e915c120a618a5a7f5e89708933965"
+  },
+  {
+   "id": "CryptoMobile test_CM.py kasumi_F8_testset_2 (first 63 whole bytes of 510 bits)",
+   "key_hex": "efa8b2229e720c2a7c36ea55e9605695",
+   "nonce_hex": "e28bcf7b1800",
+   "data_hex": "10111231e060253a43fd3f57e37607ab2827b599b6b1bbda37a8abcc5a8c550d1bfb2f494624fb50367fa36ce3bc68f11cf93b1510376b02130f812a9fa169",
+   "out_hex": "3deacc7c15821caa89eecade9b5bd3614bd0c8419d710385ddbe5849ef1bac5ae8b14a5b0a6741521eb4e00bb9ecf3e9f7ccb9cae74152d7f4e2a034b6ea00"
+  },
+  {
+   "id": "CryptoMobile test_CM.py kasumi_F8_testset_3",
+   "key_hex": "5acb1d644c0d51204ea5f1451010d852",
+   "nonce_hex": "fa556b260301",
+   "data_hex": "ad9c441f890b38c457a49d421407e8",
+   "out_hex": "9bc92ca803c67b28a11a4bee5a0c25"
+  },
+  {
+   "id": "CryptoMobile test_CM.py kasumi_F8_testset_4 (first 31 whole bytes of 253 bits)",
+   "key_hex": "d3c5d592327fb11c4035c6680af8c6d1",
+   "nonce_hex": "398a59b40501",
+   "data_hex": "981ba6824c1bfb1ab485472029b71d808ce33e2cc3c0b5fc1f3de8a6dc66b1",
+   "out_hex": "5bb9431bb1e98bd11b93db7c3d45136559bb86a295aa204ecbebf6f7a51015"
+  },
+  {
+   "id": "CryptoMobile test_CM.py kasumi_F8_testset_5 (first 104 whole bytes of 837 bits)",
+   "key_hex": "6090eae04c83706eecbf652be8e36566",
+   "nonce_hex": "72a4f20f0900",
+   "data_hex": "40981ba6824c1bfb4286b299783daf442c099f7ab0f58d5c8e46b104f08f01b41ab485472029b71d36bd1a3d90dc3a41b46d51672ac4c9663a2be063da4bc8d2808ce33e2cccbfc634e1b259060876a0fbb5a437ebcc8d31c19e4454318745e3987645987a986f2c",
+   "out_hex": "ddb364dd2aaec24dff291957b78bad063ac579cd9041babe89fd195c0578cb9fde4217566178d20240206d07cfa619ec059f63514459fc10d42dc9934e56ebc0cbc60d4d2df174774cbdcd5da4a350317a7f12e1949471f8a295f272e68fc07159b07d8e2d26e459"
+  }
+ ]
+}

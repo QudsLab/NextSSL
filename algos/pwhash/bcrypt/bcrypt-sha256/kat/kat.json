@@ -1,0 +1,74 @@
+{
+ "algorithm": "bcrypt-sha256",
+ "source": "published vectors: known_correct_hashes of the passlib 1.7.4 test suite (version 2 strings)",
+ "independence": "published-*: from the named source; reference-*: independent implementation",
+ "replay": "registry",
+ "vectors": [
+  {
+   "id": "published-0",
+   "op": "pw_verify",
+   "password_hex": "",
+   "salt_hex": "181801e02423b0eed804c2d51d2d4d7a",
+   "cost": [
+    5,
+    0
+   ],
+   "phc": "$bcrypt-sha256$v=2,t=2b,r=5$E/e/2AOhqM5W/KJTFQzLce$WFPIZKtDDTriqWwlmRFfHiOTeheAZWe"
+  },
+  {
+   "id": "published-1",
+   "op": "pw_verify",
+   "password_hex": "70617373776f7264",
+   "salt_hex": "ec98b714c1ec446f84e1c8676fbc57aa",
+   "cost": [
+    5,
+    0
+   ],
+   "phc": "$bcrypt-sha256$v=2,t=2b,r=5$5Hg1DKFqPE8C2aflZ5vVoe$wOK1VFFtS8IGTrGa7.h5fs0u84qyPbS"
+  },
+  {
+   "id": "published-2",
+   "op": "pw_verify",
+   "password_hex": "74c3a1d091e28493c999",
+   "salt_hex": "016537852e9549401b5750702fb334a4",
+   "cost": [
+    5,
+    0
+   ],
+   "phc": "$bcrypt-sha256$v=2,t=2b,r=5$.US1fQ4TQS.ZTz/uJ5Kyn.$pzzgp40k8reM1CuQb03PvE0IDPQSdV6"
+  },
+  {
+   "id": "published-3",
+   "op": "pw_verify",
+   "password_hex": "616263313233616263313233616263313233616263313233616263313233616263313233616263313233616263313233616263313233616263313233616263313233616263313233",
+   "salt_hex": "6778b7a63e62db1ea3f3ff7643cf9ece",
+   "cost": [
+    5,
+    0
+   ],
+   "phc": "$bcrypt-sha256$v=2,t=2b,r=5$X1g1nh3g0v4h6970O68cxe$zu1cloESVFIOsUIo7fCEgkdHaI9SSue"
+  },
+  {
+   "id": "published-4",
+   "op": "pw_verify",
+   "password_hex": "616263313233616263313233616263313233616263313233616263313233616263313233616263313233616263313233616263313233616263313233616263313233616263313233717772",
+   "salt_hex": "6778b7a63e62db1ea3f3ff7643cf9ece",
+   "cost": [
+    5,
+    0
+   ],
+   "phc": "$bcrypt-sha256$v=2,t=2b,r=5$X1g1nh3g0v4h6970O68cxe$CBF9csfEdW68xv3DwE6xSULXMtqEFP."
+  },
+  {
+   "id": "published-5",
+   "op": "pw_verify",
+   "password_hex": "61626331323361626331323361626331323361626331323361626331323361626331323361626331323361626331323361626331323361626331323361626331323361626331323378797a",
+   "salt_hex": "6778b7a63e62db1ea3f3ff7643cf9ece",
+   "cost": [
+    5,
+    0
+   ],
+   "phc": "$bcrypt-sha256$v=2,t=2b,r=5$X1g1nh3g0v4h6970O68cxe$zC/1UDUG2ofEXB6Onr2vvyFzfhEOS3S"
+  }
+ ]
+}
