@@ -219,7 +219,7 @@ Guides, with complete examples:
 
 <sub>🟢 KAT verified: published test vectors replayed, all checks pass · 🔷 self-tested: no published vectors replayed; round trip, tamper and size checks pass · 🟠 upstream limited: the published code itself is incomplete (kept as published) · ⚪ pending: in the library, the full check was not run yet (it needs hours or more memory than a CI machine has). ⚠ = tier broken (kept for completeness and interoperability, not for new security use).</sub>
 
-Tiers: `safe` 59 · `standard` 607 · `legacy` 197 · `broken` 323 · `research` 2728 · `candidate` 403. Only `safe` and `standard` are on the default API; `candidate` means that the source was found and the checks above pass where shown, but nobody independent has reviewed it. 240 algorithms are GPL/LGPL and only in the `copyleft` archives.
+Tiers: `safe` 59 · `standard` 603 · `legacy` 197 · `broken` 323 · `research` 2728 · `candidate` 407. Only `safe` and `standard` are on the default API; `candidate` means that the source was found and the checks above pass where shown, but nobody independent has reviewed it. 240 algorithms are GPL/LGPL and only in the `copyleft` archives.
 
 Of the 2603 KAT-verified algorithms, 534 are checked against vectors made independently of the code (NIST ACVP/CAVP, the standard, an RFC, Wycheproof); the others replay the authors' or SUPERCOP's published vectors.
 

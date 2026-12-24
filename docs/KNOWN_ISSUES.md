@@ -33,10 +33,13 @@ replays found these. Each is fixed in the crate's wiring or build. The C code is
   (SP 800-56A "ECC CDH"), so plain-ECDH vectors (Wycheproof) do not apply. The NIST CAVP ECC CDH vectors do, and pass.
 
 Open:
-- **bulletproofs-range (tier not safe):** its upstream `bulletproofs` 5.0.0 needs `curve25519-dalek` 4, which has no fixed
-  4.x release for RUSTSEC-2026-0620 (wrong scalar multiplication in the AVX-512 backend). Every other crate uses 5.1.0.
-- **opaque-*, oprf-* built on `voprf` 0.5.0 / `opaque-ke` 4.0.1 (candidate):** they pull `crypto-bigint` 0.5.5 through
-  `elliptic-curve` 0.13 (RUSTSEC-2026-0387). No stable release of either crate has moved to a fixed version yet.
+- **RUSTSEC-2026-0620** (`curve25519-dalek` before 5.1.0, wrong scalar multiplication in the AVX-512 backend): no fixed 4.x
+  release exists. Still on 4.1.3 through their upstreams: `bulletproofs-range`, `frost-ed25519-sha512`,
+  `frost-ristretto255-sha512`, `spake2-ed25519`, `vrf-schnorrkel-sr25519`, `oprf-*` (4), `opaque-*` (4).
+- **RUSTSEC-2026-0387** (`crypto-bigint` before 0.7.6, secret-dependent timing): 0.5.5 comes in through `elliptic-curve` 0.13.
+  Affected: `oprf-*` (4), `opaque-*` (4), `frost-p256-sha256`, `frost-secp256k1-sha256`, `frost-secp256k1-tr`,
+  `bulletproofs-plusplus`.
+  None of these ids is in the safe API, CommonSSL or TinySSL.
 - **enchilada256v1:** SUPERCOP's checksum comes from the reference code as it is, which reads past its AES context (two
   NextSSL patches in `upstream.patches` fix that). So the published checksum cannot be reproduced by a memory-safe build.
 - **md6d512:** SUPERCOP's only implementation does not reproduce SUPERCOP's own published checksum either.

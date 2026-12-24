@@ -9,12 +9,12 @@ had a CVE or a published advisory for NextSSL when the release was made.
 ## Unreleased (0.0.4, in development on `dev`)
 
 - NextSSL: 4,317 algorithms (0.0.3 development tree: 3,523); 2,603 of them replay published test vectors.
-- CommonSSL: 419 algorithms (was 217). TinySSL: 232 (was 137). New in both: composite ML-DSA signatures (RFC 10073), XMSS
+- CommonSSL: 415 algorithms (was 217). TinySSL: 232 (was 137). New in both: composite ML-DSA signatures (RFC 10073), XMSS
   (RFC 8391), AES key wrap, CMAC, GMAC, more HMAC/HKDF sizes, ARIA and Camellia modes. The libraries grew accordingly.
 - nextssl-tls: optional QUIC packet protection (RFC 9001) and an optional `compat` client for classical web servers.
 - `evidence` is stricter: vectors made by this project itself no longer count as "KAT verified".
 - Security updates: `curve25519-dalek` 5.1.0 (RUSTSEC-2026-0620), `p521` 0.14.1 (RUSTSEC-2026-0662), `serde_json` 1.0.157
-  (RUSTSEC-2026-0649, -0650, -0659). Two affected dependencies remain: [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
+  (RUSTSEC-2026-0649, -0650, -0659). Some research and candidate ids still use affected versions: [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
 - `ecdh-secp192r1`, `ecdh-brainpoolp192r1`, `ecdh-brainpoolp192t1` and `trivium` are `legacy` now: below today's minimum
   strength, so only the root API reaches them.
 - **Upgrade:** recommended because of the security updates. If you use one of the four ids above, move to a stronger one.

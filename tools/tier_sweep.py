@@ -92,10 +92,17 @@ OUR_CODE = re.compile(r'(steps follow|no code taken from it|ported from|port of|
 STANDARD_CATEGORIES = {'checksum', 'encoding'}
 
 
+# Ids whose upstream still pulls a dependency with an open security advisory (docs/KNOWN_ISSUES.md): they stay out of
+# the safe API until a fixed upstream release exists.
+ADVISORY_IDS = {'oprf-p256-sha256', 'oprf-p384-sha384', 'oprf-p521-sha512', 'oprf-ristretto255-sha512'}
+
+
 def decide(a, evidence, text=''):
     fam, i = a.get('family'), a['id']
     if evidence in ('pending', 'upstream-limited'):
         return 'candidate', f'evidence {evidence}'
+    if i in ADVISORY_IDS:
+        return 'candidate', 'a dependency has an open security advisory'
     if fam in BROKEN_FAMILIES:
         return 'broken', 'public break or non-cryptographic'
     if fam in LEGACY_FAMILIES or i in LEGACY_IDS:

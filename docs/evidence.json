@@ -15799,26 +15799,26 @@
   "oprf-p256-sha256": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
-   "api": "safe API",
-   "tier": "standard"
+   "api": "root API only",
+   "tier": "candidate"
   },
   "oprf-p384-sha384": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
-   "api": "safe API",
-   "tier": "standard"
+   "api": "root API only",
+   "tier": "candidate"
   },
   "oprf-p521-sha512": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
-   "api": "safe API",
-   "tier": "standard"
+   "api": "root API only",
+   "tier": "candidate"
   },
   "oprf-ristretto255-sha512": {
    "evidence": "kat",
    "vectors": "RFC test vectors",
-   "api": "safe API",
-   "tier": "standard"
+   "api": "root API only",
+   "tier": "candidate"
   },
   "oracle10": {
    "evidence": "kat",

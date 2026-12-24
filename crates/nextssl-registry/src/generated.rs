@@ -63535,14 +63535,14 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Oprf(nextssl_algo_oprf_decaf448_shake256::new),
     },
-    #[cfg(any(feature = "full", feature = "commonssl"))]
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "oprf-p256-sha256",
         kind: Kind::Oprf,
         category: "oprf",
         family: "oprf",
         aliases: &[],
-        tier: Tier::Standard,
+        tier: Tier::Candidate,
         status: Status::Active,
         standards: &["RFC 9497 OPRF mode 0x00, P256-SHA256"],
         license: "MIT OR Apache-2.0",
@@ -63559,14 +63559,14 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Oprf(nextssl_algo_oprf_p256_sha256::new),
     },
-    #[cfg(any(feature = "full", feature = "commonssl"))]
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "oprf-p384-sha384",
         kind: Kind::Oprf,
         category: "oprf",
         family: "oprf",
         aliases: &[],
-        tier: Tier::Standard,
+        tier: Tier::Candidate,
         status: Status::Active,
         standards: &["RFC 9497 OPRF mode 0x00, P384-SHA384"],
         license: "MIT OR Apache-2.0",
@@ -63583,14 +63583,14 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Oprf(nextssl_algo_oprf_p384_sha384::new),
     },
-    #[cfg(any(feature = "full", feature = "commonssl"))]
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "oprf-p521-sha512",
         kind: Kind::Oprf,
         category: "oprf",
         family: "oprf",
         aliases: &[],
-        tier: Tier::Standard,
+        tier: Tier::Candidate,
         status: Status::Active,
         standards: &["RFC 9497 OPRF mode 0x00, P521-SHA512"],
         license: "MIT OR Apache-2.0",
@@ -63607,14 +63607,14 @@ pub static ALGORITHMS: &[AlgoInfo] = &[
         smoke_skip: None,
         ctor: Ctor::Oprf(nextssl_algo_oprf_p521_sha512::new),
     },
-    #[cfg(any(feature = "full", feature = "commonssl"))]
+    #[cfg(feature = "full")]
     AlgoInfo {
         id: "oprf-ristretto255-sha512",
         kind: Kind::Oprf,
         category: "oprf",
         family: "oprf",
         aliases: &["oprf"],
-        tier: Tier::Standard,
+        tier: Tier::Candidate,
         status: Status::Active,
         standards: &["RFC 9497 OPRF mode 0x00, ristretto255-SHA512"],
         license: "MIT OR Apache-2.0",

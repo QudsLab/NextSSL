@@ -149,9 +149,6 @@ h2c = [
     "h2c-edwards448-shake256-ell2", "h2c-p256-sha256-sswu", "h2c-p384-sha384-sswu", "h2c-p521-sha512-sswu",
     "h2c-secp256k1-sha256-sswu",
 ]
-oprf = [
-    "oprf-p256-sha256", "oprf-p384-sha384", "oprf-p521-sha512", "oprf-ristretto255-sha512",
-]
 
 [levels]
 # core ids that are NOT in the strict level, with the reason

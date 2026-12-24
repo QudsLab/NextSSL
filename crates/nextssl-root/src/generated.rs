@@ -90028,8 +90028,8 @@ pub mod oprf_decaf448_shake256 {
     }
 }
 
-/// `oprf-p256-sha256` (oprf, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+/// `oprf-p256-sha256` (oprf, tier candidate).
+#[cfg(feature = "full")]
 pub mod oprf_p256_sha256 {
     /// Registry id.
     pub const ID: &str = "oprf-p256-sha256";
@@ -90091,8 +90091,8 @@ pub mod oprf_p256_sha256 {
     }
 }
 
-/// `oprf-p384-sha384` (oprf, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+/// `oprf-p384-sha384` (oprf, tier candidate).
+#[cfg(feature = "full")]
 pub mod oprf_p384_sha384 {
     /// Registry id.
     pub const ID: &str = "oprf-p384-sha384";
@@ -90154,8 +90154,8 @@ pub mod oprf_p384_sha384 {
     }
 }
 
-/// `oprf-p521-sha512` (oprf, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+/// `oprf-p521-sha512` (oprf, tier candidate).
+#[cfg(feature = "full")]
 pub mod oprf_p521_sha512 {
     /// Registry id.
     pub const ID: &str = "oprf-p521-sha512";
@@ -90217,8 +90217,8 @@ pub mod oprf_p521_sha512 {
     }
 }
 
-/// `oprf-ristretto255-sha512` (oprf, tier standard).
-#[cfg(any(feature = "full", feature = "commonssl"))]
+/// `oprf-ristretto255-sha512` (oprf, tier candidate).
+#[cfg(feature = "full")]
 pub mod oprf_ristretto255_sha512 {
     /// Registry id.
     pub const ID: &str = "oprf-ristretto255-sha512";
@@ -153096,13 +153096,13 @@ mod generated_module_list {
                 "oprf-decaf448-shake256",
                 crate::oprf_decaf448_shake256::INFO.id,
             ),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(feature = "full")]
             ("oprf-p256-sha256", crate::oprf_p256_sha256::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(feature = "full")]
             ("oprf-p384-sha384", crate::oprf_p384_sha384::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(feature = "full")]
             ("oprf-p521-sha512", crate::oprf_p521_sha512::INFO.id),
-            #[cfg(any(feature = "full", feature = "commonssl"))]
+            #[cfg(feature = "full")]
             (
                 "oprf-ristretto255-sha512",
                 crate::oprf_ristretto255_sha512::INFO.id,

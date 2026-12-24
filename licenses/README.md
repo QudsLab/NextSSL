@@ -2639,10 +2639,10 @@ byte for byte. NextSSL's own code is under the repository LICENSE.
 | [opaque-ristretto255-sha512](opaque-ristretto255-sha512/) | Apache-2.0 OR MIT | candidate | `algos/pake/opaque/opaque-ristretto255-sha512` | SOURCE.md |
 | [openpgp-s2k](openpgp-s2k/) | BSD-2-Clause | legacy | `algos/pwhash/openpgp-s2k/openpgp-s2k` | LICENSE, ORIGIN.md |
 | [oprf-decaf448-shake256](oprf-decaf448-shake256/) | MIT OR Apache-2.0 | candidate | `algos/oprf/oprf/oprf-decaf448-shake256` | SOURCE.md |
-| [oprf-p256-sha256](oprf-p256-sha256/) | MIT OR Apache-2.0 | standard | `algos/oprf/oprf/oprf-p256-sha256` | SOURCE.md |
-| [oprf-p384-sha384](oprf-p384-sha384/) | MIT OR Apache-2.0 | standard | `algos/oprf/oprf/oprf-p384-sha384` | SOURCE.md |
-| [oprf-p521-sha512](oprf-p521-sha512/) | MIT OR Apache-2.0 | standard | `algos/oprf/oprf/oprf-p521-sha512` | SOURCE.md |
-| [oprf-ristretto255-sha512](oprf-ristretto255-sha512/) | MIT OR Apache-2.0 | standard | `algos/oprf/oprf/oprf-ristretto255-sha512` | SOURCE.md |
+| [oprf-p256-sha256](oprf-p256-sha256/) | MIT OR Apache-2.0 | candidate | `algos/oprf/oprf/oprf-p256-sha256` | SOURCE.md |
+| [oprf-p384-sha384](oprf-p384-sha384/) | MIT OR Apache-2.0 | candidate | `algos/oprf/oprf/oprf-p384-sha384` | SOURCE.md |
+| [oprf-p521-sha512](oprf-p521-sha512/) | MIT OR Apache-2.0 | candidate | `algos/oprf/oprf/oprf-p521-sha512` | SOURCE.md |
+| [oprf-ristretto255-sha512](oprf-ristretto255-sha512/) | MIT OR Apache-2.0 | candidate | `algos/oprf/oprf/oprf-ristretto255-sha512` | SOURCE.md |
 | [oracle10](oracle10/) | GPL-2.0-or-later | broken | `algos/pwhash/database-hash/oracle10` | LICENSE, ORIGIN.md |
 | [oracle11](oracle11/) | GPL-2.0-or-later | broken | `algos/pwhash/database-hash/oracle11` | LICENSE, ORIGIN.md |
 | [orange](orange/) | MIT | research | `algos/aead/orange/orange` | LICENSE, ORIGIN.md |
