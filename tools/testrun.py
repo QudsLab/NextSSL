@@ -1405,11 +1405,22 @@ def main():
     per = collections.OrderedDict((c, list(e)) for c, e in compile_errs.items())
     failed_tests = collections.defaultdict(list)
     ignored = []
+    # Listing starts the module, so wasmtime compiles it first: a module that holds the whole catalog (over 100 MB)
+    # takes minutes and gigabytes. wasmtime uses every core for one module, so these are listed one after another:
+    # four at a time ran into every limit with no output (runs 48837957422 and 51533721018, wasm 1/2).
+    limit = max(300, a.timeout)
+    big = {b['exe'] for b in binaries if runner and os.path.getsize(b['exe']) >= 64 << 20}
+    found = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as ex:
-        # Listing starts the module, so wasmtime compiles it first: the registry kat.wasm (~140 MB) takes minutes,
-        # and when only the large binaries are left (the rest passed from the result cache) four of them compile at
-        # once; 300 s timed them all out with no output (run 48837957422 wasm 1/2). Same limit as a test.
-        listed = list(ex.map(lambda b: (b, list_tests(b, runner, max(300, a.timeout))), binaries))
+        small = [b for b in binaries if b['exe'] not in big]
+        found.update(zip((b['exe'] for b in small), ex.map(lambda b: list_tests(b, runner, limit), small)))
+    for b in binaries:
+        if b['exe'] in big:
+            t = time.time()
+            found[b['exe']] = list_tests(b, runner, limit)
+            print(f"[testrun] listed {os.path.basename(b['exe'])} ({os.path.getsize(b['exe']) >> 20} MB) "
+                  f"in {time.time() - t:.0f} s", flush=True)
+    listed = [(b, found[b['exe']]) for b in binaries]
     for b, (names, ign, out) in listed:
         if names is None:
             per.setdefault(b['crate'], []).append(('crash', f"{b['target']} ({b['kind']}): listing the tests failed"))

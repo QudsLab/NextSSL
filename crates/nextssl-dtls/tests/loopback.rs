@@ -2,6 +2,9 @@
 //! Test certificates: tests/data/*.der (self-signed ECDSA P-256, generated once with `openssl req -x509`,
 //! keys as unencrypted PKCS#8 DER; test-only, not secret).
 
+// WASI preview 1 cannot bind a socket.
+#![cfg(not(target_family = "wasm"))]
+
 use std::net::UdpSocket;
 use std::thread;
 use std::time::Duration;
