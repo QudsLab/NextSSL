@@ -1,0 +1,7 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: fourq-no-emul-on-arm64
+why: the MSVC branch uses __emul, an x86 intrinsic that Windows ARM64 lacks; that target takes the portable branch next to it
+file: upstream/FourQ_32bit/generic/fp.h
+count: 3
+find: #if (TARGET == TARGET_x86) && (COMPILER == COMPILER_VC)
+replace: #if (TARGET == TARGET_x86) && (COMPILER == COMPILER_VC) && !defined(_M_ARM64)

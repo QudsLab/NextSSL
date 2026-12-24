@@ -1,0 +1,8 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: ecrypt-config-no-sse-on-arm64
+why: ecrypt-config.h takes every MSVC for x86 and includes <xmmintrin.h> for its widest type, which does not exist on Windows ARM64;
+why: that target uses the portable type (only an alignment helper)
+file: upstream/include/ecrypt-config.h
+count: 1
+find: (defined(_MSC_VER) && (_MSC_VER >= 1300))
+replace: (defined(_MSC_VER) && (_MSC_VER >= 1300) && !defined(_M_ARM64))

@@ -1,0 +1,7 @@
+# Portability patches (format and list: docs/UPSTREAM_CHANGES.md).
+patch: grain-little-endian-arm64
+why: internal-util.h does not list Windows ARM64 (little-endian) and stops the build there
+file: upstream/internal-util.h
+count: 1
+find: defined(_M_ARM) ||
+replace: defined(_M_ARM) || defined(_M_ARM64) ||

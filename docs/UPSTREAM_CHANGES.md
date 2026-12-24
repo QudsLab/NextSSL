@@ -19,7 +19,7 @@ so anyone can see what was changed, where and why, and reproduce or review it.
 
 Glue code (`glue.rs`), shims (`shim.c`) and `build.rs` are NextSSL code, not upstream code.
 
-## 1. Patches (2041 distinct, in 1044 crates)
+## 1. Patches (2045 distinct, in 1055 crates)
 
 ### cloc-silc-pstate2-prototype
 
@@ -15699,6 +15699,19 @@ zero-length variable length array when Plen is 0 (undefined behaviour, found by 
 +     fp Psum[Plen > 0 ? Plen : 1], Pdif[Plen > 0 ? Plen : 1];
 ```
 
+### fourq-no-emul-on-arm64
+
+Crates: ecdh-fourq
+
+File: `upstream/*/generic/fp.h` (3 occurrence(s))
+
+the MSVC branch uses __emul, an x86 intrinsic that Windows ARM64 lacks; that target takes the portable branch next to it
+
+```diff
+- #if (TARGET == TARGET_x86) && (COMPILER == COMPILER_VC)
++ #if (TARGET == TARGET_x86) && (COMPILER == COMPILER_VC) && !defined(_M_ARM64)
+```
+
 ### dh-keypair-signed-char-shl
 
 Crates: ed521gs, nist521gs
@@ -15814,6 +15827,19 @@ The subscalar k1 is declared uint64_t k1[0] (zero length) but is written as k1[0
 ```diff
 - uint64_t k0[2], k1[0];
 + uint64_t k0[2], k1[2];
+```
+
+### grain-little-endian-arm64
+
+Crates: grain-128a, grain-128a-mac
+
+File: `upstream/internal-util.h` (1 occurrence(s))
+
+internal-util.h does not list Windows ARM64 (little-endian) and stops the build there
+
+```diff
+- defined(_M_ARM) ||
++ defined(_M_ARM) || defined(_M_ARM64) ||
 ```
 
 ### counter-wrap
@@ -18986,6 +19012,19 @@ prng_seed_file() (never called by the NIST API) names /dev/random; no OS randomn
 ```diff
 - 0 == strcmp( "/dev/random" , file_name )
 + 0 == strcmp( "" , file_name )
+```
+
+### ecrypt-config-no-sse-on-arm64
+
+Crates: horst
+
+File: `upstream/*/ecrypt-config.h` (1 occurrence(s))
+
+ecrypt-config.h takes every MSVC for x86 and includes <xmmintrin.h> for its widest type, which does not exist on Windows ARM64; that target uses the portable type (only an alignment helper)
+
+```diff
+- (defined(_MSC_VER) && (_MSC_VER >= 1300))
++ (defined(_MSC_VER) && (_MSC_VER >= 1300) && !defined(_M_ARM64))
 ```
 
 ### hawk-no-unaligned-access
@@ -26266,6 +26305,19 @@ vf2_vector_1t0 evaluates 0xFFFF...F >> (wl - t) for every word, also when t <= 0
 ```diff
 -               ((t > 0) & (t < wl)) * (0xFFFFFFFFFFFFFFFF >> (wl - t));
 +               ((t > 0) & (t < wl)) * (0xFFFFFFFFFFFFFFFF >> ((t > 0 && t < wl) ? (wl - t) : 0));
+```
+
+### ecrypt-config-no-sse-on-arm64
+
+Crates: abc-v2, cryptmt-v1, cryptmt-v2, mag, mag-v2, mag-v3, mosquito
+
+File: `upstream/ecrypt-config.h` (1 occurrence(s))
+
+ecrypt-config.h takes every MSVC for x86 and includes <xmmintrin.h> for its widest type, which does not exist on Windows ARM64; that target uses the portable type (only an alignment helper)
+
+```diff
+- (defined(_MSC_VER) && (_MSC_VER >= 1300))
++ (defined(_MSC_VER) && (_MSC_VER >= 1300) && !defined(_M_ARM64))
 ```
 
 ### ecrypt-arm64-1
