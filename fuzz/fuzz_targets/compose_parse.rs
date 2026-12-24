@@ -13,7 +13,10 @@ fuzz_target!(|data: &[u8]| {
     }
     if let Ok(c) = nextssl_compose::canonical(spec) {
         // The canonical form is a fixed point: it parses and canonicalizes to itself.
-        assert_eq!(nextssl_compose::canonical(&c).as_deref().ok(), Some(c.as_str()));
+        assert_eq!(
+            nextssl_compose::canonical(&c).as_deref().ok(),
+            Some(c.as_str())
+        );
         let _ = nextssl_compose::effective_tier(spec);
         // Building only (no derive/tag): default parameters, safe policy and the root policy.
         let _ = nextssl_compose::compose(spec, Policy::Safe);

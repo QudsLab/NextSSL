@@ -53,7 +53,11 @@ fn inp(b: &[u8]) -> NextsslIn {
 
 fn out(b: &mut [u8]) -> NextsslOut {
     NextsslOut {
-        ptr: if b.is_empty() { null_mut() } else { b.as_mut_ptr() },
+        ptr: if b.is_empty() {
+            null_mut()
+        } else {
+            b.as_mut_ptr()
+        },
         cap: b.len(),
         len: 0,
     }
@@ -63,7 +67,10 @@ fn out(b: &mut [u8]) -> NextsslOut {
 /// 0 = KEM, 1 = signature, 2 = key exchange. Returns (pk, sk); empty when key generation failed.
 fn keypair(which: u8, alg: &CString) -> (Vec<u8>, Vec<u8>) {
     static KEYS: OnceLock<Mutex<HashMap<(u8, CString), (Vec<u8>, Vec<u8>)>>> = OnceLock::new();
-    let mut m = KEYS.get_or_init(Default::default).lock().expect("key cache");
+    let mut m = KEYS
+        .get_or_init(Default::default)
+        .lock()
+        .expect("key cache");
     m.entry((which, alg.clone()))
         .or_insert_with(|| {
             let (mut pk, mut sk) = (vec![0u8; CAP], vec![0u8; CAP]);
@@ -117,8 +124,21 @@ fuzz_target!(|data: &[u8]| {
             "open" => {
                 let [k, nonce, aad, ct] = split(rest);
                 let kl = KEY_LENS[usize::from(a >> 5) % KEY_LENS.len()];
-                let key: Vec<u8> = k.iter().copied().cycle().take(if k.is_empty() { 0 } else { kl }).collect();
-                let rc = nextssl_aead_open(alg.as_ptr(), null(), &inp(&key), &inp(nonce), &inp(aad), &inp(ct), &mut o);
+                let key: Vec<u8> = k
+                    .iter()
+                    .copied()
+                    .cycle()
+                    .take(if k.is_empty() { 0 } else { kl })
+                    .collect();
+                let rc = nextssl_aead_open(
+                    alg.as_ptr(),
+                    null(),
+                    &inp(&key),
+                    &inp(nonce),
+                    &inp(aad),
+                    &inp(ct),
+                    &mut o,
+                );
                 // boundary.rs contract: any error raised while running reports len 0 (BAD_OUTPUT_LEN reports
                 // the size it needs and writes nothing).
                 if rc != NEXTSSL_OK && rc != NEXTSSL_ERR_BAD_OUTPUT_LEN {
@@ -139,7 +159,14 @@ fuzz_target!(|data: &[u8]| {
                 let [pk_f, msg, ctx, sig] = split(rest);
                 let (pk, _) = keypair(1, alg);
                 let pk: &[u8] = if a & 0x80 != 0 { pk_f } else { &pk };
-                nextssl_verify_detached(alg.as_ptr(), null(), &inp(pk), &inp(msg), &inp(ctx), &inp(sig));
+                nextssl_verify_detached(
+                    alg.as_ptr(),
+                    null(),
+                    &inp(pk),
+                    &inp(msg),
+                    &inp(ctx),
+                    &inp(sig),
+                );
             }
             "sverify" => {
                 let [pk, msg, sig] = split(rest);
@@ -153,8 +180,24 @@ fuzz_target!(|data: &[u8]| {
                 let [p, ikm, salt, info] = split(rest);
                 let p = params(p);
                 let want = usize::from(b) * 3;
-                nextssl_kdf(alg.as_ptr(), p.as_ptr(), &inp(ikm), &inp(salt), &inp(info), want, &mut o);
-                nextssl_kdf(alg.as_ptr(), null(), &inp(ikm), &inp(salt), &none, want, &mut o);
+                nextssl_kdf(
+                    alg.as_ptr(),
+                    p.as_ptr(),
+                    &inp(ikm),
+                    &inp(salt),
+                    &inp(info),
+                    want,
+                    &mut o,
+                );
+                nextssl_kdf(
+                    alg.as_ptr(),
+                    null(),
+                    &inp(ikm),
+                    &inp(salt),
+                    &none,
+                    want,
+                    &mut o,
+                );
             }
             "decode" => {
                 nextssl_decode_with(alg.as_ptr(), null(), &inp(rest), &mut o);

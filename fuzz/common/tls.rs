@@ -24,11 +24,15 @@ pub fn profile(sel: u8) -> Profile {
 }
 
 fn index(p: Profile) -> usize {
-    PROFILES.iter().position(|n| *n == p.name()).expect("profile in PROFILES")
+    PROFILES
+        .iter()
+        .position(|n| *n == p.name())
+        .expect("profile in PROFILES")
 }
 
 pub fn server_config(p: Profile) -> Arc<ServerConfig> {
-    static CFG: [OnceLock<Arc<ServerConfig>>; 3] = [OnceLock::new(), OnceLock::new(), OnceLock::new()];
+    static CFG: [OnceLock<Arc<ServerConfig>>; 3] =
+        [OnceLock::new(), OnceLock::new(), OnceLock::new()];
     CFG[index(p)]
         .get_or_init(|| {
             let chain = CertificateDer::pem_slice_iter(SERVER87_PEM)
@@ -48,7 +52,8 @@ pub fn server_config(p: Profile) -> Arc<ServerConfig> {
 }
 
 pub fn client_config(p: Profile) -> Arc<ClientConfig> {
-    static CFG: [OnceLock<Arc<ClientConfig>>; 3] = [OnceLock::new(), OnceLock::new(), OnceLock::new()];
+    static CFG: [OnceLock<Arc<ClientConfig>>; 3] =
+        [OnceLock::new(), OnceLock::new(), OnceLock::new()];
     CFG[index(p)]
         .get_or_init(|| {
             let mut roots = RootCertStore::empty();
