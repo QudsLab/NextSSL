@@ -20,7 +20,8 @@
 //! | TinySSL          | AES_256_GCM_SHA384                               | SecP384r1MLKEM1024, MLKEM1024                            | ML-DSA-87            |
 //!
 //! Certificates and handshake signatures are ML-DSA only: a peer that offers only classical
-//! certificates (RSA, ECDSA, EdDSA) is refused with an explicit error, never accepted silently.
+//! certificates (RSA, ECDSA, EdDSA) is refused with an explicit error, never accepted silently. The one exception is the
+//! `compat` cargo feature (off by default, in no profile): see [`Profile`]'s `Compat`.
 
 use std::sync::OnceLock;
 
@@ -29,9 +30,13 @@ use rustls::crypto::{CryptoProvider, SupportedKxGroup};
 use rustls::SupportedCipherSuite;
 
 mod aead;
+#[cfg(feature = "compat")]
+mod compat;
 mod hash;
 mod hmac;
 mod kx;
+#[cfg(feature = "quic")]
+pub mod quic;
 mod rng;
 mod sign;
 mod suites;
@@ -49,6 +54,9 @@ pub enum Profile {
     CommonSslStrict,
     /// TinySSL (strict subset).
     TinySsl,
+    /// CommonSSL plus the classical groups, suite and certificates of today's public web. Not quantum-hard.
+    #[cfg(feature = "compat")]
+    Compat,
 }
 
 impl Profile {
@@ -60,6 +68,8 @@ impl Profile {
             #[cfg(feature = "commonssl")]
             "commonssl-strict" => Some(Self::CommonSslStrict),
             "tinyssl" => Some(Self::TinySsl),
+            #[cfg(feature = "compat")]
+            "compat" => Some(Self::Compat),
             _ => None,
         }
     }
@@ -72,6 +82,8 @@ impl Profile {
             #[cfg(feature = "commonssl")]
             Self::CommonSslStrict => "commonssl-strict",
             Self::TinySsl => "tinyssl",
+            #[cfg(feature = "compat")]
+            Self::Compat => "compat",
         }
     }
 
@@ -80,6 +92,8 @@ impl Profile {
             #[cfg(feature = "commonssl")]
             Self::CommonSsl | Self::CommonSslStrict => &COMMON_SUITES,
             Self::TinySsl => &TINY_SUITES,
+            #[cfg(feature = "compat")]
+            Self::Compat => &compat::SUITES,
         }
     }
 
@@ -90,10 +104,16 @@ impl Profile {
             #[cfg(feature = "commonssl")]
             Self::CommonSslStrict => &STRICT_GROUPS,
             Self::TinySsl => &STRICT_GROUPS,
+            #[cfg(feature = "compat")]
+            Self::Compat => &compat::GROUPS,
         }
     }
 
     pub(crate) fn allows_ml_dsa_65(self) -> bool {
+        #[cfg(feature = "compat")]
+        if self == Self::Compat {
+            return true;
+        }
         #[cfg(feature = "commonssl")]
         return self == Self::CommonSsl;
         #[cfg(not(feature = "commonssl"))]
@@ -133,6 +153,13 @@ pub fn provider(profile: Profile) -> CryptoProvider {
 #[cfg(feature = "commonssl")]
 pub fn commonssl() -> CryptoProvider {
     provider(Profile::CommonSsl)
+}
+
+/// [`provider`] for [`Profile::Compat`]: a client can reach today's public web servers. The post-quantum groups are
+/// still offered first; the classical ones are used only when the server has nothing better.
+#[cfg(feature = "compat")]
+pub fn compat() -> CryptoProvider {
+    provider(Profile::Compat)
 }
 
 /// [`provider`] for TinySSL.

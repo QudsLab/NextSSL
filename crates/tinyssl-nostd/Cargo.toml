@@ -1,0 +1,98 @@
+[package]
+name = "tinyssl-nostd"
+description = "TinySSL core algorithms for no_std + alloc targets (microcontrollers): the same adapter code as the registry crates, compiled without std. No TLS, no OS entropy."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+build = "build.rs"
+
+# One feature per TinySSL core id (profiles/tinyssl.toml [core]) whose crate can build without std; see
+# docs/EMBEDDED.md for the ids that are left out and why. Each dependency below is pinned to exactly the
+# version and features of the registry crate that owns the id (algos/<kind>/<family>/<id>/Cargo.toml), so the
+# compiled adapter is the KAT-tested one. build.rs takes the adapter source from that crate's glue.rs.
+[features]
+default = ["all"]
+all = [
+    "sha512", "sha3-512", "shake256", "cshake256", "kmacxof256", "kt256",
+    "hmac-sha512", "hmac-sha3-512", "kmac256", "blake2b-mac",
+    "hkdf-sha256", "pbkdf2-hmac-sha512", "kbkdf-kmac256",
+    "argon2id", "scrypt",
+    "xchacha20-poly1305", "aes-256-gcm", "chacha20-poly1305", "aes-256-gcm-siv", "xaes-256-gcm", "aes-siv-cmac-512",
+    "ml-kem-1024", "ml-dsa-87",
+    "slh-dsa-shake-256s", "slh-dsa-shake-256f", "slh-dsa-sha2-256s", "slh-dsa-sha2-256f",
+    "hmac-drbg-sha256",
+    "base64url", "base16", "base64", "base32", "hex",
+]
+sha512 = ["dep:sha2"]
+sha3-512 = ["dep:sha3_012"]
+shake256 = ["dep:sha3"]
+cshake256 = ["dep:cshake"]
+kmacxof256 = ["dep:tiny-keccak"]
+kt256 = ["dep:k12"]
+hmac-sha512 = ["dep:hmac", "dep:sha2"]
+hmac-sha3-512 = ["dep:hmac", "dep:sha3"]
+kmac256 = ["dep:tiny-keccak"]
+blake2b-mac = ["dep:blake2"]
+hkdf-sha256 = ["dep:hkdf", "dep:hmac", "dep:sha2"]
+pbkdf2-hmac-sha512 = ["dep:pbkdf2", "dep:sha2"]
+kbkdf-kmac256 = ["dep:tiny-keccak"]
+argon2id = ["dep:argon2"]
+scrypt = ["dep:scrypt"]
+xchacha20-poly1305 = ["dep:chacha20poly1305", "chacha20poly1305?/zeroize"]
+aes-256-gcm = ["dep:aes-gcm"]
+chacha20-poly1305 = ["dep:chacha20poly1305"]
+aes-256-gcm-siv = ["dep:aes-gcm-siv"]
+xaes-256-gcm = ["dep:xaes-256-gcm"]
+aes-siv-cmac-512 = ["dep:aes-siv", "dep:aes", "dep:cmac"]
+ml-kem-1024 = ["dep:ml-kem"]
+ml-dsa-87 = ["dep:ml-dsa"]
+slh-dsa-shake-256s = ["dep:slh-dsa", "dep:signature"]
+slh-dsa-shake-256f = ["dep:slh-dsa", "dep:signature"]
+slh-dsa-sha2-256s = ["dep:slh-dsa", "dep:signature"]
+slh-dsa-sha2-256f = ["dep:slh-dsa", "dep:signature"]
+hmac-drbg-sha256 = ["dep:libcrux-hmac-drbg"]
+base64url = ["dep:base64"]
+base16 = ["dep:data-encoding"]
+base64 = ["dep:base64"]
+base32 = ["dep:data-encoding"]
+hex = ["dep:data-encoding"]
+
+[dependencies]
+nextssl-core.workspace = true
+zeroize.workspace = true
+sha2 = { version = "=0.11.1", default-features = false, optional = true }
+sha3 = { version = "=0.11.0", default-features = false, optional = true }
+# sha3-512's registry crate pins sha3 0.12.0 (the others pin 0.11.0); build.rs renames `sha3` in that adapter only.
+sha3_012 = { package = "sha3", version = "=0.12.0", default-features = false, optional = true }
+cshake = { version = "=0.2.1", default-features = false, optional = true }
+tiny-keccak = { version = "=2.0.2", default-features = false, features = ["kmac"], optional = true }
+k12 = { version = "=0.5.1", default-features = false, optional = true }
+hmac = { version = "=0.13.0", default-features = false, features = ["zeroize"], optional = true }
+blake2 = { version = "=0.11.0", default-features = false, optional = true }
+hkdf = { version = "=0.13.0", default-features = false, optional = true }
+pbkdf2 = { version = "=0.13.0", default-features = false, features = ["hmac"], optional = true }
+argon2 = { version = "=0.6.0", default-features = false, features = ["alloc", "zeroize"], optional = true }
+scrypt = { version = "=0.12.0", default-features = false, optional = true }
+chacha20poly1305 = { version = "=0.11.0", default-features = false, features = ["alloc"], optional = true }
+aes-gcm = { version = "=0.11.1", default-features = false, features = ["aes", "alloc", "zeroize"], optional = true }
+aes-gcm-siv = { version = "=0.12.1", default-features = false, features = ["aes", "alloc", "zeroize"], optional = true }
+xaes-256-gcm = { version = "=0.1.0", default-features = false, features = ["alloc", "zeroize"], optional = true }
+aes-siv = { version = "=0.8.0", default-features = false, features = ["alloc"], optional = true }
+aes = { version = "=0.9.4", default-features = false, features = ["zeroize"], optional = true }
+cmac = { version = "=0.8.0", default-features = false, optional = true }
+ml-kem = { version = "=0.3.4", default-features = false, features = ["zeroize", "hazmat"], optional = true }
+ml-dsa = { version = "=0.1.2", default-features = false, features = ["alloc", "zeroize", "rand_core"], optional = true }
+slh-dsa = { version = "=0.1.0", default-features = false, features = ["alloc"], optional = true }
+signature = { version = "=2.3.0-pre.4", default-features = false, optional = true }
+libcrux-hmac-drbg = { version = "=0.0.2", default-features = false, optional = true }
+base64 = { version = "=0.23.1", default-features = false, features = ["alloc"], optional = true }
+data-encoding = { version = "=2.11.1", default-features = false, features = ["alloc"], optional = true }
+
+[dev-dependencies]
+nextssl-core = { workspace = true, features = ["testing"] }
+serde_json = "1"
+
+[lints]
+workspace = true

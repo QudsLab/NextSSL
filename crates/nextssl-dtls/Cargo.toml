@@ -1,0 +1,19 @@
+[package]
+name = "nextssl-dtls"
+description = "DTLS 1.2 (RFC 6347) and DTLS 1.3 (RFC 9147) over UDP: dimpl (pinned, unmodified) driven by a small blocking client/server wrapper."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+# dimpl 0.9.0 declares rust-version 1.89 (edition 2024); the workspace default (1.81) is too low for it.
+rust-version = "1.89"
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# The protocol engine (Sans-IO DTLS 1.2 + 1.3 state machine). See UPSTREAM.md.
+# default-features off: no aws-lc-rs (C/cmake build) and no rcgen. The `rust-crypto` feature is dimpl's built-in
+# RustCrypto provider. This is NOT NextSSL crypto yet: dimpl has a CryptoProvider trait that a NextSSL provider
+# can implement later (UPSTREAM.md, "Crypto routing").
+dimpl = { version = "=0.9.0", default-features = false, features = ["rust-crypto"] }

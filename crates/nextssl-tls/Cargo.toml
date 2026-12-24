@@ -12,10 +12,11 @@ workspace = true
 
 [dependencies]
 nextssl-core.workspace = true
-# The protocol engine. No ring, no aws-lc: every primitive below comes from a NextSSL crate. TLS 1.2 is off
-# (no post-quantum key exchange exists for it).
+# The protocol engine. No ring, no aws-lc: every primitive below comes from a NextSSL crate. TLS 1.2 is not
+# built in: no post-quantum key exchange exists for it.
 rustls = { version = "=0.23.49", default-features = false, features = ["std", "custom-provider"] }
-# PKCS#8 / SPKI DER for ML-DSA keys (RFC 9881); RustCrypto, already in Cargo.lock.
+# PKCS#8 / SPKI DER for ML-DSA keys (RFC 9881), and (compat) the SEC 1 / RFC 8410 key and ECDSA-Sig-Value DER;
+# RustCrypto, already in Cargo.lock.
 pkcs8 = { version = "0.11", default-features = false, features = ["alloc"] }
 # The algorithm crates (implementations picked as in profiles/*.toml [impl]).
 nextssl-algo-sha256 = { path = "../../algos/hash/sha2/sha256", optional = true }
@@ -30,6 +31,24 @@ nextssl-algo-secp384r1-mlkem1024 = { path = "../../algos/kem/hybrid-kem/secp384r
 nextssl-algo-ml-dsa-65-libcrux = { path = "../../algos/sign/ml-dsa/ml-dsa-65-libcrux", optional = true }
 nextssl-algo-ml-dsa-87-libcrux = { path = "../../algos/sign/ml-dsa/ml-dsa-87-libcrux" }
 nextssl-algo-os-entropy = { path = "../../algos/rng/os/os-entropy" }
+# `compat` only: classical key exchange, AES-128-GCM, and classical certificate/handshake signatures.
+nextssl-algo-aes-128-gcm = { path = "../../algos/aead/aes-gcm/aes-128-gcm", optional = true }
+nextssl-algo-x25519 = { path = "../../algos/kex/ecdh/x25519", optional = true }
+nextssl-algo-ecdh-p256 = { path = "../../algos/kex/ecdh/ecdh-p256", optional = true }
+nextssl-algo-ecdh-p384 = { path = "../../algos/kex/ecdh/ecdh-p384", optional = true }
+nextssl-algo-ecdsa-p256 = { path = "../../algos/sign/ecdsa/ecdsa-p256", optional = true }
+nextssl-algo-ecdsa-p384 = { path = "../../algos/sign/ecdsa/ecdsa-p384", optional = true }
+nextssl-algo-ed25519 = { path = "../../algos/sign/eddsa/ed25519", optional = true }
+nextssl-algo-rsa-pss-2048-sha256 = { path = "../../algos/sign/rsa-pss/rsa-pss-2048-sha256", optional = true }
+nextssl-algo-rsa-pss-3072-sha256 = { path = "../../algos/sign/rsa-pss/rsa-pss-3072-sha256", optional = true }
+nextssl-algo-rsa-pss-4096-sha256 = { path = "../../algos/sign/rsa-pss/rsa-pss-4096-sha256", optional = true }
+nextssl-algo-rsassa-pkcs1v15-2048-sha256 = { path = "../../algos/sign/rsassa-pkcs1v15/rsassa-pkcs1v15-2048-sha256", optional = true }
+nextssl-algo-rsassa-pkcs1v15-3072-sha256 = { path = "../../algos/sign/rsassa-pkcs1v15/rsassa-pkcs1v15-3072-sha256", optional = true }
+nextssl-algo-rsassa-pkcs1v15-4096-sha256 = { path = "../../algos/sign/rsassa-pkcs1v15/rsassa-pkcs1v15-4096-sha256", optional = true }
+# `quic` only: QUIC header protection (RFC 9001 section 5.4): the AES block cipher and the ChaCha20 stream cipher.
+nextssl-algo-aes-128 = { path = "../../algos/block/aes/aes-128", optional = true }
+nextssl-algo-aes-256 = { path = "../../algos/block/aes/aes-256", optional = true }
+nextssl-algo-chacha20 = { path = "../../algos/stream/chacha/chacha20", optional = true }
 
 [features]
 # The algorithms only CommonSSL uses (ChaCha20-Poly1305 with SHA-256, X25519MLKEM768, MLKEM768, ML-DSA-65).
@@ -41,6 +60,35 @@ commonssl = [
     "dep:nextssl-algo-ml-kem-768-native",
     "dep:nextssl-algo-x25519-mlkem768",
     "dep:nextssl-algo-ml-dsa-65-libcrux",
+]
+# Classical compatibility for clients (off by default; no profile enables it). Adds `compat()`: the CommonSSL groups and
+# suites plus X25519, secp256r1, secp384r1, TLS_AES_128_GCM_SHA256, and classical certificates (ECDSA
+# P-256/SHA-256, P-384/SHA-384, Ed25519, RSA 2048/3072/4096 PKCS#1 v1.5 and PSS with SHA-256), so a client
+# can talk to today's public web PKI. Not quantum-hard.
+compat = [
+    "commonssl",
+    "dep:nextssl-algo-aes-128-gcm",
+    "dep:nextssl-algo-x25519",
+    "dep:nextssl-algo-ecdh-p256",
+    "dep:nextssl-algo-ecdh-p384",
+    "dep:nextssl-algo-ecdsa-p256",
+    "dep:nextssl-algo-ecdsa-p384",
+    "dep:nextssl-algo-ed25519",
+    "dep:nextssl-algo-rsa-pss-2048-sha256",
+    "dep:nextssl-algo-rsa-pss-3072-sha256",
+    "dep:nextssl-algo-rsa-pss-4096-sha256",
+    "dep:nextssl-algo-rsassa-pkcs1v15-2048-sha256",
+    "dep:nextssl-algo-rsassa-pkcs1v15-3072-sha256",
+    "dep:nextssl-algo-rsassa-pkcs1v15-4096-sha256",
+]
+# QUIC (RFC 9001): `quic` on every TLS 1.3 suite of the providers, plus `quic::initial_suite()` (the
+# TLS_AES_128_GCM_SHA256 suite RFC 9001 section 5.2 fixes for Initial packets). Needs SHA-256, so CommonSSL only.
+quic = [
+    "commonssl",
+    "dep:nextssl-algo-aes-128-gcm",
+    "dep:nextssl-algo-aes-128",
+    "dep:nextssl-algo-aes-256",
+    "dep:nextssl-algo-chacha20",
 ]
 
 [dev-dependencies]

@@ -98,6 +98,10 @@ static ONLY_87: WebPkiSupportedAlgorithms = WebPkiSupportedAlgorithms {
 };
 
 pub(crate) fn algorithms(profile: Profile) -> WebPkiSupportedAlgorithms {
+    #[cfg(feature = "compat")]
+    if profile == Profile::Compat {
+        return crate::compat::ALGORITHMS;
+    }
     #[cfg(feature = "commonssl")]
     if profile.allows_ml_dsa_65() {
         return WITH_65;

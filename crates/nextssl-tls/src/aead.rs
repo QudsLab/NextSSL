@@ -16,9 +16,9 @@ use rustls::{ConnectionTrafficSecrets, ContentType, Error, ProtocolVersion};
 const TAG_LEN: usize = 16;
 
 pub(crate) struct NslAead {
-    get: fn() -> &'static dyn nextssl_core::Aead,
+    pub(crate) get: fn() -> &'static dyn nextssl_core::Aead,
     secrets: fn(AeadKey, Iv) -> ConnectionTrafficSecrets,
-    key_len: usize,
+    pub(crate) key_len: usize,
 }
 
 pub(crate) static AES_256_GCM: NslAead = NslAead {
@@ -33,7 +33,24 @@ pub(crate) static CHACHA20_POLY1305: NslAead = NslAead {
     key_len: 32,
 };
 
-fn aes_256_gcm() -> &'static dyn nextssl_core::Aead {
+#[cfg(any(feature = "compat", feature = "quic"))]
+pub(crate) static AES_128_GCM: NslAead = NslAead {
+    get: aes_128_gcm,
+    secrets: |key, iv| ConnectionTrafficSecrets::Aes128Gcm { key, iv },
+    key_len: 16,
+};
+
+#[cfg(any(feature = "compat", feature = "quic"))]
+pub(crate) fn aes_128_gcm() -> &'static dyn nextssl_core::Aead {
+    static C: OnceLock<Box<dyn nextssl_core::Aead>> = OnceLock::new();
+    crate::once(
+        &C,
+        || nextssl_algo_aes_128_gcm::new(&Params::new()),
+        "aes-128-gcm",
+    )
+}
+
+pub(crate) fn aes_256_gcm() -> &'static dyn nextssl_core::Aead {
     static C: OnceLock<Box<dyn nextssl_core::Aead>> = OnceLock::new();
     crate::once(
         &C,
@@ -43,7 +60,7 @@ fn aes_256_gcm() -> &'static dyn nextssl_core::Aead {
 }
 
 #[cfg(feature = "commonssl")]
-fn chacha20_poly1305() -> &'static dyn nextssl_core::Aead {
+pub(crate) fn chacha20_poly1305() -> &'static dyn nextssl_core::Aead {
     static C: OnceLock<Box<dyn nextssl_core::Aead>> = OnceLock::new();
     crate::once(
         &C,
@@ -55,7 +72,7 @@ fn chacha20_poly1305() -> &'static dyn nextssl_core::Aead {
 impl NslAead {
     /// `None` only for a key of the wrong length, which rustls never passes (it asks `key_len`);
     /// every record then fails with an explicit error instead of a panic.
-    fn keyed(&self, key: &AeadKey) -> Option<Box<dyn AeadKeyed>> {
+    pub(crate) fn keyed(&self, key: &AeadKey) -> Option<Box<dyn AeadKeyed>> {
         let k = SymmetricKey::from_bytes(key.as_ref(), Len::fixed(self.key_len)).ok()?;
         (self.get)().with_key(&k).ok()
     }
