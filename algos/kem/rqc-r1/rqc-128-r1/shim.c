@@ -29,8 +29,8 @@ static int ns_random(void *out, size_t n) {
 }
 
 #include "api.h"
-void randombytes(unsigned char *x, unsigned long long n);
-void randombytes(unsigned char *x, unsigned long long n) { ns_random(x, (size_t)n); }
+int randombytes(unsigned char *x, unsigned long long n); /* int, as upstream lib/rng/rng.h declares it */
+int randombytes(unsigned char *x, unsigned long long n) { return ns_random(x, (size_t)n); }
 _Static_assert(CRYPTO_PUBLICKEYBYTES == 786 && CRYPTO_SECRETKEYBYTES == 826 && CRYPTO_CIPHERTEXTBYTES == 1556 && CRYPTO_BYTES == 64, "sizes");
 int shim_keypair(uint8_t *pk, uint8_t *sk) { return crypto_kem_keypair(pk, sk); }
 int shim_enc(uint8_t *ct, uint8_t *ss, const uint8_t *pk) { return crypto_kem_enc(ct, ss, pk); }

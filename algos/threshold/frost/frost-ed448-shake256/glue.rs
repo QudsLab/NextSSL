@@ -872,7 +872,10 @@ mod tests {
         assert!(alg
             .start(&session(ThresholdOp::Dkg, id, MIN, MAX, vec![1]), &mut e)
             .is_err());
-        // exhausted entropy is an error, never zeros
+        // exhausted entropy is an error, never zeros (wasm has no unwinding: there the module stops instead)
+        if cfg!(target_family = "wasm") {
+            return;
+        }
         let mut empty = FixedEntropy::new(&[]);
         assert!(matches!(
             alg.start(&session(ThresholdOp::Sign, id, MIN, MAX, ok), &mut empty),

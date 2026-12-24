@@ -24,6 +24,8 @@ fn base(cpp: bool) -> cc::Build {
     // upstreams were written and tested (Khichidi-1's `char i; i >= 0` loop never ends unsigned).
     if !b.get_compiler().is_like_msvc() {
         b.flag("-fsigned-char");
+        // The upstream reads 32-bit words through 64-bit pointers; clang (macOS, wasm) then computes wrong points.
+        b.flag("-fno-strict-aliasing");
     }
     // Pin the C dialect: GCC 15 defaults to C23, where `int f()` means no parameters; that breaks
     // K&R-era upstreams. gnu17 is the dialect these sources were written against.

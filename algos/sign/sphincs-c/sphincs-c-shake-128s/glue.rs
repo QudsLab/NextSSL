@@ -238,6 +238,9 @@ mod tests {
 
     #[test]
     fn kat_json() {
+        if cfg!(target_family = "wasm") {
+            return check(); // no threads there; the wasm runner sets the stack size
+        }
         // the upstream keeps large arrays on the stack
         std::thread::Builder::new()
             .stack_size(64 << 20)
