@@ -100,8 +100,16 @@ env:
   GIT_CONFIG_KEY_0: init.defaultBranch
   GIT_CONFIG_VALUE_0: main
 
+permissions:
+  contents: read
+
 jobs:
   test:
+    # What every caller in ci.yml grants: the caches live in ghcr and in the Actions cache.
+    permissions:
+      contents: read
+      packages: write
+      actions: write
     name: test ${{ matrix.shard }}/${{ inputs.nshards }}
     strategy:
       fail-fast: false
@@ -115,7 +123,7 @@ jobs:
       # Pulls read the registry API with it when oras is not installed (tools/ci_ghcr_cache.py).
       GHCR_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       # Shard 1 and the catalog shard build the registry test binary, which links every algorithm: a cold
       # build of it outgrew the Linux runner (run 47733652654 and 47675660587, linux-arm64 1/3: runner shut
       # down mid-build). Drop preinstalled SDKs no step uses, as the Docker layers do (ci.yml).
@@ -140,7 +148,7 @@ jobs:
         shell: pwsh
         continue-on-error: true
         run: Add-MpPreference -ExclusionPath $env:GITHUB_WORKSPACE, $env:RUNNER_TEMP, "$env:USERPROFILE\.cargo", "$env:USERPROFILE\.rustup"
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
           components: clippy
       # Windows stays on Rust 1.99.1 (the local gate's toolchain). Cargo 1.100 builds with the per-crate build-dir
@@ -162,14 +170,14 @@ jobs:
         shell: bash
         run: bash tools/ci_rust_pin.sh 1.100.1
       # Registry and git checkouts only (rust-cache cannot hold the 1924-member workspace state).
-      - uses: actions/cache@v6
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: |
             ~/.cargo/registry/index
             ~/.cargo/registry/cache
             ~/.cargo/git/db
           key: cargo-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Cargo.lock') }}
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.12'
       # Several C upstreams need clang-cl on MSVC targets; the arm64 image has no LLVM.
@@ -192,7 +200,7 @@ jobs:
           if ($env:RUNNER_ARCH -eq 'ARM64') { 'C:\Program Files\LLVM\bin' | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8 }
       # Large caches in ghcr.io (see the header). A failed login or pull is a cache miss, never an error.
       # No oras release for windows-arm64: ci_ghcr_cache.py uses the registry HTTP API there.
-      - uses: oras-project/setup-oras@v1
+      - uses: oras-project/setup-oras@22ce207df3b08e061f537244349aac6ae1d214f6 # v1
         if: runner.os != 'Windows' || runner.arch != 'ARM64'
         continue-on-error: true
       - name: Registry login
@@ -208,7 +216,7 @@ jobs:
       # Windows: 1146 build scripts set clang-cl explicitly), and cargo every rustc call (RUSTC_WRAPPER,
       # every OS; library crates are cached, binaries and test harnesses are kept in target/ below).
       # RUSTC_WRAPPER and SCCACHE_* are not part of any result key (tools/testrun.py KEY_ENV_SKIP).
-      - uses: mozilla-actions/sccache-action@v0.0.11
+      - uses: mozilla-actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba # v0.0.11
         continue-on-error: true
       # The wrapper is set only when sccache is installed (a missing wrapper would stop every compile).
       - name: Object cache directory
@@ -243,7 +251,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/results"
           echo "RESULT_FLAGS=--result-cache $RUNNER_TEMP/results" >> "$GITHUB_ENV"
-      - uses: actions/cache/restore@v6
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         id: restore-results
         with:
           path: ${{ runner.temp }}/results
@@ -351,7 +359,7 @@ jobs:
         if: steps.ghcr-sccache.outcome == 'failure'
         shell: bash
         run: if [ -d "$RUNNER_TEMP/sccache" ]; then mv "$RUNNER_TEMP/sccache" "$RUNNER_TEMP/sccache.stopped.$$"; fi; mkdir -p "$RUNNER_TEMP/sccache"
-      - uses: actions/cache/restore@v6
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         id: restore-sccache
         if: steps.plan.outputs.restore != 'false' && (runner.os != 'Windows' && steps.ghcr-sccache.outputs.hit != 'true')
         with:
@@ -380,7 +388,7 @@ jobs:
         if: steps.ghcr-ccache.outcome == 'failure'
         shell: bash
         run: if [ -d "$RUNNER_TEMP/ccache" ]; then mv "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/ccache.stopped.$$"; fi; mkdir -p "$RUNNER_TEMP/ccache"
-      - uses: actions/cache/restore@v6
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         id: restore-ccache
         if: steps.plan.outputs.restore != 'false' && (steps.ghcr-ccache.outputs.hit != 'true')
         with:
@@ -469,7 +477,7 @@ jobs:
         if: always() && steps.plan.outputs.restore != 'false' && steps.plan.outputs.target != 'false' && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.test.outcome)
         shell: bash
         run: python tools/ci_ghcr_cache.py push "$GHCR:target-$CKEY" target --if-changed "$RUNNER_TEMP/target-stamp" --work "$RUNNER_TEMP" --max-seconds 540
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: ${{ !cancelled() }}
         with:
           name: test-report-${{ env.CKEY }}
@@ -497,7 +505,7 @@ jobs:
           fi
           python tools/ci_cache_merge.py delta results "$RUNNER_TEMP/results" "$ST" "$D/results" \
             --restored "$RUNNER_TEMP/results-restored.txt" $(full "$M_RESULTS")
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.test.outcome)
         with:
           name: cachedelta-${{ env.CKEY }}
@@ -536,7 +544,7 @@ jobs:
           python tools/ci_ghcr_cache.py mtimes-restore target
           python tools/ci_ghcr_cache.py mtimes-save target
           touch "$RUNNER_TEMP/release-target-stamp"
-      - uses: actions/cache/restore@v6
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         if: inputs.release && format('{0}', matrix.shard) == inputs.release_shard
         with:
           path: ${{ runner.temp }}/ccache-release
@@ -560,7 +568,7 @@ jobs:
         if: inputs.release && format('{0}', matrix.shard) == inputs.release_shard
         shell: bash
         run: python tools/ccache_prune.py "$RUNNER_TEMP/ccache-release" "$RUNNER_TEMP/ccache-release-stamp"
-      - uses: actions/cache/save@v6
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         if: inputs.release && format('{0}', matrix.shard) == inputs.release_shard
         with:
           path: ${{ runner.temp }}/ccache-release
@@ -596,7 +604,7 @@ jobs:
         continue-on-error: true
         shell: bash
         run: python tools/ci_ghcr_cache.py push "$GHCR:target-release-${{ inputs.name }}" target --if-changed "$RUNNER_TEMP/release-target-stamp" --work "$RUNNER_TEMP"
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: inputs.release && format('{0}', matrix.shard) == inputs.release_shard
         with:
           name: release-${{ inputs.name }}

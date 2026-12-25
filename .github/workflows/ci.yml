@@ -127,14 +127,14 @@ jobs:
             done
           done
           [ -z "$missing" ] || { echo "::error::no release: not set up for publishing from CI:$missing (docs/REGISTRY_SETUP.md, bindings/publish-setup.ps1)"; exit 1; }
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Every product has its package for every language
         if: github.event.inputs.publish == 'yes'
         run: python3 tools/release_ready.py --gate
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
           components: rustfmt
-      - uses: actions/cache@v6
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: |
             ~/.cargo/registry/index
@@ -359,11 +359,11 @@ jobs:
     env:
       RUNKEY: ${{ github.run_id }}${{ github.run_attempt }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: docker/setup-buildx-action@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
       - name: Layer cache reference
         run: echo "BUILDCACHE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/nextssl-buildcache:test" >> "$GITHUB_ENV"
-      - uses: docker/login-action@v4
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
         continue-on-error: true
         with:
           registry: ghcr.io
@@ -371,7 +371,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       # Only the toolchain stage; the container works on this checkout (as the docker jobs above).
       - name: Toolchain stage
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
         with:
           context: .
           file: docker/Dockerfile.test
@@ -389,9 +389,9 @@ jobs:
           touch "$RUNNER_TEMP/ccache-stamp"
       # Rust objects (sccache as the compiler wrapper, mounted into the container) in ghcr.io; one job, so
       # it stores the cache itself.
-      - uses: mozilla-actions/sccache-action@v0.0.11
+      - uses: mozilla-actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba # v0.0.11
         continue-on-error: true
-      - uses: oras-project/setup-oras@v1
+      - uses: oras-project/setup-oras@22ce207df3b08e061f537244349aac6ae1d214f6 # v1
         continue-on-error: true
       - name: Object cache (ghcr)
         continue-on-error: true
@@ -401,12 +401,12 @@ jobs:
           echo "GHCR=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/nextssl-cache" >> "$GITHUB_ENV"
           echo "$GH_TOKEN" | oras login ghcr.io -u "${{ github.actor }}" --password-stdin
           python3 tools/ci_ghcr_cache.py pull "ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/nextssl-cache:sccache-fuzz" "$RUNNER_TEMP/sccache" --work "$RUNNER_TEMP" --max-seconds 300
-      - uses: actions/cache/restore@v6
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ${{ runner.temp }}/ccache
           key: ${{ env.CACHE_VERSION }}-fuzz-min-${{ env.RUNKEY }}
           restore-keys: ${{ env.CACHE_VERSION }}-fuzz-min-
-      - uses: actions/cache/restore@v6
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ${{ runner.temp }}/results
           key: results-v1-fuzz-min-${{ env.RUNKEY }}
@@ -427,7 +427,7 @@ jobs:
             -v "$RUNNER_TEMP/results:/results" -e NEXTSSL_RESULT_CACHE=/results \
             -e NEXTSSL_IMAGE_ID="$TOOLCHAIN_FP" \
             -e NEXTSSL_SKIP_BASE=1 -e NEXTSSL_FUZZ_SECS=30 nextssl-toolchain bash docker/test.sh
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: ${{ !cancelled() }}
         with:
           name: test-report-fuzz-smoke
@@ -442,12 +442,12 @@ jobs:
         timeout-minutes: 20
         if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
         run: python3 tools/ci_ghcr_cache.py push "$GHCR:sccache-fuzz" "$RUNNER_TEMP/sccache" --if-changed "$RUNNER_TEMP/ccache-stamp" --work "$RUNNER_TEMP"
-      - uses: actions/cache/save@v6
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
         with:
           path: ${{ runner.temp }}/ccache
           key: ${{ env.CACHE_VERSION }}-fuzz-min-${{ env.RUNKEY }}
-      - uses: actions/cache/save@v6
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
         with:
           path: ${{ runner.temp }}/results
@@ -485,13 +485,13 @@ jobs:
     env:
       RUNKEY: ${{ github.run_id }}${{ github.run_attempt }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           sparse-checkout: tools
       - name: Free disk space
         run: nohup sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift > /dev/null 2>&1 &
       - run: mkdir -p "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/sccache" "$RUNNER_TEMP/results" "$RUNNER_TEMP/deltas"
-      - uses: oras-project/setup-oras@v1
+      - uses: oras-project/setup-oras@22ce207df3b08e061f537244349aac6ae1d214f6 # v1
         continue-on-error: true
       - name: Registry login
         continue-on-error: true
@@ -510,13 +510,13 @@ jobs:
         run: |
           python3 tools/ci_ghcr_cache.py pull "$GHCR:ccache-${{ matrix.layer }}" "$RUNNER_TEMP/ccache" --output ccache --work "$RUNNER_TEMP" --max-seconds 600
           python3 tools/ci_ghcr_cache.py pull "$GHCR:sccache-${{ matrix.layer }}" "$RUNNER_TEMP/sccache" --output sccache --work "$RUNNER_TEMP" --max-seconds 600
-      - uses: actions/cache/restore@v6
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         if: github.event_name != 'pull_request' && steps.ghcr.outputs.ccache != 'true'
         with:
           path: ${{ runner.temp }}/ccache
           key: ${{ env.CACHE_VERSION }}-${{ matrix.layer }}-base-${{ env.RUNKEY }}
           restore-keys: ${{ env.CACHE_VERSION }}-${{ matrix.layer }}-base-
-      - uses: actions/cache/restore@v6
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         id: restore-results
         with:
           path: ${{ runner.temp }}/results
@@ -527,7 +527,7 @@ jobs:
         timeout-minutes: 4
         continue-on-error: true
         run: python3 tools/ci_ghcr_cache.py pull "$GHCR:results-${{ matrix.layer }}" "$RUNNER_TEMP/results" --work "$RUNNER_TEMP" --max-seconds 120
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
           pattern: cachedelta-${{ matrix.layer }}-*
           path: ${{ runner.temp }}/deltas
@@ -556,7 +556,7 @@ jobs:
           fi
           # The second copy of the merged results (CI falls back to it; the owner's PC reads it: fasttest.py --pull-ci).
           python3 tools/ci_ghcr_cache.py push "$GHCR:results-${{ matrix.layer }}" "$RUNNER_TEMP/results" --work "$RUNNER_TEMP"
-      - uses: actions/cache/save@v6
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ${{ runner.temp }}/results
           key: results-v1-${{ matrix.layer }}-base-${{ env.RUNKEY }}
@@ -606,17 +606,17 @@ jobs:
         run: |
           nohup sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/share/swift > /dev/null 2>&1 &
           sudo fallocate -l 16G /swapfile-ci && sudo chmod 600 /swapfile-ci && sudo mkswap /swapfile-ci && sudo swapon /swapfile-ci
-      - uses: actions/checkout@v7
-      - uses: docker/setup-buildx-action@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
       - name: Layer cache reference
         run: echo "BUILDCACHE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/nextssl-buildcache:test" >> "$GITHUB_ENV"
-      - uses: docker/login-action@v4
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
         continue-on-error: true
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: oras-project/setup-oras@v1
+      - uses: oras-project/setup-oras@22ce207df3b08e061f537244349aac6ae1d214f6 # v1
         continue-on-error: true
       - name: Registry login (caches)
         continue-on-error: true
@@ -625,10 +625,10 @@ jobs:
         run: |
           echo "GHCR=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/nextssl-cache" >> "$GITHUB_ENV"
           echo "$GH_TOKEN" | oras login ghcr.io -u "${{ github.actor }}" --password-stdin
-      - uses: mozilla-actions/sccache-action@v0.0.11
+      - uses: mozilla-actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba # v0.0.11
         continue-on-error: true
       - name: Toolchain stage
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
         with:
           context: .
           file: docker/Dockerfile.test
@@ -680,7 +680,7 @@ jobs:
           D="$RUNNER_TEMP/cachedelta"; mkdir -p "$D"
           python3 tools/ci_cache_merge.py delta ccache "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/cache-stamp" "$D/ccache" $F
           python3 tools/ci_cache_merge.py delta sccache "$RUNNER_TEMP/sccache" "$RUNNER_TEMP/cache-stamp" "$D/sccache" $F
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always() && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
         with:
           name: cachedelta-wasm-algos-${{ matrix.part }}
@@ -690,7 +690,7 @@ jobs:
           compression-level: 0
           if-no-files-found: warn
       # Also when some selftest failed: the modules that passed are kept (the release still needs every part).
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always() && contains(fromJSON('["success","failure"]'), steps.run.outcome)
         with:
           name: wasm-algos-${{ matrix.part }}
@@ -708,8 +708,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v7
-      - uses: oras-project/setup-oras@v1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: oras-project/setup-oras@22ce207df3b08e061f537244349aac6ae1d214f6 # v1
       - name: Registry login
         env:
           GH_TOKEN: ${{ github.token }}
@@ -724,7 +724,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/sccache"
           python3 tools/ci_ghcr_cache.py pull "$GHCR:ccache-wasm-algos" "$RUNNER_TEMP/ccache" --output ccache --work "$RUNNER_TEMP" --max-seconds 300
           python3 tools/ci_ghcr_cache.py pull "$GHCR:sccache-wasm-algos" "$RUNNER_TEMP/sccache" --output sccache --work "$RUNNER_TEMP" --max-seconds 300
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
           pattern: cachedelta-wasm-algos-*
           path: ${{ runner.temp }}/deltas
@@ -754,12 +754,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: wasm-module
           path: wasm-out
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           pattern: wasm-algos-*
           path: wasm-algos-parts
@@ -767,7 +767,7 @@ jobs:
         run: python3 tools/wasm_algos.py merge wasm-out/algos wasm-algos-parts/*
       - name: Package
         run: bash tools/release_package.sh wasm
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: release-wasm
           path: dist/
@@ -851,8 +851,8 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: release-linux-x64
           path: dist
@@ -882,8 +882,8 @@ jobs:
       matrix:
         lang: [python, go, php, dotnet, ruby, java, rust, dart, elixir, lua]
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         if: github.event.inputs.only != 'packages-check'
         with:
           pattern: ${{ matrix.lang == 'python' && 'release-*' || 'release-linux-x64' }}
@@ -904,7 +904,7 @@ jobs:
           lib=$(find "$RUNNER_TEMP/nextssl-$ver-linux-x64" -name '*.so' | head -1)
           [ -n "$lib" ] || { echo "::error::no library in $a"; exit 1; }
           echo "NEXTSSL_LIBRARY=$lib" >> "$GITHUB_ENV"
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         if: matrix.lang == 'python'
         with:
           python-version: '3.12'
@@ -917,7 +917,7 @@ jobs:
           python -m twine check --strict pypi-dist/*
           python -m pip install pypi-dist/*.whl
           cd "$RUNNER_TEMP" && python -c "import nextssl; assert nextssl.hash('sha3-256', b'abc').hex().startswith('3a985da7'); print(len(nextssl.algorithms()))"
-      - uses: actions/setup-go@v6
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
         if: matrix.lang == 'go'
         with:
           go-version: 'stable'
@@ -926,7 +926,7 @@ jobs:
         if: matrix.lang == 'go'
         working-directory: bindings/go
         run: go mod verify && go vet ./... && go test -count=1 ./...
-      - uses: shivammathur/setup-php@v2
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
         if: matrix.lang == 'php'
         with:
           php-version: '8.3'
@@ -935,7 +935,7 @@ jobs:
         if: matrix.lang == 'php'
         working-directory: bindings/php
         run: php -d ffi.enable=1 test.php && composer validate --strict --no-check-publish
-      - uses: actions/setup-dotnet@v5
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
         if: matrix.lang == 'dotnet'
         with:
           dotnet-version: '8.0.x'
@@ -943,7 +943,7 @@ jobs:
         if: matrix.lang == 'dotnet'
         working-directory: bindings/dotnet
         run: dotnet run -c Release --project Tests && dotnet pack -c Release -warnaserror NextSSL/NextSSL.csproj -o "$RUNNER_TEMP/nupkg"
-      - uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
         if: matrix.lang == 'ruby'
         with:
           ruby-version: '3.3'
@@ -951,7 +951,7 @@ jobs:
         if: matrix.lang == 'ruby'
         working-directory: bindings/ruby
         run: ruby -w -Ilib test.rb && gem build --strict nextssl.gemspec
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         if: matrix.lang == 'java'
         with:
           distribution: temurin
@@ -960,19 +960,19 @@ jobs:
         if: matrix.lang == 'java'
         working-directory: bindings/java
         run: mvn -B -q verify && java --enable-native-access=ALL-UNNAMED -cp target/classes test/Smoke.java
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         if: matrix.lang == 'rust'
       - name: Rust
         if: matrix.lang == 'rust'
         working-directory: bindings/rust
         run: cargo run --release --example smoke && cargo publish --dry-run --allow-dirty
-      - uses: dart-lang/setup-dart@v1
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1
         if: matrix.lang == 'dart'
       - name: Dart
         if: matrix.lang == 'dart'
         working-directory: bindings/dart
         run: dart pub get && dart run example/example.dart && dart pub publish --dry-run
-      - uses: erlef/setup-beam@v1
+      - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1
         if: matrix.lang == 'elixir'
         with:
           otp-version: '27'
@@ -981,7 +981,7 @@ jobs:
         if: matrix.lang == 'elixir'
         working-directory: bindings/elixir
         run: mix local.hex --force && mix local.rebar --force && mix deps.get && mix test && mix hex.build
-      - uses: leafo/gh-actions-lua@v11
+      - uses: leafo/gh-actions-lua@8aace3457a2fcf3f3c4e9007ecc6b869ff6d74d6 # v11
         if: matrix.lang == 'lua'
         with:
           luaVersion: luajit-openresty
@@ -1018,8 +1018,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           pattern: release-*
           path: dist
@@ -1046,13 +1046,13 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           pattern: release-*
           path: dist
           merge-multiple: true
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.12'
       - name: Build and check
@@ -1064,7 +1064,7 @@ jobs:
           python -m pip install pypi-dist/*.whl
           # the wheel downloads this release's linux-x64 library from the GitHub release and checks its SHA-256
           cd "$RUNNER_TEMP" && python -c "import nextssl; print(nextssl.__version__, nextssl.hash('sha3-256', b'abc').hex(), len(nextssl.algorithms()))"
-      - uses: pypa/gh-action-pypi-publish@release/v1
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
         with:
           packages-dir: pypi-dist
           skip-existing: true
@@ -1080,14 +1080,14 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: release-wasm
           path: dist
       - name: Assemble
         run: python3 tools/jsr_pkg.py dist jsr-out
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '22'
       - name: Smoke test (Node)
@@ -1122,12 +1122,12 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: release-wasm
           path: dist
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'
@@ -1149,7 +1149,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Tag
         run: |
           ver=$(python3 tools/release_info.py version)
@@ -1177,8 +1177,8 @@ jobs:
       run:
         working-directory: bindings/ruby
     steps:
-      - uses: actions/checkout@v7
-      - uses: ruby/setup-ruby@v1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
         with:
           ruby-version: '3.3'
       - name: Build
@@ -1189,7 +1189,7 @@ jobs:
           code=$(curl -s -o /dev/null -w '%{http_code}' "https://rubygems.org/api/v2/rubygems/nextssl/versions/$ver.json")
           echo "gem=nextssl-$ver.gem" >> "$GITHUB_OUTPUT"
           if [ "$code" = 200 ]; then echo "nextssl $ver is on RubyGems already"; else echo "publish=yes" >> "$GITHUB_OUTPUT"; fi
-      - uses: rubygems/configure-rubygems-credentials@v2.2.0
+      - uses: rubygems/configure-rubygems-credentials@c6ca7f4bac0e29c9bde8eeae0a0a986b27efa05f # v2.2.0
         if: steps.build.outputs.publish == 'yes'
         with:
           # The RubyGems account QudsLab (a public id): a first push through a pending trusted publisher must name it.
@@ -1208,8 +1208,8 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-java@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
           distribution: temurin
           java-version: '25'
@@ -1238,15 +1238,15 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
       - id: check
         run: |
           ver=$(python3 tools/release_info.py version)
           code=$(curl -s -o /dev/null -w '%{http_code}' -A nextssl-ci "https://crates.io/api/v1/crates/nextssl/$ver")
           if [ "$code" = 200 ]; then echo "nextssl $ver is on crates.io already"; exit 0; fi
           echo "publish=yes" >> "$GITHUB_OUTPUT"
-      - uses: rust-lang/crates-io-auth-action@v1
+      - uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1
         id: auth
         if: steps.check.outputs.publish == 'yes'
       - if: steps.check.outputs.publish == 'yes'
@@ -1265,8 +1265,8 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7
-      - uses: erlef/setup-beam@v1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1
         with:
           otp-version: '27'
           elixir-version: '1.17'
@@ -1292,11 +1292,11 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
-      - uses: leafo/gh-actions-lua@v11
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: leafo/gh-actions-lua@8aace3457a2fcf3f3c4e9007ecc6b869ff6d74d6 # v11
         with:
           luaVersion: '5.4'  # LuaJIT cannot load the manifest of luarocks.org (over 65536 constants)
-      - uses: leafo/gh-actions-luarocks@v5
+      - uses: leafo/gh-actions-luarocks@4c082a5fad45388feaeb0798dbd82dbd7dc65bca # v5
       - env:
           GH_TOKEN: ${{ github.token }}
           LUAROCKS_API_KEY: ${{ secrets.LUAROCKS_API_KEY }}
@@ -1328,7 +1328,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - env:
           GH_TOKEN: ${{ github.token }}
           MAVEN_GPG_KEY: ${{ secrets.MAVEN_GPG_KEY }}
@@ -1404,7 +1404,7 @@ jobs:
       contents: write
       actions: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -1427,12 +1427,12 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-dotnet@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
         with:
           dotnet-version: '8.0.x'
       - run: dotnet pack -c Release bindings/dotnet/NextSSL/NextSSL.csproj -o nupkg -p:Version=$(python3 tools/release_info.py version)
-      - uses: NuGet/login@v1
+      - uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1
         id: nuget
         with:
           user: ${{ vars.NUGET_USER }}
@@ -1482,8 +1482,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           pattern: products-*
           path: pdist
@@ -1512,13 +1512,13 @@ jobs:
       matrix:
         product: [tinyssl, commonssl]
     steps:
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           pattern: products-*
           path: pdist
           merge-multiple: true
       - run: mkdir -p up && find pdist -name '${{ matrix.product }}-*.whl' -exec cp -t up {} + && ls -l up
-      - uses: pypa/gh-action-pypi-publish@release/v1
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
         with:
           packages-dir: up
           skip-existing: true
@@ -1534,7 +1534,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Source of the released version
         if: startsWith(github.event.inputs.only, 'registries')
         run: |
@@ -1542,8 +1542,8 @@ jobs:
           mkdir "$RUNNER_TEMP/tools" && cp tools/product_build.py tools/product_wasm.sh "$RUNNER_TEMP/tools/"
           git fetch --depth 1 origin "refs/tags/$tag" && git checkout -q --detach FETCH_HEAD
           cp "$RUNNER_TEMP"/tools/* tools/
-      - uses: docker/setup-buildx-action@v4
-      - uses: docker/build-push-action@v7
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
         with:
           context: .
           file: docker/Dockerfile.test
@@ -1553,7 +1553,7 @@ jobs:
           cache-from: type=registry,ref=ghcr.io/qudslab/nextssl-buildcache:test
       - name: Modules
         run: docker run --rm -v "$PWD:/src" -w /src -e CARGO_INCREMENTAL nextssl-toolchain bash tools/product_wasm.sh wasm-out
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: product-modules
           path: wasm-out/*.wasm
@@ -1577,15 +1577,15 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       # a release run takes the archives it has just built; only = "registries" those of the released version
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         if: ${{ !startsWith(github.event.inputs.only, 'registries') }}
         with:
           pattern: products-*
           path: rel
           merge-multiple: true
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: product-modules
           path: modules
@@ -1603,10 +1603,10 @@ jobs:
           for p in tinyssl commonssl; do mv "modules/$p.wasm" "rel/$p-$ver.wasm"; done
           python3 tools/product_lang.py rel pkg
           python3 tools/version_check.py pkg
-      - uses: actions/setup-dotnet@v5
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
         with:
           dotnet-version: '8.0.x'
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
           distribution: temurin
           java-version: '25'
@@ -1624,7 +1624,7 @@ jobs:
             cp "pkg/maven/$p/target/$p-$ver.jar" "out/maven/$p/$p.jar"
             cp "pkg/maven/$p/Smoke.java" "out/maven/$p/"
           done
-      - uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
         with:
           ruby-version: '3.3'
       - name: RubyGems (one platform gem per platform)
@@ -1655,11 +1655,11 @@ jobs:
             (cd out/php && sha256sum "$p-php-$ver.tar.gz" > "$p-php-$ver.tar.gz.sha256")
           done
           find out -type f -not -path '*/licenses/*' -exec ls -l {} +
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: registries-out
           path: out
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: registries-maven-src
           path: |
@@ -1688,14 +1688,14 @@ jobs:
         shell: bash
     # one failing language does not hide the others
     steps:
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: registries-out
-      - uses: actions/setup-dotnet@v5
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
         if: ${{ !cancelled() }}
         with:
           dotnet-version: '8.0.x'
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         if: ${{ !cancelled() }}
         with:
           distribution: ${{ matrix.name == 'windows-arm64' && 'microsoft' || 'temurin' }}
@@ -1712,7 +1712,7 @@ jobs:
           for p in tinyssl commonssl; do
             (cd "maven/$p" && java --enable-native-access=ALL-UNNAMED -cp "$p.jar" Smoke.java)
           done
-      - uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
         if: ${{ !cancelled() }}
         with:
           ruby-version: '3.4'
@@ -1726,15 +1726,15 @@ jobs:
             gem list "^$p\$" -d | grep -q "Platform: ${{ matrix.gem }}" || { echo "::error::$g is not the gem RubyGems picks here"; exit 1; }
             (cd gem && ruby "test-$p.rb")
           done
-      - uses: ilammy/msvc-dev-cmd@v1
+      - uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1
         if: ${{ !cancelled() && runner.os == 'Windows' }}
         with:
           arch: ${{ matrix.name == 'windows-arm64' && 'arm64' || 'x64' }}
-      - uses: leafo/gh-actions-lua@v11
+      - uses: leafo/gh-actions-lua@8aace3457a2fcf3f3c4e9007ecc6b869ff6d74d6 # v11
         if: ${{ !cancelled() }}
         with:
           luaVersion: luajit-openresty
-      - uses: leafo/gh-actions-luarocks@v5
+      - uses: leafo/gh-actions-luarocks@4c082a5fad45388feaeb0798dbd82dbd7dc65bca # v5
         if: ${{ !cancelled() && runner.os != 'Windows' }}
       # the action runs ./configure, which Windows cannot: the program of the LuaRocks project instead
       - name: LuaRocks (Windows)
@@ -1757,7 +1757,7 @@ jobs:
             (cd "luasrc/$p/$p-lua-$ver" && luarocks make "../../../lua/$p-$ver-1.rockspec")
             (cd lua && LUA_PATH="$(luarocks path --lr-path);;" LUA_CPATH="$(luarocks path --lr-cpath);;" luajit "test-$p.lua")
           done
-      - uses: dart-lang/setup-dart@v1
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1
         if: ${{ !cancelled() }}
       - name: Dart (the package as pub.dev would serve it, then its example)
         if: ${{ !cancelled() }}
@@ -1766,7 +1766,7 @@ jobs:
             (cd "dart/$p" && dart pub get && dart analyze --fatal-infos && dart run example/example.dart)
             if [ "${{ matrix.name }}" = linux-x64 ]; then (cd "dart/$p" && dart pub publish --dry-run); fi
           done
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         if: ${{ !cancelled() }}
         with:
           node-version: '22'
@@ -1781,15 +1781,15 @@ jobs:
             (cd "jsr/$p" && node test.mjs)
             if [ "${{ matrix.name }}" = linux-x64 ]; then (cd "jsr/$p" && npx --yes jsr publish --dry-run --allow-dirty); fi
           done
-      - uses: denoland/setup-deno@v2
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2
         if: ${{ !cancelled() && matrix.name == 'linux-x64' }}
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         if: ${{ !cancelled() && matrix.name == 'linux-x64' }}
       - name: Deno, Bun
         if: ${{ !cancelled() && matrix.name == 'linux-x64' }}
         run: |
           for p in tinyssl commonssl; do (cd "jsr/$p" && deno run --no-config --no-lock test.mjs && bun test.mjs); done
-      - uses: actions/setup-go@v6
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
         if: ${{ !cancelled() }}
         with:
           go-version: 'stable'
@@ -1798,7 +1798,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           for p in tinyssl commonssl; do (cd "go/$p" && go mod verify && go vet ./... && go test -count=1 -v ./...); done
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         if: ${{ !cancelled() }}
         with:
           components: rustfmt, clippy
@@ -1812,7 +1812,7 @@ jobs:
             if [ "${{ matrix.name }}" = linux-x64 ]; then (cd "crates/$p" && cargo fmt --all --check && cargo package --workspace --allow-dirty); fi
           done
       # there is no PHP for Windows on arm64 (windows.php.net has x64 and x86 builds only)
-      - uses: shivammathur/setup-php@v2
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
         if: ${{ !cancelled() && matrix.name != 'windows-arm64' }}
         with:
           php-version: '8.3'
@@ -1826,7 +1826,7 @@ jobs:
             php -d ffi.enable=1 "php/$p/test.php"
             if [ "${{ matrix.name }}" = linux-x64 ]; then composer validate --strict --no-check-lock --working-dir="php/$p"; fi
           done
-      - uses: erlef/setup-beam@v1
+      - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1
         if: ${{ !cancelled() && runner.os == 'Linux' }}
         with:
           otp-version: '27'
@@ -1850,7 +1850,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - env:
           HEX_API_KEY: ${{ secrets.HEX_API_KEY }}
           LUAROCKS_API_KEY: ${{ secrets.LUAROCKS_API_KEY }}
@@ -1870,15 +1870,15 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: registries-out
           path: out
-      - uses: leafo/gh-actions-lua@v11
+      - uses: leafo/gh-actions-lua@8aace3457a2fcf3f3c4e9007ecc6b869ff6d74d6 # v11
         with:
           luaVersion: '5.4'  # LuaJIT cannot load the manifest of luarocks.org (over 65536 constants)
-      - uses: leafo/gh-actions-luarocks@v5
+      - uses: leafo/gh-actions-luarocks@4c082a5fad45388feaeb0798dbd82dbd7dc65bca # v5
       - env:
           GH_TOKEN: ${{ github.token }}
           LUAROCKS_API_KEY: ${{ secrets.LUAROCKS_API_KEY }}
@@ -1908,7 +1908,7 @@ jobs:
       contents: write
       actions: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -1934,13 +1934,13 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: registries-out
-      - uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
         with:
           ruby-version: '3.3'
-      - uses: rubygems/configure-rubygems-credentials@v2.2.0
+      - uses: rubygems/configure-rubygems-credentials@c6ca7f4bac0e29c9bde8eeae0a0a986b27efa05f # v2.2.0
         with:
           owner: '258022'
       - run: |
@@ -1961,13 +1961,13 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: registries-out
-      - uses: actions/setup-dotnet@v5
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
         with:
           dotnet-version: '8.0.x'
-      - uses: NuGet/login@v1
+      - uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1
         id: nuget
         with:
           user: ${{ vars.NUGET_USER }}
@@ -1986,12 +1986,12 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: registries-out
           path: out
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'
@@ -2022,7 +2022,7 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'
@@ -2045,11 +2045,11 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: registries-out
           path: out
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '22'
       - run: |
@@ -2065,8 +2065,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: registries-out
           path: out
@@ -2086,12 +2086,12 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: registries-out
           path: out
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
       - env:
           CARGO_REGISTRY_TOKEN: ${{ secrets.RUST_KEY }}
         run: |
@@ -2123,8 +2123,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: registries-out
           path: out
@@ -2149,12 +2149,12 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: registries-out
           path: out
-      - uses: erlef/setup-beam@v1
+      - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1
         with:
           otp-version: '27'
           elixir-version: '1.17'
@@ -2179,12 +2179,12 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: registries-maven-src
           path: maven-src
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
           distribution: temurin
           java-version: '25'

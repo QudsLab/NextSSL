@@ -58,12 +58,12 @@ jobs:
           free -m
           sudo fallocate -l 16G /swapfile-ci && sudo chmod 600 /swapfile-ci && sudo mkswap /swapfile-ci && sudo swapon /swapfile-ci
           free -m
-      - uses: actions/checkout@v7
-      - uses: docker/setup-buildx-action@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
       - name: Layer cache reference
         run: echo "BUILDCACHE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/nextssl-buildcache:test" >> "$GITHUB_ENV"
       # A failed login only loses the layer cache; the image is then built from scratch.
-      - uses: docker/login-action@v4
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
         continue-on-error: true
         with:
           registry: ghcr.io
@@ -71,7 +71,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       # Large caches in ghcr.io (tools/ci_ghcr_cache.py, see platform.yml): the layer's merged C library
       # and Rust object caches, and this job's own build directories with their mtimes.
-      - uses: oras-project/setup-oras@v1
+      - uses: oras-project/setup-oras@22ce207df3b08e061f537244349aac6ae1d214f6 # v1
         continue-on-error: true
       - name: Registry login (caches)
         continue-on-error: true
@@ -82,13 +82,13 @@ jobs:
           echo "$GH_TOKEN" | oras login ghcr.io -u "${{ github.actor }}" --password-stdin
       # sccache, the static musl build, is mounted into the container as the Rust compiler wrapper (the
       # image stays as it is, so the toolchain fingerprint and every result key stay the same).
-      - uses: mozilla-actions/sccache-action@v0.0.11
+      - uses: mozilla-actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba # v0.0.11
         continue-on-error: true
       # Only the toolchain stage: the container works on this checkout (mounted as /src), so the full
       # image (COPY . ., about 200 s per job) is not built. Its layer digests key the result cache (the
       # full image's id changed with every commit: run 45679985523 reran 988 of 988 test binaries).
       - name: Toolchain stage
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
         with:
           context: .
           file: docker/Dockerfile.test
@@ -128,7 +128,7 @@ jobs:
             if [ -d "$RUNNER_TEMP/$d" ]; then mv "$RUNNER_TEMP/$d" "$RUNNER_TEMP/$d.stopped.$$"; fi
             mkdir -p "$RUNNER_TEMP/$d"
           done
-      - uses: actions/cache/restore@v6
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         id: restore-ccache
         if: steps.ghcr.outputs.ccache != 'true'
         with:
@@ -140,7 +140,7 @@ jobs:
       # The last wasm shard also builds the browser module (release, wasm32-unknown-unknown), whose C
       # libraries are not in shard 1's cache; it keeps them in a cache of its own (wasm-browser). Without
       # it they were compiled anew in every run: 18 min of wasm 2/2 in run 45828577802, its tests 0 s.
-      - uses: actions/cache/restore@v6
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         if: ${{ matrix.layer == 'wasm' && matrix.part == matrix.parts }}
         with:
           path: ${{ runner.temp }}/ccache
@@ -148,7 +148,7 @@ jobs:
           restore-keys: ${{ env.CACHE_VERSION }}-wasm-browser-
       - name: Result cache directory
         run: mkdir -p "$RUNNER_TEMP/results"
-      - uses: actions/cache/restore@v6
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         id: restore-results
         with:
           path: ${{ runner.temp }}/results
@@ -288,7 +288,7 @@ jobs:
         run: |
           sudo rm -rf "$RUNNER_TEMP/target"
           df -h "$RUNNER_TEMP" | tail -1
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: ${{ !cancelled() }}
         with:
           name: test-report-${{ matrix.layer }}${{ matrix.part && format('-{0}', matrix.part) || '' }}
@@ -296,7 +296,7 @@ jobs:
           if-no-files-found: warn
       # The browser module built by the last wasm shard (docker/test.sh), packaged as is by the wasm package job
       # in ci.yml and published by the release job. The per-algorithm modules come from the wasm-modules jobs.
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: ${{ matrix.layer == 'wasm' && matrix.part == matrix.parts && inputs.release }}
         with:
           name: wasm-module
@@ -323,7 +323,7 @@ jobs:
           fi
           python3 tools/ci_cache_merge.py delta results "$RUNNER_TEMP/results" "$ST" "$D/results" \
             --restored "$RUNNER_TEMP/results-restored.txt" $(full "$M_RESULTS")
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always() && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
         with:
           name: cachedelta-${{ env.CKEY }}
@@ -333,7 +333,7 @@ jobs:
           compression-level: 0
           if-no-files-found: warn
       # The browser module's C libraries (see the restore above), in the same directory.
-      - uses: actions/cache/save@v6
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         if: always() && matrix.layer == 'wasm' && matrix.part == matrix.parts && github.event_name != 'pull_request' && contains(fromJSON('["success","failure","cancelled"]'), steps.run.outcome)
         with:
           path: ${{ runner.temp }}/ccache

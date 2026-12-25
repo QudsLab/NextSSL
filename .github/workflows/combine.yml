@@ -42,7 +42,7 @@ jobs:
       RUNKEY: ${{ github.run_id }}${{ github.run_attempt }}
       GHCR_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           sparse-checkout: tools
       - name: Free disk space
@@ -59,7 +59,7 @@ jobs:
         shell: bash
         run: mkdir -p "$RUNNER_TEMP/ccache" "$RUNNER_TEMP/sccache" "$RUNNER_TEMP/results" "$RUNNER_TEMP/deltas"
       # No oras release for windows-arm64: ci_ghcr_cache.py uses the registry HTTP API there.
-      - uses: oras-project/setup-oras@v1
+      - uses: oras-project/setup-oras@22ce207df3b08e061f537244349aac6ae1d214f6 # v1
         if: runner.os != 'Windows' || runner.arch != 'ARM64'
         continue-on-error: true
       - name: Registry login
@@ -84,19 +84,19 @@ jobs:
           # (the registry keeps its copy instead of a merge without the base).
           python tools/ci_ghcr_cache.py pull "$GHCR:ccache-${{ inputs.name }}" "$RUNNER_TEMP/ccache" --output ccache --work "$RUNNER_TEMP" --max-seconds 600
           python tools/ci_ghcr_cache.py pull "$GHCR:sccache-${{ inputs.name }}" "$RUNNER_TEMP/sccache" --output sccache --work "$RUNNER_TEMP" --max-seconds 600
-      - uses: actions/cache/restore@v6
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         if: github.event_name != 'pull_request' && steps.ghcr.outputs.ccache != 'true'
         with:
           path: ${{ runner.temp }}/ccache
           key: ${{ env.CACHE_VERSION }}-${{ inputs.name }}-base-${{ env.RUNKEY }}
           restore-keys: ${{ env.CACHE_VERSION }}-${{ inputs.name }}-base-
-      - uses: actions/cache/restore@v6
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         if: github.event_name != 'pull_request' && runner.os != 'Windows' && steps.ghcr.outputs.sccache != 'true'
         with:
           path: ${{ runner.temp }}/sccache
           key: sccache-v1-${{ inputs.name }}-base-${{ env.RUNKEY }}
           restore-keys: sccache-v1-${{ inputs.name }}-base-
-      - uses: actions/cache/restore@v6
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         id: restore-results
         with:
           path: ${{ runner.temp }}/results
@@ -108,7 +108,7 @@ jobs:
         continue-on-error: true
         shell: bash
         run: python tools/ci_ghcr_cache.py pull "$GHCR:results-${{ inputs.name }}" "$RUNNER_TEMP/results" --work "$RUNNER_TEMP" --max-seconds 120
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
           pattern: cachedelta-${{ inputs.name }}-*
           path: ${{ runner.temp }}/deltas
@@ -140,7 +140,7 @@ jobs:
           fi
           # The second copy of the merged results (the first is the Actions entry below).
           python tools/ci_ghcr_cache.py push "$GHCR:results-${{ inputs.name }}" "$RUNNER_TEMP/results" --work "$RUNNER_TEMP"
-      - uses: actions/cache/save@v6
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ${{ runner.temp }}/results
           key: results-v1-${{ inputs.name }}-base-${{ env.RUNKEY }}

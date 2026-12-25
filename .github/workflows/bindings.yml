@@ -37,7 +37,7 @@ jobs:
     env:
       NEXTSSL_CACHE: ${{ github.workspace }}/.nextssl-cache
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Release to test against
         run: |
           python3 tools/bindings_abi.py --check || python tools/bindings_abi.py --check
@@ -53,7 +53,7 @@ jobs:
           echo "WANT=$want" >> "$GITHUB_ENV"
         env:
           GH_TOKEN: ${{ github.token }}
-      - uses: actions/setup-go@v6
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
         if: ${{ !cancelled() && env.SKIP != '1' }}
         with:
           # macOS 15+ refuses binaries without LC_UUID, which Go's internal linker writes only from 1.24 on
@@ -66,7 +66,7 @@ jobs:
         run: |
           go mod verify
           go vet ./... && go test -count=1 -v ./...
-      - uses: shivammathur/setup-php@v2
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
         if: ${{ !cancelled() && env.SKIP != '1' }}
         with:
           php-version: '8.3'
@@ -76,7 +76,7 @@ jobs:
         if: ${{ !cancelled() && env.SKIP != '1' }}
         working-directory: bindings/php
         run: php -d ffi.enable=1 test.php
-      - uses: actions/setup-dotnet@v5
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
         if: ${{ !cancelled() && env.SKIP != '1' }}
         with:
           dotnet-version: '8.0.x'
@@ -87,7 +87,7 @@ jobs:
           dotnet build -c Release NextSSL/NextSSL.csproj -warnaserror
           dotnet run -c Release --project Tests
           dotnet pack -c Release NextSSL/NextSSL.csproj -o "$RUNNER_TEMP/nupkg"
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         if: ${{ !cancelled() && env.SKIP != '1' }}
         with:
           python-version: '3.12'
@@ -127,7 +127,7 @@ jobs:
       NEXTSSL_CACHE: ${{ github.workspace }}/.nextssl-cache
       WANT: ${{ github.event.inputs.release }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Release to test against
         working-directory: .
         run: |
@@ -137,7 +137,7 @@ jobs:
             grep -rlF "$have" "bindings/${{ matrix.lang }}" | while read -r f; do sed -i.bak "s/$have/$WANT/g" "$f"; rm -f "$f.bak"; done
           fi
 
-      - uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
         if: matrix.lang == 'ruby'
         with:
           ruby-version: '3.3'
@@ -147,7 +147,7 @@ jobs:
           ruby -w -Ilib test.rb
           gem build --strict nextssl.gemspec
 
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         if: matrix.lang == 'java'
         with:
           distribution: temurin
@@ -158,7 +158,7 @@ jobs:
           mvn -B -q verify
           java --enable-native-access=ALL-UNNAMED -cp target/classes test/Smoke.java
 
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         if: matrix.lang == 'rust'
         with:
           components: rustfmt, clippy
@@ -172,7 +172,7 @@ jobs:
           cargo run --release --example smoke
           cargo package --allow-dirty
 
-      - uses: dart-lang/setup-dart@v1
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1
         if: matrix.lang == 'dart'
       - name: Dart
         if: matrix.lang == 'dart'
@@ -182,7 +182,7 @@ jobs:
           dart run example/example.dart
           dart pub publish --dry-run
 
-      - uses: erlef/setup-beam@v1
+      - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1
         if: matrix.lang == 'elixir' && runner.os == 'Linux'
         with:
           otp-version: '27'
@@ -198,7 +198,7 @@ jobs:
           mix test
           mix hex.build
 
-      - uses: leafo/gh-actions-lua@v11
+      - uses: leafo/gh-actions-lua@8aace3457a2fcf3f3c4e9007ecc6b869ff6d74d6 # v11
         if: matrix.lang == 'lua'
         with:
           luaVersion: luajit-openresty

@@ -23,13 +23,13 @@ jobs:
     runs-on: ${{ inputs.os }}
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Scan exclusions (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
         continue-on-error: true
         run: Add-MpPreference -ExclusionPath $env:GITHUB_WORKSPACE, $env:RUNNER_TEMP, "$env:USERPROFILE\.cargo", "$env:USERPROFILE\.rustup"
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
       # Same toolchains as the platform jobs (platform.yml explains both pins).
       - name: Rust 1.99.1 (Windows)
         if: runner.os == 'Windows'
@@ -41,14 +41,14 @@ jobs:
         if: runner.os != 'Windows'
         shell: bash
         run: bash tools/ci_rust_pin.sh 1.100.1
-      - uses: actions/cache@v6
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: |
             ~/.cargo/registry/index
             ~/.cargo/registry/cache
             ~/.cargo/git/db
           key: cargo-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Cargo.lock') }}
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.12'
       - name: clang-cl (Windows)
@@ -59,7 +59,7 @@ jobs:
           "CL=-D_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
           if ($env:RUNNER_ARCH -eq 'ARM64') { 'C:\Program Files\LLVM\bin' | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8 }
       # The product build directory of the last run (only the crates whose inputs changed compile again).
-      - uses: actions/cache@v6
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: |
             target/products
@@ -90,12 +90,12 @@ jobs:
           bash tools/ct/run.sh target/products/dist | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Constant-time logs
         if: always() && runner.os == 'Linux' && runner.arch == 'X64'
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: ct-${{ inputs.name }}
           path: ct-*.log
           if-no-files-found: ignore
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: products-${{ inputs.name }}
           path: |
