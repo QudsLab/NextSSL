@@ -9,7 +9,6 @@
   <p><sub>This repository builds three libraries: NextSSL (every algorithm), CommonSSL (the standard set and TLS 1.3) and TinySSL (the smallest).</sub></p>
   <p>
     <a href="https://github.com/QudsLab/NextSSL/actions/workflows/ci.yml"><img src="https://github.com/QudsLab/NextSSL/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
-    <a href="https://www.bestpractices.dev/projects/18641"><img src="https://www.bestpractices.dev/projects/18641/badge" alt="OpenSSF Best Practices" /></a>
     <a href="https://github.com/QudsLab/NextSSL/releases/latest"><img src="https://img.shields.io/github/v/release/QudsLab/NextSSL?label=release" alt="latest release" /></a>
     <a href="docs/KNOWN_ISSUES.md"><img src="https://img.shields.io/badge/status-early%20development-orange" alt="early development" /></a>
     <a href="#release-files"><img src="https://img.shields.io/badge/platforms-linux%20%7C%20windows%20%7C%20macos%20%7C%20wasm-blue" alt="platforms" /></a>
@@ -17,6 +16,10 @@
   <p>
     <a href="docs/algorithms/README.md"><img src="https://img.shields.io/badge/in%20the%20library-{library}-2ea043" alt="{library} algorithms in the library" /></a>
     <a href="docs/PLANNED.md"><img src="https://img.shields.io/badge/planned-{planned}-6e7681" alt="{planned} planned algorithms" /></a>
+  </p>
+  <p>
+    <a href="https://www.bestpractices.dev/projects/18641"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/ossf/artwork@a2fab1660b77cafa00925666bb8f07596e86e1a9/openssf/horizontal/white/openssf-horizontal-white.svg" /><img src="https://cdn.jsdelivr.net/gh/ossf/artwork@a2fab1660b77cafa00925666bb8f07596e86e1a9/openssf/horizontal/color/openssf-horizontal-color.svg" width="130" alt="OpenSSF" /></picture></a><br />
+    <a href="https://www.bestpractices.dev/projects/18641"><img src="https://www.bestpractices.dev/projects/18641/badge" alt="OpenSSF Best Practices: passing" /></a>
   </p>
 </div>
 
@@ -29,12 +32,7 @@ and listed by name below: {total} together.
 
 ## Install
 
-<p align="center"><a href="docs/install/python.md"><img src="assets/commonssl_wordmark.svg" width="260" alt="CommonSSL" /></a></p>
-
-**Start with CommonSSL**: the standard algorithms most applications need, post-quantum first, and TLS 1.3. Pick your
-language for the exact command of each library (CommonSSL, NextSSL with every algorithm, TinySSL the smallest):
-
-{logo_row}
+**Start with CommonSSL**: the standard algorithms most applications need, post-quantum first, and TLS 1.3.
 
 <a id="which-library"></a>
 
@@ -44,13 +42,23 @@ language for the exact command of each library (CommonSSL, NextSSL with every al
 | <a href="https://github.com/QudsLab/NextSSL/releases/latest"><img src="assets/nextssl_logo.svg" width="24" alt="" /></a> **NextSSL** | {library}: everything | yes, every profile | research, migration, interoperability with old formats |
 | <a href="https://pypi.org/project/tinyssl/"><img src="assets/tinyssl_logo.svg" width="24" alt="" /></a> **TinySSL** | {tinyssl}: a small subset with a strict NIST category 5 core [![profile](https://img.shields.io/badge/list-tinyssl.toml-257de0)](profiles/tinyssl.toml) | yes | embedded, small binaries |
 
-[![CommonSSL on PyPI](https://img.shields.io/pypi/v/commonssl?label=CommonSSL&logo=pypi&logoColor=white)](https://pypi.org/project/commonssl/)
-[![TinySSL on PyPI](https://img.shields.io/pypi/v/tinyssl?label=TinySSL&logo=pypi&logoColor=white)](https://pypi.org/project/tinyssl/)
-[![NextSSL on PyPI](https://img.shields.io/pypi/v/nextssl?label=NextSSL&logo=pypi&logoColor=white)](https://pypi.org/project/nextssl/)
-[![release archives](https://img.shields.io/badge/C%2C%20C%2B%2B-release%20archives-2ea043?logo=github&logoColor=white)](https://github.com/QudsLab/NextSSL/releases)
+<a id="release-files"></a>
 
-CommonSSL and TinySSL have their own package for every language, with the library inside, and release archives. The install page
-of your language has the command; its badge shows the version the registry serves today.
+### Binaries
+
+Size of the library itself. The link downloads its archive, with the C header and the licenses.
+
+{binaries}
+
+### Packages
+
+Version and download size (on Windows x64 where a package is per platform). The language opens its install command, the version its registry.
+
+{packages}
+
+CommonSSL and TinySSL packages have the library inside. A NextSSL package is small and downloads the library of your
+platform on first use, checks its SHA-256 and keeps it in a cache; in JavaScript it loads one small WebAssembly module
+per algorithm, which you serve with your app.
 
 ## Quick start
 
@@ -108,15 +116,6 @@ what is recommended.
 
 [![docs profiles](https://img.shields.io/badge/docs-profiles%20and%20labels-257de0)](docs/PROFILES.md)
 
-## Sizes
-
-{sizes}
-
-<sub>**package**: what the package manager downloads on Windows x64 (apt: amd64); C and C++ use the
-[release files](#release-files). **binary**: the unpacked shared library for the system of the logo (Windows x64; Linux x64 for
-Elixir and apt); the link downloads its release archive. CommonSSL and TinySSL packages carry the binary inside, a NextSSL
-package downloads its binary on first use.</sub>
-
 ## Speed against OpenSSL
 
 {speed}
@@ -127,10 +126,6 @@ operation, message size, key setup and timing, one thread) on one machine: {benc
 [![why it is faster](https://img.shields.io/badge/why-it%20is%20faster-257de0)](docs/WHY_FASTER.md)
 [![all numbers](https://img.shields.io/badge/all%20numbers-slower%20ones%20too-6e7681)](docs/bench.md)
 [![the benchmark](https://img.shields.io/badge/run%20it-tools%2Fbench-6e7681)](tools/bench)
-
-**The NextSSL package is small, its library is not.** On first use it downloads the [release file](#release-files) of
-your platform (all {library_main} algorithms that are not GPL/LGPL), checks its SHA-256, keeps the library in a cache and calls it from there.
-JavaScript is different: it loads one small WebAssembly module per algorithm, which you serve with your app.
 
 ## apt
 
@@ -149,9 +144,15 @@ It installs `libnextssl_ffi.so` and `nextssl.h`: `cc app.c -lnextssl_ffi`.
 The same repository also has `commonssl` and `tinyssl` (`sudo apt install commonssl`). They can be installed
 next to `nextssl`: each keeps its header in its own directory, `cc app.c -I/usr/include/commonssl -lcommonssl`.
 
-## Release files
+## All release files
+
+<details><summary>Archive sizes, checksums and the archives with the GPL/LGPL algorithms</summary>
 
 {files}
+
+The main NextSSL library has the {library_main} algorithms that are not GPL/LGPL.
+
+</details>
 
 ## Why NextSSL
 

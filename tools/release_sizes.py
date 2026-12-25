@@ -86,7 +86,11 @@ def products(ver, debs):
         sys.exit("release_sizes: docs/product_sizes.json has the libraries of %s, not of %s" % (d["version"], ver))
     for p in ("commonssl", "tinyssl"):
         with get(f"https://api.github.com/repos/{REPO}/releases/tags/{p}-v{ver}") as r:
-            assets = {a["name"]: a["size"] for a in json.load(r)["assets"]}
+            found = json.load(r)["assets"]
+        assets = {a["name"]: a["size"] for a in found}
+        for a in found:  # the unpacked library of each platform (small archives)
+            if a["name"].startswith(f"{p}-{ver}-") and a["name"].endswith(".tar.gz"):
+                d[p]["library"][a["name"][len(f"{p}-{ver}-"):-len(".tar.gz")]] = library(a["browser_download_url"])
         d[p]["packages"] = product(p, ver, assets, debs)
         d[p]["archives"] = {n: s for n, s in sorted(assets.items()) if n.startswith(f"{p}-{ver}-") and n.endswith(".tar.gz")}
         d[p]["total"] = [len(assets), sum(assets.values())]

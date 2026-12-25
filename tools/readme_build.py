@@ -196,7 +196,7 @@ def readme(lib, plan):
     for key, n in sizes["packages"].items():
         out[0] = out[0].replace("{size:%s}" % key, size(n))
     out[0] = out[0].replace("{files}", release_files(sizes)).replace("{library_main}", str(n_lib - copyleft))
-    out[0] = out[0].replace("{logo_row}", install_data.logo_row()).replace("{sizes}", install_data.size_table(size))
+    out[0] = out[0].replace("{binaries}", install_data.binary_table(size)).replace("{packages}", install_data.package_table(size))
     for key, n in profile_counts().items():
         out[0] = out[0].replace("{%s}" % key, str(n))
     bench = load("docs/bench.json")

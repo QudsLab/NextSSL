@@ -90,7 +90,7 @@ PRODUCTS = [("commonssl", "CommonSSL", "assets/commonssl_logo.svg"),
             ("nextssl", "NextSSL", "assets/nextssl_logo.svg"),
             ("tinyssl", "TinySSL", "assets/tinyssl_logo.svg")]
 
-COLUMNS = [PRODUCTS[1], PRODUCTS[0], PRODUCTS[2]]  # NextSSL first, as in the size table
+COLUMNS = [PRODUCTS[1], PRODUCTS[0], PRODUCTS[2]]  # NextSSL first, as in the README tables
 # languages with CommonSSL and TinySSL packages on their registry: registry URL and badge URL of the product
 # ({p} = commonssl / tinyssl, {P} = CommonSSL / TinySSL) and where the library is
 RELEASED = {
@@ -144,57 +144,56 @@ def logos(row, size=40):
     return " ".join(icon(p, alt, size, dark) for p, alt, dark in row[2])
 
 
-def logo_row():
-    """README: one linked logo per install page."""
-    out = []
-    for row in LANGS:
-        p, alt, dark = row[2][0]
-        out.append('<a href="docs/install/%s.md" title="%s">%s</a>' % (row[0], row[1], icon(p, alt, 44, dark)))
-    return '<p align="center">\n  ' + "\n  ".join(out) + "\n</p>"
-
-
 def install_link(row, size=28, up=""):
     """The first logo of a language, linked to its install page."""
     p, alt, dark = row[2][0]
     return '<a href="%sdocs/install/%s.md" title="%s">%s</a>' % (up, row[0], row[1], icon(p, alt, size, dark))
 
 
-# the system whose library the size table shows: Windows x64, or Linux x64 where the package has no Windows
-SYSTEM = {"elixir": "linux-x64", "apt": "linux-x64"}
-SYSTEM_ICON = {"windows-x64": ("windows11/windows11-original", "Windows x64"), "linux-x64": ("linux/linux-original", "Linux x64")}
+PLATFORMS = [("Linux x64", "linux-x64"), ("Linux arm64", "linux-arm64"), ("Windows x64", "windows-x64"),
+             ("Windows arm64", "windows-arm64"), ("macOS arm64", "macos-arm64"), ("WebAssembly", "wasm")]
 
 
-def size_table(size_fn):
-    """One row per language (its logo); per library two columns: the package, and the binary it runs on one system."""
-    rel = load("docs/release_sizes.json")
-    prod = load("docs/product_sizes.json")
-    base = "https://github.com/QudsLab/NextSSL/releases/"
-    head = "".join('<th colspan="2"><a href="#which-library"><img src="%s" width="28" alt="" /></a><br>%s</th>' % (logo, name)
-                   for p, name, logo in COLUMNS)
-    out = ['<table align="center">', "<tr><th></th>%s</tr>" % head, "<tr><th></th>%s</tr>" % ("<th>package</th><th>binary</th>" * 3)]
-    pk = dict(rel["packages"])
-    pk["luarocks"] = rel["archives"].get("nextssl-lua-%s.tar.gz" % rel["version"])
-    for row in LANGS:
-        plat = SYSTEM.get(row[0], "windows-x64")
-        mark = icon(*SYSTEM_ICON[plat], 16)
+def table(first, rows):
+    head = " | ".join('<img src="%s" width="22" alt="" /> %s' % (logo, name) for _, name, logo in COLUMNS)
+    return "\n".join(["| %s | %s |" % (first, head), "|---|---:|---:|---:|"] + ["| %s | %s |" % (a, " | ".join(c)) for a, c in rows])
+
+
+def binary_table(size_fn):
+    """README: the unpacked library of every platform, linked to the archive that holds it."""
+    rel, prod = load("docs/release_sizes.json"), load("docs/product_sizes.json")
+    base = "https://github.com/QudsLab/NextSSL/releases/download/"
+    rows = []
+    for title, key in PLATFORMS:
         cells = []
         for p, _, _ in COLUMNS:
             ver = rel["version"] if p == "nextssl" else prod["version"]
-            pack = pk.get(row[6]) if p == "nextssl" else prod[p]["packages"].get(row[6])
-            cells.append(size_fn(pack) if pack else "-")
-            if row[0] in WASM and p != "nextssl":
-                cells.append("%s %s" % (icon("wasm/wasm-original", "WebAssembly", 16), size_fn(prod[p]["library"]["wasm"])))
-                continue
-            if row[0] in WASM:
-                cells.append('<a href="%sdownload/v%s/nextssl-%s-wasm-algos.tar.gz">%s one module<br>per algorithm</a>' % (
-                    base, rel["version"], rel["version"], icon("wasm/wasm-original", "WebAssembly", 16)))
-                continue
-            name = "%s-%s-%s.tar.gz" % (p, ver, plat)
-            n = rel["library"][name] if p == "nextssl" else prod[p]["library"][plat]
-            tag = ("v%s" if p == "nextssl" else p + "-v%s") % ver
-            cells.append('<a href="%sdownload/%s/%s">%s %s</a>' % (base, tag, name, mark, size_fn(n)))
-        out.append("<tr><td>%s</td>%s</tr>" % (install_link(row), "".join('<td align="right">%s</td>' % c for c in cells)))
-    return "\n".join(out + ["</table>"])
+            name = "%s-%s-%s.tar.gz" % (p, ver, key)
+            n = rel["library"][name] if p == "nextssl" else prod[p]["library"][key]
+            url = "%s%s/%s" % (base, ("v%s" if p == "nextssl" else p + "-v%s") % ver, name)
+            if key == "wasm" and p != "nextssl":  # not a release archive: it is inside the npm package
+                url = "https://www.npmjs.com/package/" + p
+            cells.append("[%s](%s)" % (size_fn(n), url))
+        rows.append(("**%s**" % title, cells))
+    return table("Platform", rows)
+
+
+def package_table(size_fn):
+    """README: version and download size of every package, linked to its registry."""
+    rel, prod = load("docs/release_sizes.json"), load("docs/product_sizes.json")
+    rows = []
+    for row in LANGS:
+        if row[6] is None:  # C and C++ use the binaries
+            continue
+        cells = []
+        for p, name, _ in COLUMNS:
+            ver, pack, url = ((rel["version"], rel["packages"].get(row[6]), row[4]) if p == "nextssl" else
+                              (prod["version"], prod[p]["packages"].get(row[6]), RELEASED[row[0]][0]))
+            pack = pack or rel["archives"]["nextssl-lua-%s.tar.gz" % ver]
+            url = url.replace("{p}", p).replace("{P}", name).replace("../../README.md", "")
+            cells.append("[%s](%s) · %s" % (ver, url, size_fn(pack)))
+        rows.append(("%s [%s](docs/install/%s.md)" % (install_link(row, 20), row[1], row[0]), cells))
+    return table("Language", rows)
 
 
 def speed_table(rows, limit=None):

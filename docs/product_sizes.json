@@ -3,8 +3,11 @@
  "version": "0.0.3",
  "commonssl": {
   "library": {
-   "windows-x64": 7758848,
    "linux-x64": 8778696,
+   "linux-arm64": 5984304,
+   "windows-x64": 7758848,
+   "windows-arm64": 5786624,
+   "macos-arm64": 4732688,
    "wasm": 4926875
   },
   "packages": {
@@ -36,8 +39,11 @@
  },
  "tinyssl": {
   "library": {
-   "windows-x64": 4218880,
    "linux-x64": 4389312,
+   "linux-arm64": 3150936,
+   "windows-x64": 4218880,
+   "windows-arm64": 3060224,
+   "macos-arm64": 2901168,
    "wasm": 2678533
   },
   "packages": {
