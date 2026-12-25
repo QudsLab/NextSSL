@@ -9,6 +9,7 @@
   <p><sub>This repository builds three libraries: NextSSL (every algorithm), CommonSSL (the standard set and TLS 1.3) and TinySSL (the smallest).</sub></p>
   <p>
     <a href="https://github.com/QudsLab/NextSSL/actions/workflows/ci.yml"><img src="https://github.com/QudsLab/NextSSL/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
+    <a href="https://www.bestpractices.dev/projects/18641"><img src="https://www.bestpractices.dev/projects/18641/badge" alt="OpenSSF Best Practices" /></a>
     <a href="https://github.com/QudsLab/NextSSL/releases/latest"><img src="https://img.shields.io/github/v/release/QudsLab/NextSSL?label=release" alt="latest release" /></a>
     <a href="docs/KNOWN_ISSUES.md"><img src="https://img.shields.io/badge/status-early%20development-orange" alt="early development" /></a>
     <a href="#release-files"><img src="https://img.shields.io/badge/platforms-linux%20%7C%20windows%20%7C%20macos%20%7C%20wasm-blue" alt="platforms" /></a>
