@@ -11,6 +11,10 @@ had a CVE or a published advisory for NextSSL when the release was made.
 - NextSSL: 4,340 algorithms (0.0.3 development tree: 3,523); 2,586 of them replay published test vectors.
 - CommonSSL: 415 algorithms (was 217). TinySSL: 232 (was 137). New in both: composite ML-DSA signatures (RFC 10073), XMSS
   (RFC 8391), AES key wrap, CMAC, GMAC, more HMAC/HKDF sizes, ARIA and Camellia modes. The libraries grew accordingly.
+- New: `nextssl_hash_label` and `nextssl_hash_label_verify`, a hash result that names its algorithm
+  (`nxh1:sha3-512:...`) and can still be checked after the recommended hash changes; `nextssl_default_algorithm` returns
+  what the library recommends per role. Python has them as named functions, other languages through `call`. How profiles
+  and labels work: [docs/PROFILES.md](docs/PROFILES.md).
 - nextssl-tls: optional QUIC packet protection (RFC 9001) and an optional `compat` client for classical web servers.
 - `evidence` is stricter: vectors made by this project itself no longer count as "KAT verified".
 - **Security fixes in signature ids behind the root API:** `gcksign-*` accepted a crafted signature of the empty message;

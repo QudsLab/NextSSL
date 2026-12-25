@@ -3,6 +3,14 @@
 The maintainer's decisions about scope, products, versions and licensing, newest first. Each one says what it means
 for someone who uses the libraries.
 
+## 2026-12-25
+
+- **Results can name their algorithm.** A stored hash must stay checkable after the recommended algorithm changes, so
+  0.0.4 adds labels (`nxh1:sha3-512:...`) and a function that returns the recommended algorithm per role. The plain
+  hash functions are unchanged.
+- **One set of recommended algorithms.** CommonSSL, TinySSL and NextSSL recommend the same five, from the strict level,
+  so that what one library makes the others can check. Details: [PROFILES.md](PROFILES.md).
+
 ## 2026-12-17
 
 - **License of the project's own code stays Apache-2.0.** Third-party algorithm code keeps its own license. The

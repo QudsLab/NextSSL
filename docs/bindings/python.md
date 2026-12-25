@@ -78,6 +78,8 @@ vk, sk = nx.sign_keygen("ml-dsa-87")
 with nx.Signer("ml-dsa-87", sk) as s:                                # key prepared once, many signatures
     sig = s.sign(b"message")
 assert nx.verify("ml-dsa-87", vk, b"message", sig)
+label = nx.hash_label(b"data")                                       # "nxh1:sha3-512:...", see docs/PROFILES.md
+assert nx.hash_label_verify(label, b"data")
 ```
 
 ## API by kind

@@ -27,6 +27,8 @@ used where security matters.
 A tier says how an algorithm may be used. What was shown about it by tests (published vectors replayed, self-tested, upstream
 limited, pending) is a separate label: see the README and the pages under [docs/algorithms](algorithms/README.md).
 
+CommonSSL and TinySSL hold a reviewed selection of the `safe` and `standard` algorithms: [PROFILES.md](PROFILES.md).
+
 ## How the library is built
 
 ```

@@ -100,7 +100,10 @@ NUL-terminated English message (never null).
 | 101 | `NEXTSSL_ERR_PANIC` | a Rust panic was caught at the boundary (a bug; please report) |
 | 102 | `NEXTSSL_ERR_BAD_HANDLE` | unknown or already released handle |
 
-Verification functions (`mac_verify`, `pwhash_verify`, `verify_detached`, `pow_verify`, `stateful_verify`,
+`nextssl_default_algorithm(role, out)` (no root variant) writes the id this library recommends for `hash`, `aead`, `kem`,
+`sign` or `pwhash`.
+
+Verification functions (`mac_verify`, `hash_label_verify`, `pwhash_verify`, `verify_detached`, `pow_verify`, `stateful_verify`,
 `zk_verify`, `vdf_verify`) return `NEXTSSL_OK` when valid and `NEXTSSL_ERR_AUTHENTICATION_FAILED` when the
 input is well formed but invalid. Any other code means malformed input. Treat every non-zero code as "reject".
 
@@ -114,6 +117,7 @@ outputs...`. All other `nextssl_` / `nextssl_root_` pairs have identical signatu
 | Kind | Functions (without prefix) |
 |---|---|
 | hash | `hash_with(alg, params, data, out)`; also the older `nextssl_hash(alg, data, len, out, cap, out_len)` |
+| hash label | `hash_label(alg, params, data, out)` writes `nxh1:<alg>:<hex>[:<params>]` (`alg` NULL = the recommended hash), `hash_label_verify(label, data, &is_default)`: [PROFILES.md](../PROFILES.md) |
 | xof | `xof(alg, params, data, want, out)` |
 | checksum | `checksum(alg, params, data, out)` (big-endian unless the standard says otherwise) |
 | encoding | `encode_with`, `decode_with(alg, params, data, out)` (strict decode); older `encode`, `decode` |

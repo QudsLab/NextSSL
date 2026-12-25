@@ -39,9 +39,9 @@ language for the exact command of each library (CommonSSL, NextSSL with every al
 
 | | Algorithms | TLS 1.3 | For |
 |---|---|---|---|
-| <a href="https://pypi.org/project/commonssl/"><img src="assets/commonssl_logo.svg" width="24" alt="" /></a> **CommonSSL** | the standard set, post-quantum first [![profile](https://img.shields.io/badge/list-commonssl.toml-257de0)](profiles/commonssl.toml) | yes | most applications |
-| <a href="https://github.com/QudsLab/NextSSL/releases/latest"><img src="assets/nextssl_logo.svg" width="24" alt="" /></a> **NextSSL** | all {library} | yes, every profile | research, migration, interoperability with old formats |
-| <a href="https://pypi.org/project/tinyssl/"><img src="assets/tinyssl_logo.svg" width="24" alt="" /></a> **TinySSL** | a strict, small subset, NIST category 5 [![profile](https://img.shields.io/badge/list-tinyssl.toml-257de0)](profiles/tinyssl.toml) | yes | embedded, small binaries |
+| <a href="https://pypi.org/project/commonssl/"><img src="assets/commonssl_logo.svg" width="24" alt="" /></a> **CommonSSL** | {commonssl}: the standard set, post-quantum first [![profile](https://img.shields.io/badge/list-commonssl.toml-257de0)](profiles/commonssl.toml) | yes | most applications |
+| <a href="https://github.com/QudsLab/NextSSL/releases/latest"><img src="assets/nextssl_logo.svg" width="24" alt="" /></a> **NextSSL** | {library}: everything | yes, every profile | research, migration, interoperability with old formats |
+| <a href="https://pypi.org/project/tinyssl/"><img src="assets/tinyssl_logo.svg" width="24" alt="" /></a> **TinySSL** | {tinyssl}: a small subset with a strict NIST category 5 core [![profile](https://img.shields.io/badge/list-tinyssl.toml-257de0)](profiles/tinyssl.toml) | yes | embedded, small binaries |
 
 [![CommonSSL on PyPI](https://img.shields.io/pypi/v/commonssl?label=CommonSSL&logo=pypi&logoColor=white)](https://pypi.org/project/commonssl/)
 [![TinySSL on PyPI](https://img.shields.io/pypi/v/tinyssl?label=TinySSL&logo=pypi&logoColor=white)](https://pypi.org/project/tinyssl/)
@@ -51,7 +51,63 @@ language for the exact command of each library (CommonSSL, NextSSL with every al
 CommonSSL and TinySSL have their own package for every language, with the library inside, and release archives. The install page
 of your language has the command; its badge shows the version the registry serves today.
 
-### Sizes
+## Quick start
+
+```python
+import commonssl as nx                       # same calls in the nextssl and tinyssl packages
+
+digest = nx.hash("sha3-512", b"abc")                         # 64 raw bytes
+label = nx.hash_label(b"abc")                                 # "nxh1:sha3-512:b751850b..." names its algorithm
+assert nx.hash_label_verify(label, b"abc")                    # still works when the recommended hash changes
+
+pk, sk = nx.call("kem_keygen", "ml-kem-1024", None)           # post-quantum key exchange
+ct, ss = nx.call("kem_encaps", "ml-kem-1024", None, pk)
+pk2, sk2 = nx.call("sign_keygen", "ml-dsa-87", None)          # post-quantum signature
+sig = nx.call("sign_detached", "ml-dsa-87", None, sk2, b"message", b"")[0]
+```
+
+Every C function is reachable by name, in every language: `call("<function without nextssl_>", ...)`. Signing many
+messages with one key: `signer_new`, `signer_sign`, `signer_free` (the key is prepared once).
+Legacy, broken and research algorithms (MD5, round-1 candidates, ...) need the `root_*` calls and the NextSSL library.
+
+`hash_label` and `default_algorithm` are new in 0.0.4.
+
+Guides, with complete examples:
+
+[![guide C ABI](https://img.shields.io/badge/guide-C%20ABI-00599C?logo=c&logoColor=white)](docs/bindings/c-abi.md)
+[![guide Rust](https://img.shields.io/badge/guide-Rust-CE412B?logo=rust&logoColor=white)](docs/bindings/rust.md)
+[![guide Python](https://img.shields.io/badge/guide-Python-3776AB?logo=python&logoColor=white)](docs/bindings/python.md)
+[![guide JavaScript](https://img.shields.io/badge/guide-JavaScript-B8A000?logo=javascript&logoColor=white)](docs/bindings/js.md)
+[![guide Java](https://img.shields.io/badge/guide-Java-4E7896?logo=openjdk&logoColor=white)](docs/bindings/java.md)
+[![guide PHP](https://img.shields.io/badge/guide-PHP-777BB4?logo=php&logoColor=white)](docs/bindings/php.md)
+[![guide Swift](https://img.shields.io/badge/guide-Swift-F05138?logo=swift&logoColor=white)](docs/bindings/swift.md)
+[![source all bindings](https://img.shields.io/badge/source-all%20bindings-6e7681?logo=github&logoColor=white)](bindings)
+
+[![docs tiers features security](https://img.shields.io/badge/docs-tiers%20features%20security-257de0)](docs/README-full.md)
+[![docs profiles](https://img.shields.io/badge/docs-profiles-257de0)](docs/PROFILES.md)
+[![docs licenses](https://img.shields.io/badge/docs-licenses-257de0)](docs/LICENSING.md)
+[![docs upstream changes](https://img.shields.io/badge/docs-upstream%20changes-257de0)](docs/UPSTREAM_CHANGES.md)
+
+## How the profiles work
+
+Same source, same functions, three selections. A **profile** decides what is compiled in, which implementation runs and
+what is recommended.
+
+| Part | What is in it | CommonSSL | TinySSL |
+|---|---|---:|---:|
+| **core** | published standards, at least NIST category 3 against a quantum computer, vectors replayed | {commonssl_core} | {tinyssl_core} |
+| of which **strict** | category 5 only, authenticated encryption only | {commonssl_strict} | {tinyssl_core} |
+| **compat** | classical and smaller algorithms, to talk to existing systems | {commonssl_compat} | {tinyssl_compat} |
+| **Total** | | **{commonssl}** | **{tinyssl}** |
+
+- **Recommended algorithms**, in every library: `sha3-512`, `xchacha20-poly1305`, `ml-kem-1024`, `ml-dsa-87`, `argon2id`.
+- **Results that name their algorithm.** Hash labels and password hashes carry it, so a later recommendation does not
+  break what you stored.
+- **An algorithm that is not in the library is an error**, never a silent replacement.
+
+[![docs profiles](https://img.shields.io/badge/docs-profiles%20and%20labels-257de0)](docs/PROFILES.md)
+
+## Sizes
 
 {sizes}
 
@@ -60,7 +116,7 @@ of your language has the command; its badge shows the version the registry serve
 Elixir and apt); the link downloads its release archive. CommonSSL and TinySSL packages carry the binary inside, a NextSSL
 package downloads its binary on first use.</sub>
 
-### Speed against OpenSSL
+## Speed against OpenSSL
 
 {speed}
 
@@ -75,7 +131,7 @@ operation, message size, key setup and timing, one thread) on one machine: {benc
 your platform (all {library_main} algorithms that are not GPL/LGPL), checks its SHA-256, keeps the library in a cache and calls it from there.
 JavaScript is different: it loads one small WebAssembly module per algorithm, which you serve with your app.
 
-### apt
+## apt
 
 x64 and arm64. `nextssl` needs glibc 2.34 (Debian 12, Ubuntu 22.04 or newer), `nextssl-copyleft` glibc 2.38 (Debian 13,
 Ubuntu 24.04 or newer); CI installs both on Ubuntu 26.04 (x64, arm64) and Debian 13 in every release. The repository is part of every GitHub release and is signed; `apt upgrade`
@@ -95,37 +151,6 @@ next to `nextssl`: each keeps its header in its own directory, `cc app.c -I/usr/
 ## Release files
 
 {files}
-
-## Quick start
-
-```python
-import commonssl as nx                       # same calls in the nextssl and tinyssl packages
-
-digest = nx.hash("sha3-512", b"abc")
-pk, sk = nx.call("kem_keygen", "ml-kem-1024", None)           # post-quantum key exchange
-ct, ss = nx.call("kem_encaps", "ml-kem-1024", None, pk)
-pk2, sk2 = nx.call("sign_keygen", "ml-dsa-87", None)          # post-quantum signature
-sig = nx.call("sign_detached", "ml-dsa-87", None, sk2, b"message", b"")[0]
-```
-
-Every C function is reachable by name, in every language: `call("<function without nextssl_>", ...)`. Signing many
-messages with one key: `signer_new`, `signer_sign`, `signer_free` (the key is prepared once).
-Legacy, broken and research algorithms (MD5, round-1 candidates, ...) need the `root_*` calls and the NextSSL library.
-
-Guides, with complete examples:
-
-[![guide C ABI](https://img.shields.io/badge/guide-C%20ABI-00599C?logo=c&logoColor=white)](docs/bindings/c-abi.md)
-[![guide Rust](https://img.shields.io/badge/guide-Rust-CE412B?logo=rust&logoColor=white)](docs/bindings/rust.md)
-[![guide Python](https://img.shields.io/badge/guide-Python-3776AB?logo=python&logoColor=white)](docs/bindings/python.md)
-[![guide JavaScript](https://img.shields.io/badge/guide-JavaScript-B8A000?logo=javascript&logoColor=white)](docs/bindings/js.md)
-[![guide Java](https://img.shields.io/badge/guide-Java-4E7896?logo=openjdk&logoColor=white)](docs/bindings/java.md)
-[![guide PHP](https://img.shields.io/badge/guide-PHP-777BB4?logo=php&logoColor=white)](docs/bindings/php.md)
-[![guide Swift](https://img.shields.io/badge/guide-Swift-F05138?logo=swift&logoColor=white)](docs/bindings/swift.md)
-[![source all bindings](https://img.shields.io/badge/source-all%20bindings-6e7681?logo=github&logoColor=white)](bindings)
-
-[![docs tiers features security](https://img.shields.io/badge/docs-tiers%20features%20security-257de0)](docs/README-full.md)
-[![docs licenses](https://img.shields.io/badge/docs-licenses-257de0)](docs/LICENSING.md)
-[![docs upstream changes](https://img.shields.io/badge/docs-upstream%20changes-257de0)](docs/UPSTREAM_CHANGES.md)
 
 ## Why NextSSL
 

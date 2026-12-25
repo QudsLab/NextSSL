@@ -154,6 +154,34 @@ def planned():
     return groups
 
 
+def profile_counts():
+    """{name}, {name_core}, {name_compat}, {name_strict} of every profile, for the README and docs/PROFILES.md."""
+    out = {}
+    for name in ("commonssl", "tinyssl"):
+        with open(os.path.join(ROOT, "profiles", name + ".toml"), "rb") as f:
+            p = tomllib.load(f)
+        core, compat = (sum(map(len, p.get(k, {}).values())) for k in ("core", "compat"))
+        out.update({name: core + compat, name + "_core": core, name + "_compat": compat,
+                    name + "_strict": core - len(p.get("levels", {}).get("not_strict", []))})
+    return out
+
+
+def profiles_page(n_lib):
+    """docs/PROFILES.md with its count table written between the markers."""
+    n = profile_counts()
+    with open(os.path.join(ROOT, "docs", "PROFILES.md"), encoding="utf-8") as f:
+        text = f.read()
+    rows = ["| Library | Algorithms | core | of which strict | compat |", "|---|---:|---:|---:|---:|"]
+    rows += ["| **%s** | **%d** | %d | %d | %d |" % (t, n[k], n[k + "_core"], n[k + "_strict"], n[k + "_compat"])
+             for t, k in (("CommonSSL", "commonssl"), ("TinySSL", "tinyssl"))]
+    rows += ["| **NextSSL** | **%d** | | | |" % n_lib]
+    text, k = re.subn(r"(<!-- COUNTS:BEGIN [^\n]*-->\n).*?(<!-- COUNTS:END -->)",
+                      lambda m: m.group(1) + "\n".join(rows) + "\n" + m.group(2), text, flags=re.S)
+    if k != 1:
+        sys.exit("readme_build: docs/PROFILES.md has no COUNTS markers")
+    return text
+
+
 def readme(lib, plan):
     n_lib, n_plan = (sum(map(len, g.values())) for g in (lib, plan))
     cnt = collections.Counter(r[2] for rows in lib.values() for r in rows)
@@ -169,6 +197,8 @@ def readme(lib, plan):
         out[0] = out[0].replace("{size:%s}" % key, size(n))
     out[0] = out[0].replace("{files}", release_files(sizes)).replace("{library_main}", str(n_lib - copyleft))
     out[0] = out[0].replace("{logo_row}", install_data.logo_row()).replace("{sizes}", install_data.size_table(size))
+    for key, n in profile_counts().items():
+        out[0] = out[0].replace("{%s}" % key, str(n))
     bench = load("docs/bench.json")
     out[0] = out[0].replace("{speed}", speed_chart.images(bench)).replace("{bench_machine}", bench["machine"])
     out[0] = out[0].replace("{speed_summary}", speed_chart.summary(bench)[0])
@@ -275,7 +305,7 @@ def main():
     stale = []
     head, algos = readme(lib, plan)
     files = [("README.md", head), ("docs/ALGORITHMS.md", algos), ("docs/PLANNED.md", planned_page(plan)), ("docs/bench.md", bench_page()),
-             ("docs/WHY_FASTER.md", why_page())]
+             ("docs/WHY_FASTER.md", why_page()), ("docs/PROFILES.md", profiles_page(sum(map(len, lib.values()))))]
     files += sorted(speed_chart.files(load("docs/bench.json")).items())
     files += sorted(install_data.pages(load("docs/release_sizes.json")["version"]).items())
     for name, text in files:
