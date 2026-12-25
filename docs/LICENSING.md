@@ -6,6 +6,40 @@ NextSSL has two kinds of code, and they are licensed separately:
 2. **Third-party algorithm code**: every upstream under `algos/*/*/*/upstream/`. Each one keeps its own license.
    Its SPDX id is in the algorithm's `algo.toml`, and its license files are in `licenses/` (`tools/licenses_gen.py`).
 
+## Scope: what the project offers as open source
+
+| Part | In scope | License |
+|---|---|---|
+| CommonSSL and TinySSL, source and binaries | yes | own code Apache-2.0; every bundled algorithm has a recorded license |
+| NextSSL's own code (Rust crates, glue, build scripts, bindings, tools) | yes | Apache-2.0 |
+| NextSSL algorithms with a recorded license (2,554) | yes | each upstream's own license; the 250 copyleft ones ship separately |
+| **NextSSL algorithms with no recorded license (1,786)** | **no** | **none stated by the upstream; the project grants no rights to them** |
+
+The 1,786 out-of-scope algorithms are kept as a research archive. The project does not present them as open source,
+does not license them, and does not include them in what it claims for CommonSSL, TinySSL or its own code. Do not use or
+redistribute them without checking the rights with their authors. Each one is listed by id, with the reason, as a
+`still NOASSERTION` row in [LICENSE_SCAN.md](LICENSE_SCAN.md); that list also holds the 51 mixed rows that are
+copyleft and counted there, not here. None of the 1,786 is in CommonSSL or TinySSL.
+
+| Family of the 1,786 | Count |
+|---|---:|
+| sign | 581 |
+| aead | 378 |
+| hash | 350 |
+| kem | 248 |
+| stream | 81 |
+| block | 52 |
+| pke | 46 |
+| kex | 27 |
+| pwhash | 13 |
+| mac | 9 |
+| mode | 1 |
+| **Sum** | **1,786** |
+
+They are out of scope for licensing, but they are still in this repository and in the main NextSSL release library. That
+library as a whole is therefore not free software. An algorithm comes into scope when its license is found or
+its authors grant one.
+
 ## NextSSL's own code: Apache-2.0
 
 NextSSL's own code is open source under the [Apache License 2.0](../LICENSE) (decision of 2026-12-17,

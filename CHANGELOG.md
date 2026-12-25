@@ -14,22 +14,22 @@ had a CVE or a published advisory for NextSSL when the release was made.
 - New: `nextssl_hash_label` and `nextssl_hash_label_verify`, a hash result that names its algorithm
   (`nxh1:sha3-512:...`) and can still be checked after the recommended hash changes; `nextssl_default_algorithm` returns
   what the library recommends per role. Python has them as named functions, other languages through `call`. How profiles
-  and labels work: [docs/PROFILES.md](docs/PROFILES.md).
+  and labels work: [docs/PROFILES.md](https://github.com/QudsLab/NextSSL/blob/dev/docs/PROFILES.md).
 - nextssl-tls: optional QUIC packet protection (RFC 9001) and an optional `compat` client for classical web servers.
 - `evidence` is stricter: vectors made by this project itself no longer count as "KAT verified".
 - **Security fixes in signature ids behind the root API:** `gcksign-*` accepted a crafted signature of the empty message;
   105 ids and seven more families accepted shortened signatures that made the upstream read past its buffer; `rainbow5640`,
-  `rainbow6440`, `3icp`, `tts6440` and `4hfe` wrote six bytes past an array. Details: [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
+  `rainbow6440`, `3icp`, `tts6440` and `4hfe` wrote six bytes past an array. Details: [docs/KNOWN_ISSUES.md](https://github.com/QudsLab/NextSSL/blob/dev/docs/KNOWN_ISSUES.md).
 - **Security fix in KEM ids behind the root API:** 56 research and broken KEMs (53 of them in 0.0.3) returned an all-zero shared
   secret, not an error, for a ciphertext their upstream rejected. `ntrukem443` and `ntrukem743` could also crash the process
-  and print secret-derived values. If you use one of them, upgrade. Details: [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
+  and print secret-derived values. If you use one of them, upgrade. Details: [docs/KNOWN_ISSUES.md](https://github.com/QudsLab/NextSSL/blob/dev/docs/KNOWN_ISSUES.md).
 - **Security fix in LIMA (8 research ids behind the root API, all in 0.0.3):** a crafted ciphertext could write past an array in
   `decaps`. If you use LIMA, upgrade.
 - `frodo-ccs16` gave other keys on Windows than on Linux; both now follow the Linux result.
 - `base85`: invalid text whose group exceeds 32 bits is an error in every build. Before, a build with overflow checks
   (debug) panicked; release builds already rejected it.
 - Security updates: `curve25519-dalek` 5.1.0 (RUSTSEC-2026-0620), `p521` 0.14.1 (RUSTSEC-2026-0662), `serde_json` 1.0.157
-  (RUSTSEC-2026-0649, -0650, -0659). Some research and candidate ids still use affected versions: [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
+  (RUSTSEC-2026-0649, -0650, -0659). Some research and candidate ids still use affected versions: [docs/KNOWN_ISSUES.md](https://github.com/QudsLab/NextSSL/blob/dev/docs/KNOWN_ISSUES.md).
 - `ecdh-secp192r1`, `ecdh-brainpoolp192r1`, `ecdh-brainpoolp192t1` and `trivium` are `legacy` now: below today's minimum
   strength, so only the root API reaches them.
 - **Upgrade:** recommended because of the security updates. If you use one of the four ids above, move to a stronger one.

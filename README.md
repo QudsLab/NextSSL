@@ -224,7 +224,8 @@ All files of a release together: [NextSSL 0.0.3](https://github.com/QudsLab/Next
   round-trip, tamper and size checks and sanitizer builds, in CI on Linux, Windows, macOS and WASM. CommonSSL and
   TinySSL are also checked for secret-dependent branches ([docs/CONSTANT_TIME.md](docs/CONSTANT_TIME.md)).
 - **Clear licenses for products.** CommonSSL and TinySSL contain only code with a recorded license. NextSSL also holds
-  algorithms whose upstream states no license, for research and testing ([docs/LICENSING.md](docs/LICENSING.md)).
+  1,786 algorithms whose upstream states no license. They are a research archive, outside the project's open-source
+  scope: [docs/LICENSING.md](docs/LICENSING.md#scope-what-the-project-offers-as-open-source).
   Planning a copy or a fork, by hand or with an AI tool? Read [TRADEMARKS.md](TRADEMARKS.md) first.
 - **Open about how it is built.** Governance, decisions and the use of AI tools are written down:
   [GOVERNANCE.md](GOVERNANCE.md), [docs/DECISIONS.md](docs/DECISIONS.md), [docs/AI_ASSISTANCE.md](docs/AI_ASSISTANCE.md).

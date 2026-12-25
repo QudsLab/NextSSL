@@ -5,6 +5,9 @@ for someone who uses the libraries.
 
 ## 2026-12-25
 
+- **Algorithms with no recorded license are out of the open-source scope.** The 1,786 NextSSL algorithms whose upstream
+  states no license are a research archive; the project grants no rights to them. CommonSSL, TinySSL and the project's
+  own code are the open-source part. The exact scope: [LICENSING.md](LICENSING.md#scope-what-the-project-offers-as-open-source).
 - **Results can name their algorithm.** A stored hash must stay checkable after the recommended algorithm changes, so
   0.0.4 adds labels (`nxh1:sha3-512:...`) and a function that returns the recommended algorithm per role. The plain
   hash functions are unchanged.
