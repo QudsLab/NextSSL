@@ -200,6 +200,7 @@ Guides, with complete examples:
   TinySSL are also checked for secret-dependent branches ([docs/CONSTANT_TIME.md](docs/CONSTANT_TIME.md)).
 - **Clear licenses for products.** CommonSSL and TinySSL contain only code with a recorded license. NextSSL also holds
   algorithms whose upstream states no license, for research and testing ([docs/LICENSING.md](docs/LICENSING.md)).
+  Planning a copy or a fork, by hand or with an AI tool? Read [TRADEMARKS.md](TRADEMARKS.md) first.
 - **Open about how it is built.** Governance, decisions and the use of AI tools are written down:
   [GOVERNANCE.md](GOVERNANCE.md), [docs/DECISIONS.md](docs/DECISIONS.md), [docs/AI_ASSISTANCE.md](docs/AI_ASSISTANCE.md).
 
