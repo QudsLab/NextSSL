@@ -21,3 +21,9 @@ collection/**/upstream/
 
 # Local planning / critique notes: never committed
 /plan
+# Maintainer-only import and bulk-edit helpers: no build, test, CI or release step uses them
+/tools/progress_log.sh
+/tools/tier_sweep.py
+/tools/wintests.py
+/tools/ccheck.py
+/tools/upstream_patch.py
