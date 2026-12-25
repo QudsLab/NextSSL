@@ -93,6 +93,8 @@ int32_t nextssl_decrypt(const uint8_t *key,
                         uint8_t *out,
                         size_t out_cap,
                         size_t *out_len);
+int32_t nextssl_default_algorithm(const char *role,
+                                  struct nextssl_out *out);
 int32_t nextssl_drbg_free(uint64_t handle);
 int32_t nextssl_drbg_generate(uint64_t handle,
                               const struct nextssl_in *additional,
@@ -134,6 +136,13 @@ int32_t nextssl_hash(const char *alg,
                      uint8_t *out,
                      size_t out_cap,
                      size_t *out_len);
+int32_t nextssl_hash_label(const char *alg,
+                           const char *params,
+                           const struct nextssl_in *data,
+                           struct nextssl_out *out);
+int32_t nextssl_hash_label_verify(const struct nextssl_in *label,
+                                  const struct nextssl_in *data,
+                                  uint32_t *is_default);
 int32_t nextssl_hash_start(const char *alg,
                            const char *params,
                            uint64_t *handle);
@@ -342,6 +351,13 @@ int32_t nextssl_root_hash(const char *alg,
                           uint8_t *out,
                           size_t out_cap,
                           size_t *out_len);
+int32_t nextssl_root_hash_label(const char *alg,
+                                const char *params,
+                                const struct nextssl_in *data,
+                                struct nextssl_out *out);
+int32_t nextssl_root_hash_label_verify(const struct nextssl_in *label,
+                                       const struct nextssl_in *data,
+                                       uint32_t *is_default);
 int32_t nextssl_root_hash_start(const char *alg, const char *params, uint64_t *handle);
 int32_t nextssl_root_hash_with(const char *alg,
                                const char *params,

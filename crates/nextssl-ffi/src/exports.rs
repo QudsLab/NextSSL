@@ -26,7 +26,7 @@ use crate::boundary::{
 };
 #[cfg(not(feature = "one-table"))]
 use crate::tls;
-use crate::{handles, json, ops, NEXTSSL_ERR_BAD_HANDLE, NEXTSSL_ERR_BAD_OUTPUT_LEN};
+use crate::{handles, json, label, ops, NEXTSSL_ERR_BAD_HANDLE, NEXTSSL_ERR_BAD_OUTPUT_LEN};
 use crate::{NEXTSSL_ERR_NULL_POINTER, NEXTSSL_OK};
 use core::ffi::c_char;
 use nextssl_registry::Policy;
@@ -65,6 +65,37 @@ mod imp {
         let (a, p, d) = (n!(alg), t!(params), i!(data));
         // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
         unsafe { run(&[out], || ops::hash(pol, a, p, d)) }
+    }
+
+    pub unsafe fn hash_label(
+        pol: Policy,
+        alg: *const c_char,
+        params: *const c_char,
+        data: *const NextsslIn,
+        out: *mut NextsslOut,
+    ) -> i32 {
+        let (a, p, d) = (t!(alg), t!(params), i!(data));
+        // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+        unsafe { run(&[out], || label::hash_label(pol, a, p, d)) }
+    }
+
+    pub unsafe fn hash_label_verify(
+        pol: Policy,
+        label: *const NextsslIn,
+        data: *const NextsslIn,
+        is_default: *mut u32,
+    ) -> i32 {
+        // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+        if !unsafe { put(is_default, 0) } {
+            return NEXTSSL_ERR_NULL_POINTER;
+        }
+        let (l, d) = (i!(label), i!(data));
+        run_unit(|| {
+            let same = label::hash_label_verify(pol, l, d)?;
+            // SAFETY: `is_default` was checked non-null and written above.
+            unsafe { put(is_default, u32::from(same)) };
+            Ok(())
+        })
     }
 
     pub unsafe fn encode(
@@ -469,6 +500,58 @@ pub unsafe extern "C" fn nextssl_root_hash_with(
 ) -> i32 {
     // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
     unsafe { imp::hash(Policy::Any, alg, params, data, out) }
+}
+
+/// Hash `data` (safe/standard) into a self-describing label, `nxh1:<algorithm>:<hex digest>[:<params>]`.
+/// `alg` null or empty: the default hash of this library's profile (`nextssl_default_algorithm`).
+/// A label is not a signature or MAC, and not for passwords (`nextssl_pwhash`). An algorithm that is given a
+/// secret `key` parameter is `NEXTSSL_ERR_UNSUPPORTED`: the label is public.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_hash_label(
+    alg: *const c_char,
+    params: *const c_char,
+    data: *const NextsslIn,
+    out: *mut NextsslOut,
+) -> i32 {
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { imp::hash_label(Policy::Safe, alg, params, data, out) }
+}
+
+/// Hash `data` into a self-describing label with an algorithm of any tier.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_root_hash_label(
+    alg: *const c_char,
+    params: *const c_char,
+    data: *const NextsslIn,
+    out: *mut NextsslOut,
+) -> i32 {
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { imp::hash_label(Policy::Any, alg, params, data, out) }
+}
+
+/// Check `data` against a label, with the algorithm and parameters the label names (safe/standard).
+/// `NEXTSSL_OK` = it matches, `AUTHENTICATION_FAILED` = it does not. `*is_default` = 1 when it matches and the
+/// label uses today's default hash; 0 on a match means a new label would use another algorithm.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_hash_label_verify(
+    label: *const NextsslIn,
+    data: *const NextsslIn,
+    is_default: *mut u32,
+) -> i32 {
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { imp::hash_label_verify(Policy::Safe, label, data, is_default) }
+}
+
+/// Check `data` against a label that names an algorithm of any tier: for old labels whose algorithm has left
+/// the safe tiers.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_root_hash_label_verify(
+    label: *const NextsslIn,
+    data: *const NextsslIn,
+    is_default: *mut u32,
+) -> i32 {
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe { imp::hash_label_verify(Policy::Any, label, data, is_default) }
 }
 
 /// Encode `data` (safe/standard), with parameters (for example `hrp=bc` for bech32).
@@ -2439,6 +2522,25 @@ pub unsafe extern "C" fn nextssl_algorithm_info_json(
     let a = n!(alg);
     // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
     unsafe { run(&[out], || Ok(vec![json::info(a)?.into_bytes().into()])) }
+}
+
+/// Id of the algorithm this library's profile recommends for `role`: `hash`, `aead`, `kem`, `sign` or `pwhash`.
+/// The choice may change in a later release; store the id (or a label) next to the data it was used for.
+#[no_mangle]
+pub unsafe extern "C" fn nextssl_default_algorithm(
+    role: *const c_char,
+    out: *mut NextsslOut,
+) -> i32 {
+    let r = n!(role);
+    // SAFETY: forwarded under the pointer contract documented on this function and in the file header.
+    unsafe {
+        run(&[out], || {
+            Ok(vec![label::default_algorithm(r)?
+                .as_bytes()
+                .to_vec()
+                .into()])
+        })
+    }
 }
 
 /// Static, NUL-terminated English message for an error code (never null).

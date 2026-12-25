@@ -20,6 +20,25 @@ def _check(name, *args):
         raise
 
 
+def default_algorithm(role):
+    """Id of the algorithm this library recommends for 'hash', 'aead', 'kem', 'sign' or 'pwhash'. A later release
+    may recommend another one: store the id next to the data."""
+    return _call('default_algorithm', role)[0].decode()
+
+
+def hash_label(data, alg=None, params=None):
+    """Digest as text that names its algorithm, 'nxh1:<algorithm>:<hex>[:<params>]' (alg None: the recommended
+    hash). Check it with hash_label_verify, also after the recommendation has changed. Not for passwords, and not
+    a signature. Format: docs/PROFILES.md."""
+    return _call('hash_label', alg, params, data)[0].decode()
+
+
+def hash_label_verify(label, data):
+    """True when `data` matches the label, False when it does not; raises NextsslError for a malformed label or an
+    algorithm that this library does not have or no longer allows."""
+    return _check('hash_label_verify', label.encode(), data)
+
+
 def random(n, alg='os-entropy', params=None):
     """n random bytes (the operating system's generator by default)."""
     return _call('rng_fill', alg, params, n)[0]
@@ -98,5 +117,5 @@ class Signer:
             pass
 
 
-__all__ = ['random', 'mac', 'encrypt', 'decrypt', 'kem_keygen', 'kem_encaps', 'kem_decaps', 'sign_keygen', 'sign',
-           'verify', 'Signer']
+__all__ = ['default_algorithm', 'hash_label', 'hash_label_verify', 'random', 'mac', 'encrypt', 'decrypt', 'kem_keygen', 'kem_encaps', 'kem_decaps',
+           'sign_keygen', 'sign', 'verify', 'Signer']

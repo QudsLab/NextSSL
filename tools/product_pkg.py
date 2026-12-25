@@ -120,12 +120,13 @@ Early development: not audited, not for production.
 """
 import json as _json
 
-from ._easy import (Signer, decrypt, encrypt, kem_decaps, kem_encaps, kem_keygen, mac, random, sign,
-                    sign_keygen, verify)
+from ._easy import (Signer, decrypt, default_algorithm, encrypt, hash_label, hash_label_verify, kem_decaps,
+                    kem_encaps, kem_keygen, mac, random, sign, sign_keygen, verify)
 from ._ffi import Library, NextsslError, library
 
 __version__ = {version!r}
-__all__ = ['__version__', 'NextsslError', 'Library', 'library', 'call', 'hash', 'algorithms', 'info',
+__all__ = ['__version__', 'NextsslError', 'Library', 'library', 'call', 'hash', 'hash_label',
+           'hash_label_verify', 'default_algorithm', 'algorithms', 'info',
            'abi_version', 'random', 'mac', 'encrypt', 'decrypt', 'kem_keygen', 'kem_encaps', 'kem_decaps',
            'sign_keygen', 'sign', 'verify', 'Signer']
 
@@ -271,7 +272,9 @@ def check_wheel(whl):
         ok = (mod.kem_decaps('ml-kem-1024', sk, ct) == ss and mod.verify('ml-dsa-87', vk, b'message', sig)
               and not mod.verify('ml-dsa-87', vk, b'messagf', sig)
               and mod.decrypt('aes-256-gcm', key, nonce, mod.encrypt('aes-256-gcm', key, nonce, b'pt', b'a'), b'a') == b'pt'
-              and len(mod.mac('hmac-sha512', key, b'data')) == 64)
+              and len(mod.mac('hmac-sha512', key, b'data')) == 64
+              and mod.hash_label(b'abc') == 'nxh1:sha3-512:' + h and mod.hash_label_verify('nxh1:sha3-512:' + h, b'abc')
+              and not mod.hash_label_verify('nxh1:sha3-512:' + h, b'abd'))
         if not ok:
             sys.exit(f'product_pkg: {product} named functions failed')
         print(f'product_pkg: {whl.name}: {n} algorithms, sha3-512, ML-KEM-1024 and the named functions ok')

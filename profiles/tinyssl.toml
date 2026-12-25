@@ -95,7 +95,7 @@ stateful = [
 hybrid_kem  = ["secp384r1-mlkem1024"]
 
 [defaults]
-# what TinySSL's easy API uses when no algorithm is named
+# What the library uses when the caller names no algorithm (see profiles/commonssl.toml, docs/PROFILES.md).
 aead = "xchacha20-poly1305"
 sign = "ml-dsa-87"
 kem = "ml-kem-1024"

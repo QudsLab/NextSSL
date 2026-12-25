@@ -17,6 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ALLOWED = {"safe", "standard"}
+DEFAULT_ROLES = {"hash", "aead", "kem", "sign", "password"}
 # Shor breaks these; allowed only inside a hybrid (id also names ML-KEM / ML-DSA)
 CLASSIC = re.compile(r"(rsa|ecdsa|ecdh|ed25519|ed448|x25519|x448|secp\d|^dsa|^dh-|^ffdhe|sm2|^libecc-|schnorr|"
                      r"brainpool|frp256|edwards25519|edwards448|curve25519|curve448)")
@@ -107,9 +108,12 @@ def main():
             allc = {i for _, i in ids(c["core"])} | {i for _, i in ids(c.get("compat", {}))}
             for i in sorted(compat_ids - allc):
                 print(f"{n}: compat {i} is not in CommonSSL"); bad += 1
-        for k, v in p.get("defaults", {}).items():
-            if v not in {i for _, i in core}:
-                print(f"{n}: default {k}={v} is not a core id"); bad += 1
+        defaults = p.get("defaults", {})
+        if set(defaults) != DEFAULT_ROLES:
+            print(f"{n}: [defaults] must name exactly {sorted(DEFAULT_ROLES)}"); bad += 1
+        for k, v in defaults.items():
+            if v not in p["core"].get(k, []) or v in p.get("levels", {}).get("not_strict", []):
+                print(f"{n}: default {k}={v} is not a core.{k} id of the strict level"); bad += 1
         for i, impl in sorted(p.get("impl", {}).items()):
             if i not in core_ids | compat_ids:
                 print(f"{n}: impl {i} is neither a core nor a compat id"); bad += 1

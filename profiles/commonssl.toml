@@ -177,6 +177,16 @@ sign = ["fn-dsa-1024", "lms-sha256-h10-w8", ]
 # hybrids: classical + post-quantum, secure while either half holds
 hybrid_kem = ["x25519-mlkem768", "secp384r1-mlkem1024"]
 
+[defaults]
+# What the library uses when the caller names no algorithm (nextssl_default_algorithm, nextssl_hash_label), and what
+# NextSSL uses too. NIST category 5, the same as TinySSL. A change is a release note: stored labels name their own
+# algorithm and stay valid. Rules: docs/PROFILES.md.
+aead = "xchacha20-poly1305"
+sign = "ml-dsa-87"
+kem = "ml-kem-1024"
+password = "argon2id"
+hash = "sha3-512"
+
 [impl]
 # Faster implementation of the same id (same encodings, same KATs, differential test against the
 # original crate). Users still name the id on the left. Measured with tools/bench/run.py.

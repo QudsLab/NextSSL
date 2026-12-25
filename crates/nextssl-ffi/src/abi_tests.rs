@@ -62,6 +62,155 @@ fn hash(root: bool, alg: &str, data: &[u8]) -> (i32, Vec<u8>) {
     })
 }
 
+fn default_algorithm(role: &str) -> (i32, String) {
+    let r = cs(role);
+    // SAFETY: all pointers refer to live locals.
+    let (rc, v) = grow(|o| unsafe { nextssl_default_algorithm(r.as_ptr(), o) });
+    (rc, String::from_utf8(v).unwrap())
+}
+
+fn label(root: bool, alg: Option<&str>, params: Option<&str>, data: &[u8]) -> (i32, String) {
+    let (a, p, d) = (alg.map(cs), params.map(cs), inp(data));
+    let a = a.as_ref().map_or(null(), |s| s.as_ptr());
+    let p = p.as_ref().map_or(null(), |s| s.as_ptr());
+    let f = if root {
+        nextssl_root_hash_label
+    } else {
+        nextssl_hash_label
+    };
+    // SAFETY: all pointers refer to live locals (null alg and params are allowed).
+    let (rc, v) = grow(|o| unsafe { f(a, p, &d, o) });
+    (rc, String::from_utf8(v).unwrap())
+}
+
+/// (return code, is_default)
+fn check(root: bool, label: &str, data: &[u8]) -> (i32, u32) {
+    let (l, d, mut same) = (inp(label.as_bytes()), inp(data), 7u32);
+    let f = if root {
+        nextssl_root_hash_label_verify
+    } else {
+        nextssl_hash_label_verify
+    };
+    // SAFETY: all pointers refer to live locals.
+    (unsafe { f(&l, &d, &mut same) }, same)
+}
+
+#[test]
+fn default_algorithms_are_usable() {
+    for (role, kind) in [
+        ("hash", "hash"),
+        ("aead", "aead"),
+        ("kem", "kem"),
+        ("sign", "sign"),
+        ("pwhash", "pwhash"),
+    ] {
+        let (rc, id) = default_algorithm(role);
+        assert_eq!(rc, NEXTSSL_OK, "{role}");
+        let a = nextssl_registry::lookup(&id).unwrap();
+        assert_eq!(a.kind.as_str(), kind);
+        assert!(nextssl_registry::allowed(
+            a.tier,
+            nextssl_registry::Policy::Safe
+        ));
+    }
+    assert_eq!(default_algorithm("mac").0, NEXTSSL_ERR_INVALID_INPUT);
+    assert_eq!(default_algorithm("").0, NEXTSSL_ERR_INVALID_INPUT);
+}
+
+#[test]
+fn hash_label_names_its_algorithm() {
+    // FIPS 180-4 example "abc"
+    let want = "nxh1:sha256:ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
+    let (rc, l) = label(false, Some("SHA256"), None, b"abc");
+    assert_eq!((rc, l.as_str()), (NEXTSSL_OK, want));
+    // matches, but is not the default algorithm
+    assert_eq!(check(false, &l, b"abc"), (NEXTSSL_OK, 0));
+    assert_eq!(
+        check(false, &l, b"abd"),
+        (NEXTSSL_ERR_AUTHENTICATION_FAILED, 0)
+    );
+    // malformed labels are errors, never a weaker match
+    for bad in [
+        "",
+        "nxh1",
+        "nxh1:sha256",
+        "nxh1:sha256:",
+        "nxh1:sha256:ba78",
+        &want.replace("nxh1", "nxh2"),
+        &want.replace("ba7816bf", "BA7816BF"),
+        &format!("{want}:"),
+        &format!("{want}0"),
+        &format!(" {want}"),
+        &format!("{want}\n"),
+    ] {
+        assert_eq!(
+            check(false, bad, b"abc"),
+            (NEXTSSL_ERR_INVALID_INPUT, 0),
+            "{bad:?}"
+        );
+    }
+    let extra = format!("{want}:x=1");
+    assert_eq!(check(false, &extra, b"abc").0, NEXTSSL_ERR_PARAM_UNKNOWN);
+    let unknown = want.replace("sha256", "nope");
+    assert_eq!(
+        check(false, &unknown, b"abc").0,
+        NEXTSSL_ERR_UNKNOWN_ALGORITHM
+    );
+    let kind = want.replace("sha256", "aes-256-gcm");
+    assert_eq!(check(false, &kind, b"abc").0, NEXTSSL_ERR_WRONG_KIND);
+    let (l, d) = (inp(want.as_bytes()), inp(b"abc"));
+    // SAFETY: a null flag pointer is rejected before any other argument is read.
+    let rc = unsafe { nextssl_hash_label_verify(&l, &d, null_mut()) };
+    assert_eq!(rc, NEXTSSL_ERR_NULL_POINTER);
+}
+
+#[test]
+#[cfg_attr(miri, ignore = "the default and the parameterised hashes are C code")]
+fn hash_label_default_and_parameters() {
+    let (_, id) = default_algorithm("hash");
+    for alg in [None, Some("")] {
+        let (rc, l) = label(false, alg, None, b"abc");
+        assert_eq!(rc, NEXTSSL_OK);
+        let hex: String = hash(false, &id, b"abc")
+            .1
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect();
+        assert_eq!(l, format!("nxh1:{id}:{hex}"));
+        assert_eq!(check(false, &l, b"abc"), (NEXTSSL_OK, 1));
+    }
+    // every parameter is written, defaults included, and a changed one no longer matches
+    let (rc, l) = label(false, Some("blake2s"), Some("out_len=16"), b"abc");
+    assert_eq!(rc, NEXTSSL_OK);
+    assert!(l.ends_with(":out_len=16"), "{l}");
+    assert_eq!(check(false, &l, b"abc"), (NEXTSSL_OK, 0));
+    let (_, l) = label(false, Some("blake2s"), None, b"abc");
+    assert!(l.ends_with(":out_len=32"), "{l}");
+    assert_eq!(
+        check(false, &l.replace("=32", "=16"), b"abc").0,
+        NEXTSSL_ERR_INVALID_INPUT
+    );
+    // a key would be printed in the label
+    let keyed = label(false, Some("blake2b-512"), Some("key=00"), b"abc");
+    assert_eq!(keyed, (NEXTSSL_ERR_UNSUPPORTED, String::new()));
+}
+
+#[test]
+#[cfg(feature = "full")]
+#[cfg_attr(miri, ignore = "md5 may be C code")]
+fn hash_label_of_a_broken_algorithm_needs_root() {
+    assert_eq!(
+        label(false, Some("md5"), None, b"abc").0,
+        NEXTSSL_ERR_TIER_NOT_ALLOWED
+    );
+    let (rc, l) = label(true, Some("md5"), None, b"abc");
+    assert_eq!(rc, NEXTSSL_OK);
+    // RFC 1321 example "abc"
+    assert_eq!(l, "nxh1:md5:900150983cd24fb0d6963f7d28e17f72");
+    assert_eq!(check(false, &l, b"abc").0, NEXTSSL_ERR_TIER_NOT_ALLOWED);
+    assert_eq!(check(true, &l, b"abc"), (NEXTSSL_OK, 0));
+}
+
 #[test]
 fn hash_known_answer_and_buffer_rules() {
     let (rc, d) = hash(false, "sha256", b"abc");

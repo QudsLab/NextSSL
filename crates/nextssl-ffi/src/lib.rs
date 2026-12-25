@@ -15,9 +15,11 @@ mod abi_sweep;
 #[cfg(test)]
 mod abi_tests;
 mod boundary;
+mod defaults;
 mod exports;
 mod handles;
 mod json;
+mod label;
 pub mod ops;
 #[cfg(not(feature = "one-table"))]
 mod tls;

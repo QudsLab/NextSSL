@@ -260,6 +260,11 @@ int32_t nextssl_decrypt(const uint8_t *key,
                         size_t out_cap,
                         size_t *out_len);
 
+// Id of the algorithm this library's profile recommends for `role`: `hash`, `aead`, `kem`, `sign` or `pwhash`.
+// The choice may change in a later release; store the id (or a label) next to the data it was used for.
+int32_t nextssl_default_algorithm(const char *role,
+                                  struct nextssl_out *out);
+
 // Zeroize and release a DRBG handle. A second free is `NEXTSSL_ERR_BAD_HANDLE`.
 int32_t nextssl_drbg_free(uint64_t handle);
 
@@ -335,6 +340,22 @@ int32_t nextssl_hash(const char *alg,
                      uint8_t *out,
                      size_t out_cap,
                      size_t *out_len);
+
+// Hash `data` (safe/standard) into a self-describing label, `nxh1:<algorithm>:<hex digest>[:<params>]`.
+// `alg` null or empty: the default hash of this library's profile (`nextssl_default_algorithm`).
+// A label is not a signature or MAC, and not for passwords (`nextssl_pwhash`). An algorithm that is given a
+// secret `key` parameter is `NEXTSSL_ERR_UNSUPPORTED`: the label is public.
+int32_t nextssl_hash_label(const char *alg,
+                           const char *params,
+                           const struct nextssl_in *data,
+                           struct nextssl_out *out);
+
+// Check `data` against a label, with the algorithm and parameters the label names (safe/standard).
+// `NEXTSSL_OK` = it matches, `AUTHENTICATION_FAILED` = it does not. `*is_default` = 1 when it matches and the
+// label uses today's default hash; 0 on a match means a new label would use another algorithm.
+int32_t nextssl_hash_label_verify(const struct nextssl_in *label,
+                                  const struct nextssl_in *data,
+                                  uint32_t *is_default);
 
 // Open an incremental hash (safe/standard). `*handle` receives the stream (0 on error); feed it
 // with `nextssl_ctx_update` and close it with `nextssl_ctx_final` or `nextssl_ctx_free`.
@@ -654,6 +675,18 @@ int32_t nextssl_root_hash(const char *alg,
                           uint8_t *out,
                           size_t out_cap,
                           size_t *out_len);
+
+// Hash `data` into a self-describing label with an algorithm of any tier.
+int32_t nextssl_root_hash_label(const char *alg,
+                                const char *params,
+                                const struct nextssl_in *data,
+                                struct nextssl_out *out);
+
+// Check `data` against a label that names an algorithm of any tier: for old labels whose algorithm has left
+// the safe tiers.
+int32_t nextssl_root_hash_label_verify(const struct nextssl_in *label,
+                                       const struct nextssl_in *data,
+                                       uint32_t *is_default);
 
 // Open an incremental hash of any tier.
 int32_t nextssl_root_hash_start(const char *alg, const char *params, uint64_t *handle);

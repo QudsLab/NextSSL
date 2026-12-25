@@ -80,6 +80,14 @@ fuzz_target!(|data: &[u8]| {
                 let (a, i) = (pick(HASHES), inp(d));
                 nextssl_hash_with(a.as_ptr(), p.as_ptr(), &i, &mut out);
                 nextssl_root_hash_with(a.as_ptr(), p.as_ptr(), &i, &mut out);
+                // Labels: arbitrary text, then a well-formed start with arbitrary digest and parameters.
+                let mut same = 0u32;
+                nextssl_root_hash_label_verify(&i, &i, &mut same);
+                let mut text = b"nxh1:".to_vec();
+                text.extend_from_slice(a.as_bytes());
+                text.push(b':');
+                text.extend_from_slice(d);
+                nextssl_root_hash_label_verify(&inp(&text), &inp(p.as_bytes()), &mut same);
             }
             1 => {
                 // an arbitrary algorithm name and parameter text

@@ -6,6 +6,7 @@ built into this package) and calls its C ABI with ctypes.
 
     import nextssl
     nextssl.hash('sha3-256', b'abc')
+    nextssl.hash_label(b'abc')                 # 'nxh1:sha3-512:...', names its algorithm
     pk, sk = nextssl.kem_keygen('ml-kem-768')
     ct, ss = nextssl.kem_encaps('ml-kem-768', pk)
     with nextssl.Signer('ml-dsa-65', sign_sk) as s: sig = s.sign(b'message')
@@ -16,13 +17,14 @@ Every C function is reachable as nextssl.call('<name without nextssl_>', ...); s
 """
 import json as _json
 
-from ._easy import (Signer, decrypt, encrypt, kem_decaps, kem_encaps, kem_keygen, mac, random, sign,
-                    sign_keygen, verify)
+from ._easy import (Signer, decrypt, default_algorithm, encrypt, hash_label, hash_label_verify, kem_decaps,
+                    kem_encaps, kem_keygen, mac, random, sign, sign_keygen, verify)
 from ._ffi import Library, NextsslError, library
 from ._native import platform_name
 from ._release import VERSION as __version__
 
-__all__ = ['__version__', 'NextsslError', 'Library', 'library', 'call', 'hash', 'algorithms', 'info',
+__all__ = ['__version__', 'NextsslError', 'Library', 'library', 'call', 'hash', 'hash_label',
+           'hash_label_verify', 'default_algorithm', 'algorithms', 'info',
            'abi_version', 'platform_name', 'random', 'mac', 'encrypt', 'decrypt', 'kem_keygen', 'kem_encaps',
            'kem_decaps', 'sign_keygen', 'sign', 'verify', 'Signer']
 

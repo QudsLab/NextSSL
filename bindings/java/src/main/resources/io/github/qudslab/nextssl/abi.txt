@@ -19,11 +19,14 @@ fn ctx_free U64
 fn ctx_update U64 I
 fn ctx_verify U64 I
 fn decode_with S S I O
+fn default_algorithm S O
 fn drbg_free U64
 fn drbg_generate U64 I Z O
 fn drbg_new S S I I I P64
 fn drbg_reseed U64 I I
 fn encode_with S S I O
+fn hash_label S S I O
+fn hash_label_verify I I P32
 fn hash_start S S P64
 fn hash_with S S I O
 fn kdf S S I I I Z O
@@ -61,6 +64,8 @@ fn root_drbg_new S S I I I P64
 fn root_encode_with S S I O
 fn root_h2c_encode S S I I O
 fn root_h2c_hash S S I I O
+fn root_hash_label S S I O
+fn root_hash_label_verify I I P32
 fn root_hash_start S S P64
 fn root_hash_with S S I O
 fn root_he_decrypt S S I I O
